@@ -745,11 +745,11 @@
         <p class="en">HASEMI INFO UNOFFICIAL</p>
         <p class="lead">声優・長谷川育美さんの情報を集めています。最新ニュースや、カレンダー、出演情報、各種リンクなどを掲載しています。</p>
         <div class="hero-focus">
-          <a href="#schedule"><span class="tag">〆切</span>12/14（月）たんプリBD購入者限定イベント 応募〆切</a>
+          <a href="#schedule" id="heroDeadline"><span class="tag">〆切</span>12/14（月）たんプリBD購入者限定イベント 応募〆切</a>
           <a href="#week">今週の予定を見る（11/30（月）〜12/6（日））</a>
           <a class="plain" href="https://x.com/hasemi_info_uo" target="_blank" rel="noopener">X（@hasemi_info_uo）</a>
         </div>
-        <p class="hero-meta">最終更新：<b class="last-updated">2026年12月3日 19:28</b> ／ 本ページはファンによる非公式運営です。所属事務所・各作品の公式とは関係ありません。</p>
+        <p class="hero-meta">最終更新：<b class="last-updated">2026年12月4日 05:54</b> ／ 本ページはファンによる非公式運営です。所属事務所・各作品の公式とは関係ありません。</p>
       </div>
     </header>
 
@@ -1476,6 +1476,34 @@
         } else {
           renderMonth(initMi, Math.min(CAL_TD, MONTHS[initMi].days));
         }
+      })();
+
+      /* ---------- Hero: nearest upcoming deadline ----------
+         Picked at view time from the same MONTHS deadlines data as the
+         calendar's 〆切・当落 box: the closest item dated today or later
+         (both 〆切 and 当落 entries count; same-day ties keep the data
+         order, and an earlier clock time wins). The weekday is computed
+         from the real calendar. When nothing in range remains, the link
+         hides itself and the other hero links stay as they are. */
+      (function(){
+        var link = document.getElementById("heroDeadline");
+        if (!link) return;
+        var now = new Date();
+        var best = null;
+        MONTHS.forEach(function(mo){
+          mo.deadlines.forEach(function(x){
+            var dm = x[0].match(/^(\d{1,2})\/(\d{1,2})/);
+            if (!dm) return;
+            var tm = x[0].match(/(\d{1,2}):(\d{2})/);
+            var dt = new Date(mo.y, mo.m - 1, Number(dm[2]), tm ? Number(tm[1]) : 23, tm ? Number(tm[2]) : 59);
+            if (dt < now) return;
+            if (!best || dt < best.dt) best = { dt: dt, name: x[1] };
+          });
+        });
+        if (!best){ link.style.display = "none"; return; }
+        var label = best.name.indexOf("当落") !== -1 ? "当落" : "〆切";
+        var when = (best.dt.getMonth() + 1) + "/" + best.dt.getDate() + "（" + DOW[best.dt.getDay()] + "）";
+        link.innerHTML = '<span class="tag">' + label + "</span>" + when + " " + best.name;
       })();
 
       /* ---------- Works archive ---------- */
