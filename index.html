@@ -551,12 +551,13 @@
           var dow = (cur.firstDow + d - 1) % 7;
           var evs = cur.ev[d] || [];
           var dots = evs.slice(0,4).map(function(e){ if (e.red) return '<span class="dot red"></span>'; return '<span class="dot" style="background:' + GENRE_META[genreOfEv(e)][1] + '"></span>'; }).join("");
-          var lbl = evs.length ? evs[0].t : "";
+          var lines = evs.slice(0, 3).map(function(e){ var c = e.red ? "var(--red)" : GENRE_META[genreOfEv(e)][1]; return '<span class="lbl"><span class="ld" style="background:' + c + '"></span><span class="lt">' + e.t + '</span></span>'; }).join("");
+          if (evs.length > 3) lines += '<span class="lbl more">＋' + (evs.length - 3) + '件</span>';
           var isToday = isCalToday(cur, d);
           html += '<button type="button" class="cal-day' + (dow===0?" sun":dow===6?" sat":"") + (isToday ? " today" : "") + '" data-day="' + d + '" aria-pressed="false"' + (isToday ? ' aria-current="date"' : '') + ' aria-label="' + cur.m + '\u6708' + d + '\u65e5\uff08' + DOW[dow] + '\uff09' + (isToday ? '\u3001\u4eca\u65e5' : '') + '\u306e\u4e88\u5b9a\u3092\u8868\u793a">'
             + '<span class="n">' + d + '</span>'
             + (dots ? '<span class="dots">' + dots + '</span>' : '')
-            + (lbl ? '<span class="lbl">' + lbl + '</span>' : '')
+            + (lines ? '<span class="lbls">' + lines + '</span>' : '')
             + '</button>';
         }
         grid.innerHTML = html;
