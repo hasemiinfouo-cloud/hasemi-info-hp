@@ -19,6 +19,14 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+
+<style>
+.nf-bar{margin:6px 0 16px}
+.nf-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.nf-chip{border:1.5px solid var(--purple);background:transparent;color:var(--purple);border-radius:999px;padding:5px 14px;font-size:13px;font-weight:700;cursor:pointer}
+.nf-chip.on{background:var(--purple);color:#fff}
+.nf-none{padding:18px 4px;color:var(--muted)}
+</style>
 </head>
 <body>
     <nav class="nav" aria-label="ページ内メニュー">
@@ -249,6 +257,46 @@
         var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
         window.scrollTo({top:0, behavior: reduce ? "auto" : "smooth"});
       });
+</script>
+
+<script>
+(function(){
+  var items = Array.prototype.slice.call(document.querySelectorAll('.news-list .news-item'));
+  function monthOf(el){ var t = el.querySelector('.news-date').textContent; var m = t.match(/(\d{4})年(\d{1,2})月/); return m ? m[1] + '年' + (+m[2]) + '月' : ''; }
+  function genreOf(el){ var t = el.querySelector('.news-tag'); return t ? t.textContent.trim() : ''; }
+  var months = [], genres = [];
+  items.forEach(function(el){ var mo = monthOf(el), g = genreOf(el); if (mo && months.indexOf(mo) < 0) months.push(mo); if (g && genres.indexOf(g) < 0) genres.push(g); });
+  var bar = document.createElement('div'); bar.className = 'nf-bar';
+  function row(label, values, key){
+    var r = document.createElement('div'); r.className = 'nf-row';
+    var all = document.createElement('button'); all.type='button'; all.className='nf-chip on'; all.textContent = label; all.dataset[key]=''; r.appendChild(all);
+    values.forEach(function(v){ var b=document.createElement('button'); b.type='button'; b.className='nf-chip'; b.textContent=v; b.dataset[key]=v; r.appendChild(b); });
+    bar.appendChild(r); return r;
+  }
+  var rm = row('月：すべて', months, 'month');
+  var rg = row('ジャンル：すべて', genres, 'genre');
+  var list = document.querySelector('.news-list');
+  list.parentNode.insertBefore(bar, list);
+  var none = document.createElement('div'); none.className='nf-none'; none.textContent='該当するニュースはありません。'; none.style.display='none'; list.parentNode.appendChild(none);
+  var curM = '', curG = '';
+  function apply(){
+    var shown = 0;
+    items.forEach(function(el){
+      var ok = (!curM || monthOf(el) === curM) && (!curG || genreOf(el) === curG);
+      el.style.display = ok ? '' : 'none'; if (ok) shown++;
+    });
+    none.style.display = shown ? 'none' : '';
+  }
+  function wire(r, key, set){
+    r.addEventListener('click', function(e){
+      var b = e.target.closest('.nf-chip'); if (!b) return;
+      r.querySelectorAll('.nf-chip').forEach(function(c){ c.classList.remove('on'); });
+      b.classList.add('on'); set(b.dataset[key]); apply();
+    });
+  }
+  wire(rm, 'month', function(v){ curM = v; });
+  wire(rg, 'genre', function(v){ curG = v; });
+})();
 </script>
 </body>
 </html>
