@@ -959,5 +959,36 @@ lines:["サークル：神聖クラウディア帝国／劇団クラウディア
         window.scrollTo({top:0, behavior: reduce ? "auto" : "smooth"});
       });
 </script>
+<script>
+(function(){
+  function makeAccordion(headEl, items){
+    var wrap = document.createElement('div'); wrap.className = 'acc-body';
+    var inner = document.createElement('div'); inner.className = 'acc-inner';
+    items.forEach(function(el){ inner.appendChild(el); });
+    wrap.appendChild(inner);
+    headEl.parentNode.insertBefore(wrap, headEl.nextSibling);
+    headEl.classList.add('acc-head');
+    var cnt = document.createElement('span'); cnt.className = 'acc-count'; cnt.textContent = items.length + '件';
+    headEl.appendChild(cnt);
+    var chev = document.createElement('span'); chev.className = 'acc-chev'; chev.setAttribute('aria-hidden','true'); chev.textContent = '▾';
+    headEl.appendChild(chev);
+    headEl.setAttribute('role','button'); headEl.setAttribute('tabindex','0'); headEl.setAttribute('aria-expanded','false');
+    function toggle(){ var open = headEl.classList.toggle('open'); headEl.setAttribute('aria-expanded', open ? 'true' : 'false'); }
+    headEl.addEventListener('click', toggle);
+    headEl.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); toggle(); } });
+  }
+  document.querySelectorAll('.term-cat').forEach(function(cat){
+    var h = cat.querySelector('.term-cat-h'); if (!h) return;
+    var items = Array.prototype.slice.call(cat.children).filter(function(el){ return el !== h; });
+    if (items.length) makeAccordion(h, items);
+  });
+  document.querySelectorAll('#upcoming .tl-group').forEach(function(g){
+    var h = g.querySelector('.tl-group-head'); if (!h) return;
+    var items = Array.prototype.slice.call(g.children).filter(function(el){ return el.classList && el.classList.contains('tl-item'); });
+    if (items.length) makeAccordion(h, items);
+  });
+})();
+</script>
+
 </body>
 </html>
