@@ -640,6 +640,7 @@
         if (/朗読|舞台/.test(t)) return "stage";
         if (/発売|Blu-ray|DVD|CD/.test(t)) return "release";
         if (/ガチャ|ゲーム|モンスト|星の翼/.test(t)) return "game";
+        if (e.tm === "配信") return "stream";
         if (e.tm === "終日" || e.tm === "期間") return "event";
         return "anime";
       }
