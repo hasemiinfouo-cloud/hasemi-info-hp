@@ -329,6 +329,17 @@
         border-radius:var(--radius-xs); padding:0 8px; margin-right:8px; letter-spacing:.08em; vertical-align:2px; white-space:nowrap;
       }
       .ev .pill.hot{ box-shadow:0 0 0 2.5px var(--red); }
+      /* Genre chip at the head of each weekly item (mirrors the image version):
+         purple disc + white line icon, purple even on red-ringed items. */
+      .ev .pill .g-ic{
+        display:inline-flex; align-items:center; justify-content:center; flex:none;
+        width:24px; height:24px; border-radius:50%; background:var(--purple); color:#fff;
+        margin:0 8px 0 -7px; vertical-align:middle;
+      }
+      .ev .pill .g-ic svg{
+        width:14px; height:14px; display:block;
+        fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round;
+      }
       .ev .note{ flex-basis:100%; font-size:13px; color:var(--on-purple); padding-left:96px; margin-top:-4px; }
       .ev-none{ color:var(--on-purple); font-size:14px; padding-top:8px; }
       @media (max-width:640px){
@@ -765,7 +776,7 @@
           <a href="#week">今週の予定を見る（11/30（月）〜12/6（日））</a>
           <a class="plain" href="https://x.com/hasemi_info_uo" target="_blank" rel="noopener">X（@hasemi_info_uo）</a>
         </div>
-        <p class="hero-meta">最終更新：<b class="last-updated">2026年12月6日 16:05</b> ／ 本ページはファンによる非公式運営です。所属事務所・各作品の公式とは関係ありません。</p>
+        <p class="hero-meta">最終更新：<b class="last-updated">2026年12月6日 17:35</b> ／ 本ページはファンによる非公式運営です。所属事務所・各作品の公式とは関係ありません。</p>
       </div>
     </header>
 
@@ -849,6 +860,18 @@
       </section>
 
       <!-- THIS WEEK -->
+      <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <symbol id="gi-tv" viewBox="0 0 24 24"><path d="M8.5 3.5 12 7l3.5-3.5"/><rect x="3.5" y="7" width="17" height="12.5" rx="2"/></symbol>
+        <symbol id="gi-radio" viewBox="0 0 24 24"><path d="M6.5 9.5 17.5 3.5"/><rect x="3" y="9.5" width="18" height="10" rx="2"/><circle cx="8.2" cy="14.5" r="2.1"/><path d="M13.5 12.3h5M13.5 15.8h5"/></symbol>
+        <symbol id="gi-ticket" viewBox="0 0 24 24"><path d="M2.5 9a3 3 0 0 1 0 6v1.5a2 2 0 0 0 2 2h15a2 2 0 0 0 2-2V15a3 3 0 0 1 0-6V7.5a2 2 0 0 0-2-2h-15a2 2 0 0 0-2 2Z"/><path d="M13.5 6.5v1.6M13.5 11.2v1.6M13.5 15.9v1.6"/></symbol>
+        <symbol id="gi-game" viewBox="0 0 24 24"><path d="M6.8 7.5h10.4a4.8 4.8 0 0 1 4.7 5.9l-.8 2.9a2.9 2.9 0 0 1-4.9 1.4L14.6 16h-5.2l-1.6 1.7a2.9 2.9 0 0 1-4.9-1.4l-.8-2.9A4.8 4.8 0 0 1 6.8 7.5Z"/><path d="M7.6 10.9v3.4M5.9 12.6h3.4"/><circle cx="16.3" cy="10.9" r="1" fill="currentColor" stroke="none"/><circle cx="18.2" cy="13.3" r="1" fill="currentColor" stroke="none"/></symbol>
+        <symbol id="gi-book" viewBox="0 0 24 24"><path d="M12 6.2C10.2 4.8 7.9 4.2 4 4.2v13.6c3.9 0 6.2.6 8 2 1.8-1.4 4.1-2 8-2V4.2c-3.9 0-6.2.6-8 2Z"/><path d="M12 6.2v13.6"/></symbol>
+        <symbol id="gi-stage" viewBox="0 0 24 24"><path d="M5 5.2c2.2-.6 4.6-.9 7-.9s4.8.3 7 .9c0 4.9-.9 8.7-2.9 11.3a5.6 5.6 0 0 1-8.2 0C5.9 13.9 5 10.1 5 5.2Z"/><circle cx="9" cy="10" r="1.05" fill="currentColor" stroke="none"/><circle cx="15" cy="10" r="1.05" fill="currentColor" stroke="none"/><path d="M9.2 14.2a3.6 3.6 0 0 0 5.6 0"/></symbol>
+        <symbol id="gi-disc" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.2"/><circle cx="12" cy="12" r="2.6"/><path d="M12 3.8a8.2 8.2 0 0 1 5.8 2.4"/></symbol>
+        <symbol id="gi-star" viewBox="0 0 24 24"><path d="M12 3.8l2.5 5.1 5.6.8-4 4 1 5.6-5.1-2.7-5.1 2.7 1-5.6-4-4 5.6-.8Z"/></symbol>
+        <symbol id="gi-play" viewBox="0 0 24 24"><rect x="3" y="5.8" width="18" height="12.4" rx="3"/><path d="M10.3 9.6v4.8l4.2-2.4Z" fill="currentColor" stroke="none"/></symbol>
+        <symbol id="gi-cake" viewBox="0 0 24 24"><path d="M8 3.6v2.8M12 3.6v2.8M16 3.6v2.8"/><path d="M5 20.2v-5.2c0-1 .8-1.8 1.8-1.8h10.4c1 0 1.8.8 1.8 1.8v5.2"/><path d="M5 13.4c1.6 1.5 3.1.8 4.7-.4 1.6 1.2 3.1 1.9 4.6.4 1.6 1.3 3.1 1.9 4.7.4"/><path d="M3.8 20.2h16.4"/></symbol>
+      </svg>
       <section id="week" class="band-purple">
         <div class="wrap">
           <div class="sec-head"><h2>今週の長谷川育美</h2><span class="en">THIS WEEK'S HASEMI</span></div>
@@ -857,7 +880,7 @@
           <div class="day-row">
             <div class="day-badge"><div class="dow">MON</div><div class="dnum">30</div><div class="djp">月</div></div>
             <div class="day-events">
-              <div class="ev"><span class="time">21:00〜</span><span class="pill hot"><span class="mini">月3回</span>石見舞菜香・長谷川育美のふたりば</span>
+              <div class="ev"><span class="time">21:00〜</span><span class="pill hot"><span class="g-ic" role="img" aria-label="配信"><svg aria-hidden="true" focusable="false"><use href="#gi-play"></use></svg></span><span class="mini">月3回</span>石見舞菜香・長谷川育美のふたりば</span>
                 <span class="note">BS11+（有料配信）／ MC：石見舞菜香、長谷川育美</span></div>
             </div>
           </div>
@@ -865,13 +888,13 @@
           <div class="day-row">
             <div class="day-badge"><div class="dow">TUE</div><div class="dnum">1</div><div class="djp">火</div></div>
             <div class="day-events">
-              <div class="ev"><span class="time">19:00〜</span><span class="pill">長谷川育美公式ラジオ（決）</span>
+              <div class="ev"><span class="time">19:00〜</span><span class="pill"><span class="g-ic" role="img" aria-label="ラジオ"><svg aria-hidden="true" focusable="false"><use href="#gi-radio"></use></svg></span>長谷川育美公式ラジオ（決）</span>
                 <span class="note">ポッドキャストメンバーシップ（最初5分程無料）</span></div>
-              <div class="ev"><span class="time">23:30〜</span><span class="pill">千歳くんはラムネ瓶のなか 第2クール</span>
+              <div class="ev"><span class="time">23:30〜</span><span class="pill"><span class="g-ic" role="img" aria-label="アニメ"><svg aria-hidden="true" focusable="false"><use href="#gi-tv"></use></svg></span>千歳くんはラムネ瓶のなか 第2クール</span>
                 <span class="note">七瀬悠月役 ／ AuDee 番組メンバーシップ（最初5分程無料）</span></div>
-              <div class="ev"><span class="time">12/1〜</span><span class="pill hot"><span class="mini">コラボ</span>名探偵プリキュア！×ビアードパパ（第一弾）</span>
+              <div class="ev"><span class="time">12/1〜</span><span class="pill hot"><span class="g-ic" role="img" aria-label="イベント"><svg aria-hidden="true" focusable="false"><use href="#gi-star"></use></svg></span><span class="mini">コラボ</span>名探偵プリキュア！×ビアードパパ（第一弾）</span>
                 <span class="note">プリキュアシュー数量限定販売。第1弾：12/1〜12/31 紙製コースター付き ／ 第2弾：12/10〜12/31 缶バッジ付き</span></div>
-              <div class="ev"><span class="time">終日</span><span class="pill hot"><span class="mini">誕生日</span>ビアンカ 誕生日</span>
+              <div class="ev"><span class="time">終日</span><span class="pill hot"><span class="g-ic" role="img" aria-label="誕生日"><svg aria-hidden="true" focusable="false"><use href="#gi-cake"></use></svg></span><span class="mini">誕生日</span>ビアンカ 誕生日</span>
                 <span class="note">『無期迷途』ビアンカの誕生日</span></div>
             </div>
           </div>
@@ -879,9 +902,9 @@
           <div class="day-row">
             <div class="day-badge"><div class="dow">WED</div><div class="dnum">2</div><div class="djp">水</div></div>
             <div class="day-events">
-              <div class="ev"><span class="time">12:00〜</span><span class="pill hot"><span class="mini">NEW</span>モンスターストライク クリスマス2026 ガチャ開始</span>
+              <div class="ev"><span class="time">12:00〜</span><span class="pill hot"><span class="g-ic" role="img" aria-label="ゲーム"><svg aria-hidden="true" focusable="false"><use href="#gi-game"></use></svg></span><span class="mini">NEW</span>モンスターストライク クリスマス2026 ガチャ開始</span>
                 <span class="note">エリスα役 ／ 開催期間：12/2 メンテ後〜12/18 11:59</span></div>
-              <div class="ev"><span class="time">〜23:59</span><span class="pill hot"><span class="mini">〆切</span>星の翼 ミラ キャラクターPV公開キャンペーン 応募〆切</span>
+              <div class="ev"><span class="time">〜23:59</span><span class="pill hot"><span class="g-ic" role="img" aria-label="ゲーム"><svg aria-hidden="true" focusable="false"><use href="#gi-game"></use></svg></span><span class="mini">〆切</span>星の翼 ミラ キャラクターPV公開キャンペーン 応募〆切</span>
                 <span class="note">『星の翼』ミラ（雪原の開拓者）のPV公開記念。サイン色紙1名＋アクリルスタンド5名</span></div>
             </div>
           </div>
@@ -889,7 +912,7 @@
           <div class="day-row">
             <div class="day-badge"><div class="dow">THU</div><div class="dnum">3</div><div class="djp">木</div></div>
             <div class="day-events">
-              <div class="ev"><span class="time">メンテ後</span><span class="pill hot"><span class="mini">NEW</span>勝利の女神：NIKKE ロザンナ 特別コスチューム ガチャ</span>
+              <div class="ev"><span class="time">メンテ後</span><span class="pill hot"><span class="g-ic" role="img" aria-label="ゲーム"><svg aria-hidden="true" focusable="false"><use href="#gi-game"></use></svg></span><span class="mini">NEW</span>勝利の女神：NIKKE ロザンナ 特別コスチューム ガチャ</span>
                 <span class="note">ロザンナ役 ／ 特別コスチューム「ヴェイルド・ピオニー」。〜12/31 04:59</span></div>
             </div>
           </div>
@@ -897,7 +920,7 @@
           <div class="day-row">
             <div class="day-badge"><div class="dow">FRI</div><div class="dnum">4</div><div class="djp">金</div></div>
             <div class="day-events">
-              <div class="ev"><span class="time">終日</span><span class="pill hot"><span class="mini">発売</span>プチプラネット リリース</span>
+              <div class="ev"><span class="time">終日</span><span class="pill hot"><span class="g-ic" role="img" aria-label="ゲーム"><svg aria-hidden="true" focusable="false"><use href="#gi-game"></use></svg></span><span class="mini">発売</span>プチプラネット リリース</span>
                 <span class="note">グレン役 ／ PC（Windows・Epic Games Store）・iOS・Android、基本プレイ無料（HoYoverse）</span></div>
             </div>
           </div>
@@ -910,13 +933,13 @@
           <div class="day-row">
             <div class="day-badge sun"><div class="dow">SUN</div><div class="dnum">6</div><div class="djp">日</div></div>
             <div class="day-events">
-              <div class="ev"><span class="time">8:30〜</span><span class="pill">名探偵プリキュア！ 第44話「ショー・マスト・ゴー・オン！」</span>
+              <div class="ev"><span class="time">8:30〜</span><span class="pill"><span class="g-ic" role="img" aria-label="アニメ"><svg aria-hidden="true" focusable="false"><use href="#gi-tv"></use></svg></span>名探偵プリキュア！ 第44話「ショー・マスト・ゴー・オン！」</span>
                 <span class="note">帆羽くれあ／キュアエクレール役 ／ ABCテレビ・テレビ朝日系列全国24局ネット</span></div>
-              <div class="ev"><span class="time">23:30〜</span><span class="pill">信者ゼロの女神サマから始める異世界攻略</span>
+              <div class="ev"><span class="time">23:30〜</span><span class="pill"><span class="g-ic" role="img" aria-label="アニメ"><svg aria-hidden="true" focusable="false"><use href="#gi-tv"></use></svg></span>信者ゼロの女神サマから始める異世界攻略</span>
                 <span class="note">ノア役 ／ BS朝日（TOKYO MXは月曜24:00〜、AT-Xは火曜21:00〜）</span></div>
-              <div class="ev"><span class="time">〜23:59</span><span class="pill hot"><span class="mini">〆切</span>『いせれべ』2nd Season 先行上映会 プレリザーブ（抽選）終了</span>
+              <div class="ev"><span class="time">〜23:59</span><span class="pill hot"><span class="g-ic" role="img" aria-label="チケット"><svg aria-hidden="true" focusable="false"><use href="#gi-ticket"></use></svg></span><span class="mini">〆切</span>『いせれべ』2nd Season 先行上映会 プレリザーブ（抽選）終了</span>
                 <span class="note">登壇（予定）：松岡禎丞／鬼頭明里／前田佳織里／長谷川育美／雨宮天 ／ 会場：TOHOシネマズ六本木ヒルズ</span></div>
-              <div class="ev"><span class="time">当日中</span><span class="pill hot"><span class="mini">〆切</span>Sugar Lies 直筆サイン色紙プレゼントキャンペーン〆切</span>
+              <div class="ev"><span class="time">当日中</span><span class="pill hot"><span class="g-ic" role="img" aria-label="ゲーム"><svg aria-hidden="true" focusable="false"><use href="#gi-game"></use></svg></span><span class="mini">〆切</span>Sugar Lies 直筆サイン色紙プレゼントキャンペーン〆切</span>
                 <span class="note">Steam版発売記念フォロー＆RPキャンペーン。長谷川育美（桜美夜夢衣役）と飯田ヒカル（雪平明星役）の直筆サイン色紙が抽選で1名</span></div>
             </div>
           </div>
@@ -1241,7 +1264,7 @@
           </div>
         </div>
         <div class="foot-note">
-          <span>最終更新：<span class="last-updated">2026年12月6日 16:05</span></span>
+          <span>最終更新：<span class="last-updated">2026年12月6日 17:35</span></span>
           <span>本サイトは非公式ファンサイトです。各作品・画像の権利は各権利者に帰属します。</span>
         </div>
       </div>
@@ -1672,7 +1695,7 @@
       })();
 
       /* ---------- Last updated stamp (定期更新のたびに、この日時を更新日時に打ち替える) ---------- */
-      var LAST_UPDATED = "2026年12月6日 16:05";
+      var LAST_UPDATED = "2026年12月6日 17:35";
       document.querySelectorAll(".last-updated").forEach(function(el){ el.textContent = LAST_UPDATED; });
 
       /* ---------- Mobile nav panel ---------- */
