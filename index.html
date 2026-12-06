@@ -439,118 +439,7 @@
 <script>
       /* ---------- Monthly calendar (Dec 2026 - Mar 2027) ---------- */
       var DOW = ["\u65e5","\u6708","\u706b","\u6c34","\u6728","\u91d1","\u571f"];
-      var EV_DEC = {
-        1: [
-          {t:"名探偵プリキュア！×ビアードパパ コラボ開始", tm:"期間", d:"プリキュアシュー数量限定販売。第1弾（〜12/31）は紙製コースター付き。"},
-          {t:"長谷川育美公式ラジオ（決）", tm:"19:00", d:"ポッドキャストメンバーシップ（最初5分程無料）。毎週火曜。"},
-          {t:"千歳くんはラムネ瓶のなか 第2クール", tm:"23:30", d:"七瀬悠月役。TOKYO MX・BS11 ほか。毎週火曜。"},
-          {t:"ビアンカ 誕生日", tm:"終日", d:"『無期迷途』ビアンカの誕生日。"},
-          {t:"『名探偵プリキュア！感謝祭』プレイガイド2次先行（抽選）受付中", tm:"期間", d:"応募期間は11月29日（日）8:30〜12月7日（月）23:59。チケットぴあにて受付。"}
-        ],
-        2: [
-          {t:"モンスターストライク クリスマス2026 ガチャ開始", tm:"12:00", d:"エリスαが登場。開催は12/18 11:59まで。"},
-          {t:"星の翼 ミラ キャラクターPV公開キャンペーン 応募〆切", tm:"23:59", red:1, d:"サイン色紙1名＋アクリルスタンド5名。公式X @StarWard_JP をフォロー＆対象ポストをRP。"}
-        ],
-        3: [
-          {t:"勝利の女神：NIKKE ロザンナ 特別コスチュームガチャ開始", tm:"メンテ後", d:"ロザンナの特別コスチューム「ヴェイルド・ピオニー」。12/31 04:59まで。"}
-        ],
-        4: [
-          {t:"プチプラネット リリース", tm:"終日", d:"グレン役。PC（Windows・Epic Games Store）／iOS／Android、基本プレイ無料（HoYoverse）。"},
-          {t:"結束バンド ASIA TOUR 2027 大阪公演 オフィシャル2次先行（抽選）受付開始", tm:"期間", d:"応募期間は12月4日（金）12:00〜12月14日（月）23:59。ローチケにて受付（スマートフォン受付のみ）。対象公演は2027年3月13日（土）・14日（日）、インテックス大阪5号館。"}
-        ],
-        6: [
-          {t:"名探偵プリキュア！ 第44話「ショー・マスト・ゴー・オン！」", tm:"8:30", d:"帆羽くれあ／キュアエクレール役。ABCテレビ・テレビ朝日系列全国24局ネット。"},
-          {t:"名探偵プリキュア！×星街すいせい コラボ動画公開", tm:"17:00", d:"星街すいせい公式YouTubeとプリキュア公式YouTubeで公開。アンサー＆ミスティックとのコラボ動画で、エクレール（長谷川育美）の出演は記事からは確認できない。"},
-          {t:"信者ゼロの女神サマから始める異世界攻略", tm:"23:30", d:"ノア役。BS朝日。毎週日曜。"},
-          {t:"Sugar Lies サイン色紙プレゼントキャンペーン〆切", tm:"当日中", red:1, d:"長谷川育美（桜美夜夢衣役）と飯田ヒカル（雪平明星役）の直筆サイン色紙が抽選で1名。"},
-          {t:"『いせれべ』先行上映会 プレリザーブ（抽選）〆切", tm:"23:59", red:1, d:"チケットぴあ プレリザーブ。お一人様2枚まで。"}
-        ],
-        7: [
-          {t:"『いせれべ』先行上映会 プレリザーブ当落発表", tm:"18:00", red:1, d:"引換開始も同刻。"},
-          {t:"長谷川育美・川井田夏海のなんにもしたくありません", tm:"配信", d:"「なんあり」。OPENRECにて隔週月曜配信。"},
-          {t:"『名探偵プリキュア！感謝祭』プレイガイド2次先行（抽選）応募〆切", tm:"23:59", red:1, d:"応募期間は11月29日（日）8:30から。チケットぴあにて受付。当落発表は12月11日（金）16:00頃から順次。開催は2027年2月20日・21日、パシフィコ横浜 国立大ホール。"}
-        ],
-        8: [
-          {t:"『いせれべ』先行上映会 一般発売（先着）開始", tm:"10:00", red:1, d:"チケットぴあにて。"},
-          {t:"長谷川育美公式ラジオ（決）", tm:"19:00", d:"ポッドキャストメンバーシップ。毎週火曜。"},
-          {t:"千歳くんはラムネ瓶のなか 第2クール", tm:"23:30", d:"七瀬悠月役。毎週火曜。"}
-        ],
-        10: [
-          {t:"Sugar Lies Steam版 発売", tm:"終日", d:"桜美夜夢衣役。"},
-          {t:"Sugar Lies OP主題歌「True or Lies」リリックビデオ プレミア公開", tm:"0:00", d:"YouTubeにてプレミア公開。"},
-          {t:"名探偵プリキュア！×ビアードパパ 第2弾開始", tm:"期間", d:"缶バッジ付きセット販売開始（〜12/31）。"},
-          {t:"石見舞菜香・長谷川育美のふたりば", tm:"21:00", d:"BS11+（有料配信）。毎月10・20・30日。"},
-          {t:"結束バンド ASIA TOUR 2027 ソウル公演 チケット販売開始（メロンチケット）", tm:"20:00", d:"公演は2027年5月8日（土）19:00、KINTEX Hall 1, 2（韓国・ソウル）。"}
-        ],
-        11: [
-          {t:"『名探偵プリキュア！感謝祭』プレイガイド2次先行 当落発表", tm:"16:00頃", red:1, d:"チケットぴあにて順次発表。開催は2027年2月20日・21日、パシフィコ横浜 国立大ホール。"}
-        ],
-        12: [
-          {t:"Sugar Lies ASMR『メイドのバニーのご奉仕企画』発売", tm:"終日", d:"音声作品。"}
-        ],
-        13: [
-          {t:"名探偵プリキュア！", tm:"8:30", d:"帆羽くれあ／キュアエクレール役。毎週日曜。"},
-          {t:"信者ゼロの女神サマから始める異世界攻略", tm:"23:30", d:"ノア役。毎週日曜。"},
-          {t:"結束バンド×SAKANAMON 2マンライブ", tm:"イベント", d:"新宿LOFT 50周年 DREAM MATCH 2026。結束バンド（喜多郁代 歌唱）出演。"},
-          {t:"結束バンド×SAKANAMON 2マンライブ YouTube生配信", tm:"18:20頃", d:"ぼっち・ざ・ろっく！公式YouTubeチャンネルで無料生配信。アーカイブなし。https://www.youtube.com/live/vs_nidKtEfY"}
-        ],
-        14: [
-          {t:"白銀の城 リリース", tm:"終日", d:"探偵（女性）役。"},
-          {t:"名探偵プリキュア！ Blu-ray vol.1購入者限定イベント 応募〆切", tm:"23:59", red:1, d:"イベントは2027年1月23日、セシオン杉並ホール。長谷川育美登壇。"},
-          {t:"結束バンド ASIA TOUR 2027 大阪公演 オフィシャル2次先行 応募〆切", tm:"23:59", red:1, d:"応募期間は12月4日（金）12:00から。ローチケにて受付（スマートフォン受付のみ）。対象公演は2027年3月13日（土）・14日（日）、インテックス大阪5号館。"}
-        ],
-        15: [
-          {t:"長谷川育美公式ラジオ（決）", tm:"19:00", d:"ポッドキャストメンバーシップ。毎週火曜。"},
-          {t:"千歳くんはラムネ瓶のなか 第2クール", tm:"23:30", d:"七瀬悠月役。毎週火曜。"}
-        ],
-        17: [
-          {t:"『悪役令嬢の追放後！』プレゼントキャンペーン 応募〆切", tm:"23:59", red:1, d:"長谷川育美・阿座上洋平のサイン入りティザービジュアルポストカードが抽選で当たる。公式X @tsuihou_sister をフォロー＆対象ポストをRPして応募。"},
-          {t:"『てんびん』ASMR 35%OFFセール 終了", tm:"23:59", red:1, d:"初回購入特典の配布期間も同日23:59まで。"}
-        ],
-        18: [
-          {t:"モンストクリスマス2026 ガチャ終了", tm:"11:59", red:1, d:"エリスα 登場の期間限定ガチャ最終日。"},
-          {t:"グノーシア×コラボカフェ本舗 cafe D.Q.O. LOOP3 開始", tm:"期間", d:"コラボカフェ本舗 秋葉原店／大阪日本橋店。期間イベント（1月も開催中）。"}
-        ],
-        20: [
-          {t:"名探偵プリキュア！", tm:"8:30", d:"帆羽くれあ／キュアエクレール役。毎週日曜。"},
-          {t:"石見舞菜香・長谷川育美のふたりば", tm:"21:00", d:"BS11+（有料配信）。毎月10・20・30日。"},
-          {t:"信者ゼロの女神サマから始める異世界攻略", tm:"23:30", d:"ノア役。毎週日曜。"}
-        ],
-        21: [
-          {t:"長谷川育美・川井田夏海のなんにもしたくありません", tm:"配信", d:"「なんあり」。OPENRECにて隔週月曜配信。"}
-        ],
-        22: [
-          {t:"長谷川育美公式ラジオ（決）", tm:"19:00", d:"ポッドキャストメンバーシップ。毎週火曜。"},
-          {t:"千歳くんはラムネ瓶のなか 第2クール", tm:"23:30", d:"七瀬悠月役。毎週火曜。"}
-        ],
-        23: [
-          {t:"たんプリBD購入者限定イベント 当落確認・当選入金期間 開始", tm:"15:00", red:1, d:"2027年1月21日 23:59まで。"}
-        ],
-        24: [
-          {t:"ドロシー 誕生日", tm:"終日", d:"担当キャラクターの誕生日。"}
-        ],
-        25: [
-          {t:"アルクェイド 誕生日", tm:"終日", d:"『月姫』／『Fate/Grand Order』アルクェイドの誕生日。"},
-          {t:"『いせれべ』2nd Season 先行上映会＆トークショー", tm:"18:00", d:"TOHOシネマズ六本木ヒルズ。登壇：松岡禎丞、鬼頭明里、前田佳織里、長谷川育美、雨宮天。料金3,000円。"}
-        ],
-        27: [
-          {t:"名探偵プリキュア！", tm:"8:30", d:"帆羽くれあ／キュアエクレール役。毎週日曜。"},
-          {t:"信者ゼロの女神サマから始める異世界攻略", tm:"23:30", d:"ノア役。毎週日曜。"}
-        ],
-        29: [
-          {t:"長谷川育美公式ラジオ（決）", tm:"19:00", d:"ポッドキャストメンバーシップ。毎週火曜。"},
-          {t:"千歳くんはラムネ瓶のなか 第2クール", tm:"23:30", d:"七瀬悠月役。毎週火曜。"}
-        ],
-        30: [
-          {t:"石見舞菜香・長谷川育美のふたりば", tm:"21:00", d:"BS11+（有料配信）。毎月10・20・30日。"},
-          {t:"ASMR『アネリーシュ！～隣のちょいウザお姉さんに愛で倒されるASMR～』発売", tm:"終日", d:"稲浪円楓役。C109頒布（東7 H-20b）。"}
-        ],
-        31: [
-          {t:"エンテレケイア 誕生日", tm:"終日", d:"『アークナイツ』エンテレケイアの誕生日。"},
-          {t:"NIKKE ロザンナ特別コスチュームガチャ終了", tm:"04:59", red:1, d:"「ヴェイルド・ピオニー」ガチャ最終日。"},
-          {t:"名探偵プリキュア！×ビアードパパ コラボ終了", tm:"期間", d:"第1弾・第2弾とも最終日。"}
-        ]
-      };
+      var EV_DEC = {1: [{t:"\u540d\u63a2\u5075\u30d7\u30ea\u30ad\u30e5\u30a2\uff01\u00d7\u30d3\u30a2\u30fc\u30c9\u30d1\u30d1 \u30b3\u30e9\u30dc\u958b\u59cb", tm:"\u671f\u9593", d:"\u30d7\u30ea\u30ad\u30e5\u30a2\u30b7\u30e5\u30fc\u6570\u91cf\u9650\u5b9a\u8ca9\u58f2\u3002\u7b2c1\u5f3e\uff08\u301c12/31\uff09\u306f\u7d19\u88fd\u30b3\u30fc\u30b9\u30bf\u30fc\u4ed8\u304d\u3002", g:"event"}, {t:"\u9577\u8c37\u5ddd\u80b2\u7f8e\u516c\u5f0f\u30e9\u30b8\u30aa\uff08\u6c7a\uff09", tm:"19:00", d:"\u30dd\u30c3\u30c9\u30ad\u30e3\u30b9\u30c8\u30e1\u30f3\u30d0\u30fc\u30b7\u30c3\u30d7\uff08\u6700\u521d5\u5206\u7a0b\u7121\u6599\uff09\u3002\u6bce\u9031\u706b\u66dc\u3002", g:"radio"}, {t:"\u5343\u6b73\u304f\u3093\u306f\u30e9\u30e0\u30cd\u74f6\u306e\u306a\u304b \u7b2c2\u30af\u30fc\u30eb", tm:"23:30", d:"\u4e03\u702c\u60a0\u6708\u5f79\u3002TOKYO MX\u30fbBS11 \u307b\u304b\u3002\u6bce\u9031\u706b\u66dc\u3002", g:"anime"}, {t:"\u30d3\u30a2\u30f3\u30ab \u8a95\u751f\u65e5", tm:"\u7d42\u65e5", d:"\u300e\u7121\u671f\u8ff7\u9014\u300f\u30d3\u30a2\u30f3\u30ab\u306e\u8a95\u751f\u65e5\u3002", g:"birthday"}, {t:"\u300e\u540d\u63a2\u5075\u30d7\u30ea\u30ad\u30e5\u30a2\uff01\u611f\u8b1d\u796d\u300f\u30d7\u30ec\u30a4\u30ac\u30a4\u30c92\u6b21\u5148\u884c\uff08\u62bd\u9078\uff09\u53d7\u4ed8\u4e2d", tm:"\u671f\u9593", d:"\u5fdc\u52df\u671f\u9593\u306f11\u670829\u65e5\uff08\u65e5\uff098:30\u301c12\u67087\u65e5\uff08\u6708\uff0923:59\u3002\u30c1\u30b1\u30c3\u30c8\u3074\u3042\u306b\u3066\u53d7\u4ed8\u3002", g:"ticket"}], 2: [{t:"\u30e2\u30f3\u30b9\u30bf\u30fc\u30b9\u30c8\u30e9\u30a4\u30af \u30af\u30ea\u30b9\u30de\u30b92026 \u30ac\u30c1\u30e3\u958b\u59cb", tm:"12:00", d:"\u30a8\u30ea\u30b9\u03b1\u304c\u767b\u5834\u3002\u958b\u50ac\u306f12/18 11:59\u307e\u3067\u3002", g:"game"}, {t:"\u661f\u306e\u7ffc \u30df\u30e9 \u30ad\u30e3\u30e9\u30af\u30bf\u30fcPV\u516c\u958b\u30ad\u30e3\u30f3\u30da\u30fc\u30f3 \u5fdc\u52df\u3006\u5207", tm:"23:59", d:"\u30b5\u30a4\u30f3\u8272\u7d191\u540d\uff0b\u30a2\u30af\u30ea\u30eb\u30b9\u30bf\u30f3\u30c95\u540d\u3002\u516c\u5f0fX @StarWard_JP \u3092\u30d5\u30a9\u30ed\u30fc\uff06\u5bfe\u8c61\u30dd\u30b9\u30c8\u3092RP\u3002", red:true, g:"campaign"}], 3: [{t:"\u52dd\u5229\u306e\u5973\u795e\uff1aNIKKE \u30ed\u30b6\u30f3\u30ca \u7279\u5225\u30b3\u30b9\u30c1\u30e5\u30fc\u30e0\u30ac\u30c1\u30e3\u958b\u59cb", tm:"\u30e1\u30f3\u30c6\u5f8c", d:"\u30ed\u30b6\u30f3\u30ca\u306e\u7279\u5225\u30b3\u30b9\u30c1\u30e5\u30fc\u30e0\u300c\u30f4\u30a7\u30a4\u30eb\u30c9\u30fb\u30d4\u30aa\u30cb\u30fc\u300d\u300212/31 04:59\u307e\u3067\u3002", g:"game"}], 4: [{t:"\u30d7\u30c1\u30d7\u30e9\u30cd\u30c3\u30c8 \u30ea\u30ea\u30fc\u30b9", tm:"\u7d42\u65e5", d:"\u30b0\u30ec\u30f3\u5f79\u3002PC\uff08Windows\u30fbEpic Games Store\uff09\uff0fiOS\uff0fAndroid\u3001\u57fa\u672c\u30d7\u30ec\u30a4\u7121\u6599\uff08HoYoverse\uff09\u3002", g:"game"}, {t:"\u7d50\u675f\u30d0\u30f3\u30c9 ASIA TOUR 2027 \u5927\u962a\u516c\u6f14 \u30aa\u30d5\u30a3\u30b7\u30e3\u30eb2\u6b21\u5148\u884c\uff08\u62bd\u9078\uff09\u53d7\u4ed8\u958b\u59cb", tm:"\u671f\u9593", d:"\u5fdc\u52df\u671f\u9593\u306f12\u67084\u65e5\uff08\u91d1\uff0912:00\u301c12\u670814\u65e5\uff08\u6708\uff0923:59\u3002\u30ed\u30fc\u30c1\u30b1\u306b\u3066\u53d7\u4ed8\uff08\u30b9\u30de\u30fc\u30c8\u30d5\u30a9\u30f3\u53d7\u4ed8\u306e\u307f\uff09\u3002\u5bfe\u8c61\u516c\u6f14\u306f2027\u5e743\u670813\u65e5\uff08\u571f\uff09\u30fb14\u65e5\uff08\u65e5\uff09\u3001\u30a4\u30f3\u30c6\u30c3\u30af\u30b9\u5927\u962a5\u53f7\u9928\u3002", g:"ticket"}], 6: [{t:"\u540d\u63a2\u5075\u30d7\u30ea\u30ad\u30e5\u30a2\uff01 \u7b2c44\u8a71\u300c\u30b7\u30e7\u30fc\u30fb\u30de\u30b9\u30c8\u30fb\u30b4\u30fc\u30fb\u30aa\u30f3\uff01\u300d", tm:"8:30", d:"\u5e06\u7fbd\u304f\u308c\u3042\uff0f\u30ad\u30e5\u30a2\u30a8\u30af\u30ec\u30fc\u30eb\u5f79\u3002ABC\u30c6\u30ec\u30d3\u30fb\u30c6\u30ec\u30d3\u671d\u65e5\u7cfb\u5217\u5168\u56fd24\u5c40\u30cd\u30c3\u30c8\u3002", g:"anime"}, {t:"\u540d\u63a2\u5075\u30d7\u30ea\u30ad\u30e5\u30a2\uff01\u00d7\u661f\u8857\u3059\u3044\u305b\u3044 \u30b3\u30e9\u30dc\u52d5\u753b\u516c\u958b", tm:"17:00", d:"\u661f\u8857\u3059\u3044\u305b\u3044\u516c\u5f0fYouTube\u3068\u30d7\u30ea\u30ad\u30e5\u30a2\u516c\u5f0fYouTube\u3067\u516c\u958b\u3002\u30a2\u30f3\u30b5\u30fc\uff06\u30df\u30b9\u30c6\u30a3\u30c3\u30af\u3068\u306e\u30b3\u30e9\u30dc\u52d5\u753b\u3067\u3001\u30a8\u30af\u30ec\u30fc\u30eb\uff08\u9577\u8c37\u5ddd\u80b2\u7f8e\uff09\u306e\u51fa\u6f14\u306f\u8a18\u4e8b\u304b\u3089\u306f\u78ba\u8a8d\u3067\u304d\u306a\u3044\u3002", g:"anime"}, {t:"\u4fe1\u8005\u30bc\u30ed\u306e\u5973\u795e\u30b5\u30de\u304b\u3089\u59cb\u3081\u308b\u7570\u4e16\u754c\u653b\u7565", tm:"23:30", d:"\u30ce\u30a2\u5f79\u3002BS\u671d\u65e5\u3002\u6bce\u9031\u65e5\u66dc\u3002", g:"anime"}, {t:"Sugar Lies \u30b5\u30a4\u30f3\u8272\u7d19\u30d7\u30ec\u30bc\u30f3\u30c8\u30ad\u30e3\u30f3\u30da\u30fc\u30f3\u3006\u5207", tm:"\u5f53\u65e5\u4e2d", d:"\u9577\u8c37\u5ddd\u80b2\u7f8e\uff08\u685c\u7f8e\u591c\u5922\u8863\u5f79\uff09\u3068\u98ef\u7530\u30d2\u30ab\u30eb\uff08\u96ea\u5e73\u660e\u661f\u5f79\uff09\u306e\u76f4\u7b46\u30b5\u30a4\u30f3\u8272\u7d19\u304c\u62bd\u9078\u30671\u540d\u3002", red:true, g:"campaign"}, {t:"\u300e\u3044\u305b\u308c\u3079\u300f\u5148\u884c\u4e0a\u6620\u4f1a \u30d7\u30ec\u30ea\u30b6\u30fc\u30d6\uff08\u62bd\u9078\uff09\u3006\u5207", tm:"23:59", d:"\u30c1\u30b1\u30c3\u30c8\u3074\u3042 \u30d7\u30ec\u30ea\u30b6\u30fc\u30d6\u3002\u304a\u4e00\u4eba\u69d82\u679a\u307e\u3067\u3002", red:true, g:"ticket"}], 7: [{t:"\u300e\u3044\u305b\u308c\u3079\u300f\u5148\u884c\u4e0a\u6620\u4f1a \u30d7\u30ec\u30ea\u30b6\u30fc\u30d6\u5f53\u843d\u767a\u8868", tm:"18:00", d:"\u5f15\u63db\u958b\u59cb\u3082\u540c\u523b\u3002", red:true, g:"ticket"}, {t:"\u9577\u8c37\u5ddd\u80b2\u7f8e\u30fb\u5ddd\u4e95\u7530\u590f\u6d77\u306e\u306a\u3093\u306b\u3082\u3057\u305f\u304f\u3042\u308a\u307e\u305b\u3093", tm:"\u914d\u4fe1", d:"\u300c\u306a\u3093\u3042\u308a\u300d\u3002OPENREC\u306b\u3066\u9694\u9031\u6708\u66dc\u914d\u4fe1\u3002", g:"stream"}, {t:"\u300e\u540d\u63a2\u5075\u30d7\u30ea\u30ad\u30e5\u30a2\uff01\u611f\u8b1d\u796d\u300f\u30d7\u30ec\u30a4\u30ac\u30a4\u30c92\u6b21\u5148\u884c\uff08\u62bd\u9078\uff09\u5fdc\u52df\u3006\u5207", tm:"23:59", d:"\u5fdc\u52df\u671f\u9593\u306f11\u670829\u65e5\uff08\u65e5\uff098:30\u304b\u3089\u3002\u30c1\u30b1\u30c3\u30c8\u3074\u3042\u306b\u3066\u53d7\u4ed8\u3002\u5f53\u843d\u767a\u8868\u306f12\u670811\u65e5\uff08\u91d1\uff0916:00\u9803\u304b\u3089\u9806\u6b21\u3002\u958b\u50ac\u306f2027\u5e742\u670820\u65e5\u30fb21\u65e5\u3001\u30d1\u30b7\u30d5\u30a3\u30b3\u6a2a\u6d5c \u56fd\u7acb\u5927\u30db\u30fc\u30eb\u3002", red:true, g:"ticket"}], 8: [{t:"\u300e\u3044\u305b\u308c\u3079\u300f\u5148\u884c\u4e0a\u6620\u4f1a \u4e00\u822c\u767a\u58f2\uff08\u5148\u7740\uff09\u958b\u59cb", tm:"10:00", d:"\u30c1\u30b1\u30c3\u30c8\u3074\u3042\u306b\u3066\u3002", red:true, g:"ticket"}, {t:"\u9577\u8c37\u5ddd\u80b2\u7f8e\u516c\u5f0f\u30e9\u30b8\u30aa\uff08\u6c7a\uff09", tm:"19:00", d:"\u30dd\u30c3\u30c9\u30ad\u30e3\u30b9\u30c8\u30e1\u30f3\u30d0\u30fc\u30b7\u30c3\u30d7\u3002\u6bce\u9031\u706b\u66dc\u3002", g:"radio"}, {t:"\u5343\u6b73\u304f\u3093\u306f\u30e9\u30e0\u30cd\u74f6\u306e\u306a\u304b \u7b2c2\u30af\u30fc\u30eb", tm:"23:30", d:"\u4e03\u702c\u60a0\u6708\u5f79\u3002\u6bce\u9031\u706b\u66dc\u3002", g:"anime"}], 10: [{t:"Sugar Lies Steam\u7248 \u767a\u58f2", tm:"\u7d42\u65e5", d:"\u685c\u7f8e\u591c\u5922\u8863\u5f79\u3002", g:"game"}, {t:"Sugar Lies OP\u4e3b\u984c\u6b4c\u300cTrue or Lies\u300d\u30ea\u30ea\u30c3\u30af\u30d3\u30c7\u30aa \u30d7\u30ec\u30df\u30a2\u516c\u958b", tm:"0:00", d:"YouTube\u306b\u3066\u30d7\u30ec\u30df\u30a2\u516c\u958b\u3002", g:"release"}, {t:"\u540d\u63a2\u5075\u30d7\u30ea\u30ad\u30e5\u30a2\uff01\u00d7\u30d3\u30a2\u30fc\u30c9\u30d1\u30d1 \u7b2c2\u5f3e\u958b\u59cb", tm:"\u671f\u9593", d:"\u7f36\u30d0\u30c3\u30b8\u4ed8\u304d\u30bb\u30c3\u30c8\u8ca9\u58f2\u958b\u59cb\uff08\u301c12/31\uff09\u3002", g:"event"}, {t:"\u77f3\u898b\u821e\u83dc\u9999\u30fb\u9577\u8c37\u5ddd\u80b2\u7f8e\u306e\u3075\u305f\u308a\u3070", tm:"21:00", d:"BS11+\uff08\u6709\u6599\u914d\u4fe1\uff09\u3002\u6bce\u670810\u30fb20\u30fb30\u65e5\u3002", g:"radio"}, {t:"\u7d50\u675f\u30d0\u30f3\u30c9 ASIA TOUR 2027 \u30bd\u30a6\u30eb\u516c\u6f14 \u30c1\u30b1\u30c3\u30c8\u8ca9\u58f2\u958b\u59cb\uff08\u30e1\u30ed\u30f3\u30c1\u30b1\u30c3\u30c8\uff09", tm:"20:00", d:"\u516c\u6f14\u306f2027\u5e745\u67088\u65e5\uff08\u571f\uff0919:00\u3001KINTEX Hall 1, 2\uff08\u97d3\u56fd\u30fb\u30bd\u30a6\u30eb\uff09\u3002", g:"ticket"}], 11: [{t:"\u300e\u540d\u63a2\u5075\u30d7\u30ea\u30ad\u30e5\u30a2\uff01\u611f\u8b1d\u796d\u300f\u30d7\u30ec\u30a4\u30ac\u30a4\u30c92\u6b21\u5148\u884c \u5f53\u843d\u767a\u8868", tm:"16:00\u9803", d:"\u30c1\u30b1\u30c3\u30c8\u3074\u3042\u306b\u3066\u9806\u6b21\u767a\u8868\u3002\u958b\u50ac\u306f2027\u5e742\u670820\u65e5\u30fb21\u65e5\u3001\u30d1\u30b7\u30d5\u30a3\u30b3\u6a2a\u6d5c \u56fd\u7acb\u5927\u30db\u30fc\u30eb\u3002", red:true, g:"ticket"}], 12: [{t:"Sugar Lies ASMR\u300e\u30e1\u30a4\u30c9\u306e\u30d0\u30cb\u30fc\u306e\u3054\u5949\u4ed5\u4f01\u753b\u300f\u767a\u58f2", tm:"\u7d42\u65e5", d:"\u97f3\u58f0\u4f5c\u54c1\u3002", g:"audio"}], 13: [{t:"\u540d\u63a2\u5075\u30d7\u30ea\u30ad\u30e5\u30a2\uff01", tm:"8:30", d:"\u5e06\u7fbd\u304f\u308c\u3042\uff0f\u30ad\u30e5\u30a2\u30a8\u30af\u30ec\u30fc\u30eb\u5f79\u3002\u6bce\u9031\u65e5\u66dc\u3002", g:"anime"}, {t:"\u4fe1\u8005\u30bc\u30ed\u306e\u5973\u795e\u30b5\u30de\u304b\u3089\u59cb\u3081\u308b\u7570\u4e16\u754c\u653b\u7565", tm:"23:30", d:"\u30ce\u30a2\u5f79\u3002\u6bce\u9031\u65e5\u66dc\u3002", g:"anime"}, {t:"\u7d50\u675f\u30d0\u30f3\u30c9\u00d7SAKANAMON 2\u30de\u30f3\u30e9\u30a4\u30d6", tm:"\u30a4\u30d9\u30f3\u30c8", d:"\u65b0\u5bbfLOFT 50\u5468\u5e74 DREAM MATCH 2026\u3002\u7d50\u675f\u30d0\u30f3\u30c9\uff08\u559c\u591a\u90c1\u4ee3 \u6b4c\u5531\uff09\u51fa\u6f14\u3002", g:"live"}, {t:"\u7d50\u675f\u30d0\u30f3\u30c9\u00d7SAKANAMON 2\u30de\u30f3\u30e9\u30a4\u30d6 YouTube\u751f\u914d\u4fe1", tm:"18:20\u9803", d:"\u307c\u3063\u3061\u30fb\u3056\u30fb\u308d\u3063\u304f\uff01\u516c\u5f0fYouTube\u30c1\u30e3\u30f3\u30cd\u30eb\u3067\u7121\u6599\u751f\u914d\u4fe1\u3002\u30a2\u30fc\u30ab\u30a4\u30d6\u306a\u3057\u3002https://www.youtube.com/live/vs_nidKtEfY", g:"stream"}], 14: [{t:"\u767d\u9280\u306e\u57ce \u30ea\u30ea\u30fc\u30b9", tm:"\u7d42\u65e5", d:"\u63a2\u5075\uff08\u5973\u6027\uff09\u5f79\u3002", g:"game"}, {t:"\u540d\u63a2\u5075\u30d7\u30ea\u30ad\u30e5\u30a2\uff01 Blu-ray vol.1\u8cfc\u5165\u8005\u9650\u5b9a\u30a4\u30d9\u30f3\u30c8 \u5fdc\u52df\u3006\u5207", tm:"23:59", d:"\u30a4\u30d9\u30f3\u30c8\u306f2027\u5e741\u670823\u65e5\u3001\u30bb\u30b7\u30aa\u30f3\u6749\u4e26\u30db\u30fc\u30eb\u3002\u9577\u8c37\u5ddd\u80b2\u7f8e\u767b\u58c7\u3002", red:true, g:"ticket"}, {t:"\u7d50\u675f\u30d0\u30f3\u30c9 ASIA TOUR 2027 \u5927\u962a\u516c\u6f14 \u30aa\u30d5\u30a3\u30b7\u30e3\u30eb2\u6b21\u5148\u884c \u5fdc\u52df\u3006\u5207", tm:"23:59", d:"\u5fdc\u52df\u671f\u9593\u306f12\u67084\u65e5\uff08\u91d1\uff0912:00\u304b\u3089\u3002\u30ed\u30fc\u30c1\u30b1\u306b\u3066\u53d7\u4ed8\uff08\u30b9\u30de\u30fc\u30c8\u30d5\u30a9\u30f3\u53d7\u4ed8\u306e\u307f\uff09\u3002\u5bfe\u8c61\u516c\u6f14\u306f2027\u5e743\u670813\u65e5\uff08\u571f\uff09\u30fb14\u65e5\uff08\u65e5\uff09\u3001\u30a4\u30f3\u30c6\u30c3\u30af\u30b9\u5927\u962a5\u53f7\u9928\u3002", red:true, g:"ticket"}], 15: [{t:"\u9577\u8c37\u5ddd\u80b2\u7f8e\u516c\u5f0f\u30e9\u30b8\u30aa\uff08\u6c7a\uff09", tm:"19:00", d:"\u30dd\u30c3\u30c9\u30ad\u30e3\u30b9\u30c8\u30e1\u30f3\u30d0\u30fc\u30b7\u30c3\u30d7\u3002\u6bce\u9031\u706b\u66dc\u3002", g:"radio"}, {t:"\u5343\u6b73\u304f\u3093\u306f\u30e9\u30e0\u30cd\u74f6\u306e\u306a\u304b \u7b2c2\u30af\u30fc\u30eb", tm:"23:30", d:"\u4e03\u702c\u60a0\u6708\u5f79\u3002\u6bce\u9031\u706b\u66dc\u3002", g:"anime"}], 17: [{t:"\u300e\u60aa\u5f79\u4ee4\u5b22\u306e\u8ffd\u653e\u5f8c\uff01\u300f\u30d7\u30ec\u30bc\u30f3\u30c8\u30ad\u30e3\u30f3\u30da\u30fc\u30f3 \u5fdc\u52df\u3006\u5207", tm:"23:59", d:"\u9577\u8c37\u5ddd\u80b2\u7f8e\u30fb\u963f\u5ea7\u4e0a\u6d0b\u5e73\u306e\u30b5\u30a4\u30f3\u5165\u308a\u30c6\u30a3\u30b6\u30fc\u30d3\u30b8\u30e5\u30a2\u30eb\u30dd\u30b9\u30c8\u30ab\u30fc\u30c9\u304c\u62bd\u9078\u3067\u5f53\u305f\u308b\u3002\u516c\u5f0fX @tsuihou_sister \u3092\u30d5\u30a9\u30ed\u30fc\uff06\u5bfe\u8c61\u30dd\u30b9\u30c8\u3092RP\u3057\u3066\u5fdc\u52df\u3002", red:true, g:"campaign"}, {t:"\u300e\u3066\u3093\u3073\u3093\u300fASMR 35%OFF\u30bb\u30fc\u30eb \u7d42\u4e86", tm:"23:59", d:"\u521d\u56de\u8cfc\u5165\u7279\u5178\u306e\u914d\u5e03\u671f\u9593\u3082\u540c\u65e523:59\u307e\u3067\u3002", red:true, g:"audio"}], 18: [{t:"\u30e2\u30f3\u30b9\u30c8\u30af\u30ea\u30b9\u30de\u30b92026 \u30ac\u30c1\u30e3\u7d42\u4e86", tm:"11:59", d:"\u30a8\u30ea\u30b9\u03b1 \u767b\u5834\u306e\u671f\u9593\u9650\u5b9a\u30ac\u30c1\u30e3\u6700\u7d42\u65e5\u3002", red:true, g:"game"}, {t:"\u30b0\u30ce\u30fc\u30b7\u30a2\u00d7\u30b3\u30e9\u30dc\u30ab\u30d5\u30a7\u672c\u8217 cafe D.Q.O. LOOP3 \u958b\u59cb", tm:"\u671f\u9593", d:"\u30b3\u30e9\u30dc\u30ab\u30d5\u30a7\u672c\u8217 \u79cb\u8449\u539f\u5e97\uff0f\u5927\u962a\u65e5\u672c\u6a4b\u5e97\u3002\u671f\u9593\u30a4\u30d9\u30f3\u30c8\uff081\u6708\u3082\u958b\u50ac\u4e2d\uff09\u3002", g:"event"}], 20: [{t:"\u540d\u63a2\u5075\u30d7\u30ea\u30ad\u30e5\u30a2\uff01", tm:"8:30", d:"\u5e06\u7fbd\u304f\u308c\u3042\uff0f\u30ad\u30e5\u30a2\u30a8\u30af\u30ec\u30fc\u30eb\u5f79\u3002\u6bce\u9031\u65e5\u66dc\u3002", g:"anime"}, {t:"\u77f3\u898b\u821e\u83dc\u9999\u30fb\u9577\u8c37\u5ddd\u80b2\u7f8e\u306e\u3075\u305f\u308a\u3070", tm:"21:00", d:"BS11+\uff08\u6709\u6599\u914d\u4fe1\uff09\u3002\u6bce\u670810\u30fb20\u30fb30\u65e5\u3002", g:"radio"}, {t:"\u4fe1\u8005\u30bc\u30ed\u306e\u5973\u795e\u30b5\u30de\u304b\u3089\u59cb\u3081\u308b\u7570\u4e16\u754c\u653b\u7565", tm:"23:30", d:"\u30ce\u30a2\u5f79\u3002\u6bce\u9031\u65e5\u66dc\u3002", g:"anime"}], 21: [{t:"\u9577\u8c37\u5ddd\u80b2\u7f8e\u30fb\u5ddd\u4e95\u7530\u590f\u6d77\u306e\u306a\u3093\u306b\u3082\u3057\u305f\u304f\u3042\u308a\u307e\u305b\u3093", tm:"\u914d\u4fe1", d:"\u300c\u306a\u3093\u3042\u308a\u300d\u3002OPENREC\u306b\u3066\u9694\u9031\u6708\u66dc\u914d\u4fe1\u3002", g:"stream"}], 22: [{t:"\u9577\u8c37\u5ddd\u80b2\u7f8e\u516c\u5f0f\u30e9\u30b8\u30aa\uff08\u6c7a\uff09", tm:"19:00", d:"\u30dd\u30c3\u30c9\u30ad\u30e3\u30b9\u30c8\u30e1\u30f3\u30d0\u30fc\u30b7\u30c3\u30d7\u3002\u6bce\u9031\u706b\u66dc\u3002", g:"radio"}, {t:"\u5343\u6b73\u304f\u3093\u306f\u30e9\u30e0\u30cd\u74f6\u306e\u306a\u304b \u7b2c2\u30af\u30fc\u30eb", tm:"23:30", d:"\u4e03\u702c\u60a0\u6708\u5f79\u3002\u6bce\u9031\u706b\u66dc\u3002", g:"anime"}], 23: [{t:"\u305f\u3093\u30d7\u30eaBD\u8cfc\u5165\u8005\u9650\u5b9a\u30a4\u30d9\u30f3\u30c8 \u5f53\u843d\u78ba\u8a8d\u30fb\u5f53\u9078\u5165\u91d1\u671f\u9593 \u958b\u59cb", tm:"15:00", d:"2027\u5e741\u670821\u65e5 23:59\u307e\u3067\u3002", red:true, g:"ticket"}], 24: [{t:"\u30c9\u30ed\u30b7\u30fc \u8a95\u751f\u65e5", tm:"\u7d42\u65e5", d:"\u62c5\u5f53\u30ad\u30e3\u30e9\u30af\u30bf\u30fc\u306e\u8a95\u751f\u65e5\u3002", g:"birthday"}], 25: [{t:"\u30a2\u30eb\u30af\u30a7\u30a4\u30c9 \u8a95\u751f\u65e5", tm:"\u7d42\u65e5", d:"\u300e\u6708\u59eb\u300f\uff0f\u300eFate/Grand Order\u300f\u30a2\u30eb\u30af\u30a7\u30a4\u30c9\u306e\u8a95\u751f\u65e5\u3002", g:"birthday"}, {t:"\u300e\u3044\u305b\u308c\u3079\u300f2nd Season \u5148\u884c\u4e0a\u6620\u4f1a\uff06\u30c8\u30fc\u30af\u30b7\u30e7\u30fc", tm:"18:00", d:"TOHO\u30b7\u30cd\u30de\u30ba\u516d\u672c\u6728\u30d2\u30eb\u30ba\u3002\u767b\u58c7\uff1a\u677e\u5ca1\u798e\u4e1e\u3001\u9b3c\u982d\u660e\u91cc\u3001\u524d\u7530\u4f73\u7e54\u91cc\u3001\u9577\u8c37\u5ddd\u80b2\u7f8e\u3001\u96e8\u5bae\u5929\u3002\u6599\u91d13,000\u5186\u3002", g:"event"}], 27: [{t:"\u540d\u63a2\u5075\u30d7\u30ea\u30ad\u30e5\u30a2\uff01", tm:"8:30", d:"\u5e06\u7fbd\u304f\u308c\u3042\uff0f\u30ad\u30e5\u30a2\u30a8\u30af\u30ec\u30fc\u30eb\u5f79\u3002\u6bce\u9031\u65e5\u66dc\u3002", g:"anime"}, {t:"\u4fe1\u8005\u30bc\u30ed\u306e\u5973\u795e\u30b5\u30de\u304b\u3089\u59cb\u3081\u308b\u7570\u4e16\u754c\u653b\u7565", tm:"23:30", d:"\u30ce\u30a2\u5f79\u3002\u6bce\u9031\u65e5\u66dc\u3002", g:"anime"}], 29: [{t:"\u9577\u8c37\u5ddd\u80b2\u7f8e\u516c\u5f0f\u30e9\u30b8\u30aa\uff08\u6c7a\uff09", tm:"19:00", d:"\u30dd\u30c3\u30c9\u30ad\u30e3\u30b9\u30c8\u30e1\u30f3\u30d0\u30fc\u30b7\u30c3\u30d7\u3002\u6bce\u9031\u706b\u66dc\u3002", g:"radio"}, {t:"\u5343\u6b73\u304f\u3093\u306f\u30e9\u30e0\u30cd\u74f6\u306e\u306a\u304b \u7b2c2\u30af\u30fc\u30eb", tm:"23:30", d:"\u4e03\u702c\u60a0\u6708\u5f79\u3002\u6bce\u9031\u706b\u66dc\u3002", g:"anime"}], 30: [{t:"\u77f3\u898b\u821e\u83dc\u9999\u30fb\u9577\u8c37\u5ddd\u80b2\u7f8e\u306e\u3075\u305f\u308a\u3070", tm:"21:00", d:"BS11+\uff08\u6709\u6599\u914d\u4fe1\uff09\u3002\u6bce\u670810\u30fb20\u30fb30\u65e5\u3002", g:"radio"}, {t:"ASMR\u300e\u30a2\u30cd\u30ea\u30fc\u30b7\u30e5\uff01\uff5e\u96a3\u306e\u3061\u3087\u3044\u30a6\u30b6\u304a\u59c9\u3055\u3093\u306b\u611b\u3067\u5012\u3055\u308c\u308bASMR\uff5e\u300f\u767a\u58f2", tm:"\u7d42\u65e5", d:"\u7a32\u6d6a\u5186\u6953\u5f79\u3002C109\u9812\u5e03\uff08\u67717 H-20b\uff09\u3002", g:"audio"}], 31: [{t:"\u30a8\u30f3\u30c6\u30ec\u30b1\u30a4\u30a2 \u8a95\u751f\u65e5", tm:"\u7d42\u65e5", d:"\u300e\u30a2\u30fc\u30af\u30ca\u30a4\u30c4\u300f\u30a8\u30f3\u30c6\u30ec\u30b1\u30a4\u30a2\u306e\u8a95\u751f\u65e5\u3002", g:"birthday"}, {t:"NIKKE \u30ed\u30b6\u30f3\u30ca\u7279\u5225\u30b3\u30b9\u30c1\u30e5\u30fc\u30e0\u30ac\u30c1\u30e3\u7d42\u4e86", tm:"04:59", d:"\u300c\u30f4\u30a7\u30a4\u30eb\u30c9\u30fb\u30d4\u30aa\u30cb\u30fc\u300d\u30ac\u30c1\u30e3\u6700\u7d42\u65e5\u3002", red:true, g:"game"}, {t:"\u540d\u63a2\u5075\u30d7\u30ea\u30ad\u30e5\u30a2\uff01\u00d7\u30d3\u30a2\u30fc\u30c9\u30d1\u30d1 \u30b3\u30e9\u30dc\u7d42\u4e86", tm:"\u671f\u9593", d:"\u7b2c1\u5f3e\u30fb\u7b2c2\u5f3e\u3068\u3082\u6700\u7d42\u65e5\u3002", g:"event"}]};
       var MONTHS = [
         { y:2026, m:12, en:"DECEMBER 2026", firstDow:2, days:31, def:6, topic:"",
           deadlines:[
@@ -570,54 +459,13 @@
           deadlines:[
             ["1/21（木）23:59","名探偵プリキュア！ Blu-ray vol.1購入者限定イベント 当選入金期間 終了"]
           ],
-          ev:{
-            1:[{t:"グノーシア×コラボカフェ本舗 cafe D.Q.O. LOOP3（開催中）", tm:"期間", d:"コラボカフェ本舗 秋葉原店／大阪日本橋店。2026年12月18日開始の期間イベント。"}],
-            3:[{t:"名探偵プリキュア！", tm:"8:30", d:"帆羽くれあ／キュアエクレール役。ABCテレビ・テレビ朝日系列。毎週日曜。"}],
-            5:[{t:"長谷川育美公式ラジオ（決）", tm:"19:00", d:"ポッドキャストメンバーシップ（最初5分程無料）。毎週火曜。"}],
-            10:[{t:"名探偵プリキュア！", tm:"8:30", d:"帆羽くれあ／キュアエクレール役。ABCテレビ・テレビ朝日系列。毎週日曜。"}],
-            12:[{t:"長谷川育美公式ラジオ（決）", tm:"19:00", d:"ポッドキャストメンバーシップ。毎週火曜。"}],
-            17:[{t:"名探偵プリキュア！", tm:"8:30", d:"帆羽くれあ／キュアエクレール役。ABCテレビ・テレビ朝日系列。毎週日曜。"},
-              {t:"公式ラジオ（イベント'27）第一部", tm:"13:30", d:"有楽町朝日ホール。長谷川育美 公式ラジオのイベント。"},
-              {t:"公式ラジオ（イベント'27）第二部", tm:"18:00", d:"有楽町朝日ホール。"}],
-            19:[{t:"長谷川育美公式ラジオ（決）", tm:"19:00", d:"ポッドキャストメンバーシップ。毎週火曜。"}],
-            21:[{t:"名探偵プリキュア！ Blu-ray vol.1購入者限定イベント 当選入金期間 終了", tm:"23:59", red:1, d:"当落確認・当選入金期間（2026年12月23日15:00開始）の最終日。"}],
-            23:[{t:"名探偵プリキュア！ Blu-ray vol.1購入者限定イベント", tm:"イベント", d:"セシオン杉並ホール。長谷川育美登壇。"}],
-            24:[{t:"名探偵プリキュア！", tm:"8:30", d:"帆羽くれあ／キュアエクレール役。ABCテレビ・テレビ朝日系列。毎週日曜。"}],
-            26:[{t:"長谷川育美公式ラジオ（決）", tm:"19:00", d:"ポッドキャストメンバーシップ。毎週火曜。"}],
-            28:[{t:"Fate/EXTRA Record 発売", tm:"終日", d:"臥藤のサーヴァント役（ゲーム）。"}],
-            31:[{t:"名探偵プリキュア！", tm:"8:30", d:"帆羽くれあ／キュアエクレール役。ABCテレビ・テレビ朝日系列。毎週日曜。"}]
-          } },
+          ev:{1: [{t:"\u30b0\u30ce\u30fc\u30b7\u30a2\u00d7\u30b3\u30e9\u30dc\u30ab\u30d5\u30a7\u672c\u8217 cafe D.Q.O. LOOP3\uff08\u958b\u50ac\u4e2d\uff09", tm:"\u671f\u9593", d:"\u30b3\u30e9\u30dc\u30ab\u30d5\u30a7\u672c\u8217 \u79cb\u8449\u539f\u5e97\uff0f\u5927\u962a\u65e5\u672c\u6a4b\u5e97\u30022026\u5e7412\u670818\u65e5\u958b\u59cb\u306e\u671f\u9593\u30a4\u30d9\u30f3\u30c8\u3002", g:"event"}], 3: [{t:"\u540d\u63a2\u5075\u30d7\u30ea\u30ad\u30e5\u30a2\uff01", tm:"8:30", d:"\u5e06\u7fbd\u304f\u308c\u3042\uff0f\u30ad\u30e5\u30a2\u30a8\u30af\u30ec\u30fc\u30eb\u5f79\u3002ABC\u30c6\u30ec\u30d3\u30fb\u30c6\u30ec\u30d3\u671d\u65e5\u7cfb\u5217\u3002\u6bce\u9031\u65e5\u66dc\u3002", g:"anime"}], 5: [{t:"\u9577\u8c37\u5ddd\u80b2\u7f8e\u516c\u5f0f\u30e9\u30b8\u30aa\uff08\u6c7a\uff09", tm:"19:00", d:"\u30dd\u30c3\u30c9\u30ad\u30e3\u30b9\u30c8\u30e1\u30f3\u30d0\u30fc\u30b7\u30c3\u30d7\uff08\u6700\u521d5\u5206\u7a0b\u7121\u6599\uff09\u3002\u6bce\u9031\u706b\u66dc\u3002", g:"radio"}], 10: [{t:"\u540d\u63a2\u5075\u30d7\u30ea\u30ad\u30e5\u30a2\uff01", tm:"8:30", d:"\u5e06\u7fbd\u304f\u308c\u3042\uff0f\u30ad\u30e5\u30a2\u30a8\u30af\u30ec\u30fc\u30eb\u5f79\u3002ABC\u30c6\u30ec\u30d3\u30fb\u30c6\u30ec\u30d3\u671d\u65e5\u7cfb\u5217\u3002\u6bce\u9031\u65e5\u66dc\u3002", g:"anime"}], 12: [{t:"\u9577\u8c37\u5ddd\u80b2\u7f8e\u516c\u5f0f\u30e9\u30b8\u30aa\uff08\u6c7a\uff09", tm:"19:00", d:"\u30dd\u30c3\u30c9\u30ad\u30e3\u30b9\u30c8\u30e1\u30f3\u30d0\u30fc\u30b7\u30c3\u30d7\u3002\u6bce\u9031\u706b\u66dc\u3002", g:"radio"}], 17: [{t:"\u540d\u63a2\u5075\u30d7\u30ea\u30ad\u30e5\u30a2\uff01", tm:"8:30", d:"\u5e06\u7fbd\u304f\u308c\u3042\uff0f\u30ad\u30e5\u30a2\u30a8\u30af\u30ec\u30fc\u30eb\u5f79\u3002ABC\u30c6\u30ec\u30d3\u30fb\u30c6\u30ec\u30d3\u671d\u65e5\u7cfb\u5217\u3002\u6bce\u9031\u65e5\u66dc\u3002", g:"anime"}, {t:"\u516c\u5f0f\u30e9\u30b8\u30aa\uff08\u30a4\u30d9\u30f3\u30c8'27\uff09\u7b2c\u4e00\u90e8", tm:"13:30", d:"\u6709\u697d\u753a\u671d\u65e5\u30db\u30fc\u30eb\u3002\u9577\u8c37\u5ddd\u80b2\u7f8e \u516c\u5f0f\u30e9\u30b8\u30aa\u306e\u30a4\u30d9\u30f3\u30c8\u3002", g:"event"}, {t:"\u516c\u5f0f\u30e9\u30b8\u30aa\uff08\u30a4\u30d9\u30f3\u30c8'27\uff09\u7b2c\u4e8c\u90e8", tm:"18:00", d:"\u6709\u697d\u753a\u671d\u65e5\u30db\u30fc\u30eb\u3002", g:"event"}], 19: [{t:"\u9577\u8c37\u5ddd\u80b2\u7f8e\u516c\u5f0f\u30e9\u30b8\u30aa\uff08\u6c7a\uff09", tm:"19:00", d:"\u30dd\u30c3\u30c9\u30ad\u30e3\u30b9\u30c8\u30e1\u30f3\u30d0\u30fc\u30b7\u30c3\u30d7\u3002\u6bce\u9031\u706b\u66dc\u3002", g:"radio"}], 21: [{t:"\u540d\u63a2\u5075\u30d7\u30ea\u30ad\u30e5\u30a2\uff01 Blu-ray vol.1\u8cfc\u5165\u8005\u9650\u5b9a\u30a4\u30d9\u30f3\u30c8 \u5f53\u9078\u5165\u91d1\u671f\u9593 \u7d42\u4e86", tm:"23:59", d:"\u5f53\u843d\u78ba\u8a8d\u30fb\u5f53\u9078\u5165\u91d1\u671f\u9593\uff082026\u5e7412\u670823\u65e515:00\u958b\u59cb\uff09\u306e\u6700\u7d42\u65e5\u3002", red:true, g:"ticket"}], 23: [{t:"\u540d\u63a2\u5075\u30d7\u30ea\u30ad\u30e5\u30a2\uff01 Blu-ray vol.1\u8cfc\u5165\u8005\u9650\u5b9a\u30a4\u30d9\u30f3\u30c8", tm:"\u30a4\u30d9\u30f3\u30c8", d:"\u30bb\u30b7\u30aa\u30f3\u6749\u4e26\u30db\u30fc\u30eb\u3002\u9577\u8c37\u5ddd\u80b2\u7f8e\u767b\u58c7\u3002", g:"event"}], 24: [{t:"\u540d\u63a2\u5075\u30d7\u30ea\u30ad\u30e5\u30a2\uff01", tm:"8:30", d:"\u5e06\u7fbd\u304f\u308c\u3042\uff0f\u30ad\u30e5\u30a2\u30a8\u30af\u30ec\u30fc\u30eb\u5f79\u3002ABC\u30c6\u30ec\u30d3\u30fb\u30c6\u30ec\u30d3\u671d\u65e5\u7cfb\u5217\u3002\u6bce\u9031\u65e5\u66dc\u3002", g:"anime"}], 26: [{t:"\u9577\u8c37\u5ddd\u80b2\u7f8e\u516c\u5f0f\u30e9\u30b8\u30aa\uff08\u6c7a\uff09", tm:"19:00", d:"\u30dd\u30c3\u30c9\u30ad\u30e3\u30b9\u30c8\u30e1\u30f3\u30d0\u30fc\u30b7\u30c3\u30d7\u3002\u6bce\u9031\u706b\u66dc\u3002", g:"radio"}], 28: [{t:"Fate/EXTRA Record \u767a\u58f2", tm:"\u7d42\u65e5", d:"\u81e5\u85e4\u306e\u30b5\u30fc\u30f4\u30a1\u30f3\u30c8\u5f79\uff08\u30b2\u30fc\u30e0\uff09\u3002", g:"game"}], 31: [{t:"\u540d\u63a2\u5075\u30d7\u30ea\u30ad\u30e5\u30a2\uff01", tm:"8:30", d:"\u5e06\u7fbd\u304f\u308c\u3042\uff0f\u30ad\u30e5\u30a2\u30a8\u30af\u30ec\u30fc\u30eb\u5f79\u3002ABC\u30c6\u30ec\u30d3\u30fb\u30c6\u30ec\u30d3\u671d\u65e5\u7cfb\u5217\u3002\u6bce\u9031\u65e5\u66dc\u3002", g:"anime"}]} },
         { y:2027, m:2, en:"FEBRUARY 2027", firstDow:1, days:28, def:20, topic:"",
           deadlines:[],
-          ev:{
-            2:[{t:"長谷川育美公式ラジオ（決）", tm:"19:00", d:"ポッドキャストメンバーシップ（最初5分程無料）。毎週火曜。"}],
-            4:[{t:"ロマンシング サガ3 デスティニーユナイテッド 発売", tm:"終日", d:"エレン・カーソン役（ゲーム）。"}],
-            9:[{t:"長谷川育美公式ラジオ（決）", tm:"19:00", d:"ポッドキャストメンバーシップ。毎週火曜。"}],
-            13:[{t:"松山空音 誕生日", tm:"終日", d:"『推しが武道館いってくれたら死ぬ』松山空音の誕生日。"}],
-            16:[{t:"長谷川育美公式ラジオ（決）", tm:"19:00", d:"ポッドキャストメンバーシップ。毎週火曜。"}],
-            19:[{t:"名探偵プリキュア！LIVE2026 キュアット熱唱！はなまるShowtime☆ Blu-ray発売", tm:"終日", d:"ライブBlu-rayの発売日。"}],
-            20:[{t:"名探偵プリキュア！感謝祭 DAY1 ファミリー公演", tm:"12:00", d:"パシフィコ横浜 国立大ホール。"},
-              {t:"名探偵プリキュア！感謝祭 DAY1 プレミアム公演", tm:"18:00", d:"パシフィコ横浜 国立大ホール。プレミアム公演に長谷川育美が出演。"}],
-            21:[{t:"名探偵プリキュア！感謝祭 DAY2 ファミリー公演", tm:"11:00", d:"パシフィコ横浜 国立大ホール。"},
-              {t:"名探偵プリキュア！感謝祭 DAY2 プレミアム公演", tm:"16:00", d:"パシフィコ横浜 国立大ホール。プレミアム公演に長谷川育美が出演。"}],
-            23:[{t:"長谷川育美公式ラジオ（決）", tm:"19:00", d:"ポッドキャストメンバーシップ。毎週火曜。"}],
-            24:[{t:"石川クルミ 誕生日", tm:"終日", d:"『カードファイト!! ヴァンガード』石川クルミの誕生日。"}],
-            27:[{t:"アンジェラ 誕生日", tm:"終日", d:"『Library of Ruina』アンジェラの誕生日。"}]
-          } },
+          ev:{2: [{t:"\u9577\u8c37\u5ddd\u80b2\u7f8e\u516c\u5f0f\u30e9\u30b8\u30aa\uff08\u6c7a\uff09", tm:"19:00", d:"\u30dd\u30c3\u30c9\u30ad\u30e3\u30b9\u30c8\u30e1\u30f3\u30d0\u30fc\u30b7\u30c3\u30d7\uff08\u6700\u521d5\u5206\u7a0b\u7121\u6599\uff09\u3002\u6bce\u9031\u706b\u66dc\u3002", g:"radio"}], 4: [{t:"\u30ed\u30de\u30f3\u30b7\u30f3\u30b0 \u30b5\u30ac3 \u30c7\u30b9\u30c6\u30a3\u30cb\u30fc\u30e6\u30ca\u30a4\u30c6\u30c3\u30c9 \u767a\u58f2", tm:"\u7d42\u65e5", d:"\u30a8\u30ec\u30f3\u30fb\u30ab\u30fc\u30bd\u30f3\u5f79\uff08\u30b2\u30fc\u30e0\uff09\u3002", g:"game"}], 9: [{t:"\u9577\u8c37\u5ddd\u80b2\u7f8e\u516c\u5f0f\u30e9\u30b8\u30aa\uff08\u6c7a\uff09", tm:"19:00", d:"\u30dd\u30c3\u30c9\u30ad\u30e3\u30b9\u30c8\u30e1\u30f3\u30d0\u30fc\u30b7\u30c3\u30d7\u3002\u6bce\u9031\u706b\u66dc\u3002", g:"radio"}], 13: [{t:"\u677e\u5c71\u7a7a\u97f3 \u8a95\u751f\u65e5", tm:"\u7d42\u65e5", d:"\u300e\u63a8\u3057\u304c\u6b66\u9053\u9928\u3044\u3063\u3066\u304f\u308c\u305f\u3089\u6b7b\u306c\u300f\u677e\u5c71\u7a7a\u97f3\u306e\u8a95\u751f\u65e5\u3002", g:"birthday"}], 16: [{t:"\u9577\u8c37\u5ddd\u80b2\u7f8e\u516c\u5f0f\u30e9\u30b8\u30aa\uff08\u6c7a\uff09", tm:"19:00", d:"\u30dd\u30c3\u30c9\u30ad\u30e3\u30b9\u30c8\u30e1\u30f3\u30d0\u30fc\u30b7\u30c3\u30d7\u3002\u6bce\u9031\u706b\u66dc\u3002", g:"radio"}], 19: [{t:"\u540d\u63a2\u5075\u30d7\u30ea\u30ad\u30e5\u30a2\uff01LIVE2026 \u30ad\u30e5\u30a2\u30c3\u30c8\u71b1\u5531\uff01\u306f\u306a\u307e\u308bShowtime\u2606 Blu-ray\u767a\u58f2", tm:"\u7d42\u65e5", d:"\u30e9\u30a4\u30d6Blu-ray\u306e\u767a\u58f2\u65e5\u3002", g:"release"}], 20: [{t:"\u540d\u63a2\u5075\u30d7\u30ea\u30ad\u30e5\u30a2\uff01\u611f\u8b1d\u796d DAY1 \u30d5\u30a1\u30df\u30ea\u30fc\u516c\u6f14", tm:"12:00", d:"\u30d1\u30b7\u30d5\u30a3\u30b3\u6a2a\u6d5c \u56fd\u7acb\u5927\u30db\u30fc\u30eb\u3002", g:"event"}, {t:"\u540d\u63a2\u5075\u30d7\u30ea\u30ad\u30e5\u30a2\uff01\u611f\u8b1d\u796d DAY1 \u30d7\u30ec\u30df\u30a2\u30e0\u516c\u6f14", tm:"18:00", d:"\u30d1\u30b7\u30d5\u30a3\u30b3\u6a2a\u6d5c \u56fd\u7acb\u5927\u30db\u30fc\u30eb\u3002\u30d7\u30ec\u30df\u30a2\u30e0\u516c\u6f14\u306b\u9577\u8c37\u5ddd\u80b2\u7f8e\u304c\u51fa\u6f14\u3002", g:"event"}], 21: [{t:"\u540d\u63a2\u5075\u30d7\u30ea\u30ad\u30e5\u30a2\uff01\u611f\u8b1d\u796d DAY2 \u30d5\u30a1\u30df\u30ea\u30fc\u516c\u6f14", tm:"11:00", d:"\u30d1\u30b7\u30d5\u30a3\u30b3\u6a2a\u6d5c \u56fd\u7acb\u5927\u30db\u30fc\u30eb\u3002", g:"event"}, {t:"\u540d\u63a2\u5075\u30d7\u30ea\u30ad\u30e5\u30a2\uff01\u611f\u8b1d\u796d DAY2 \u30d7\u30ec\u30df\u30a2\u30e0\u516c\u6f14", tm:"16:00", d:"\u30d1\u30b7\u30d5\u30a3\u30b3\u6a2a\u6d5c \u56fd\u7acb\u5927\u30db\u30fc\u30eb\u3002\u30d7\u30ec\u30df\u30a2\u30e0\u516c\u6f14\u306b\u9577\u8c37\u5ddd\u80b2\u7f8e\u304c\u51fa\u6f14\u3002", g:"event"}], 23: [{t:"\u9577\u8c37\u5ddd\u80b2\u7f8e\u516c\u5f0f\u30e9\u30b8\u30aa\uff08\u6c7a\uff09", tm:"19:00", d:"\u30dd\u30c3\u30c9\u30ad\u30e3\u30b9\u30c8\u30e1\u30f3\u30d0\u30fc\u30b7\u30c3\u30d7\u3002\u6bce\u9031\u706b\u66dc\u3002", g:"radio"}], 24: [{t:"\u77f3\u5ddd\u30af\u30eb\u30df \u8a95\u751f\u65e5", tm:"\u7d42\u65e5", d:"\u300e\u30ab\u30fc\u30c9\u30d5\u30a1\u30a4\u30c8!! \u30f4\u30a1\u30f3\u30ac\u30fc\u30c9\u300f\u77f3\u5ddd\u30af\u30eb\u30df\u306e\u8a95\u751f\u65e5\u3002", g:"birthday"}], 27: [{t:"\u30a2\u30f3\u30b8\u30a7\u30e9 \u8a95\u751f\u65e5", tm:"\u7d42\u65e5", d:"\u300eLibrary of Ruina\u300f\u30a2\u30f3\u30b8\u30a7\u30e9\u306e\u8a95\u751f\u65e5\u3002", g:"birthday"}]} },
         { y:2027, m:3, en:"MARCH 2027", firstDow:1, days:31, def:4, topic:"",
           deadlines:[],
-          ev:{
-            2:[{t:"長谷川育美公式ラジオ（決）", tm:"19:00", d:"ポッドキャストメンバーシップ（最初5分程無料）。毎週火曜。"}],
-            4:[{t:"続ポートピア連続殺人事件：忘却の埋葬 発売", tm:"終日", d:"三宅涼子役。Switch／Switch 2／Steam。"}],
-            9:[{t:"長谷川育美公式ラジオ（決）", tm:"19:00", d:"ポッドキャストメンバーシップ。毎週火曜。"}],
-            13:[{t:"結束バンド ASIA TOUR 2027「To Asia.」大阪公演 DAY1", tm:"18:00", d:"インテックス大阪。結束バンド（喜多郁代 歌唱）出演。"}],
-            14:[{t:"結束バンド ASIA TOUR 2027「To Asia.」大阪公演 DAY2", tm:"13:00", d:"インテックス大阪。結束バンド（喜多郁代 歌唱）出演。"}],
-            16:[{t:"長谷川育美公式ラジオ（決）", tm:"19:00", d:"ポッドキャストメンバーシップ。毎週火曜。"}],
-            18:[{t:"エリ 誕生日", tm:"終日", d:"『2.5次元の誘惑』エリの誕生日。"}],
-            23:[{t:"長谷川育美公式ラジオ（決）", tm:"19:00", d:"ポッドキャストメンバーシップ。毎週火曜。"}],
-            24:[{t:"一之瀬アスナ 誕生日", tm:"終日", d:"『ブルーアーカイブ -Blue Archive-』一之瀬アスナの誕生日。"}],
-            30:[{t:"長谷川育美公式ラジオ（決）", tm:"19:00", d:"ポッドキャストメンバーシップ。毎週火曜。"}]
-          } }
+          ev:{2: [{t:"\u9577\u8c37\u5ddd\u80b2\u7f8e\u516c\u5f0f\u30e9\u30b8\u30aa\uff08\u6c7a\uff09", tm:"19:00", d:"\u30dd\u30c3\u30c9\u30ad\u30e3\u30b9\u30c8\u30e1\u30f3\u30d0\u30fc\u30b7\u30c3\u30d7\uff08\u6700\u521d5\u5206\u7a0b\u7121\u6599\uff09\u3002\u6bce\u9031\u706b\u66dc\u3002", g:"radio"}], 4: [{t:"\u7d9a\u30dd\u30fc\u30c8\u30d4\u30a2\u9023\u7d9a\u6bba\u4eba\u4e8b\u4ef6\uff1a\u5fd8\u5374\u306e\u57cb\u846c \u767a\u58f2", tm:"\u7d42\u65e5", d:"\u4e09\u5b85\u6dbc\u5b50\u5f79\u3002Switch\uff0fSwitch 2\uff0fSteam\u3002", g:"game"}], 9: [{t:"\u9577\u8c37\u5ddd\u80b2\u7f8e\u516c\u5f0f\u30e9\u30b8\u30aa\uff08\u6c7a\uff09", tm:"19:00", d:"\u30dd\u30c3\u30c9\u30ad\u30e3\u30b9\u30c8\u30e1\u30f3\u30d0\u30fc\u30b7\u30c3\u30d7\u3002\u6bce\u9031\u706b\u66dc\u3002", g:"radio"}], 13: [{t:"\u7d50\u675f\u30d0\u30f3\u30c9 ASIA TOUR 2027\u300cTo Asia.\u300d\u5927\u962a\u516c\u6f14 DAY1", tm:"18:00", d:"\u30a4\u30f3\u30c6\u30c3\u30af\u30b9\u5927\u962a\u3002\u7d50\u675f\u30d0\u30f3\u30c9\uff08\u559c\u591a\u90c1\u4ee3 \u6b4c\u5531\uff09\u51fa\u6f14\u3002", g:"live"}], 14: [{t:"\u7d50\u675f\u30d0\u30f3\u30c9 ASIA TOUR 2027\u300cTo Asia.\u300d\u5927\u962a\u516c\u6f14 DAY2", tm:"13:00", d:"\u30a4\u30f3\u30c6\u30c3\u30af\u30b9\u5927\u962a\u3002\u7d50\u675f\u30d0\u30f3\u30c9\uff08\u559c\u591a\u90c1\u4ee3 \u6b4c\u5531\uff09\u51fa\u6f14\u3002", g:"live"}], 16: [{t:"\u9577\u8c37\u5ddd\u80b2\u7f8e\u516c\u5f0f\u30e9\u30b8\u30aa\uff08\u6c7a\uff09", tm:"19:00", d:"\u30dd\u30c3\u30c9\u30ad\u30e3\u30b9\u30c8\u30e1\u30f3\u30d0\u30fc\u30b7\u30c3\u30d7\u3002\u6bce\u9031\u706b\u66dc\u3002", g:"radio"}], 18: [{t:"\u30a8\u30ea \u8a95\u751f\u65e5", tm:"\u7d42\u65e5", d:"\u300e2.5\u6b21\u5143\u306e\u8a98\u60d1\u300f\u30a8\u30ea\u306e\u8a95\u751f\u65e5\u3002", g:"birthday"}], 23: [{t:"\u9577\u8c37\u5ddd\u80b2\u7f8e\u516c\u5f0f\u30e9\u30b8\u30aa\uff08\u6c7a\uff09", tm:"19:00", d:"\u30dd\u30c3\u30c9\u30ad\u30e3\u30b9\u30c8\u30e1\u30f3\u30d0\u30fc\u30b7\u30c3\u30d7\u3002\u6bce\u9031\u706b\u66dc\u3002", g:"radio"}], 24: [{t:"\u4e00\u4e4b\u702c\u30a2\u30b9\u30ca \u8a95\u751f\u65e5", tm:"\u7d42\u65e5", d:"\u300e\u30d6\u30eb\u30fc\u30a2\u30fc\u30ab\u30a4\u30d6 -Blue Archive-\u300f\u4e00\u4e4b\u702c\u30a2\u30b9\u30ca\u306e\u8a95\u751f\u65e5\u3002", g:"birthday"}], 30: [{t:"\u9577\u8c37\u5ddd\u80b2\u7f8e\u516c\u5f0f\u30e9\u30b8\u30aa\uff08\u6c7a\uff09", tm:"19:00", d:"\u30dd\u30c3\u30c9\u30ad\u30e3\u30b9\u30c8\u30e1\u30f3\u30d0\u30fc\u30b7\u30c3\u30d7\u3002\u6bce\u9031\u706b\u66dc\u3002", g:"radio"}]} }
       ];
       var grid = document.getElementById("calGrid");
       var detail = document.getElementById("calDetail");
@@ -627,6 +475,8 @@
       var CAL_TODAY = new Date();
       var CAL_TY = CAL_TODAY.getFullYear(), CAL_TM = CAL_TODAY.getMonth() + 1, CAL_TD = CAL_TODAY.getDate();
       function genreOfEv(e){
+        if (e.g) return e.g;
+
         var t = e.t || "";
         if (/誕生日/.test(t)) return "birthday";
         if (/キャンペーン/.test(t)) return "campaign";
@@ -648,7 +498,8 @@
         anime:["gi-tv","#4f7ec2"], radio:["gi-radio","#2e8f86"], ticket:["gi-ticket","#d98a00"],
         game:["gi-game","#7c5cbf"], live:["gi-mic","#cf4f7e"], stream:["gi-play","#d1603d"],
         campaign:["gi-gift","#3f9e63"], event:["gi-tent","#9874a0"], release:["gi-disc","#71808f"],
-        birthday:["gi-cake","#e58bb1"], stage:["gi-stage","#a83e6e"]
+        birthday:["gi-cake","#e58bb1"], stage:["gi-stage","#a83e6e"],
+        tv:["gi-tv","#4f7ec2"], book:["gi-book","#a67c3d"], movie:["gi-film","#44579e"], audio:["gi-headphones","#8e6cc8"]
       };
       function isCalToday(cur, day){ return cur.y === CAL_TY && cur.m === CAL_TM && day === CAL_TD; }
       function showDay(day){
