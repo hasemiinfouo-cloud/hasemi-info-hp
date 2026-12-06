@@ -417,7 +417,8 @@
       .cal-day .dot{ width:7px; height:7px; border-radius:50%; background:var(--purple-mid); }
       .cal-day .dot.red{ background:var(--red); }
       /* Calendar day-detail genre chip: white disc, genre-coloured icon (same scheme as the news genre icons). */
-      .tl-item .u-ic{ display:inline-flex; align-items:center; justify-content:center; flex:none; width:17px; height:17px; border-radius:50%; background:#fff; border:1.5px solid; margin-right:6px; vertical-align:-3.5px; }
+      .tl-item .ttl{ display:flex; align-items:center; column-gap:6px; }
+      .tl-item .u-ic{ display:inline-flex; align-items:center; justify-content:center; flex:none; width:17px; height:17px; border-radius:50%; background:#fff; border:1.5px solid; }
       .tl-item .u-ic svg{ width:11px; height:11px; display:block; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
       .cal-detail .c-ic{ display:inline-flex; align-items:center; justify-content:center; flex:none; width:17px; height:17px; border-radius:50%; background:#fff; border:1.5px solid; margin-right:5px; vertical-align:-3.5px; }
       .cal-detail .c-ic svg{ width:11px; height:11px; display:block; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
