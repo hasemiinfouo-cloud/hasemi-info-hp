@@ -400,14 +400,14 @@
         margin:0 0 16px; font-size:13.5px; background:var(--surface-section); border-radius:var(--radius-sm); padding:8px 16px; color:var(--ink-soft);
       }
       .cal-topic b{ color:var(--ink); }
-      .cal-grid{ display:grid; grid-template-columns:repeat(7,1fr); gap:4px; }
+      .cal-grid{ display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:4px; }
       .cal-dow{ text-align:center; font-size:11.5px; font-weight:700; color:var(--ink-soft); padding:4px 0; letter-spacing:.1em; }
       .cal-dow.sun{ color:var(--red); } .cal-dow.sat{ color:var(--sat); }
       :root[data-theme="dark"] .cal-dow.sat{ color:var(--sat-bright); }
       .cal-day{
         border:1.5px solid transparent; background:var(--surface-section); border-radius:var(--radius-sm); min-height:98px;
         padding:8px; text-align:left; cursor:pointer; font-family:inherit; color:var(--ink);
-        display:flex; flex-direction:column; gap:4px; width:100%;
+        display:flex; flex-direction:column; gap:4px; width:100%; min-width:0; overflow:hidden;
       }
       .cal-day.empty{ background:transparent; cursor:default; }
       .cal-day .n{ font-weight:700; font-size:15.5px; font-variant-numeric:tabular-nums; align-self:flex-start; }
