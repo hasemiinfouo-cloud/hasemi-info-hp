@@ -150,13 +150,26 @@
 .recap .work{margin-top:4px;line-height:1.65}
 .recap .grid{gap:16px}
 .recap .credits-list{gap:6px 32px}
-.recap #blk-game #lead .grid{grid-template-columns:repeat(3,1fr)}.recap #blk-game #lead .card.big{grid-column:auto}.recap #blk-game #lead .card.big img{height:190px}@media (max-width:700px){.recap #blk-game #lead .grid{grid-template-columns:1fr}.recap #blk-game #lead .card.big img{height:210px}}
 
+.recap{--muted:#7d6f8c}
+html[data-theme="dark"] .recap{--muted:#b6a8c4}
+.recap .hero{border-radius:18px;padding:36px 30px 32px;margin-top:18px;color:#fff;background:radial-gradient(1100px 480px at 85% -10%, rgba(255,255,255,.13), transparent 60%),linear-gradient(160deg,#9874a0 0%,#826892 55%,#6f557d 100%)}
+.recap .hero h1{color:#fff}
+.recap .hero p{color:rgba(255,255,255,.9)}
+.recap .hero-year{-webkit-text-stroke:2px rgba(255,255,255,.6);color:transparent}
+.recap .hero-year span{-webkit-text-stroke:0;color:#ff9aa2}
+.recap .hero .stat b{color:#fff !important}
+.recap .hero .stat b.red{color:#ffc9cd !important}
+.recap .hero .stat small{color:rgba(255,255,255,.78)}
 .recap .switcher{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 4px}
 .recap .switcher button{font:inherit;font-size:13px;font-weight:700;padding:9px 18px;min-height:44px;border-radius:999px;border:1px solid var(--purple);background:var(--card);color:var(--purple-900);cursor:pointer}
 .recap .switcher button[aria-pressed="true"]{background:var(--purple);color:#fff}
-.recap{--muted:#7d6f8c}
-html[data-theme="dark"] .recap{--muted:#b6a8c4}
+.recap .badge.medium{display:none}
+.recap[data-mode="all"] .badge.medium{display:inline-flex;background:#fff;color:var(--purple-900);border:1px solid var(--purple-800)}
+.recap[data-mode="game"] #lead .grid{grid-template-columns:repeat(3,1fr)}
+.recap[data-mode="game"] #lead .card.big{grid-column:auto}
+.recap[data-mode="game"] #lead .card.big img{height:190px}
+@media (max-width:700px){.recap[data-mode="game"] #lead .grid{grid-template-columns:1fr}.recap[data-mode="game"] #lead .card.big img{height:210px}}
 
 </style>
 <body>
@@ -185,7 +198,7 @@ html[data-theme="dark"] .recap{--muted:#b6a8c4}
       </div>
     </nav>
 <main class="wrap">
-<div class="recap" id="recapRoot">
+<div class="recap" id="recapRoot" data-mode="all">
 <section class="hero">
 <div class="hero-year">2026<span>.</span></div>
 <h1 id="recapTitle">長谷川育美 — 全出演まとめ</h1>
@@ -197,7 +210,6 @@ html[data-theme="dark"] .recap{--muted:#b6a8c4}
 <button type="button" data-mode="anime" aria-pressed="false">アニメ</button>
 <button type="button" data-mode="game" aria-pressed="false">ゲーム</button>
 </div>
-<div class="medium" id="blk-anime">
 <div class="filters" role="group" aria-label="絞り込み">
 <span class="lbl">季節で絞る</span>
 <button type="button" data-season="all" aria-pressed="true">すべて</button>
@@ -207,157 +219,125 @@ html[data-theme="dark"] .recap{--muted:#b6a8c4}
 <button type="button" data-season="autumn" aria-pressed="false">秋</button>
 <a href="#lead">主演</a><a href="#main">メイン</a><a href="#sub">サブ</a>
 </div>
-
-<!-- LEAD -->
 <section class="tier" id="lead">
-<div class="tier-head lead"><span class="en" style="color:var(--red-dark)">LEAD</span><span class="jp">主演 — 主人公格</span><span class="count">2役</span></div>
+<div class="tier-head"><span class="en">LEAD</span><span class="jp">主演</span><span class="count" data-all="5役" data-anime="2役" data-game="3役">5役</span></div>
 <div class="grid">
-<article class="card big" data-season="summer" style="--wc:#2447a8"><img src="assets/2026/a01.jpg" alt="深月綾"><div class="body"><div class="badges"><span class="badge lead">LEAD 主演</span><span class="badge season">夏</span></div><h3>深月綾</h3><div class="work">対ありでした。～お嬢さまは格闘ゲームなんてしない～</div></div></article>
-<article class="card big" data-season="summer" style="--wc:#1f7a5a"><img src="assets/2026/a02.jpg" alt="二階堂春希"><div class="body"><div class="badges"><span class="badge lead">LEAD 主演</span><span class="badge season">夏</span></div><h3>二階堂春希</h3><div class="work">転校先の清楚可憐な美少女が、昔男子と思って一緒に遊んだ幼馴染だった件</div></div></article>
+<article data-medium="anime" class="card big" data-season="summer" style="--wc:#2447a8"><img src="assets/2026/a01.jpg" alt="深月綾"><div class="body"><div class="badges"><span class="badge lead">LEAD 主演</span><span class="badge season">夏</span><span class="badge medium">ANIME</span></div><h3>深月綾</h3><div class="work">対ありでした。～お嬢さまは格闘ゲームなんてしない～</div></div></article>
+<article data-medium="anime" class="card big" data-season="summer" style="--wc:#1f7a5a"><img src="assets/2026/a02.jpg" alt="二階堂春希"><div class="body"><div class="badges"><span class="badge lead">LEAD 主演</span><span class="badge season">夏</span><span class="badge medium">ANIME</span></div><h3>二階堂春希</h3><div class="work">転校先の清楚可憐な美少女が、昔男子と思って一緒に遊んだ幼馴染だった件</div></div></article>
+<article data-medium="game" class="card big" style="--wc:#44579e"><img src="assets/2026/g01.jpg" alt="探偵（女性）"><div class="body"><div class="badges"><span class="badge ">LEAD</span><span class="badge medium">GAME</span></div><h3>探偵（女性）</h3><div class="work">白銀の城</div></div></article>
+<article data-medium="game" class="card big" style="--wc:#5b8c5a"><img src="assets/2026/g02.jpg" alt="シル"><div class="body"><div class="badges"><span class="badge ">LEAD</span><span class="badge medium">GAME</span></div><h3>シル</h3><div class="work">魔女の庭</div></div></article>
+<article data-medium="game" class="card big" style="--wc:#c26d3d"><img src="assets/2026/g03.jpg" alt="チェ・ウリ"><div class="body"><div class="badges"><span class="badge ">LEAD</span><span class="badge medium">GAME</span></div><h3>チェ・ウリ</h3><div class="work">食魂徒：Blue Pieta</div></div></article>
 </div>
 </section>
-
-<!-- MAIN -->
 <section class="tier" id="main">
-<div class="tier-head"><span class="en">MAIN</span><span class="jp">メイン</span><span class="count">11役</span></div>
+<div class="tier-head"><span class="en">MAIN</span><span class="jp">メイン</span><span class="count" data-all="15役" data-anime="11役" data-game="4役">15役</span></div>
 <div class="grid">
-<article class="card wide" data-season="winter" style="--wc:#e86a92"><div class="duo2"><div class="half left"><img src="assets/2026/a03.jpg" alt="帆羽くれあ"></div><div class="half right"><img src="assets/2026/a04.jpg" alt="キュアエクレール"></div></div><div class="body"><div class="badges"><span class="badge">MAIN</span><span class="badge season">冬〜継続中</span></div><h3>帆羽くれあ／キュアエクレール</h3><div class="work">名探偵プリキュア！</div></div></article>
-<article class="card" data-season="summer" style="--wc:#d97706"><img src="assets/2026/a05.jpg" alt="五番町霧子"><div class="body"><div class="badges"><span class="badge">MAIN</span><span class="badge season">夏</span></div><h3>五番町霧子</h3><div class="work">鉄鍋のジャン！</div></div></article>
-<article class="card" data-season="winter autumn" style="--wc:#3f7fbf"><img src="assets/2026/a06.jpg" alt="石川クルミ"><div class="body"><div class="badges"><span class="badge">MAIN</span><span class="badge season">冬＋秋</span></div><h3>石川クルミ</h3><div class="work">ヴァンガード Divinez 幻真星戦編／運命星戦編</div></div></article>
-<article class="card" data-season="autumn" style="--wc:#9874a0"><img src="assets/2026/a07.jpg" alt="ノア・ティターン"><div class="body"><div class="badges"><span class="badge">MAIN</span><span class="badge season">秋</span></div><h3>ノア・ティターン</h3><div class="work">信者ゼロの女神サマと始める異世界攻略</div></div></article>
-<article class="card" data-season="spring" style="--wc:#4a7a6f"><img src="assets/2026/a08.jpg" alt="新田新奈"><div class="body"><div class="badges"><span class="badge">MAIN</span><span class="badge season">春</span></div><h3>新田新奈</h3><div class="work">クラスで2番目に可愛い女の子と友だちになった</div></div></article>
-<article class="card" data-season="winter" style="--wc:#e86a92"><img src="assets/2026/a09.jpg" alt="ポップ☆ステップ／羽根山和歩"><div class="body"><div class="badges"><span class="badge">MAIN</span><span class="badge cont">継続</span><span class="badge season">冬</span></div><h3>ポップ☆ステップ／羽根山和歩</h3><div class="work">ヴィジランテ 第2期</div></div></article>
-<article class="card" data-season="winter autumn" style="--wc:#e86a92"><img src="assets/2026/a10.jpg" alt="七瀬悠月"><div class="body"><div class="badges"><span class="badge">MAIN</span><span class="badge cont">継続</span><span class="badge season">冬＋秋</span></div><h3>七瀬悠月</h3><div class="work">千歳くんはラムネ瓶のなか</div></div></article>
-<article class="card" data-season="winter" style="--wc:#7c6aa8"><img src="assets/2026/a11.jpg" alt="セツ"><div class="body"><div class="badges"><span class="badge">MAIN</span><span class="badge cont">継続</span><span class="badge season">冬</span></div><h3>セツ</h3><div class="work">グノーシア</div></div></article>
-<article class="card" data-season="winter" style="--wc:#d97706"><img src="assets/2026/a12.jpg" alt="宇留千絵"><div class="body"><div class="badges"><span class="badge">MAIN</span><span class="badge season">冬</span></div><h3>宇留千絵</h3><div class="work">ハイスクール！奇面組（2026年版）</div></div></article>
-<article class="card" data-season="spring" style="--wc:#6b4a3a"><img src="assets/2026/a13.jpg" alt="飯嶋司"><div class="body"><div class="badges"><span class="badge">MAIN</span><span class="badge season">春</span></div><h3>飯嶋司</h3><div class="work">百鬼夜行抄</div></div></article>
-<article class="card" data-season="summer" style="--wc:#c2410c"><img src="assets/2026/a14.jpg" alt="ミレイ・カタリア"><div class="body"><div class="badges"><span class="badge">MAIN</span><span class="badge season">夏</span></div><h3>ミレイ・カタリア</h3><div class="work">ブチ切れ令嬢は報復を誓いました。</div></div></article>
+<article data-medium="anime" class="card wide" data-season="winter" style="--wc:#e86a92"><div class="duo2"><div class="half left"><img src="assets/2026/a03.jpg" alt="帆羽くれあ"></div><div class="half right"><img src="assets/2026/a04.jpg" alt="キュアエクレール"></div></div><div class="body"><div class="badges"><span class="badge">MAIN</span><span class="badge season">冬〜継続中</span><span class="badge medium">ANIME</span></div><h3>帆羽くれあ／キュアエクレール</h3><div class="work">名探偵プリキュア！</div></div></article>
+<article data-medium="anime" class="card" data-season="summer" style="--wc:#d97706"><img src="assets/2026/a05.jpg" alt="五番町霧子"><div class="body"><div class="badges"><span class="badge">MAIN</span><span class="badge season">夏</span><span class="badge medium">ANIME</span></div><h3>五番町霧子</h3><div class="work">鉄鍋のジャン！</div></div></article>
+<article data-medium="anime" class="card" data-season="winter autumn" style="--wc:#3f7fbf"><img src="assets/2026/a06.jpg" alt="石川クルミ"><div class="body"><div class="badges"><span class="badge">MAIN</span><span class="badge season">冬＋秋</span><span class="badge medium">ANIME</span></div><h3>石川クルミ</h3><div class="work">ヴァンガード Divinez 幻真星戦編／運命星戦編</div></div></article>
+<article data-medium="anime" class="card" data-season="autumn" style="--wc:#9874a0"><img src="assets/2026/a07.jpg" alt="ノア・ティターン"><div class="body"><div class="badges"><span class="badge">MAIN</span><span class="badge season">秋</span><span class="badge medium">ANIME</span></div><h3>ノア・ティターン</h3><div class="work">信者ゼロの女神サマと始める異世界攻略</div></div></article>
+<article data-medium="anime" class="card" data-season="spring" style="--wc:#4a7a6f"><img src="assets/2026/a08.jpg" alt="新田新奈"><div class="body"><div class="badges"><span class="badge">MAIN</span><span class="badge season">春</span><span class="badge medium">ANIME</span></div><h3>新田新奈</h3><div class="work">クラスで2番目に可愛い女の子と友だちになった</div></div></article>
+<article data-medium="anime" class="card" data-season="winter" style="--wc:#e86a92"><img src="assets/2026/a09.jpg" alt="ポップ☆ステップ／羽根山和歩"><div class="body"><div class="badges"><span class="badge">MAIN</span><span class="badge cont">継続</span><span class="badge season">冬</span><span class="badge medium">ANIME</span></div><h3>ポップ☆ステップ／羽根山和歩</h3><div class="work">ヴィジランテ 第2期</div></div></article>
+<article data-medium="anime" class="card" data-season="winter autumn" style="--wc:#e86a92"><img src="assets/2026/a10.jpg" alt="七瀬悠月"><div class="body"><div class="badges"><span class="badge">MAIN</span><span class="badge cont">継続</span><span class="badge season">冬＋秋</span><span class="badge medium">ANIME</span></div><h3>七瀬悠月</h3><div class="work">千歳くんはラムネ瓶のなか</div></div></article>
+<article data-medium="anime" class="card" data-season="winter" style="--wc:#7c6aa8"><img src="assets/2026/a11.jpg" alt="セツ"><div class="body"><div class="badges"><span class="badge">MAIN</span><span class="badge cont">継続</span><span class="badge season">冬</span><span class="badge medium">ANIME</span></div><h3>セツ</h3><div class="work">グノーシア</div></div></article>
+<article data-medium="anime" class="card" data-season="winter" style="--wc:#d97706"><img src="assets/2026/a12.jpg" alt="宇留千絵"><div class="body"><div class="badges"><span class="badge">MAIN</span><span class="badge season">冬</span><span class="badge medium">ANIME</span></div><h3>宇留千絵</h3><div class="work">ハイスクール！奇面組（2026年版）</div></div></article>
+<article data-medium="anime" class="card" data-season="spring" style="--wc:#6b4a3a"><img src="assets/2026/a13.jpg" alt="飯嶋司"><div class="body"><div class="badges"><span class="badge">MAIN</span><span class="badge season">春</span><span class="badge medium">ANIME</span></div><h3>飯嶋司</h3><div class="work">百鬼夜行抄</div></div></article>
+<article data-medium="anime" class="card" data-season="summer" style="--wc:#c2410c"><img src="assets/2026/a14.jpg" alt="ミレイ・カタリア"><div class="body"><div class="badges"><span class="badge">MAIN</span><span class="badge season">夏</span><span class="badge medium">ANIME</span></div><h3>ミレイ・カタリア</h3><div class="work">ブチ切れ令嬢は報復を誓いました。</div></div></article>
+<article data-medium="game" class="card" style="--wc:#d16a9e"><img src="assets/2026/g04.jpg" alt="桜美夜夢衣"><div class="body"><div class="badges"><span class="badge ">MAIN</span><span class="badge medium">GAME</span></div><h3>桜美夜夢衣</h3><div class="work">Sugar Lies</div></div></article>
+<article data-medium="game" class="card" style="--wc:#9c2b2e"><img src="assets/2026/g05.jpg" alt="緋月レナ"><div class="body"><div class="badges"><span class="badge ">MAIN</span><span class="badge medium">GAME</span></div><h3>緋月レナ</h3><div class="work">神貌のクリファ</div></div></article>
+<article data-medium="game" class="card" style="--wc:#7a4a6e"><img src="assets/2026/g06.jpg" alt="榊由真"><div class="body"><div class="badges"><span class="badge ">MAIN</span><span class="badge medium">GAME</span></div><h3>榊由真</h3><div class="work">グリザイア 集結の百果</div></div></article>
+<article data-medium="game" class="card" style="--wc:#8a7ca8"><img src="assets/2026/g07.jpg" alt="水月さとり"><div class="body"><div class="badges"><span class="badge ">MAIN</span><span class="badge medium">GAME</span></div><h3>水月さとり</h3><div class="work">やがて散りゆく鏡の花へ</div></div></article>
 </div>
 </section>
-
-<!-- SUB -->
 <section class="tier" id="sub">
-<div class="tier-head"><span class="en">SUB</span><span class="jp">サブ以下</span><span class="count">12役</span></div>
+<div class="tier-head"><span class="en">SUB</span><span class="jp">サブ以下</span><span class="count" data-all="31役" data-anime="12役" data-game="19役">31役</span></div>
 <div class="grid small">
-<article class="card" data-season="summer" style="--wc:#8a6d1f"><div class="body"><div class="badges"><span class="badge subb">SUB</span><span class="badge season">夏</span></div><h3>カレラ</h3><div class="work">転生したらスライムだった件 第4期</div></div></article>
-<article class="card" data-season="spring" style="--wc:#b85c7a"><div class="body"><div class="badges"><span class="badge subb">SUB</span><span class="badge season">春</span></div><h3>小日向鈴句</h3><div class="work">ポンコツ風紀委員とスカート丈が不適切なJKの話</div></div></article>
-<article class="card" data-season="spring" style="--wc:#7a9cc6"><div class="body"><div class="badges"><span class="badge subb">SUB</span><span class="badge season">春</span></div><h3>乙姫舞</h3><div class="work">キルアオ</div></div></article>
-<article class="card" data-season="summer" style="--wc:#7a4a6b"><div class="body"><div class="badges"><span class="badge subb">SUB</span><span class="badge season">夏</span></div><h3>贖罪のユルズ</h3><div class="work">無職転生III</div></div></article>
-<article class="card" data-season="autumn" style="--wc:#a63a3a"><div class="body"><div class="badges"><span class="badge subb">SUB</span><span class="badge season">秋</span></div><h3>屏風ヶ浦澄玲</h3><div class="work">桃源暗鬼</div></div></article>
-<article class="card" data-season="winter" style="--wc:#5b8c5a"><div class="body"><div class="badges"><span class="badge subb">SUB</span><span class="badge season">冬</span></div><h3>ケイラ</h3><div class="work">ダーウィン事変</div></div></article>
-<article class="card" data-season="winter" style="--wc:#8aa8c8"><div class="body"><div class="badges"><span class="badge subb">SUB</span><span class="badge season">冬</span></div><h3>丹羽</h3><div class="work">うるわしの宵の月</div></div></article>
-<article class="card" data-season="winter" style="--wc:#c8a24a"><div class="body"><div class="badges"><span class="badge subb">SUB</span><span class="badge season">冬</span></div><h3>片寄ゆら</h3><div class="work">【推しの子】第3期</div></div></article>
-<article class="card" data-season="spring" style="--wc:#44546a"><div class="body"><div class="badges"><span class="badge subb">SUB</span><span class="badge season">春</span></div><h3>鹿島恭子</h3><div class="work">左ききのエレン</div></div></article>
-<article class="card" data-season="summer" style="--wc:#5a6e8c"><div class="body"><div class="badges"><span class="badge subb">SUB</span><span class="badge season">夏</span></div><h3>ジェナ</h3><div class="work">モブせか 第2期</div></div></article>
-<article class="card" data-season="autumn" style="--wc:#8c8c8c"><div class="body"><div class="badges"><span class="badge subb">SUB</span><span class="badge season">秋</span></div><h3>リヴィオ〈幼少期〉</h3><div class="work">TRIGUN STARGAZE</div></div></article>
-<article class="card" data-season="" style="--wc:#9a8aa6"><div class="body"><div class="badges"><span class="badge subb">SUB</span></div><h3>女性社員</h3><div class="work">おじさんはカワイイものがお好き。</div></div></article>
+<article data-medium="anime" class="card" data-season="summer" style="--wc:#8a6d1f"><div class="body"><div class="badges"><span class="badge subb">SUB</span><span class="badge season">夏</span><span class="badge medium">ANIME</span></div><h3>カレラ</h3><div class="work">転生したらスライムだった件 第4期</div></div></article>
+<article data-medium="anime" class="card" data-season="spring" style="--wc:#b85c7a"><div class="body"><div class="badges"><span class="badge subb">SUB</span><span class="badge season">春</span><span class="badge medium">ANIME</span></div><h3>小日向鈴句</h3><div class="work">ポンコツ風紀委員とスカート丈が不適切なJKの話</div></div></article>
+<article data-medium="anime" class="card" data-season="spring" style="--wc:#7a9cc6"><div class="body"><div class="badges"><span class="badge subb">SUB</span><span class="badge season">春</span><span class="badge medium">ANIME</span></div><h3>乙姫舞</h3><div class="work">キルアオ</div></div></article>
+<article data-medium="anime" class="card" data-season="summer" style="--wc:#7a4a6b"><div class="body"><div class="badges"><span class="badge subb">SUB</span><span class="badge season">夏</span><span class="badge medium">ANIME</span></div><h3>贖罪のユルズ</h3><div class="work">無職転生III</div></div></article>
+<article data-medium="anime" class="card" data-season="autumn" style="--wc:#a63a3a"><div class="body"><div class="badges"><span class="badge subb">SUB</span><span class="badge season">秋</span><span class="badge medium">ANIME</span></div><h3>屏風ヶ浦澄玲</h3><div class="work">桃源暗鬼</div></div></article>
+<article data-medium="anime" class="card" data-season="winter" style="--wc:#5b8c5a"><div class="body"><div class="badges"><span class="badge subb">SUB</span><span class="badge season">冬</span><span class="badge medium">ANIME</span></div><h3>ケイラ</h3><div class="work">ダーウィン事変</div></div></article>
+<article data-medium="anime" class="card" data-season="winter" style="--wc:#8aa8c8"><div class="body"><div class="badges"><span class="badge subb">SUB</span><span class="badge season">冬</span><span class="badge medium">ANIME</span></div><h3>丹羽</h3><div class="work">うるわしの宵の月</div></div></article>
+<article data-medium="anime" class="card" data-season="winter" style="--wc:#c8a24a"><div class="body"><div class="badges"><span class="badge subb">SUB</span><span class="badge season">冬</span><span class="badge medium">ANIME</span></div><h3>片寄ゆら</h3><div class="work">【推しの子】第3期</div></div></article>
+<article data-medium="anime" class="card" data-season="spring" style="--wc:#44546a"><div class="body"><div class="badges"><span class="badge subb">SUB</span><span class="badge season">春</span><span class="badge medium">ANIME</span></div><h3>鹿島恭子</h3><div class="work">左ききのエレン</div></div></article>
+<article data-medium="anime" class="card" data-season="summer" style="--wc:#5a6e8c"><div class="body"><div class="badges"><span class="badge subb">SUB</span><span class="badge season">夏</span><span class="badge medium">ANIME</span></div><h3>ジェナ</h3><div class="work">モブせか 第2期</div></div></article>
+<article data-medium="anime" class="card" data-season="autumn" style="--wc:#8c8c8c"><div class="body"><div class="badges"><span class="badge subb">SUB</span><span class="badge season">秋</span><span class="badge medium">ANIME</span></div><h3>リヴィオ〈幼少期〉</h3><div class="work">TRIGUN STARGAZE</div></div></article>
+<article data-medium="anime" class="card" data-season="" style="--wc:#9a8aa6"><div class="body"><div class="badges"><span class="badge subb">SUB</span><span class="badge medium">ANIME</span></div><h3>女性社員</h3><div class="work">おじさんはカワイイものがお好き。</div></div></article>
+<article data-medium="game" class="card" style="--wc:#3f7fbf"><div class="body"><div class="badges"><span class="badge subb">SUB</span><span class="badge medium">GAME</span></div><h3>明音凛</h3><div class="work">NTE: Neverness to Everness</div></div></article>
+<article data-medium="game" class="card" style="--wc:#c25e4a"><div class="body"><div class="badges"><span class="badge subb">SUB</span><span class="badge medium">GAME</span></div><h3>赤悠</h3><div class="work">Ved：リキュア</div></div></article>
+<article data-medium="game" class="card" style="--wc:#e58bb1"><div class="body"><div class="badges"><span class="badge subb">SUB</span><span class="badge medium">GAME</span></div><h3>コロネリア</h3><div class="work">まじかる☆プリンセス</div></div></article>
+<article data-medium="game" class="card" style="--wc:#6aa84f"><div class="body"><div class="badges"><span class="badge subb">SUB</span><span class="badge medium">GAME</span></div><h3>グレン</h3><div class="work">プチプラネット</div></div></article>
+<article data-medium="game" class="card" style="--wc:#3d5a80"><div class="body"><div class="badges"><span class="badge subb">SUB</span><span class="badge medium">GAME</span></div><h3>ミラ</h3><div class="work">星の翼</div></div></article>
+<article data-medium="game" class="card" style="--wc:#3d5a80"><div class="body"><div class="badges"><span class="badge subb">SUB</span><span class="badge medium">GAME</span></div><h3>ヴォイドセーバー</h3><div class="work">星の翼</div></div></article>
+<article data-medium="game" class="card" style="--wc:#4a6fa5"><div class="body"><div class="badges"><span class="badge subb">SUB</span><span class="badge medium">GAME</span></div><h3>時雨</h3><div class="work">ハツリバーブ -HAZEREVERB-</div></div></article>
+<article data-medium="game" class="card" style="--wc:#e08a2e"><div class="body"><div class="badges"><span class="badge subb">SUB</span><span class="badge medium">GAME</span></div><h3>イシア</h3><div class="work">白猫プロジェクト NEW WORLD'S</div></div></article>
+<article data-medium="game" class="card" style="--wc:#b5524a"><div class="body"><div class="badges"><span class="badge subb">SUB</span><span class="badge medium">GAME</span></div><h3>常盤台中学</h3><div class="work">御城プロジェクト:RE</div></div></article>
+<article data-medium="game" class="card" style="--wc:#7a9e43"><div class="body"><div class="badges"><span class="badge subb">SUB</span><span class="badge medium">GAME</span></div><h3>オシロマガミ</h3><div class="work">天穂のサクナヒメ ～ヒヌカ巡霊譚～</div></div></article>
+<article data-medium="game" class="card" style="--wc:#5a4a8a"><div class="body"><div class="badges"><span class="badge subb">SUB</span><span class="badge medium">GAME</span></div><h3>星月夜</h3><div class="work">ネオ・アーティファクト</div></div></article>
+<article data-medium="game" class="card" style="--wc:#4a3b5c"><div class="body"><div class="badges"><span class="badge subb">SUB</span><span class="badge medium">GAME</span></div><h3>リナリア</h3><div class="work">Wizardry Variants Daphne</div></div></article>
+<article data-medium="game" class="card" style="--wc:#2e7d6b"><div class="body"><div class="badges"><span class="badge subb">SUB</span><span class="badge medium">GAME</span></div><h3>ムーナ</h3><div class="work">PokerFate</div></div></article>
+<article data-medium="game" class="card" style="--wc:#2e7d6b"><div class="body"><div class="badges"><span class="badge subb">SUB</span><span class="badge medium">GAME</span></div><h3>天月えりな</h3><div class="work">PokerFate</div></div></article>
+<article data-medium="game" class="card" style="--wc:#a83e6e"><div class="body"><div class="badges"><span class="badge subb">SUB</span><span class="badge medium">GAME</span></div><h3>ネンネ</h3><div class="work">Queen's Blade Re:Build</div></div></article>
+<article data-medium="game" class="card" style="--wc:#a83e6e"><div class="body"><div class="badges"><span class="badge subb">SUB</span><span class="badge medium">GAME</span></div><h3>クンネ</h3><div class="work">Queen's Blade Re:Build</div></div></article>
+<article data-medium="game" class="card" style="--wc:#6b4a8a"><div class="body"><div class="badges"><span class="badge subb">SUB</span><span class="badge medium">GAME</span></div><h3>ロウリィ</h3><div class="work">ブリガンダイン アビス</div></div></article>
+<article data-medium="game" class="card" style="--wc:#555f6e"><div class="body"><div class="badges"><span class="badge subb">SUB</span><span class="badge medium">GAME</span></div><h3>ムシェット</h3><div class="work">忘却前夜</div></div></article>
+<article data-medium="game" class="card" style="--wc:#4a8a7c"><div class="body"><div class="badges"><span class="badge subb">SUB</span><span class="badge medium">GAME</span></div><h3>神光</h3><div class="work">千年の旅ELF</div></div></article>
 </div>
 </section>
 <section class="credits">
 <h2>著作権について</h2>
 <p class="credits-note">本ページに掲載している画像・作品名等の著作権は、各権利者に帰属します。本ページは非公式のファンページです。</p>
 <ul class="credits-list">
-<li>© 2025 江島絵理/KADOKAWA/「対ありでした。」製作委員会</li>
-<li>©雲雀湯/KADOKAWA/「てんびん」製作委員会</li>
-<li>©ABC-A・東映アニメーション</li>
-<li>©西条真二/KADOKAWA/「鉄鍋のジャン！」製作委員会</li>
-<li>©VANGUARD Divinez　Character Design ©2021-2026 CLAMP・ST</li>
-<li>©大崎アイル・オーバーラップ／信者ゼロ製作委員会</li>
-<li>© たかた・KADOKAWA／クラにか製作委員会</li>
-<li>©古橋秀之・別天荒人・堀越耕平／集英社・ヴィジランテ製作委員会</li>
-<li>©裕夢／小学館／チラムネ製作委員会</li>
-<li>©Petit Depotto/Project D.Q.O.</li>
-<li>©新沢基栄／集英社・奇面組</li>
-<li>Ⓒ今市子／朝日新聞出版</li>
-<li>©はぐれメタボ・ホビージャパン／『ブチ切れ令嬢は報復を誓いました』製作委員会</li>
-<li>©2026 うめざわしゅん・講談社／「ダーウィン事変」製作委員会</li>
-<li>©やまもり三香・講談社／うるわしの宵の月製作委員会</li>
-<li>©赤坂アカ×横槍メンゴ／集英社・【推しの子】製作委員会</li>
-<li>©横田卓馬・講談社／ポンコツ風紀委員とスカート丈が不適切なJKの話製作委員会</li>
-<li>©藤巻忠俊／集英社・「キルアオ」製作委員会</li>
-<li>©かっぴー/アニメ「左ききのエレン」製作委員会</li>
-<li>©川上泰樹・伏瀬・講談社／転スラ製作委員会</li>
-<li>©理不尽な孫の手/MFブックス/「無職転生Ⅲ」製作委員会</li>
-<li>©三嶋与夢・孟達／マイクロマガジン社／モブせか2製作委員会</li>
-<li>© 2026 内藤泰弘・少年画報社／「TRIGUN STARGAZE」製作委員会</li>
-<li>Ⓒ漆原侑来（秋田書店）／桃源暗鬼製作委員会</li>
-<li>©ツトム・COMICポラリス／おじカワ製作委員会</li>
+<li data-medium="anime">© 2025 江島絵理/KADOKAWA/「対ありでした。」製作委員会</li>
+<li data-medium="anime">©雲雀湯/KADOKAWA/「てんびん」製作委員会</li>
+<li data-medium="anime">©ABC-A・東映アニメーション</li>
+<li data-medium="anime">©西条真二/KADOKAWA/「鉄鍋のジャン！」製作委員会</li>
+<li data-medium="anime">©VANGUARD Divinez　Character Design ©2021-2026 CLAMP・ST</li>
+<li data-medium="anime">©大崎アイル・オーバーラップ／信者ゼロ製作委員会</li>
+<li data-medium="anime">© たかた・KADOKAWA／クラにか製作委員会</li>
+<li data-medium="anime">©古橋秀之・別天荒人・堀越耕平／集英社・ヴィジランテ製作委員会</li>
+<li data-medium="anime">©裕夢／小学館／チラムネ製作委員会</li>
+<li data-medium="anime">©Petit Depotto/Project D.Q.O.</li>
+<li data-medium="anime">©新沢基栄／集英社・奇面組</li>
+<li data-medium="anime">Ⓒ今市子／朝日新聞出版</li>
+<li data-medium="anime">©はぐれメタボ・ホビージャパン／『ブチ切れ令嬢は報復を誓いました』製作委員会</li>
+<li data-medium="anime">©2026 うめざわしゅん・講談社／「ダーウィン事変」製作委員会</li>
+<li data-medium="anime">©やまもり三香・講談社／うるわしの宵の月製作委員会</li>
+<li data-medium="anime">©赤坂アカ×横槍メンゴ／集英社・【推しの子】製作委員会</li>
+<li data-medium="anime">©横田卓馬・講談社／ポンコツ風紀委員とスカート丈が不適切なJKの話製作委員会</li>
+<li data-medium="anime">©藤巻忠俊／集英社・「キルアオ」製作委員会</li>
+<li data-medium="anime">©かっぴー/アニメ「左ききのエレン」製作委員会</li>
+<li data-medium="anime">©川上泰樹・伏瀬・講談社／転スラ製作委員会</li>
+<li data-medium="anime">©理不尽な孫の手/MFブックス/「無職転生Ⅲ」製作委員会</li>
+<li data-medium="anime">©三嶋与夢・孟達／マイクロマガジン社／モブせか2製作委員会</li>
+<li data-medium="anime">© 2026 内藤泰弘・少年画報社／「TRIGUN STARGAZE」製作委員会</li>
+<li data-medium="anime">Ⓒ漆原侑来（秋田書店）／桃源暗鬼製作委員会</li>
+<li data-medium="anime">©ツトム・COMICポラリス／おじカワ製作委員会</li>
+<li data-medium="game">© elementa. All Rights Reserved.</li>
+<li data-medium="game">©Team Tapas Co., Ltd. All rights reserved.</li>
+<li data-medium="game">© KOGADO STUDIO,inc.</li>
+<li data-medium="game">©ARC SYSTEM WORKS</li>
+<li data-medium="game">© Frontwing © CLYRE © GOOD SMILE COMPANY</li>
+<li data-medium="game">© GENNMUGAME CO., LTD.</li>
+<li data-medium="game">© COLOPL, Inc.</li>
+<li data-medium="game">©2014 EXNOA LLC</li>
+<li data-medium="game">©えーでるわいす／「天穂のサクナヒメ」製作委員会 ©えーでるわいす／TOHO CO., LTD.</li>
+<li data-medium="game">©Dragonest Games.All Rights Reserved.</li>
+<li data-medium="game">©Drecom Co., Ltd.</li>
+<li data-medium="game">©MAGI Inc. ©Neotro Inc</li>
+<li data-medium="game">© Hotta Studio, a Perfect World company. All Rights Reserved.</li>
+<li data-medium="game">©KOGADO STUDIO</li>
+<li data-medium="game">©2026 DeerFarm All Rights Reserved. Published by CFK.</li>
+<li data-medium="game">© Poker Fate</li>
+<li data-medium="game">© SINGAPORE SHENGTIAN NETWORK TECHNOLOGY PTE. LTD</li>
+<li data-medium="game">©HobbyJAPAN</li>
+<li data-medium="game">© Happinet</li>
+<li data-medium="game">©AltPlus Inc.</li>
+<li data-medium="game">© 2025 Kibi Play</li>
+<li data-medium="game">Copyright © COGNOSPHERE. All Rights Reserved.</li>
 </ul>
 </section>
-
-</div>
-<div class="medium" id="blk-game">
-<section class="tier" id="lead">
-<div class="tier-head"><span class="en">LEAD</span><span class="jp">主演</span><span class="count">3役</span></div>
-<div class="grid">
-<article class="card big" style="--wc:#44579e"><img src="assets/2026/g01.jpg" alt="探偵（女性）"><div class="body"><div class="badges"><span class="badge ">LEAD</span></div><h3>探偵（女性）</h3><div class="work">白銀の城</div></div></article>
-<article class="card big" style="--wc:#5b8c5a"><img src="assets/2026/g02.jpg" alt="シル"><div class="body"><div class="badges"><span class="badge ">LEAD</span></div><h3>シル</h3><div class="work">魔女の庭</div></div></article>
-<article class="card big" style="--wc:#c26d3d"><img src="assets/2026/g03.jpg" alt="チェ・ウリ"><div class="body"><div class="badges"><span class="badge ">LEAD</span></div><h3>チェ・ウリ</h3><div class="work">食魂徒：Blue Pieta</div></div></article>
-</div>
-</section>
-<section class="tier" id="main">
-<div class="tier-head"><span class="en">MAIN</span><span class="jp">メイン</span><span class="count">4役</span></div>
-<div class="grid">
-<article class="card" style="--wc:#d16a9e"><img src="assets/2026/g04.jpg" alt="桜美夜夢衣"><div class="body"><div class="badges"><span class="badge ">MAIN</span></div><h3>桜美夜夢衣</h3><div class="work">Sugar Lies</div></div></article>
-<article class="card" style="--wc:#9c2b2e"><img src="assets/2026/g05.jpg" alt="緋月レナ"><div class="body"><div class="badges"><span class="badge ">MAIN</span></div><h3>緋月レナ</h3><div class="work">神貌のクリファ</div></div></article>
-<article class="card" style="--wc:#7a4a6e"><img src="assets/2026/g06.jpg" alt="榊由真"><div class="body"><div class="badges"><span class="badge ">MAIN</span></div><h3>榊由真</h3><div class="work">グリザイア 集結の百果</div></div></article>
-<article class="card" style="--wc:#8a7ca8"><img src="assets/2026/g07.jpg" alt="水月さとり"><div class="body"><div class="badges"><span class="badge ">MAIN</span></div><h3>水月さとり</h3><div class="work">やがて散りゆく鏡の花へ</div></div></article>
-</div>
-</section>
-<section class="tier" id="sub">
-<div class="tier-head"><span class="en">SUB</span><span class="jp">サブ以下</span><span class="count">19役</span></div>
-<div class="grid small">
-<article class="card" style="--wc:#3f7fbf"><div class="body"><div class="badges"><span class="badge subb">SUB</span></div><h3>明音凛</h3><div class="work">NTE: Neverness to Everness</div></div></article>
-<article class="card" style="--wc:#c25e4a"><div class="body"><div class="badges"><span class="badge subb">SUB</span></div><h3>赤悠</h3><div class="work">Ved：リキュア</div></div></article>
-<article class="card" style="--wc:#e58bb1"><div class="body"><div class="badges"><span class="badge subb">SUB</span></div><h3>コロネリア</h3><div class="work">まじかる☆プリンセス</div></div></article>
-<article class="card" style="--wc:#6aa84f"><div class="body"><div class="badges"><span class="badge subb">SUB</span></div><h3>グレン</h3><div class="work">プチプラネット</div></div></article>
-<article class="card" style="--wc:#3d5a80"><div class="body"><div class="badges"><span class="badge subb">SUB</span></div><h3>ミラ</h3><div class="work">星の翼</div></div></article>
-<article class="card" style="--wc:#3d5a80"><div class="body"><div class="badges"><span class="badge subb">SUB</span></div><h3>ヴォイドセーバー</h3><div class="work">星の翼</div></div></article>
-<article class="card" style="--wc:#4a6fa5"><div class="body"><div class="badges"><span class="badge subb">SUB</span></div><h3>時雨</h3><div class="work">ハツリバーブ -HAZEREVERB-</div></div></article>
-<article class="card" style="--wc:#e08a2e"><div class="body"><div class="badges"><span class="badge subb">SUB</span></div><h3>イシア</h3><div class="work">白猫プロジェクト NEW WORLD'S</div></div></article>
-<article class="card" style="--wc:#b5524a"><div class="body"><div class="badges"><span class="badge subb">SUB</span></div><h3>常盤台中学</h3><div class="work">御城プロジェクト:RE</div></div></article>
-<article class="card" style="--wc:#7a9e43"><div class="body"><div class="badges"><span class="badge subb">SUB</span></div><h3>オシロマガミ</h3><div class="work">天穂のサクナヒメ ～ヒヌカ巡霊譚～</div></div></article>
-<article class="card" style="--wc:#5a4a8a"><div class="body"><div class="badges"><span class="badge subb">SUB</span></div><h3>星月夜</h3><div class="work">ネオ・アーティファクト</div></div></article>
-<article class="card" style="--wc:#4a3b5c"><div class="body"><div class="badges"><span class="badge subb">SUB</span></div><h3>リナリア</h3><div class="work">Wizardry Variants Daphne</div></div></article>
-<article class="card" style="--wc:#2e7d6b"><div class="body"><div class="badges"><span class="badge subb">SUB</span></div><h3>ムーナ</h3><div class="work">PokerFate</div></div></article>
-<article class="card" style="--wc:#2e7d6b"><div class="body"><div class="badges"><span class="badge subb">SUB</span></div><h3>天月えりな</h3><div class="work">PokerFate</div></div></article>
-<article class="card" style="--wc:#a83e6e"><div class="body"><div class="badges"><span class="badge subb">SUB</span></div><h3>ネンネ</h3><div class="work">Queen's Blade Re:Build</div></div></article>
-<article class="card" style="--wc:#a83e6e"><div class="body"><div class="badges"><span class="badge subb">SUB</span></div><h3>クンネ</h3><div class="work">Queen's Blade Re:Build</div></div></article>
-<article class="card" style="--wc:#6b4a8a"><div class="body"><div class="badges"><span class="badge subb">SUB</span></div><h3>ロウリィ</h3><div class="work">ブリガンダイン アビス</div></div></article>
-<article class="card" style="--wc:#555f6e"><div class="body"><div class="badges"><span class="badge subb">SUB</span></div><h3>ムシェット</h3><div class="work">忘却前夜</div></div></article>
-<article class="card" style="--wc:#4a8a7c"><div class="body"><div class="badges"><span class="badge subb">SUB</span></div><h3>神光</h3><div class="work">千年の旅ELF</div></div></article>
-</div>
-</section>
-<section class="credits">
-<h2>著作権について</h2>
-<p class="credits-note">本ページに掲載している画像・作品名等の著作権は、各権利者に帰属します。本ページは非公式のファンページです。</p>
-<ul class="credits-list">
-<li>© elementa. All Rights Reserved.</li>
-<li>©Team Tapas Co., Ltd. All rights reserved.</li>
-<li>© KOGADO STUDIO,inc.</li>
-<li>©ARC SYSTEM WORKS</li>
-<li>© Frontwing © CLYRE © GOOD SMILE COMPANY</li>
-<li>© GENNMUGAME CO., LTD.</li>
-<li>© COLOPL, Inc.</li>
-<li>©2014 EXNOA LLC</li>
-<li>©えーでるわいす／「天穂のサクナヒメ」製作委員会 ©えーでるわいす／TOHO CO., LTD.</li>
-<li>©Dragonest Games.All Rights Reserved.</li>
-<li>©Drecom Co., Ltd.</li>
-<li>©MAGI Inc. ©Neotro Inc</li>
-<li>© Hotta Studio, a Perfect World company. All Rights Reserved.</li>
-<li>©KOGADO STUDIO</li>
-<li>©2026 DeerFarm All Rights Reserved. Published by CFK.</li>
-<li>© Poker Fate</li>
-<li>© SINGAPORE SHENGTIAN NETWORK TECHNOLOGY PTE. LTD</li>
-<li>©HobbyJAPAN</li>
-<li>© Happinet</li>
-<li>©AltPlus Inc.</li>
-<li>© 2025 Kibi Play</li>
-<li>Copyright © COGNOSPHERE. All Rights Reserved.</li>
-</ul>
-</section>
-
-</div>
 </div>
 </main>
 <footer>
@@ -600,37 +580,56 @@ html[data-theme="dark"] .recap{--muted:#b6a8c4}
       });
 </script>
 <script>
-document.getElementById('blk-anime').querySelectorAll('[data-season]').forEach(function(btn){if(btn.tagName!=='BUTTON')return;btn.addEventListener('click',function(){
-document.getElementById('blk-anime').querySelectorAll('[data-season]').forEach(function(b){if(b.tagName==='BUTTON')b.setAttribute('aria-pressed','false')});
-btn.setAttribute('aria-pressed','true');var f=btn.dataset.season;
-document.getElementById('blk-anime').querySelectorAll('.card').forEach(function(c){c.hidden=!(f==='all'||(c.dataset.season||'').split(' ').indexOf(f)>-1)});
-document.getElementById('blk-anime').querySelectorAll('.tier').forEach(function(tier){tier.hidden=![].some.call(tier.querySelectorAll('.card'),function(c){return !c.hidden})});
-});});
-var tg=document.getElementById('themeToggle');if(tg){tg.addEventListener('click',function(){var d=document.documentElement.getAttribute('data-theme')==='dark';if(d){document.documentElement.removeAttribute('data-theme');try{localStorage.setItem('hasemi-theme','light')}catch(e){}tg.textContent='ダーク';}else{document.documentElement.setAttribute('data-theme','dark');try{localStorage.setItem('hasemi-theme','dark')}catch(e){}tg.textContent='ライト';}});if(document.documentElement.getAttribute('data-theme')==='dark'){tg.textContent='ライト';}}
-</script>
-<script>
 (function(){
   var root = document.getElementById('recapRoot');
   var title = document.getElementById('recapTitle');
   var lead = document.getElementById('recapLead');
   var stats = document.getElementById('recapStats');
-  var ba = document.getElementById('blk-anime'), bg = document.getElementById('blk-game');
+  var filters = root.querySelector('.filters');
   var MODES = {
     all:   {t:'長谷川育美 — 全出演まとめ', l:'2026年のアニメ・ゲーム出演作です。', s:[['51','掲載役数'],['5','主演'],['15','メイン'],['31','サブ以下']]},
     anime: {t:'長谷川育美 — アニメ出演まとめ', l:'2026年のTVアニメ出演作です。', s:[['25','掲載役数'],['2','主演'],['11','メイン'],['12','サブ以下']]},
     game:  {t:'長谷川育美 — ゲーム出演まとめ', l:'2026年のゲーム出演作です。', s:[['26','掲載役数'],['3','主演'],['4','メイン'],['19','サブ以下']]}
   };
-  function setMode(mode){
-    var d = MODES[mode];
+  var mode = 'all';
+  function seasonFilter(){
+    var b = root.querySelector('button[data-season][aria-pressed="true"]');
+    return b ? b.dataset.season : 'all';
+  }
+  function applyVisibility(){
+    var f = (mode === 'anime') ? seasonFilter() : 'all';
+    root.querySelectorAll('.card').forEach(function(c){
+      var show = (mode === 'all') || (c.dataset.medium === mode);
+      if (show && f !== 'all') show = (c.dataset.season || '').split(' ').indexOf(f) > -1;
+      c.hidden = !show;
+    });
+    root.querySelectorAll('.tier').forEach(function(tier){
+      tier.hidden = ![].some.call(tier.querySelectorAll('.card'), function(c){ return !c.hidden; });
+    });
+    root.querySelectorAll('.credits-list li').forEach(function(li){
+      li.hidden = !(mode === 'all' || li.dataset.medium === mode);
+    });
+  }
+  function setMode(m){
+    mode = m;
+    root.setAttribute('data-mode', m);
+    var d = MODES[m];
     title.textContent = d.t; lead.textContent = d.l;
-    stats.innerHTML = d.s.map(function(x){ return '<div class="stat"><b'+(x[1]==='主演'?' style="color:var(--red-dark)"':'')+'>'+x[0]+'</b><small>'+x[1]+'</small></div>'; }).join('');
-    ba.style.display = (mode==='game') ? 'none' : '';
-    bg.style.display = (mode==='anime') ? 'none' : '';
-    var f = ba.querySelector('.filters'); if (f) f.style.display = (mode==='anime') ? '' : 'none';
-    root.querySelectorAll('.switcher button').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.mode===mode ? 'true' : 'false'); });
+    stats.innerHTML = d.s.map(function(x){ return '<div class="stat"><b'+(x[1]==='主演'?' class="red"':'')+'>'+x[0]+'</b><small>'+x[1]+'</small></div>'; }).join('');
+    root.querySelectorAll('.count').forEach(function(c){ c.textContent = c.dataset[m]; });
+    if (filters) filters.style.display = (m === 'anime') ? '' : 'none';
+    root.querySelectorAll('.switcher button').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.mode === m ? 'true' : 'false'); });
     document.title = '2026年の' + d.t.replace('長谷川育美 — ','') + ' | 長谷川育美情報（非公式）ホームページ';
+    applyVisibility();
   }
   root.querySelectorAll('.switcher button').forEach(function(b){ b.addEventListener('click', function(){ setMode(b.dataset.mode); }); });
+  root.querySelectorAll('button[data-season]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      root.querySelectorAll('button[data-season]').forEach(function(b){ b.setAttribute('aria-pressed','false'); });
+      btn.setAttribute('aria-pressed','true');
+      applyVisibility();
+    });
+  });
   setMode('all');
 })();
 </script>
