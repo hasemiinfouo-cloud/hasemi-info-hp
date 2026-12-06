@@ -299,10 +299,12 @@
 })();
 </script>
 <style>
-.n-ic{display:inline-flex;align-items:center;justify-content:center;width:17px;height:17px;border-radius:50%;background:#9874a0;color:#fff;margin-right:5px;vertical-align:-3.5px;flex:none}
-.n-ic svg{width:11px;height:11px}
-.nf-chip .n-ic{width:15px;height:15px;margin-right:4px;vertical-align:-3px}
-.nf-chip.on .n-ic{background:#fff;color:#9874a0}
+.news-tag{display:inline-flex;align-items:center}
+.n-ic{display:inline-flex;align-items:center;justify-content:center;width:17px;height:17px;border-radius:50%;background:#fff;border:1.5px solid #9874a0;color:#9874a0;margin-right:5px;flex:none}
+.n-ic svg{width:11px;height:11px;display:block}
+.nf-chip{display:inline-flex;align-items:center}
+.nf-chip .n-ic{width:15px;height:15px;margin-right:4px}
+.nf-chip.on .n-ic{border-color:#fff}
 </style>
 <script>
 (function(){
@@ -312,9 +314,10 @@
     'ゲーム':'<rect x="2.5" y="8" width="19" height="9" rx="4.5"/><path d="M8 10.8v3.4M6.3 12.5h3.4"/><path d="M15.8 11.3h.01M18 13.7h.01" stroke-width="2.6"/>',
     'ライブ':'<rect x="9" y="2.8" width="6" height="11" rx="3"/><path d="M5.8 11.2a6.2 6.2 0 0 0 12.4 0"/><path d="M12 17.6V21M8.6 21h6.8"/>',
     'キャンペーン':'<rect x="4" y="10" width="16" height="10"/><path d="M3 6.5h18V10H3z"/><path d="M12 6.5V20"/><path d="M12 6.5c-4.6 0-5-3.2-2.9-3.6C11 2.5 12 4 12 6.5Zm0 0c4.6 0 5-3.2 2.9-3.6C13 2.5 12 4 12 6.5Z"/>',
-    'イベント':'<path d="M12 2.8v2.4"/><path d="M12 2.8l3.8 1.2-3.8 1.2"/><path d="M12 5.2 21 14.2H3Z"/><path d="M3 14.2c1.5 1.7 3 1.7 4.5 0 1.5 1.7 3 1.7 4.5 0 1.5 1.7 3 1.7 4.5 0 1.5 1.7 3 1.7 4.5 0"/><path d="M5.4 15.6V20h13.2v-4.4"/><path d="M12 20v-4.4L9.9 20M12 15.6l2.1 4.4"/>'
+    'イベント':'<path d="M12 2.8v2.4"/><path d="M12 2.8l3.8 1.2-3.8 1.2"/><path d="M12 5.2 21 14.2H3Z"/><path d="M3 14.2c1.5 1.7 3 1.7 4.5 0 1.5 1.7 3 1.7 4.5 0 1.5 1.7 3 1.7 4.5 0 1.5 1.7 3 1.7 4.5 0 1.5 1.7 3 1.7 4.5 0"/><path d="M5.4 15.6V20h13.2v-4.4"/><path d="M12 20v-4.4L9.9 20M12 15.6l2.1 4.4"/>'
   };
-  function icon(g){ if(!P[g]) return null; var s=document.createElement('span'); s.className='n-ic'; s.setAttribute('aria-hidden','true'); s.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+P[g]+'</svg>'; return s; }
+  var C = {'アニメ':'#4f7ec2','チケット':'#d98a00','ゲーム':'#7c5cbf','ライブ':'#cf4f7e','キャンペーン':'#3f9e63','イベント':'#9874a0'};
+  function icon(g){ if(!P[g]) return null; var s=document.createElement('span'); s.className='n-ic'; s.setAttribute('aria-hidden','true'); if(C[g]){ s.style.color=C[g]; s.style.borderColor=C[g]; } s.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+P[g]+'</svg>'; return s; }
   document.querySelectorAll('.news-item .news-tag').forEach(function(t){ var ic=icon(t.textContent.trim()); if(ic) t.insertBefore(ic, t.firstChild); });
   var rows=document.querySelectorAll('.nf-row'); if(rows.length>1){ rows[1].querySelectorAll('.nf-chip').forEach(function(c){ var ic=icon(c.dataset.genre||''); if(ic) c.insertBefore(ic, c.firstChild); }); }
 })();
