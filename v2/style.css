@@ -733,3 +733,11 @@
 .page-head p{margin:0;opacity:.92;font-size:13.5px}
 .more-box{text-align:center;margin-top:18px}
 .more-btn{display:inline-block;background:var(--purple);color:#fff;padding:11px 26px;border-radius:999px;font-weight:700;text-decoration:none}
+.acc-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s ease}
+.acc-body>.acc-inner{overflow:hidden;min-height:0}
+.acc-head{cursor:pointer}
+.acc-head.open + .acc-body{grid-template-rows:1fr}
+.acc-chev{display:inline-block;margin-left:8px;transition:transform .3s ease;font-size:.85em;color:var(--purple)}
+.acc-head.open .acc-chev{transform:rotate(180deg)}
+.acc-count{margin-left:10px;font-size:12px;color:var(--muted,#8a7a90);font-weight:700;white-space:nowrap}
+@media (prefers-reduced-motion: reduce){.acc-body,.acc-chev{transition:none}}
