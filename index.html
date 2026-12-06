@@ -765,7 +765,7 @@
           <a href="#week">今週の予定を見る（11/30（月）〜12/6（日））</a>
           <a class="plain" href="https://x.com/hasemi_info_uo" target="_blank" rel="noopener">X（@hasemi_info_uo）</a>
         </div>
-        <p class="hero-meta">最終更新：<b class="last-updated">2026年12月5日 0:23</b> ／ 本ページはファンによる非公式運営です。所属事務所・各作品の公式とは関係ありません。</p>
+        <p class="hero-meta">最終更新：<b class="last-updated">2026年12月6日 11:27</b> ／ 本ページはファンによる非公式運営です。所属事務所・各作品の公式とは関係ありません。</p>
       </div>
     </header>
 
@@ -1238,7 +1238,7 @@
           </div>
         </div>
         <div class="foot-note">
-          <span>最終更新：<span class="last-updated">2026年12月5日 0:23</span></span>
+          <span>最終更新：<span class="last-updated">2026年12月6日 11:27</span></span>
           <span>本サイトは非公式ファンサイトです。各作品・画像の権利は各権利者に帰属します。</span>
         </div>
       </div>
@@ -1660,18 +1660,16 @@
         io.observe(el);
       })();
 
-      /* ---------- Week number (auto: #128 = week of 2026-11-30 Mon) ---------- */
+      /* ---------- Week number (固定値：週の内容を差し替える編集時に、この値を+1して打ち替える) ---------- */
+      var WEEK_NO = 128;
       (function(){
         var el = document.getElementById("weekNo");
         if (!el) return;
-        var base = new Date(2026, 10, 30); base.setHours(0,0,0,0);
-        var now = new Date(); now.setHours(0,0,0,0);
-        var weeks = Math.floor(Math.floor((now - base) / 86400000) / 7);
-        el.textContent = "#" + (128 + weeks);
+        el.textContent = "#" + WEEK_NO;
       })();
 
       /* ---------- Last updated stamp (定期更新のたびに、この日時を更新日時に打ち替える) ---------- */
-      var LAST_UPDATED = "2026年12月5日 0:23";
+      var LAST_UPDATED = "2026年12月6日 11:27";
       document.querySelectorAll(".last-updated").forEach(function(el){ el.textContent = LAST_UPDATED; });
 
       /* ---------- Mobile nav panel ---------- */
