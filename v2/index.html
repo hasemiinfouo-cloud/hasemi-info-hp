@@ -961,7 +961,7 @@ lines:["サークル：神聖クラウディア帝国／劇団クラウディア
 </script>
 <script>
 (function(){
-  function makeAccordion(headEl, items){
+  function makeAccordion(headEl, items, openDefault){
     var wrap = document.createElement('div'); wrap.className = 'acc-body';
     var inner = document.createElement('div'); inner.className = 'acc-inner';
     items.forEach(function(el){ inner.appendChild(el); });
@@ -972,7 +972,8 @@ lines:["サークル：神聖クラウディア帝国／劇団クラウディア
     headEl.appendChild(cnt);
     var chev = document.createElement('span'); chev.className = 'acc-chev'; chev.setAttribute('aria-hidden','true'); chev.textContent = '▾';
     headEl.appendChild(chev);
-    headEl.setAttribute('role','button'); headEl.setAttribute('tabindex','0'); headEl.setAttribute('aria-expanded','false');
+    headEl.setAttribute('role','button'); headEl.setAttribute('tabindex','0');
+    if (openDefault){ headEl.classList.add('open'); headEl.setAttribute('aria-expanded','true'); } else { headEl.setAttribute('aria-expanded','false'); }
     function toggle(){ var open = headEl.classList.toggle('open'); headEl.setAttribute('aria-expanded', open ? 'true' : 'false'); }
     headEl.addEventListener('click', toggle);
     headEl.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); toggle(); } });
@@ -980,12 +981,14 @@ lines:["サークル：神聖クラウディア帝国／劇団クラウディア
   document.querySelectorAll('.term-cat').forEach(function(cat){
     var h = cat.querySelector('.term-cat-h'); if (!h) return;
     var items = Array.prototype.slice.call(cat.children).filter(function(el){ return el !== h; });
-    if (items.length) makeAccordion(h, items);
+    var isAnime = h.textContent.indexOf('アニメ') >= 0 || h.textContent.indexOf('Anime') >= 0;
+    if (items.length) makeAccordion(h, items, isAnime);
   });
   document.querySelectorAll('#upcoming .tl-group').forEach(function(g){
     var h = g.querySelector('.tl-group-head'); if (!h) return;
     var items = Array.prototype.slice.call(g.children).filter(function(el){ return el.classList && el.classList.contains('tl-item'); });
-    if (items.length) makeAccordion(h, items);
+    var openDefault = h.textContent.indexOf('未定') < 0;
+    if (items.length) makeAccordion(h, items, openDefault);
   });
 })();
 </script>
