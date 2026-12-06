@@ -116,7 +116,7 @@
         <symbol id="gi-book" viewBox="0 0 24 24"><path d="M12 6.2C10.2 4.8 7.9 4.2 4 4.2v13.6c3.9 0 6.2.6 8 2 1.8-1.4 4.1-2 8-2V4.2c-3.9 0-6.2.6-8 2Z"/><path d="M12 6.2v13.6"/></symbol>
         <symbol id="gi-stage" viewBox="0 0 24 24"><path d="M5 5.2c2.2-.6 4.6-.9 7-.9s4.8.3 7 .9c0 4.9-.9 8.7-2.9 11.3a5.6 5.6 0 0 1-8.2 0C5.9 13.9 5 10.1 5 5.2Z"/><circle cx="9" cy="10" r="1.05" fill="currentColor" stroke="none"/><circle cx="15" cy="10" r="1.05" fill="currentColor" stroke="none"/><path d="M9.2 14.2a3.6 3.6 0 0 0 5.6 0"/></symbol>
         <symbol id="gi-disc" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.2"/><circle cx="12" cy="12" r="2.6"/><path d="M12 3.8a8.2 8.2 0 0 1 5.8 2.4"/></symbol>
-        <symbol id="gi-star" viewBox="0 0 24 24"><path d="M12 3.8l2.5 5.1 5.6.8-4 4 1 5.6-5.1-2.7-5.1 2.7 1-5.6-4-4 5.6-.8Z"/></symbol><symbol id="gi-tent" viewBox="0 0 24 24"><path d="M12 2.8v2.4"/><path d="M12 2.8l3.8 1.2-3.8 1.2"/><path d="M12 5.2 21 14.2H3Z"/><path d="M3 14.2c1.5 1.7 3 1.7 4.5 0 1.5 1.7 3 1.7 4.5 0 1.5 1.7 3 1.7 4.5 0 1.5 1.7 3 1.7 4.5 0"/><path d="M5.4 15.6V20h13.2v-4.4"/><path d="M12 20v-4.4L9.9 20M12 15.6l2.1 4.4"/></symbol>
+        <symbol id="gi-star" viewBox="0 0 24 24"><path d="M12 3.8l2.5 5.1 5.6.8-4 4 1 5.6-5.1-2.7-5.1 2.7 1-5.6-4-4 5.6-.8Z"/></symbol><symbol id="gi-tent" viewBox="0 0 24 24"><path d="M12 2.8v2.4"/><path d="M12 2.8l3.8 1.2-3.8 1.2"/><path d="M12 5.2 21 14.2H3Z"/><path d="M3 14.2c1.5 1.7 3 1.7 4.5 0 1.5 1.7 3 1.7 4.5 0 1.5 1.7 3 1.7 4.5 0 1.5 1.7 3 1.7 4.5 0"/><path d="M5.4 15.6V20h13.2v-4.4"/><path d="M12 20v-4.4L9.9 20M12 15.6l2.1 4.4"/></symbol><symbol id="gi-gift" viewBox="0 0 24 24"><path d="M4 10h16v10H4z"/><path d="M3 6.5h18V10H3z"/><path d="M12 6.5V20"/><path d="M12 6.5c-4.6 0-5-3.2-2.9-3.6C11 2.5 12 4 12 6.5Zm0 0c4.6 0 5-3.2 2.9-3.6C13 2.5 12 4 12 6.5Z"/></symbol>
         <symbol id="gi-play" viewBox="0 0 24 24"><rect x="3" y="5.8" width="18" height="12.4" rx="3"/><path d="M10.3 9.6v4.8l4.2-2.4Z" fill="currentColor" stroke="none"/></symbol>
         <symbol id="gi-cake" viewBox="0 0 24 24"><path d="M8 3.6v2.8M12 3.6v2.8M16 3.6v2.8"/><path d="M5 20.2v-5.2c0-1 .8-1.8 1.8-1.8h10.4c1 0 1.8.8 1.8 1.8v5.2"/><path d="M5 13.4c1.6 1.5 3.1.8 4.7-.4 1.6 1.2 3.1 1.9 4.6.4 1.6 1.3 3.1 1.9 4.7.4"/><path d="M3.8 20.2h16.4"/></symbol>
         <symbol id="gi-film" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M8 4.5v15M16 4.5v15M3.5 9h4.5M3.5 15h4.5M16 9h4.5M16 15h4.5"/></symbol>
@@ -626,6 +626,29 @@
          so the calendar always opens on the current date. */
       var CAL_TODAY = new Date();
       var CAL_TY = CAL_TODAY.getFullYear(), CAL_TM = CAL_TODAY.getMonth() + 1, CAL_TD = CAL_TODAY.getDate();
+      function genreOfEv(e){
+        var t = e.t || "";
+        if (/誕生日/.test(t)) return "birthday";
+        if (/キャンペーン/.test(t)) return "campaign";
+        if (/お便り/.test(t)) return /ふたりば/.test(t) ? "stream" : "radio";
+        if (/上映/.test(t)) return "event";
+        if (/先行|チケット|当落|入金|一般発売|抽選|受付/.test(t)) return "ticket";
+        if (/ライブ|LIVE|結束バンド/.test(t)) return "live";
+        if (/感謝祭|イベント|ポップアップ|トークショー|コラボ|ファンミ/.test(t)) return "event";
+        if (/ふたりば|生配信|配信/.test(t)) return "stream";
+        if (/ラジオ/.test(t)) return "radio";
+        if (/朗読|舞台/.test(t)) return "stage";
+        if (/発売|Blu-ray|DVD|CD/.test(t)) return "release";
+        if (/ガチャ|ゲーム|モンスト|星の翼/.test(t)) return "game";
+        if (e.tm === "終日" || e.tm === "期間") return "event";
+        return "anime";
+      }
+      var GENRE_META = {
+        anime:["gi-tv","#4f7ec2"], radio:["gi-radio","#2e8f86"], ticket:["gi-ticket","#d98a00"],
+        game:["gi-game","#7c5cbf"], live:["gi-mic","#cf4f7e"], stream:["gi-play","#d1603d"],
+        campaign:["gi-gift","#3f9e63"], event:["gi-tent","#9874a0"], release:["gi-disc","#71808f"],
+        birthday:["gi-cake","#e58bb1"], stage:["gi-stage","#a83e6e"]
+      };
       function isCalToday(cur, day){ return cur.y === CAL_TY && cur.m === CAL_TM && day === CAL_TD; }
       function showDay(day){
         var cur = MONTHS[curMi];
@@ -636,7 +659,7 @@
           out += '<p class="none">\u3053\u306e\u65e5\u306e\u63b2\u8f09\u4e88\u5b9a\u306f\u3042\u308a\u307e\u305b\u3093\u3002</p>';
         } else {
           out += '<ul>' + evs.map(function(e){
-            return '<li' + (e.red?' class="red"':'') + '><div class="t"><span class="tm">' + e.tm + '</span>' + e.t + '</div><div class="d">' + e.d + '</div></li>';
+            var gm = GENRE_META[genreOfEv(e)]; var chip = '<span class="c-ic" style="color:' + gm[1] + ';border-color:' + gm[1] + '"><svg aria-hidden="true" focusable="false"><use href="#' + gm[0] + '"></use></svg></span>'; return '<li' + (e.red?' class="red"':'') + '><div class="t">' + chip + '<span class="tm">' + e.tm + '</span>' + e.t + '</div><div class="d">' + e.d + '</div></li>';
           }).join("") + '</ul>';
         }
         detail.innerHTML = out;
@@ -667,7 +690,7 @@
         for (var d=1; d<=cur.days; d++){
           var dow = (cur.firstDow + d - 1) % 7;
           var evs = cur.ev[d] || [];
-          var dots = evs.slice(0,4).map(function(e){ return '<span class="dot' + (e.red?" red":"") + '"></span>'; }).join("");
+          var dots = evs.slice(0,4).map(function(e){ if (e.red) return '<span class="dot red"></span>'; return '<span class="dot" style="background:' + GENRE_META[genreOfEv(e)][1] + '"></span>'; }).join("");
           var lbl = evs.length ? evs[0].t : "";
           var isToday = isCalToday(cur, d);
           html += '<button type="button" class="cal-day' + (dow===0?" sun":dow===6?" sat":"") + (isToday ? " today" : "") + '" data-day="' + d + '" aria-pressed="false"' + (isToday ? ' aria-current="date"' : '') + ' aria-label="' + cur.m + '\u6708' + d + '\u65e5\uff08' + DOW[dow] + '\uff09' + (isToday ? '\u3001\u4eca\u65e5' : '') + '\u306e\u4e88\u5b9a\u3092\u8868\u793a">'
