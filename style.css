@@ -791,4 +791,4 @@
       .next-card .c-ic svg{ width:12px; height:12px; display:block; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
       .next-card .nd{ flex-wrap:wrap; }
       .next-card .gl{ font-size:12.5px; font-weight:700; }
-      @media(max-width:640px){ .next-card.next-extra{ display:none; } }
+      @media(max-width:640px){ .next-grid{ grid-template-columns:1fr; } .next-card.next-extra{ display:none; } }
