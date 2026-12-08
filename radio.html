@@ -370,13 +370,13 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:"Figtree","Zen K
           </div>
         </div>
         <div class="foot-note">
-          <span>最終更新：<span class="last-updated">2026年12月9日 05:22</span></span>
+          <span>最終更新：<span class="last-updated">2026年12月9日 05:31</span></span>
           <span>本サイトは非公式ファンサイトです。各作品・画像の権利は各権利者に帰属します。</span>
         </div>
       </div>
     </footer>
 <script>
-var LAST_UPDATED = "2026年12月9日 05:22";
+var LAST_UPDATED = "2026年12月9日 05:31";
 document.querySelectorAll(".last-updated").forEach(function(el){ el.textContent = LAST_UPDATED; });
 (function(){
   var toggle = document.getElementById("navToggle");
@@ -502,8 +502,15 @@ const ALIASES = {
   "あおやまよしの":"青山吉能","よしの":"青山吉能","ふじわらなつみ":"藤原夏海",
   "おとは":"音羽","ぼざろ":"ぼっち・ざ・ろっく","たんプリ":"名探偵プリキュア",
   "はせみ":"長谷川育美","いくみ":"長谷川育美"};
+const ALIAS_GROUPS = [
+  ["ぼっち・ざ・ろっく！","結束バンド","ぼざろ","ぼっち・ざ・ろっく"],
+  ["名探偵プリキュア","たんプリ","キュアエクレール","エクレール","帆羽くれあ","くれあ"]];
 function queryTerms(q){
-  return q.split(/[\s　]+/).filter(Boolean).map(t => ALIASES[t] ? [t, ALIASES[t].toLowerCase()] : [t]);
+  return q.split(/[\s　]+/).filter(Boolean).map(t => {
+    const g = ALIAS_GROUPS.find(g => g.includes(t));
+    if(g) return g.map(x => x.toLowerCase());
+    return ALIASES[t] ? [t, ALIASES[t].toLowerCase()] : [t];
+  });
 }
 function haystack(e){
   return [e.full_title, e.corners.join(" "), e.special||"", e.photo_theme||"",
