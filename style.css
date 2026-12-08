@@ -762,7 +762,7 @@
       .next-head{ display:flex; align-items:baseline; gap:10px; margin-bottom:12px; }
       .next-head h2{ font-size:17px; margin:0; }
       .next-head .en{ font-size:11px; letter-spacing:.30em; font-weight:700; color:var(--purple-text); }
-      .next-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:12px; }
+      .next-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
       @media(max-width:900px){ .next-grid{ grid-template-columns:repeat(2,1fr); } }
       .next-card{ text-align:left; font:inherit; cursor:pointer; background:var(--surface-raised); border:1px solid var(--line); border-radius:var(--radius-md); padding:14px 16px; color:var(--ink); }
       .next-card:hover{ border-color:var(--purple); }
@@ -789,3 +789,6 @@
       .sheet .btn-main:hover{ background:var(--purple); }
       .next-card .c-ic{ display:inline-flex; align-items:center; justify-content:center; flex:none; width:20px; height:20px; border-radius:50%; background:#fff; border:1.5px solid; }
       .next-card .c-ic svg{ width:12px; height:12px; display:block; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+      .next-card .nd{ flex-wrap:wrap; }
+      .next-card .gl{ font-size:12.5px; font-weight:700; }
+      @media(max-width:640px){ .next-card.next-extra{ display:none; } }
