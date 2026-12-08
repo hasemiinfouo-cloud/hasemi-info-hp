@@ -218,8 +218,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:"Figtree","Zen K
 .rp .ig-tabs span.on {color:var(--ink);border-top-color:var(--ink)}
 .rp .pm-insta {gap:2px;padding-bottom:0}
 .rp .pm-insta button {border-radius:0}
-.rp .pm-insta .n {opacity:0;transition:opacity .15s}
-.rp .pm-insta button:hover .n,.rp .pm-insta button:focus-visible .n {opacity:1}
+.rp .pm-insta .n {font-size:10px;padding:0 6px;left:5px;bottom:5px;border-radius:4px}
 @media(max-width:640px){.rp .ig-head{gap:16px;padding:18px}.rp .ig-avatar{width:72px;height:72px}.rp .ig-stats{gap:18px}}
 .rp{background:#faf8fc;color:#2b2135}
 </style>
@@ -296,7 +295,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:"Figtree","Zen K
     <div class="toolbar" style="padding-top:20px">
       <div class="count" id="pmCount"></div><div class="sp"></div>
       <div class="pm-seg" role="group" aria-label="フォトメモリー表示切替">
-        <button id="pmViewGroup" class="on">回ごと</button><button id="pmViewGrid">写真一覧</button>
+        <button id="pmViewGroup">回ごと</button><button id="pmViewGrid" class="on">写真一覧</button>
       </div>
       <select id="pmSort" aria-label="フォトメモリーの並び順">
         <option value="new">新しい順</option><option value="old">古い順</option>
@@ -370,13 +369,13 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:"Figtree","Zen K
           </div>
         </div>
         <div class="foot-note">
-          <span>最終更新：<span class="last-updated">2026年12月9日 00:18</span></span>
+          <span>最終更新：<span class="last-updated">2026年12月9日 00:24</span></span>
           <span>本サイトは非公式ファンサイトです。各作品・画像の権利は各権利者に帰属します。</span>
         </div>
       </div>
     </footer>
 <script>
-var LAST_UPDATED = "2026年12月9日 00:18";
+var LAST_UPDATED = "2026年12月9日 00:24";
 document.querySelectorAll(".last-updated").forEach(function(el){ el.textContent = LAST_UPDATED; });
 (function(){
   var toggle = document.getElementById("navToggle");
@@ -409,7 +408,7 @@ const DATA = {"stats": {"total": 127, "regular": 122, "ep0": 1, "otemoto": 4, "t
 const EPS = DATA.episodes, NEWS = DATA.news, STATS = DATA.stats;
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
-const state = { view:"episodes", q:"", corner:"all", year:"all", kind:"all", sort:"new", pmSort:"new", pmView:"group" };
+const state = { view:"episodes", q:"", corner:"all", year:"all", kind:"all", sort:"new", pmSort:"new", pmView:"grid" };
 
 /* rp-hero / tabs */
 $("#tabEpCount").textContent = STATS.total + "件";
@@ -625,7 +624,7 @@ function renderPm(){
   if(state.pmView === "grid"){
     const all = pm.flatMap(e => photoItems(e).map(it => ({...it, num:e.num})));
     const latestPm = pm.find(e => photoItems(e).length);
-    const avatar = latestPm ? photoItems(latestPm)[0].url.replace("name=large","name=small") : "";
+    const avatar = "https://pbs.twimg.com/profile_images/2115066641096785920/EWX114C3_400x400.jpg";
     $("#pmList").innerHTML = `<div class="ig">
       <div class="ig-head">
         <div class="ig-avatar"><img src="${avatar}" alt=""></div>
