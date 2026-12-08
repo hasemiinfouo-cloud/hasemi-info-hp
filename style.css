@@ -753,3 +753,37 @@
 .acc-head.open .acc-chev{transform:rotate(180deg)}
 .acc-count{margin-left:10px;font-size:12px;color:var(--muted,#8a7a90);font-weight:700;white-space:nowrap}
 @media (prefers-reduced-motion: reduce){.acc-body,.acc-chev{transition:none}}
+
+      /* ---------- Countdown badge / NEXT strip / detail sheet (2026-12-08) ---------- */
+      .cd-badge{ display:inline-block; background:var(--purple); color:#fff; border-radius:7px; padding:1px 9px; font-size:12px; font-weight:700; white-space:nowrap; }
+      #heroDeadline .cd-badge{ background:#fff; color:var(--purple-900); margin-left:8px; vertical-align:1px; }
+      .dl-list .cd-badge{ margin-left:auto; flex:none; align-self:center; }
+      .next-strip{ padding:24px 0 2px; }
+      .next-head{ display:flex; align-items:baseline; gap:10px; margin-bottom:12px; }
+      .next-head h2{ font-size:17px; margin:0; }
+      .next-head .en{ font-size:11px; letter-spacing:.30em; font-weight:700; color:var(--purple-text); }
+      .next-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+      @media(max-width:760px){ .next-grid{ grid-template-columns:1fr; } }
+      .next-card{ text-align:left; font:inherit; cursor:pointer; background:var(--surface-raised); border:1px solid var(--line); border-radius:var(--radius-md); padding:14px 16px; color:var(--ink); }
+      .next-card:hover{ border-color:var(--purple); }
+      .next-card .nd{ color:var(--red); font-weight:700; font-size:13.5px; display:flex; gap:8px; align-items:center; }
+      .next-card .nt{ font-weight:700; font-size:14.5px; margin-top:5px; line-height:1.55; }
+      .cal-detail li.clickable, .dl-list li.clickable{ cursor:pointer; }
+      .cal-detail li.clickable:hover .t{ color:var(--purple-text); }
+      .dl-list li.clickable:hover{ color:var(--purple-text); }
+      .sheet-overlay{ position:fixed; inset:0; background:rgba(43,33,53,.45); display:none; align-items:flex-end; justify-content:center; z-index:80; }
+      .sheet-overlay.open{ display:flex; }
+      .sheet{ background:var(--surface-raised); color:var(--ink); width:100%; max-width:640px; max-height:92vh; overflow:auto; border-radius:20px 20px 0 0; padding:22px 24px 28px; }
+      @media(min-width:641px){ .sheet-overlay{ align-items:center; } .sheet{ border-radius:20px; margin:20px; } }
+      .sheet-head{ display:flex; align-items:center; justify-content:space-between; margin-bottom:12px; }
+      .g-pill{ display:inline-flex; align-items:center; gap:6px; border:1.5px solid; border-radius:999px; padding:3px 14px 3px 10px; font-weight:700; font-size:13px; background:#fff; }
+      .g-pill svg{ width:15px; height:15px; display:block; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+      .sheet-close{ border:1px solid var(--line); background:transparent; color:var(--ink-soft); width:36px; height:36px; border-radius:10px; font-size:17px; cursor:pointer; }
+      .sheet h3{ font-size:20px; line-height:1.45; margin:0 0 10px; }
+      .sheet .desc{ color:var(--ink-soft); font-size:14.5px; margin:0 0 18px; }
+      .sheet-fields{ border-top:1px solid var(--line); margin-bottom:20px; }
+      .sheet-fields .row{ display:flex; gap:16px; padding:11px 2px; border-bottom:1px solid var(--line); font-size:14.5px; align-items:center; }
+      .sheet-fields .k{ flex:none; width:64px; color:var(--ink-meta); font-size:13px; }
+      .sheet-fields .v{ font-weight:700; display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+      .sheet .btn-main{ display:flex; align-items:center; justify-content:center; width:100%; padding:14px; border-radius:12px; font-weight:700; font-size:15px; background:var(--purple-900); color:#fff; text-decoration:none; }
+      .sheet .btn-main:hover{ background:var(--purple); }
