@@ -110,13 +110,13 @@
         border-radius:var(--radius-md); padding:7px 0 9px; line-height:1.15;
       }.me-space .month-badge .mb-num{ font-family:"Figtree",sans-serif; font-weight:800; font-size:27px; }.me-space .month-badge .mb-jp{ font-size:12px; font-weight:700; }.me-space .month-titles h2{ font-family:"Figtree",sans-serif; font-weight:800; font-size:clamp(24px,4.4vw,32px); margin:0; letter-spacing:.06em; line-height:1.2; }.me-space .month-titles p{ margin:0; font-size:12.5px; color:var(--ink-meta); font-variant-numeric:tabular-nums; }.me-space .month-line{ flex:1; height:1px; background:var(--line-strong); }/* ---------- event rows ---------- */
       .me-space .ev-list{ list-style:none; margin:0; padding:0 0 0 30px; position:relative; }.me-space .ev-list::before{ content:""; position:absolute; left:8px; top:10px; bottom:10px; width:2px; background:var(--purple-pale); }.me-space .ev-row{
-        position:relative; display:flex; align-items:flex-start; gap:12px;
+        position:relative; display:flex; align-items:center; gap:12px;
         padding:11px 14px 11px 6px; border-bottom:1px solid var(--line);
       }.me-space .ev-row::before{
-        content:""; position:absolute; left:-26px; top:22px; width:8px; height:8px; border-radius:50%;
+        content:""; position:absolute; left:-26px; top:50%; transform:translateY(-50%); width:8px; height:8px; border-radius:50%;
         background:var(--card); border:2.5px solid var(--purple); z-index:1;
       }.me-space .ev-row:last-child{ border-bottom:none; }.me-space .ev-date{
-        flex:none; width:52px; text-align:right; font-variant-numeric:tabular-nums; padding-top:1px;
+        flex:none; width:52px; text-align:right; font-variant-numeric:tabular-nums;
         color:var(--ink); white-space:nowrap;
       }.me-space .ev-date .d{ font-family:"Figtree",sans-serif; font-weight:800; font-size:19px; }.me-space .ev-date .suffix{ font-size:12px; font-weight:700; color:var(--ink-meta); margin-left:1px; }
       /* Genre chip: HP (Hasemi Info HP) scheme — white pill, genre-coloured
@@ -124,7 +124,7 @@
          genre colour. --gc is the exact HP genre colour;.me-space the label uses a
          darkened step of it so small text stays readable on white. */
       .chip{
-        flex:none; margin-top:2px; display:inline-flex; align-items:center; gap:6px;
+        flex:none; display:inline-flex; align-items:center; gap:6px;
         font-family:"Figtree","Zen Kaku Gothic New",sans-serif;
         font-size:11px; font-weight:700; letter-spacing:.07em; line-height:1.5;
         border-radius:var(--radius-pill); padding:3px 11px 3px 4px; white-space:nowrap;
@@ -137,7 +137,7 @@
       }.me-space .chip .g-ic svg{
         width:12px; height:12px; display:block;
         fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round;
-      }.me-space .chip-anime{ --gc:#4f7ec2; }.me-space .chip-tv{ --gc:#6f557d; }.me-space .chip-radio{ --gc:#2e8f86; }.me-space .chip-live{ --gc:#cf4f7e; }.me-space .chip-event{ --gc:#9874a0; }.me-space .chip-stream{ --gc:#d1603d; }.me-space .chip-music{ --gc:#d1603d; }.me-space .chip-game{ --gc:#7c5cbf; }.me-space .chip-movie{ --gc:#44579e; }.me-space .chip-cd{ --gc:#71808f; }.me-space .chip-bddvd{ --gc:#71808f; }.me-space .chip-asmr{ --gc:#8e6cc8; }.me-space .chip-magazine{ --gc:#a67c3d; }.me-space .chip-birthday{ --gc:#e58bb1; }.me-space .chip-anniversary{ --gc:#d98a00; }.me-space .chip-casting{ --gc:#9c1f24; }.me-space .ev-title{ flex:1; min-width:0; font-size:15px; font-weight:500; line-height:1.7; padding-top:1px; }.me-space .lead-badge{
+      }.me-space .chip-anime{ --gc:#4f7ec2; }.me-space .chip-tv{ --gc:#6f557d; }.me-space .chip-radio{ --gc:#2e8f86; }.me-space .chip-live{ --gc:#cf4f7e; }.me-space .chip-event{ --gc:#9874a0; }.me-space .chip-stream{ --gc:#d1603d; }.me-space .chip-music{ --gc:#d1603d; }.me-space .chip-game{ --gc:#7c5cbf; }.me-space .chip-movie{ --gc:#44579e; }.me-space .chip-cd{ --gc:#71808f; }.me-space .chip-bddvd{ --gc:#71808f; }.me-space .chip-asmr{ --gc:#8e6cc8; }.me-space .chip-magazine{ --gc:#a67c3d; }.me-space .chip-birthday{ --gc:#e58bb1; }.me-space .chip-anniversary{ --gc:#d98a00; }.me-space .chip-casting{ --gc:#9c1f24; }.me-space .ev-title{ flex:1; min-width:0; font-size:15px; font-weight:500; line-height:1.7; }.me-space .lead-badge{
         display:inline-block; margin-left:8px; padding:1px 9px; border-radius:var(--radius-pill);
         background:var(--red); color:#fff; font-size:11px; font-weight:700; letter-spacing:.1em;
         vertical-align:2px; white-space:nowrap;
@@ -154,7 +154,7 @@
       }.me-space .notes h2{ font-size:12px; letter-spacing:.28em; font-weight:700; color:var(--purple-text); margin:0 0 8px; }.me-space .notes ul{ list-style:none; margin:0; padding:0; }.me-space .notes li{ font-size:13px; color:var(--ink-soft); line-height:1.8; padding:3px 0; }.me-space .src-note{ font-size:12.5px; color:var(--ink-meta); margin:16px 0 0; }.me-space footer{ background:var(--purple-950); color:var(--on-purple-soft); margin-top:56px; padding:36px 0 30px; }.me-space footer .fname{ font-family:"Figtree","Zen Kaku Gothic New",sans-serif; font-weight:800; color:#fff; font-size:19px; margin:0 0 4px; }.me-space footer .fen{ font-size:11px; letter-spacing:.3em; margin:0 0 14px; }.me-space footer p{ font-size:12.5px; margin:0 0 8px; }.me-space .to-top{
         position:fixed; right:16px; bottom:16px; z-index:90; width:46px; height:46px; border-radius:50%;
         background:var(--purple); color:#fff; border:none; font-size:18px; cursor:pointer; box-shadow:var(--shadow-pop);
-      }.me-space .to-top:hover{ background:var(--purple-800); }@media (max-width:640px){.me-space .wrap{ padding:0 14px; }.me-space .toolbar-in{ padding:10px 14px 12px; }.me-space .hero-in{ padding:40px 14px 52px; }.me-space .ev-list{ padding-left:22px; }.me-space .ev-row{ flex-wrap:wrap; gap:6px 10px; padding:12px 6px 12px 2px; }.me-space .ev-row::before{ left:-19px; }.me-space .ev-date{ width:auto; text-align:left; order:1; }.me-space .ev-date .d{ font-size:17px; }.me-space .chip{ order:2; margin-top:2px; min-width:0; }.me-space .ev-title{ order:3; flex-basis:100%; font-size:14.5px; }.me-space .month{ scroll-margin-top:170px; }.me-space .result-count{ margin-left:0; flex-basis:100%; }.me-space .half-jp{ font-size:17px; }
+      }.me-space .to-top:hover{ background:var(--purple-800); }@media (max-width:640px){.me-space .wrap{ padding:0 14px; }.me-space .toolbar-in{ padding:10px 14px 12px; }.me-space .hero-in{ padding:40px 14px 52px; }.me-space .ev-list{ padding-left:22px; }.me-space .ev-row{ flex-wrap:wrap; gap:6px 10px; padding:12px 6px 12px 2px; }.me-space .ev-row::before{ left:-19px; }.me-space .ev-date{ width:auto; text-align:left; order:1; }.me-space .ev-date .d{ font-size:17px; }.me-space .chip{ order:2; min-width:0; }.me-space .ev-title{ order:3; flex-basis:100%; font-size:14.5px; }.me-space .month{ scroll-margin-top:170px; }.me-space .result-count{ margin-left:0; flex-basis:100%; }.me-space .half-jp{ font-size:17px; }
       }
     
       /* HP common nav offset (Space toolbar sticks below HP nav) */
@@ -512,13 +512,13 @@
           </div>
         </div>
         <div class="foot-note">
-          <span>最終更新：<span class="last-updated">2026年12月8日 22:27</span></span>
+          <span>最終更新：<span class="last-updated">2026年12月8日 22:33</span></span>
           <span>本サイトは非公式ファンサイトです。各作品・画像の権利は各権利者に帰属します。</span>
         </div>
       </div>
     </footer>
 <script>
-var LAST_UPDATED = "2026年12月8日 22:27";
+var LAST_UPDATED = "2026年12月8日 22:33";
 document.querySelectorAll(".last-updated").forEach(function(el){ el.textContent = LAST_UPDATED; });
 </script>
 <script>
