@@ -762,8 +762,8 @@
       .next-head{ display:flex; align-items:baseline; gap:10px; margin-bottom:12px; }
       .next-head h2{ font-size:17px; margin:0; }
       .next-head .en{ font-size:11px; letter-spacing:.30em; font-weight:700; color:var(--purple-text); }
-      .next-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
-      @media(max-width:760px){ .next-grid{ grid-template-columns:1fr; } }
+      .next-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:12px; }
+      @media(max-width:900px){ .next-grid{ grid-template-columns:repeat(2,1fr); } }
       .next-card{ text-align:left; font:inherit; cursor:pointer; background:var(--surface-raised); border:1px solid var(--line); border-radius:var(--radius-md); padding:14px 16px; color:var(--ink); }
       .next-card:hover{ border-color:var(--purple); }
       .next-card .nd{ color:var(--red); font-weight:700; font-size:13.5px; display:flex; gap:8px; align-items:center; }
@@ -787,3 +787,5 @@
       .sheet-fields .v{ font-weight:700; display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
       .sheet .btn-main{ display:flex; align-items:center; justify-content:center; width:100%; padding:14px; border-radius:12px; font-weight:700; font-size:15px; background:var(--purple-900); color:#fff; text-decoration:none; }
       .sheet .btn-main:hover{ background:var(--purple); }
+      .next-card .c-ic{ display:inline-flex; align-items:center; justify-content:center; flex:none; width:20px; height:20px; border-radius:50%; background:#fff; border:1.5px solid; }
+      .next-card .c-ic svg{ width:12px; height:12px; display:block; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }

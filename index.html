@@ -59,7 +59,7 @@
 <main>
       <section class="next-strip" id="nextStrip" hidden>
         <div class="wrap">
-          <div class="next-head"><h2>直近の〆切・当落</h2><span class="en">NEXT DEADLINES</span></div>
+          <div class="next-head"><h2>直近の予定</h2><span class="en">NEXT UP</span></div>
           <div class="next-grid" id="nextGrid"></div>
         </div>
       </section>
@@ -682,17 +682,16 @@
       })();
 
 </script>
-<script>
-      /* ---------- Hero: nearest upcoming deadline ----------
-         Picked at view time from the same MONTHS deadlines data as the
-         calendar's 〆切・当落 box: the closest item dated today or later
-         (both 〆切 and 当落 entries count; same-day ties keep the data
-         order, and an earlier clock time wins). The weekday is computed
-         from the real calendar. When nothing in range remains, the link
-         hides itself and the other hero links stay as they are. */
+<script>      /* ---------- NEXT strip: nearest deadlines + events/lives ----------
+         Mixed from MONTHS deadlines and calendar events whose genre is
+         event / live / stage, sorted by date+time at view time, top 4.
+         Cards open the detail sheet. */
       (function(){
+        var strip = document.getElementById("nextStrip");
+        var grid2 = document.getElementById("nextGrid");
+        if (!strip || !grid2) return;
         var now = new Date();
-        var upcoming = [];
+        var items = [];
         MONTHS.forEach(function(mo){
           mo.deadlines.forEach(function(x){
             var dm = x[0].match(/^(\d{1,2})\/(\d{1,2})/);
@@ -700,28 +699,47 @@
             var tm = x[0].match(/(\d{1,2}):(\d{2})/);
             var dt = new Date(mo.y, mo.m - 1, Number(dm[2]), tm ? Number(tm[1]) : 23, tm ? Number(tm[2]) : 59);
             if (dt < now) return;
-            upcoming.push({ dt: dt, y: mo.y, x: x });
+            items.push({ dt: dt, kind: "dl", y: mo.y, x: x });
+          });
+          Object.keys(mo.ev).forEach(function(day){
+            mo.ev[day].forEach(function(e){
+              var g = genreOfEv(e);
+              if (g !== "event" && g !== "live" && g !== "stage") return;
+              var tm = (e.tm || "").match(/(\d{1,2}):(\d{2})/);
+              var dt = new Date(mo.y, mo.m - 1, Number(day), tm ? Number(tm[1]) : 23, tm ? Number(tm[2]) : 59);
+              if (dt < now) return;
+              items.push({ dt: dt, kind: "ev", cur: mo, day: Number(day), e: e, g: g });
+            });
           });
         });
-        upcoming.sort(function(a, b){ return a.dt - b.dt; });
-        var strip = document.getElementById("nextStrip");
-        var grid2 = document.getElementById("nextGrid");
-        if (strip && grid2 && upcoming.length){
-          grid2.innerHTML = upcoming.slice(0, 3).map(function(u, i){
-            var when = (u.dt.getMonth() + 1) + "/" + u.dt.getDate() + "（" + DOW[u.dt.getDay()] + "）";
+        items.sort(function(a, b){ return a.dt - b.dt; });
+        items = items.slice(0, 4);
+        if (!items.length) return;
+        grid2.innerHTML = items.map(function(u, i){
+          var when = (u.dt.getMonth() + 1) + "/" + u.dt.getDate() + "（" + DOW[u.dt.getDay()] + "）";
+          var badge = cdBadge(u.dt.getFullYear(), u.dt.getMonth() + 1, u.dt.getDate());
+          if (u.kind === "dl"){
+            var gm = GENRE_META.ticket;
             var tm = u.x[0].match(/(\d{1,2}:\d{2})/);
-            return '<button type="button" class="next-card" data-ni="' + i + '"><span class="nd">' + when
-              + (tm ? " " + tm[1] : "") + cdBadge(u.dt.getFullYear(), u.dt.getMonth() + 1, u.dt.getDate())
-              + '</span><span class="nt">' + u.x[1] + '</span></button>';
-          }).join("");
-          strip.hidden = false;
-          grid2.addEventListener("click", function(e){
-            var b = e.target.closest(".next-card[data-ni]");
-            if (b){ var u = upcoming[Number(b.getAttribute("data-ni"))]; openDeadlineSheet(u.y, u.x); }
-          });
-        }
+            return '<button type="button" class="next-card" data-ni="' + i + '"><span class="nd">'
+              + '<span class="c-ic" style="color:' + gm[1] + ';border-color:' + gm[1] + '"><svg aria-hidden="true" focusable="false"><use href="#' + gm[0] + '"></use></svg></span>'
+              + when + (tm ? " " + tm[1] : "") + badge + '</span><span class="nt">' + u.x[1] + '</span></button>';
+          }
+          var gm2 = GENRE_META[u.g];
+          var tm2 = (u.e.tm || "").match(/(\d{1,2}:\d{2})/);
+          return '<button type="button" class="next-card" data-ni="' + i + '"><span class="nd" style="color:' + gm2[1] + '">'
+            + '<span class="c-ic" style="color:' + gm2[1] + ';border-color:' + gm2[1] + '"><svg aria-hidden="true" focusable="false"><use href="#' + gm2[0] + '"></use></svg></span>'
+            + when + (tm2 ? " " + tm2[1] : "") + badge + '</span><span class="nt">' + u.e.t + '</span></button>';
+        }).join("");
+        strip.hidden = false;
+        grid2.addEventListener("click", function(e){
+          var b = e.target.closest(".next-card[data-ni]");
+          if (!b) return;
+          var u = items[Number(b.getAttribute("data-ni"))];
+          if (u.kind === "dl") openDeadlineSheet(u.y, u.x);
+          else openEventSheet(u.cur, u.day, u.e);
+        });
       })();
-
 </script>
 <script>
       /* ---------- Week number (固定値：週の内容を差し替える編集時に、この値を+1して打ち替える) ---------- */
@@ -857,7 +875,7 @@ lines:["サークル：神聖クラウディア帝国／劇団クラウディア
 </script>
 <script>
       /* ---------- Last updated stamp (定期更新のたびに、この日時を更新日時に打ち替える) ---------- */
-      var LAST_UPDATED = "2026年12月8日 22:56";
+      var LAST_UPDATED = "2026年12月8日 22:58";
       document.querySelectorAll(".last-updated").forEach(function(el){ el.textContent = LAST_UPDATED; });
 
 </script>
