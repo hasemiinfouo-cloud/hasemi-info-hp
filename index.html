@@ -50,7 +50,6 @@
         <p class="en">HASEMI INFO UNOFFICIAL</p>
         <p class="lead">声優・長谷川育美さんの情報を集めています。最新ニュースや、カレンダー、出演情報、各種リンクなどを掲載しています。</p>
         <div class="hero-focus">
-          <a href="#schedule" id="heroDeadline"><span class="tag">〆切</span>12/14（月）たんプリBD購入者限定イベント 応募〆切</a>
           <a href="#week">今週の予定を見る（12/7（月）〜12/13（日））</a>
           <a class="plain" href="https://x.com/hasemi_info_uo" target="_blank" rel="noopener">X（@hasemi_info_uo）</a>
         </div>
@@ -692,7 +691,6 @@
          from the real calendar. When nothing in range remains, the link
          hides itself and the other hero links stay as they are. */
       (function(){
-        var link = document.getElementById("heroDeadline");
         var now = new Date();
         var upcoming = [];
         MONTHS.forEach(function(mo){
@@ -706,16 +704,6 @@
           });
         });
         upcoming.sort(function(a, b){ return a.dt - b.dt; });
-        if (link){
-          if (!upcoming.length){ link.style.display = "none"; }
-          else {
-            var best = upcoming[0];
-            var label = best.x[1].indexOf("当落") !== -1 ? "当落" : "〆切";
-            var when = (best.dt.getMonth() + 1) + "/" + best.dt.getDate() + "（" + DOW[best.dt.getDay()] + "）";
-            link.innerHTML = '<span class="tag">' + label + "</span>" + when + " " + best.x[1]
-              + cdBadge(best.dt.getFullYear(), best.dt.getMonth() + 1, best.dt.getDate());
-          }
-        }
         var strip = document.getElementById("nextStrip");
         var grid2 = document.getElementById("nextGrid");
         if (strip && grid2 && upcoming.length){
@@ -869,7 +857,7 @@ lines:["サークル：神聖クラウディア帝国／劇団クラウディア
 </script>
 <script>
       /* ---------- Last updated stamp (定期更新のたびに、この日時を更新日時に打ち替える) ---------- */
-      var LAST_UPDATED = "2026年12月8日 22:52";
+      var LAST_UPDATED = "2026年12月8日 22:56";
       document.querySelectorAll(".last-updated").forEach(function(el){ el.textContent = LAST_UPDATED; });
 
 </script>
