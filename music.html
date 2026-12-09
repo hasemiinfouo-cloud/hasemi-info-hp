@@ -58,6 +58,9 @@
 .mu-title-row{display:flex;flex-wrap:wrap;align-items:center;gap:4px 9px}
 .mu-title{font-size:16px;font-weight:700;line-height:1.35;margin:0}
 .mu-cat{font-size:11px;font-weight:700;color:var(--purple-text);background:var(--purple-pale);border-radius:999px;padding:2px 9px;white-space:nowrap}
+.mu-tags{display:inline-flex;flex-wrap:wrap;gap:4px;align-items:center}
+.mu-tag-work{font-size:11px;font-weight:700;color:var(--purple-text);background:transparent;border:1px solid var(--line-strong);border-radius:999px;padding:1px 9px;white-space:nowrap;cursor:pointer;font-family:inherit}
+.mu-tag-work:hover{border-color:var(--purple);background:var(--purple-pale)}
 .mu-artist{font-size:12.5px;color:var(--ink-soft);line-height:1.45}
 .mu-meta{font-size:12px;color:var(--ink-meta);line-height:1.55}
 .mu-btns{padding-top:7px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
@@ -177,7 +180,7 @@
 
 <script>
       /* ---------- Last updated stamp (定期更新のたびに、この日時を更新日時に打ち替える) ---------- */
-      var LAST_UPDATED = "2026年12月9日 14:51";
+      var LAST_UPDATED = "2026年12月9日 14:52";
       document.querySelectorAll(".last-updated").forEach(function(el){ el.textContent = LAST_UPDATED; });
 
 </script>
@@ -276,10 +279,14 @@ function filtered(){
     return (s.title + " " + s.artist + " " + s.work).toLowerCase().indexOf(q) !== -1;
   });
 }
+function tagsHtml(s, includeWork){
+  var h = '<span class="mu-tags"><span class="mu-cat">' + esc(CAT_LABEL[s.category] || s.category) + '</span>';
+  if (includeWork && s.work) h += '<button type="button" class="mu-tag-work" data-work="' + esc(s.work) + '" title="この作品で絞り込む">' + esc(s.work) + '</button>';
+  return h + '</span>';
+}
 function songRow(s, showWork){
   var jacket = (s.apple && s.apple.artwork) || (s.youtube.length ? ("https://i.ytimg.com/vi/" + s.youtube[0].id + "/hqdefault.jpg") : "");
   var meta = [];
-  if (showWork && s.work) meta.push(esc(s.work));
   var rel = [];
   if (dateOf(s)) rel.push(fmtDate(dateOf(s)) + "発売");
   if (s.apple && s.apple.collection_name) rel.push("収録：" + esc(s.apple.collection_name));
@@ -294,7 +301,7 @@ function songRow(s, showWork){
     (jacket ? '<img class="mu-jacket" src="' + esc(jacket) + '" alt="" loading="lazy" referrerpolicy="no-referrer">'
             : '<div class="mu-jacket-none" aria-hidden="true">♪</div>') +
     '<div class="mu-body"><div class="mu-title-row"><h4 class="mu-title">' + esc(s.title) + '</h4>' +
-    '<span class="mu-cat">' + esc(CAT_LABEL[s.category] || s.category) + '</span></div>' +
+    tagsHtml(s, showWork) + '</div>' +
     (s.artist ? '<div class="mu-artist">' + esc(s.artist) + '</div>' : "") +
     (meta.length ? '<div class="mu-meta">' + meta.join("<br>") + '</div>' : "") +
     (btns ? '<div class="mu-btns">' + btns + '</div>' : "") +
@@ -311,7 +318,6 @@ function renderList(list){
   return '<div class="mu-grid">' + sorted.map(function(s){
     var jacket = (s.apple && s.apple.artwork) || (s.youtube.length ? ("https://i.ytimg.com/vi/" + s.youtube[0].id + "/hqdefault.jpg") : "");
     var meta = [];
-    if (s.work) meta.push(esc(s.work));
     if (dateOf(s)) meta.push(fmtDate(dateOf(s)) + "発売");
     if (s.apple && s.apple.collection_name) meta.push("収録：" + esc(s.apple.collection_name));
     var btns = "";
@@ -323,7 +329,7 @@ function renderList(list){
     return '<article class="mu-card">' +
       (jacket ? '<img class="mu-jacket" src="' + esc(jacket) + '" alt="" loading="lazy" referrerpolicy="no-referrer">'
               : '<div class="mu-jacket-none" aria-hidden="true">♪</div>') +
-      '<div class="mu-card-body"><span class="mu-cat" style="align-self:flex-start">' + esc(CAT_LABEL[s.category] || s.category) + '</span>' +
+      '<div class="mu-card-body">' + tagsHtml(s, true) +
       '<h3 class="mu-title">' + esc(s.title) + '</h3>' +
       (s.artist ? '<div class="mu-artist">' + esc(s.artist) + '</div>' : "") +
       (meta.length ? '<div class="mu-meta">' + meta.join("<br>") + '</div>' : "") +
@@ -423,6 +429,14 @@ document.getElementById("muCats").addEventListener("click", function(e){
 document.getElementById("muSearch").addEventListener("input", function(e){ state.q = e.target.value; render(); });
 document.getElementById("muSort").addEventListener("change", function(e){ state.sort = e.target.value; render(); });
 document.getElementById("muList").addEventListener("click", function(e){
+  var wt = e.target.closest(".mu-tag-work");
+  if (wt){
+    state.q = wt.getAttribute("data-work");
+    document.getElementById("muSearch").value = state.q;
+    render();
+    document.getElementById("muSearch").scrollIntoView({ behavior: "smooth", block: "center" });
+    return;
+  }
   var b = e.target.closest(".mu-preview"); if (!b) return;
   if (playingBtn === b && !audio.paused){ audio.pause(); return; }
   stopPreview();
