@@ -633,6 +633,10 @@
       .about-box .disc{ border:1.5px solid var(--red); background:var(--red-pale); border-radius:var(--radius-sm); padding:12px 16px; font-weight:700; }
       .about-note{ color:var(--ink-soft); font-size:13px; }
       .term-label-wrap{ margin:0; }
+      .site-credits{ margin:44px 0 8px; padding-top:24px; border-top:1px solid var(--line); }
+      .site-credits h2{ font-size:13px; font-weight:700; letter-spacing:.18em; color:var(--ink-meta); margin:0 0 10px; }
+      .site-credits p{ font-size:12px; line-height:1.9; color:var(--ink-meta); margin:0 0 8px; }
+      .site-credits a{ color:var(--purple-text); font-weight:700; }
       footer{ background:var(--purple-950); color:var(--on-purple-soft); padding:44px 0 32px; }
       .foot-grid{ display:grid; grid-template-columns:1.4fr 1fr 1fr 1fr; gap:24px; margin-bottom:32px; }
       @media (max-width:860px){ .foot-grid{ grid-template-columns:1fr 1fr; } }
