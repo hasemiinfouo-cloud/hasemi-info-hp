@@ -297,6 +297,7 @@
       div.news-sheet-img .news-thumb-ic{ width:56px; height:56px; }
       div.news-sheet-img .news-thumb-ic svg{ width:32px; height:32px; }
       .news-sheet-date{ color:var(--ink-meta); font-size:13px; font-weight:700; margin:0 0 6px; }
+      .news-sheet-source{ color:var(--ink-meta); font-size:12px; margin:-8px 0 12px; }
       .news-sheet-tag{ display:inline-flex; align-items:center; }
       @media (max-width:640px){
         .news-item{ grid-template-columns:1fr 64px; column-gap:12px; row-gap:4px; padding:16px 4px 16px 24px; }

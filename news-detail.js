@@ -3,7 +3,10 @@
    <img class="news-thumb" src="..."> as its last child; items without
    one get a genre-coloured placeholder. Clicking an item opens a
    detail sheet with the large image; the source link lives in the
-   sheet (modifier/middle click still follows the link directly). */
+   sheet (modifier/middle click still follows the link directly).
+   The sheet also shows the image credit (画像出典) under the image:
+   an explicit data-img-source attribute on the img wins, otherwise
+   it is derived from the image/link hosts (see imageSourceOf). */
 (function () {
   var C = { 'アニメ': '#4f7ec2', 'チケット': '#d98a00', 'ゲーム': '#7c5cbf', 'ライブ': '#cf4f7e', 'キャンペーン': '#3f9e63', 'イベント': '#9874a0', '配信': '#d1603d', '音楽配信': '#d1603d', '発売': '#71808f', '誕生日': '#e58bb1', '舞台': '#a83e6e', '朗読劇': '#a83e6e', 'TV': '#4f7ec2', '書籍・雑誌': '#a67c3d', '映画': '#44579e', '音声作品': '#8e6cc8', 'ラジオ': '#2e8f86' };
   var items = Array.prototype.slice.call(document.querySelectorAll('.news-list .news-item'));
@@ -72,6 +75,79 @@
     return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   }
 
+  /* Host -> media/platform name for the image credit. Keys match the
+     host itself or any subdomain of it (longest key wins, so t.pia.jp
+     beats a broader entry). Add a line here when a new outlet shows up. */
+  var SOURCE_NAMES = {
+    'ytimg.com': 'YouTube',
+    'youtube.com': 'YouTube',
+    'youtu.be': 'YouTube',
+    'twimg.com': 'X（旧Twitter）投稿',
+    'x.com': 'X（旧Twitter）投稿',
+    'twitter.com': 'X（旧Twitter）投稿',
+    'mantan-web.jp': 'まんたんウェブ',
+    'natalie.mu': 'コミックナタリー',
+    '4gamer.net': '4Gamer.net',
+    'gamebiz.jp': 'gamebiz',
+    'excite.co.jp': 'エキサイトニュース',
+    'eximg.jp': 'エキサイトニュース',
+    'l-tike.com': 'ローソンチケット',
+    't.pia.jp': 'チケットぴあ',
+    'news.jp': 'NEWSjp',
+    'ekkowassets.com': 'NEWSjp',
+    'openrec.tv': 'OPENREC.tv',
+    'spotify.com': 'Spotify',
+    'onsen.ag': '音泉',
+    'hibiki-radio.jp': 'HiBiKi Radio Station',
+    'audee-membership.jp': 'AuDee',
+    'audee.jp': 'AuDee',
+    'bs11.jp': 'BS11',
+    'mond.how': 'Mond',
+    'toei-anim.co.jp': '東映アニメーション'
+  };
+
+  function hostOf(url) {
+    if (!url || !/^(?:[a-z][a-z0-9+.-]*:)?\/\//i.test(url)) return '';
+    try {
+      return new URL(url, window.location.href).hostname.toLowerCase().replace(/^www\./, '');
+    } catch (e) {
+      var m = /^(?:[a-z][a-z0-9+.-]*:)?\/\/([^/?#]+)/i.exec(url);
+      return m ? m[1].split('@').pop().split(':')[0].toLowerCase().replace(/^www\./, '') : '';
+    }
+  }
+  function isHost(host, domain) {
+    return host === domain || host.slice(-(domain.length + 1)) === '.' + domain;
+  }
+  function mediaNameOf(host) {
+    if (!host) return '';
+    var best = '', bestLen = -1;
+    for (var domain in SOURCE_NAMES) {
+      if (isHost(host, domain) && domain.length > bestLen) {
+        best = SOURCE_NAMES[domain];
+        bestLen = domain.length;
+      }
+    }
+    return best;
+  }
+  /* Image credit, in priority order:
+     1. data-img-source on the img (explicit, e.g. 公式サイト)
+     2. image host: i.ytimg.com -> YouTube, pbs.twimg.com -> X post
+     3. otherwise the source article: media name from the link host
+        (falling back to the image host), else 出典記事（host）. */
+  function imageSourceOf(img, href) {
+    var declared = img.getAttribute('data-img-source');
+    if (declared && declared.trim()) return declared.trim();
+    var imgHost = hostOf(img.getAttribute('src'));
+    var linkHost = hostOf(href);
+    if (isHost(imgHost, 'ytimg.com')) return 'YouTube';
+    if (isHost(imgHost, 'twimg.com')) return 'X（旧Twitter）投稿';
+    var name = mediaNameOf(linkHost) || mediaNameOf(imgHost);
+    if (name) return name;
+    if (linkHost) return '出典記事（' + linkHost + '）';
+    if (imgHost) return '出典記事（' + imgHost + '）';
+    return '出典記事';
+  }
+
   function openSheet(item) {
     var dateEl = item.querySelector('.news-date');
     var tagEl = item.querySelector('.news-tag');
@@ -85,6 +161,7 @@
     html += '<button type="button" class="sheet-close" id="newsSheetClose" aria-label="閉じる">×</button></div>';
     if (img && img.getAttribute('src')) {
       html += '<img class="news-sheet-img" src="' + esc(img.getAttribute('src')) + '" alt="" referrerpolicy="no-referrer">';
+      html += '<p class="news-sheet-source">画像出典：' + esc(imageSourceOf(img, href)) + '</p>';
     } else {
       html += '<div class="news-sheet-img news-thumb-none" aria-hidden="true"></div>';
     }
@@ -104,6 +181,8 @@
         d.setAttribute('aria-hidden', 'true');
         sheetImg.replaceWith(d);
         fillPlaceholder(d, item);
+        var srcEl = box.querySelector('.news-sheet-source');
+        if (srcEl) srcEl.remove();
       });
     }
     lastFocus = item;

@@ -63,6 +63,7 @@
 .mu-tag-work:hover{border-color:var(--purple);background:var(--purple-pale)}
 .mu-artist{font-size:12.5px;color:var(--ink-soft);line-height:1.45}
 .mu-meta{font-size:12px;color:var(--ink-meta);line-height:1.55}
+.mu-credit{font-size:10.5px;color:var(--ink-meta);line-height:1.5}
 .mu-btns{padding-top:7px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .mu-btn{display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:5px 12px;font-size:12.5px;font-weight:700;text-decoration:none;border:1.5px solid var(--purple);color:var(--purple-text);background:transparent;cursor:pointer;font-family:inherit}
 .mu-btn.apple{background:var(--purple);color:#fff}
@@ -112,6 +113,7 @@
 @keyframes mu-mq-scroll{0%,10%{transform:translateX(0)}90%,100%{transform:translateX(calc(-1 * var(--mu-mq-shift,0px)))}}
 @media (prefers-reduced-motion:reduce){.mu-mq-on .mu-mq-inner{animation:none}}
 .mu-pl-note{font-size:11px;font-weight:700;color:var(--purple-text)}
+.mu-pl-credit{font-size:10.5px;font-weight:400;color:var(--ink-meta);margin-left:8px}
 .mu-pl-bar{height:5px;border-radius:3px;background:var(--purple-pale);overflow:hidden;margin-top:5px}
 .mu-pl-bar i{display:block;height:100%;width:0;background:var(--purple);border-radius:3px}
 .mu-pl-btns{display:flex;align-items:center;gap:7px;flex:none}
@@ -229,7 +231,7 @@ body.mu-playing{padding-bottom:124px}
             <div class="mu-pl-body">
               <div class="mu-pl-title" id="muPlTitle"></div>
               <div class="mu-pl-artist" id="muPlArtist"></div>
-              <div class="mu-pl-note">試聴プレビュー（30秒）</div>
+              <div class="mu-pl-note">試聴プレビュー（30秒）<span class="mu-pl-credit" id="muPlCredit"></span></div>
               <div class="mu-pl-bar" aria-hidden="true"><i id="muPlProg"></i></div>
             </div>
             <div class="mu-pl-btns">
@@ -298,7 +300,7 @@ body.mu-playing{padding-bottom:124px}
 
 <script>
       /* ---------- Last updated stamp (定期更新のたびに、この日時を更新日時に打ち替える) ---------- */
-      var LAST_UPDATED = "2026年12月9日 23:16";
+      var LAST_UPDATED = "2026年12月9日 23:25";
       document.querySelectorAll(".last-updated").forEach(function(el){ el.textContent = LAST_UPDATED; });
 
 </script>
@@ -426,6 +428,15 @@ function tagsHtml(s, includeWork){
   if (includeWork && s.work) h += '<button type="button" class="mu-tag-work" data-work="' + esc(groupOf(s)) + '" title="この作品で絞り込む">' + esc(groupOf(s)) + '</button>';
   return h + '</span>';
 }
+function jacketCredit(s){
+  if (s.apple && s.apple.artwork) return "ジャケット出典：Apple Music";
+  if (s.youtube.length) return "サムネイル出典：YouTube";
+  return "";
+}
+function creditHtml(s){
+  var c = jacketCredit(s);
+  return c ? '<div class="mu-credit">' + c + '</div>' : "";
+}
 function songRow(s, showWork){
   var jacket = (s.apple && s.apple.artwork) || (s.youtube.length ? ("https://i.ytimg.com/vi/" + s.youtube[0].id + "/hqdefault.jpg") : "");
   var meta = [];
@@ -446,6 +457,7 @@ function songRow(s, showWork){
     tagsHtml(s, showWork) + '</div>' +
     (s.artist ? '<div class="mu-artist">' + esc(s.artist) + '</div>' : "") +
     (meta.length ? '<div class="mu-meta">' + meta.join("<br>") + '</div>' : "") +
+    creditHtml(s) +
     (btns ? '<div class="mu-btns">' + btns + '</div>' : "") +
     '</div></article>';
 }
@@ -469,6 +481,7 @@ function renderList(list){
       '<h3 class="mu-title">' + esc(s.title) + '</h3>' +
       (s.artist ? '<div class="mu-artist">' + esc(s.artist) + '</div>' : "") +
       (meta.length ? '<div class="mu-meta">' + meta.join("<br>") + '</div>' : "") +
+      creditHtml(s) +
       (btns ? '<div class="mu-btns">' + btns + '</div>' : "") +
       '</div></article>';
   }).join("") + '</div>';
@@ -628,6 +641,7 @@ function showPlayer(s){
   document.getElementById("muPlayer").hidden = false;
   muSetMarquee(document.getElementById("muPlTitle"), s.title);
   muSetMarquee(document.getElementById("muPlArtist"), s.artist || "");
+  document.getElementById("muPlCredit").textContent = jacketCredit(s);
   var ap = document.getElementById("muPlApple"), yt = document.getElementById("muPlYt");
   if (s.apple && s.apple.url){ ap.href = s.apple.url; ap.style.display = ""; } else { ap.style.display = "none"; }
   if (s.youtube.length){ yt.href = s.youtube[0].url; yt.style.display = ""; } else { yt.style.display = "none"; }
