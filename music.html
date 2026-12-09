@@ -99,8 +99,14 @@
 @keyframes mu-spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.mu-cd.spin{animation:none}}
 .mu-pl-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
-.mu-pl-title{font-size:15px;font-weight:700;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.mu-pl-artist{font-size:12px;color:var(--ink-soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mu-pl-title{font-size:15px;font-weight:700;line-height:1.35;white-space:nowrap;overflow:hidden;}
+.mu-pl-artist{font-size:12px;color:var(--ink-soft);white-space:nowrap;overflow:hidden;}
+/* 長いタイトルの横スクロール（マーキー）: 収まる場合は静止 */
+.mu-mq-inner{display:inline-block;white-space:nowrap;will-change:transform}
+.mu-mq-static .mu-mq-inner{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.mu-mq-on .mu-mq-inner{animation:mu-mq-scroll var(--mu-mq-dur,10s) linear infinite}
+@keyframes mu-mq-scroll{0%,10%{transform:translateX(0)}90%,100%{transform:translateX(calc(-1 * var(--mu-mq-shift,0px)))}}
+@media (prefers-reduced-motion:reduce){.mu-mq-on .mu-mq-inner{animation:none}}
 .mu-pl-note{font-size:11px;font-weight:700;color:var(--purple-text)}
 .mu-pl-bar{height:5px;border-radius:3px;background:var(--purple-pale);overflow:hidden;margin-top:5px}
 .mu-pl-bar i{display:block;height:100%;width:0;background:var(--purple);border-radius:3px}
@@ -260,7 +266,7 @@
 
 <script>
       /* ---------- Last updated stamp (定期更新のたびに、この日時を更新日時に打ち替える) ---------- */
-      var LAST_UPDATED = "2026年12月9日 16:16";
+      var LAST_UPDATED = "2026年12月9日 22:37";
       document.querySelectorAll(".last-updated").forEach(function(el){ el.textContent = LAST_UPDATED; });
 
 </script>
@@ -539,13 +545,53 @@ function markPreviewBtns(){
 function jacketOf(s){
   return (s.apple && s.apple.artwork) || (s.youtube.length ? ("https://i.ytimg.com/vi/" + s.youtube[0].id + "/hqdefault.jpg") : "");
 }
+/* ---------- 長いタイトルの横スクロール（マーキー） ---------- */
+function muSetMarquee(el, text){
+  text = String(text == null ? "" : text);
+  el.dataset.mqText = text;
+  el.title = text;
+  el.classList.remove("mu-mq-on", "mu-mq-static");
+  el.innerHTML = "";
+  var inner = document.createElement("span");
+  inner.className = "mu-mq-inner";
+  inner.textContent = text;
+  el.appendChild(inner);
+  requestAnimationFrame(function(){
+    if (el.dataset.mqText !== text) return;  /* 切替済みなら古い判定を捨てる */
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var textW = inner.scrollWidth, boxW = el.clientWidth;
+    if (reduce || !boxW || textW <= boxW + 1){ el.classList.add("mu-mq-static"); return; }
+    var gap = 48, shift = textW + gap;
+    inner.innerHTML = "";
+    var a = document.createElement("span"); a.textContent = text;
+    var b = document.createElement("span"); b.textContent = text;
+    b.setAttribute("aria-hidden", "true"); b.style.paddingLeft = gap + "px";
+    inner.appendChild(a); inner.appendChild(b);
+    el.style.setProperty("--mu-mq-shift", shift + "px");
+    /* 約35px/秒＋冒頭・末尾の静止ぶん */
+    el.style.setProperty("--mu-mq-dur", (shift / 35 + 2.5).toFixed(2) + "s");
+    el.classList.add("mu-mq-on");
+  });
+}
+function muRefreshMarquees(){
+  ["muPlTitle", "muPlArtist"].forEach(function(id){
+    var el = document.getElementById(id);
+    if (el && el.dataset.mqText != null) muSetMarquee(el, el.dataset.mqText);
+  });
+}
+var muMqResizeTimer = null;
+window.addEventListener("resize", function(){
+  clearTimeout(muMqResizeTimer);
+  muMqResizeTimer = setTimeout(muRefreshMarquees, 200);
+});
 function showPlayer(s){
   var jacket = jacketOf(s);
   document.getElementById("muCd").innerHTML = jacket
     ? '<img src="' + esc(jacket) + '" alt="" referrerpolicy="no-referrer">'
     : '<div class="mu-cd-none" aria-hidden="true">♪</div>';
-  document.getElementById("muPlTitle").textContent = s.title;
-  document.getElementById("muPlArtist").textContent = s.artist || "";
+  document.getElementById("muPlayer").hidden = false;
+  muSetMarquee(document.getElementById("muPlTitle"), s.title);
+  muSetMarquee(document.getElementById("muPlArtist"), s.artist || "");
   var ap = document.getElementById("muPlApple"), yt = document.getElementById("muPlYt");
   if (s.apple && s.apple.url){ ap.href = s.apple.url; ap.style.display = ""; } else { ap.style.display = "none"; }
   if (s.youtube.length){ yt.href = s.youtube[0].url; yt.style.display = ""; } else { yt.style.display = "none"; }

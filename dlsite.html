@@ -79,8 +79,14 @@ body.dl-playing{padding-bottom:130px}
 @keyframes dl-spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.dl-cd.spin{animation:none}}
 .dl-pl-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
-.dl-pl-title{font-size:14px;font-weight:700;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.dl-pl-track{font-size:12px;color:var(--ink-soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dl-pl-title{font-size:14px;font-weight:700;line-height:1.35;white-space:nowrap;overflow:hidden;}
+.dl-pl-track{font-size:12px;color:var(--ink-soft);white-space:nowrap;overflow:hidden;}
+/* 長いタイトルの横スクロール（マーキー）: 収まる場合は静止 */
+.dl-mq-inner{display:inline-block;white-space:nowrap;will-change:transform}
+.dl-mq-static .dl-mq-inner{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.dl-mq-on .dl-mq-inner{animation:dl-mq-scroll var(--dl-mq-dur,10s) linear infinite}
+@keyframes dl-mq-scroll{0%,10%{transform:translateX(0)}90%,100%{transform:translateX(calc(-1 * var(--dl-mq-shift,0px)))}}
+@media (prefers-reduced-motion:reduce){.dl-mq-on .dl-mq-inner{animation:none}}
 .dl-pl-note{font-size:11px;font-weight:700;color:var(--purple-text)}
 .dl-pl-seek{display:flex;align-items:center;gap:8px;margin-top:3px}
 .dl-pl-seek input[type=range]{flex:1;min-width:0;accent-color:var(--purple);height:20px;cursor:pointer}
@@ -242,7 +248,7 @@ body.dl-playing{padding-bottom:130px}
 
 <script>
       /* ---------- Last updated stamp (定期更新のたびに、この日時を更新日時に打ち替える) ---------- */
-      var LAST_UPDATED = "2026年12月9日 22:29";
+      var LAST_UPDATED = "2026年12月9日 22:37";
       document.querySelectorAll(".last-updated").forEach(function(el){ el.textContent = LAST_UPDATED; });
 
 </script>
@@ -443,6 +449,45 @@ document.getElementById("dlBlurBtn").addEventListener("click", function(){
   this.setAttribute("aria-pressed", on);
   this.textContent = on ? "ジャケットのぼかしを解除" : "ジャケットをぼかす";
 });
+/* ---------- 長いタイトルの横スクロール（マーキー） ---------- */
+function dlSetMarquee(el, text){
+  text = String(text == null ? "" : text);
+  el.dataset.mqText = text;
+  el.title = text;
+  el.classList.remove("dl-mq-on", "dl-mq-static");
+  el.innerHTML = "";
+  var inner = document.createElement("span");
+  inner.className = "dl-mq-inner";
+  inner.textContent = text;
+  el.appendChild(inner);
+  requestAnimationFrame(function(){
+    if (el.dataset.mqText !== text) return;  /* 切替済みなら古い判定を捨てる */
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var textW = inner.scrollWidth, boxW = el.clientWidth;
+    if (reduce || !boxW || textW <= boxW + 1){ el.classList.add("dl-mq-static"); return; }
+    var gap = 48, shift = textW + gap;
+    inner.innerHTML = "";
+    var a = document.createElement("span"); a.textContent = text;
+    var b = document.createElement("span"); b.textContent = text;
+    b.setAttribute("aria-hidden", "true"); b.style.paddingLeft = gap + "px";
+    inner.appendChild(a); inner.appendChild(b);
+    el.style.setProperty("--dl-mq-shift", shift + "px");
+    /* 約35px/秒＋冒頭・末尾の静止ぶん */
+    el.style.setProperty("--dl-mq-dur", (shift / 35 + 2.5).toFixed(2) + "s");
+    el.classList.add("dl-mq-on");
+  });
+}
+function dlRefreshMarquees(){
+  ["dlPlTitle", "dlPlTrack"].forEach(function(id){
+    var el = document.getElementById(id);
+    if (el && el.dataset.mqText != null) dlSetMarquee(el, el.dataset.mqText);
+  });
+}
+var dlMqResizeTimer = null;
+window.addEventListener("resize", function(){
+  clearTimeout(dlMqResizeTimer);
+  dlMqResizeTimer = setTimeout(dlRefreshMarquees, 200);
+});
 /* ---------- 試聴プレイヤー ---------- */
 var audio = new Audio();
 audio.preload = "metadata";
@@ -471,8 +516,8 @@ function playAt(i){
   audio.src = t.url;
   document.getElementById("dlPlayer").hidden = false;
   document.body.classList.add("dl-playing");
-  document.getElementById("dlPlTitle").textContent = w.title;
-  document.getElementById("dlPlTrack").textContent = t.title + "　" + w.circle;
+  dlSetMarquee(document.getElementById("dlPlTitle"), w.title);
+  dlSetMarquee(document.getElementById("dlPlTrack"), t.title + "　" + w.circle);
   document.getElementById("dlPlDlsite").href = w.url;
   var playLink = document.getElementById("dlPlPlay");
   if (w.trial_play){ playLink.href = w.trial_play; playLink.style.display = ""; }
