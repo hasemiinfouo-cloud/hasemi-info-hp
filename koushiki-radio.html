@@ -103,9 +103,14 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:"Figtree","Zen K
 .rp .excerpt {font-size:13px;color:var(--ink-soft);line-height:1.7;margin:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .rp .photo-strip {display:flex;gap:6px;overflow-x:auto;padding:2px 0;scrollbar-width:none}
 .rp .photo-strip::-webkit-scrollbar {display:none}
-.rp .photo-strip button {flex:none;border:none;padding:0;background:none;border-radius:9px;overflow:hidden;width:76px;height:76px}
+.rp .photo-strip a {flex:none;border-radius:9px;overflow:hidden;width:76px;height:76px}
 .rp .photo-strip img {width:100%;height:100%;object-fit:cover;display:block}
 .rp .photo-note {font-size:12.5px;color:var(--purple-dark);font-weight:700;margin:0}
+.rp .pm-link {position:relative;display:block;cursor:pointer}
+.rp .pm-link:hover {outline:2px solid var(--purple);outline-offset:-2px}
+.rp .pm-link:focus-visible {outline:3px solid var(--purple);outline-offset:2px}
+.rp .x-badge {position:absolute;top:6px;right:6px;width:20px;height:20px;border-radius:50%;background:rgba(20,12,28,.78);display:flex;align-items:center;justify-content:center;pointer-events:none}
+.rp .x-badge svg {width:11px;height:11px;fill:#fff;display:block}
 .rp .detail {display:none;border-top:1px dashed var(--purple-line);padding-top:10px;margin-top:2px}
 .rp .card.open .detail {display:block}
 .rp .card.open .excerpt {display:none}
@@ -129,7 +134,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:"Figtree","Zen K
 .rp .pm-meta {font-size:12.5px;color:var(--meta);margin:0 0 12px}
 .rp .pm-meta a {font-weight:700}
 .rp .pm-grid {display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
-.rp .pm-grid button {border:none;padding:0;background:var(--purple-pale);border-radius:10px;overflow:hidden;aspect-ratio:1}
+.rp .pm-grid a {background:var(--purple-pale);border-radius:10px;overflow:hidden;aspect-ratio:1}
 .rp .pm-grid img {width:100%;height:100%;object-fit:cover;display:block}
 .rp .pm-post {margin-top:12px;font-size:13px}
 .rp .pm-post a {display:inline-flex;align-items:center;min-height:44px;border:1.5px solid var(--purple-line);border-radius:10px;padding:8px 14px;text-decoration:none;font-weight:700;margin:0 8px 8px 0;background:#fff}
@@ -139,7 +144,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:"Figtree","Zen K
 .rp .pm-seg button {min-height:44px;border:none;background:#fff;color:var(--ink-soft);font-weight:700;font-size:13.5px;padding:8px 16px}
 .rp .pm-seg button.on {background:var(--purple);color:#fff}
 .rp .pm-insta {display:grid;grid-template-columns:repeat(6,1fr);gap:3px;padding-bottom:48px}
-.rp .pm-insta button {border:none;padding:0;background:var(--purple-pale);aspect-ratio:1;overflow:hidden;position:relative}
+.rp .pm-insta a {background:var(--purple-pale);aspect-ratio:1;overflow:hidden}
 .rp .pm-insta img {width:100%;height:100%;object-fit:cover;display:block}
 .rp .pm-insta .n {position:absolute;left:6px;bottom:6px;background:rgba(20,12,28,.78);color:#fff;font-size:11px;font-weight:700;border-radius:5px;padding:1px 7px}
 @media(max-width:640px){.rp .pm-insta{grid-template-columns:repeat(3,1fr)}}
@@ -154,24 +159,12 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:"Figtree","Zen K
 .rp .rp-news-body {display:none;padding:2px 18px 18px;font-size:13.5px;color:var(--ink-soft);line-height:1.9;white-space:pre-wrap;word-break:break-word}
 .rp .rp-news-item.open .rp-news-body {display:block}
 .rp .rp-news-body a {font-weight:700}
-/* lightbox */
-.rp .lb {position:fixed;inset:0;z-index:100;background:rgba(24,16,32,.94);display:none;flex-direction:column}
-.rp .lb.open {display:flex}
-.rp .lb-top {display:flex;align-items:center;gap:10px;padding:12px 16px;color:#fff}
-.rp .lb-cap {flex:1;min-width:0;font-size:13.5px;line-height:1.5}
-.rp .lb-cap small {display:block;color:#cdb9da;font-size:11.5px}
-.rp .lb-btn {min-width:48px;min-height:48px;border:1.5px solid rgba(255,255,255,.45);background:rgba(255,255,255,.08);color:#fff;border-radius:12px;font-size:17px;font-weight:700;padding:8px 14px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
-.rp .lb-stage {flex:1;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 10px 18px;min-height:0}
-.rp .lb-stage img {max-width:min(100%,1100px);max-height:100%;object-fit:contain;border-radius:10px}
-.rp .lb-nav {flex:none}
 @media(max-width:640px){
 .rp .nav-links a {padding:12px 7px;font-size:12.5px}
 .rp .grid {grid-template-columns:1fr}
 .rp .pm-grid {grid-template-columns:repeat(3,1fr);gap:6px}
 .rp .rp-news-head {grid-template-columns:104px 1fr auto;gap:10px;padding:10px 12px 10px 10px}
 .rp .rp-news-head img {width:104px}
-.rp .lb-nav {position:absolute;bottom:22px}
-.rp .lb-prev {left:14px}.lb-next{right:14px}
 .rp .hstat {min-width:calc(50% - 4px);flex:1}
 }
 
@@ -217,7 +210,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:"Figtree","Zen K
 .rp .ig-tabs span {flex:1;text-align:center;padding:11px 0;font-size:12px;font-weight:700;letter-spacing:.14em;color:var(--meta);border-top:2px solid transparent;margin-top:-1px}
 .rp .ig-tabs span.on {color:var(--ink);border-top-color:var(--ink)}
 .rp .pm-insta {gap:2px;padding-bottom:0}
-.rp .pm-insta button {border-radius:0}
+.rp .pm-insta a {border-radius:0}
 .rp .pm-insta .n {font-size:10px;padding:0 6px;left:5px;bottom:5px;border-radius:4px}
 @media(max-width:640px){.rp .ig-head{gap:16px;padding:18px}.rp .ig-avatar{width:72px;height:72px}.rp .ig-stats{gap:18px}}
 .rp{background:#faf8fc;color:#2b2135}
@@ -313,27 +306,15 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:"Figtree","Zen K
 
 
 
-<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="フォトメモリー写真">
-  <div class="lb-top">
-    <div class="lb-cap"><span id="lbTitle"></span><small id="lbSub"></small></div>
-    <a class="lb-btn" id="lbPost" href="#" target="_blank" rel="noopener">元のポスト ↗</a>
-    <button class="lb-btn" id="lbClose" aria-label="閉じる">✕</button>
-  </div>
-  <div class="lb-stage">
-    <button class="lb-btn lb-nav lb-prev" id="lbPrev" aria-label="前の写真">‹</button>
-    <img id="lbImg" alt="フォトメモリー写真">
-    <button class="lb-btn lb-nav lb-next" id="lbNext" aria-label="次の写真">›</button>
-  </div>
-</div>
 
 
 
 <section class="rp-about" style="background:#f6f1f9;padding:28px 0;font-size:13px;line-height:1.9;color:#5d5170"><div class="wrap" style="max-width:1080px;margin:0 auto;padding:0 16px">
-<p style="margin:0"><b>このページについて</b><br>本ページはファンによる個人制作の非公式まとめです。長谷川育美さんご本人、所属事務所（ラクーンドッグ）、ポッドキャストメンバーシップ（旧AuDee）／TOKYO FM、その他各権利者とは関係ありません。エピソード・ニュース情報は公式APIの公開情報、サムネイル画像はポッドキャストメンバーシップを通じて取得したもの、フォトメモリー写真は公式X（<a href="https://x.com/Ikumi_Radio" target="_blank" rel="noopener">@Ikumi_Radio</a>）の投稿画像を引用しています。音声の視聴は公式ページからどうぞ。画像・番組名等の権利は各権利者に帰属します。</p>
+<p style="margin:0"><b>このページについて</b><br>本ページはファンによる個人制作の非公式まとめです。長谷川育美さんご本人、所属事務所（ラクーンドッグ）、ポッドキャストメンバーシップ（旧AuDee）／TOKYO FM、その他各権利者とは関係ありません。エピソード・ニュース情報は公式APIの公開情報、サムネイル画像はポッドキャストメンバーシップを通じて取得したもの、フォトメモリー写真は公式X（<a href="https://x.com/Ikumi_Radio" target="_blank" rel="noopener">@Ikumi_Radio</a>）の投稿画像を引用し、各写真から元の投稿へリンクしています。音声の視聴は公式ページからどうぞ。画像・番組名等の権利は各権利者に帰属します。</p>
 <p style="margin:8px 0 0" id="footData"></p>
 <h2 style="font-size:13px;font-weight:700;letter-spacing:.18em;margin:22px 0 8px">著作権について</h2>
 <p style="margin:0 0 8px">本ページは個人が制作・運営する非公式ファンサイトの一部であり、長谷川育美さん本人・所属事務所・各権利者とは関係ありません。また、いかなる企業・団体とも関連性はなく、支援も受けていません。本サイトおよび関連するXアカウント等の運営において、一切の利益を得ていません。</p>
-<p style="margin:0 0 8px">「長谷川育美 公式ラジオ（決）」の番組名・サムネイル画像・フォトメモリー写真等の著作権は、各権利者に帰属します。各回のサムネイル画像は、ポッドキャストメンバーシップ（TOKYO FM／ドワンゴ）を通じて取得したものです。フォトメモリーの写真は、公式Xアカウント（@Ikumi_Radio）の投稿を引用したものです。当該写真の著作権・肖像権等は、放送局であるTOKYO FM、所属事務所であるラクーンドッグ、その他の関係者に帰属すると想定されますが、当サイトではその帰属を特定できておりません。</p>
+<p style="margin:0 0 8px">「長谷川育美 公式ラジオ（決）」の番組名・サムネイル画像・フォトメモリー写真等の著作権は、各権利者に帰属します。各回のサムネイル画像は、ポッドキャストメンバーシップ（TOKYO FM／ドワンゴ）を通じて取得したものです。フォトメモリーの写真は、公式Xアカウント（@Ikumi_Radio）の投稿を引用したもので、各写真から元の投稿へリンクしています。当該写真の著作権・肖像権等は、放送局であるTOKYO FM、所属事務所であるラクーンドッグ、その他の関係者に帰属すると想定されますが、当サイトではその帰属を特定できておりません。</p>
 <p style="margin:0 0 8px">本ページで表示する画像・動画等の情報は、原則として、権利者・公式が公開している情報を取得したものです。公式がAPI等を通じて利用可能な形で提供している場合、または公式が投稿・公開しているプラットフォームにAPI等の取得手段が用意されている場合には、それらを利用して適法に取得し、可能な限り公式の配信元から直接表示するよう努めています。</p>
 <p style="margin:0 0 8px">XはX Corp.の商標です。その他のサービス名・番組名等は、各権利者の商標または登録商標です。</p>
 <p style="margin:0">権利者の方から削除・修正等のご連絡をいただいた場合には、速やかに対応いたします。ご連絡は<a href="index.html#contact">トップページのお問い合わせ</a>からお願いいたします。</p>
@@ -377,13 +358,13 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:"Figtree","Zen K
           </div>
         </div>
         <div class="foot-note">
-          <span>最終更新：<span class="last-updated">2026年12月9日 23:26</span></span>
+          <span>最終更新：<span class="last-updated">2026年12月9日 23:48</span></span>
           <span>本サイトは非公式ファンサイトです。各作品・画像の権利は各権利者に帰属します。</span>
         </div>
       </div>
     </footer>
 <script>
-var LAST_UPDATED = "2026年12月9日 23:26";
+var LAST_UPDATED = "2026年12月9日 23:48";
 document.querySelectorAll(".last-updated").forEach(function(el){ el.textContent = LAST_UPDATED; });
 (function(){
   var toggle = document.getElementById("navToggle");
@@ -556,39 +537,13 @@ function freeLabel(e){
   return `冒頭${Math.floor(e.free_sec/60)}:${String(e.free_sec%60).padStart(2,"0")}無料`;
 }
 
-/* lightbox */
-let lbItems = [], lbIdx = 0;
-function openLb(items, idx){
-  lbItems = items; lbIdx = idx; showLb();
-  $("#lb").classList.add("open"); document.body.style.overflow = "hidden";
+const X_BADGE = `<span class="x-badge" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></span>`;
+function photoLink(it, ariaLabel, extra){
+  const img = `<img src="${it.url.replace("name=large","name=small")}" alt="" loading="lazy">`;
+  return it.post
+    ? `<a class="pm-link" href="${esc(it.post)}" target="_blank" rel="noopener" aria-label="${esc(ariaLabel)}（元のXポストを開く）">${img}${X_BADGE}${extra||""}</a>`
+    : `<span class="pm-link">${img}${extra||""}</span>`;
 }
-function closeLb(){ $("#lb").classList.remove("open"); document.body.style.overflow = ""; }
-function showLb(){
-  const it = lbItems[lbIdx]; if(!it) return;
-  $("#lbImg").src = it.url;
-  $("#lbTitle").textContent = it.title;
-  $("#lbSub").textContent = `${it.sub} ／ ${lbIdx+1} / ${lbItems.length}`;
-  $("#lbPost").href = it.post;
-  $("#lbPrev").style.visibility = lbIdx > 0 ? "visible" : "hidden";
-  $("#lbNext").style.visibility = lbIdx < lbItems.length-1 ? "visible" : "hidden";
-}
-$("#lbClose").onclick = closeLb;
-$("#lbPrev").onclick = () => { if(lbIdx>0){ lbIdx--; showLb(); } };
-$("#lbNext").onclick = () => { if(lbIdx<lbItems.length-1){ lbIdx++; showLb(); } };
-$("#lb").addEventListener("click", e => { if(e.target.id === "lb" || e.target.classList.contains("lb-stage")) closeLb(); });
-document.addEventListener("keydown", e => {
-  if(!$("#lb").classList.contains("open")) return;
-  if(e.key === "Escape") closeLb();
-  if(e.key === "ArrowLeft") $("#lbPrev").click();
-  if(e.key === "ArrowRight") $("#lbNext").click();
-});
-let touchX = null;
-$("#lb").addEventListener("touchstart", e => touchX = e.touches[0].clientX, {passive:true});
-$("#lb").addEventListener("touchend", e => {
-  if(touchX == null) return;
-  const dx = e.changedTouches[0].clientX - touchX; touchX = null;
-  if(dx < -50) $("#lbNext").click(); else if(dx > 50) $("#lbPrev").click();
-}, {passive:true});
 
 function photoItems(e){
   const items = [];
@@ -617,8 +572,8 @@ function cardHtml(e){
       <div class="tags">${tags}</div>
       <p class="excerpt">${esc((e.desc||"").split("\n")[0])}</p>
       ${e.photo_theme ? `<p class="photo-note">📷 フォトメモリー：${esc(e.photo_theme)}${items.length ? `（写真${items.length}枚）` : ""}</p>` : ""}
-      ${items.length ? `<div class="photo-strip">${items.map((it,i) =>
-        `<button data-photo="${i}" aria-label="フォトメモリー写真を開く"><img src="${it.url.replace("name=large","name=small")}" alt="" loading="lazy"></button>`).join("")}</div>` : ""}
+      ${items.length ? `<div class="photo-strip">${items.map(it =>
+        photoLink(it, `第${e.num}回 フォトメモリー写真`)).join("")}</div>` : ""}
       <div class="detail"><p class="desc">${esc(e.desc)}</p>${e.dokokara?`<p class="photo-note">あなたの長谷川育美はどこから：${esc(e.dokokara)}</p>`:""}${e.guest?`<p class="photo-note">ゲスト：${esc(e.guest)}</p>`:""}</div>
       <div class="card-foot">
         <a class="listen" href="${e.url}" target="_blank" rel="noopener">公式で聴く ↗</a>
@@ -648,9 +603,6 @@ function render(){
       state.corner = b.dataset.corner; buildFilters(); render();
       window.scrollTo({top:0, behavior:"smooth"});
     });
-    const items = photoItems(e);
-    card.querySelectorAll("[data-photo]").forEach(b =>
-      b.onclick = () => openLb(items, +b.dataset.photo));
   });
 }
 
@@ -671,14 +623,12 @@ function renderPm(){
           <div class="ig-name"><b>長谷川育美 公式ラジオ（決）</b><span class="ig-handle">@Ikumi_Radio</span>
           <a class="ig-follow" href="https://x.com/Ikumi_Radio" target="_blank" rel="noopener">公式Xを見る</a></div>
           <div class="ig-stats"><div><b>${STATS.photo_posts}</b> 投稿</div><div><b>${STATS.photo_images}</b> 写真</div><div><b>${pm.length}</b> フォトメモリー回</div></div>
-          <div class="ig-bio"><b>フォトメモリー</b><br>公式ラジオのコーナー「フォトメモリー」で投稿された写真のまとめ（非公式）。写真を押すと拡大できます。</div>
+          <div class="ig-bio"><b>フォトメモリー</b><br>公式ラジオのコーナー「フォトメモリー」で投稿された写真のまとめ（非公式）。写真を押すと元のXポストが開きます。</div>
         </div>
       </div>
       <div class="ig-tabs"><span class="on">▦ 写真</span><span>回ごと表示は上の切替から</span></div>
-      <div class="pm-insta">${all.map((it,i) =>
-      `<button data-idx="${i}" aria-label="第${it.num}回 フォトメモリー写真を開く"><img src="${it.url.replace("name=large","name=small")}" alt="" loading="lazy"><span class="n">#${it.num}</span></button>`).join("")}</div></div>`;
-    document.querySelectorAll(".pm-insta button").forEach(b =>
-      b.onclick = () => openLb(all, +b.dataset.idx));
+      <div class="pm-insta">${all.map(it =>
+      photoLink(it, `第${it.num}回 フォトメモリー写真`, `<span class="n">#${it.num}</span>`)).join("")}</div></div>`;
     return;
   }
   $("#pmList").innerHTML = pm.map(e => {
@@ -687,19 +637,13 @@ function renderPm(){
       <div class="pm-head"><span class="num">#${e.num}</span><h3>${esc(e.photo_theme || "フォトメモリー")}</h3></div>
       <p class="pm-meta">${e.date} ／ ${esc(epTitle(e))} ／ <a href="${e.url}" target="_blank" rel="noopener">公式で聴く ↗</a></p>
       ${items.length
-        ? `<div class="pm-grid">${items.map((it,i) =>
-            `<button data-photo="${i}" aria-label="写真を開く"><img src="${it.url.replace("name=large","name=small")}" alt="" loading="lazy"></button>`).join("")}</div>
+        ? `<div class="pm-grid">${items.map(it =>
+            photoLink(it, `第${e.num}回 フォトメモリー写真`)).join("")}</div>
            <div class="pm-post">${(e.photo_posts||[]).map(p =>
             `<a href="${p.url}" target="_blank" rel="noopener">${esc(p.label)} ↗</a>`).join("")}</div>`
         : `<p class="pm-missing">${esc(e.photo_note || "この回の写真ポストはまだ特定できていません")}。公式Xで見つけたら追加します。</p>`}
     </section>`;
   }).join("");
-  const byCode = Object.fromEntries(EPS.map(e => [e.code, e]));
-  document.querySelectorAll(".pm-group").forEach(g => {
-    const items = photoItems(byCode[g.dataset.code]);
-    g.querySelectorAll("[data-photo]").forEach(b =>
-      b.onclick = () => openLb(items, +b.dataset.photo));
-  });
 }
 
 /* news */
