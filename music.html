@@ -69,6 +69,10 @@
 .mu-btn.mu-preview{border-color:var(--line-strong);color:var(--ink-meta);font-size:11.5px;padding:4px 10px}
 .mu-btn.mu-preview.playing{background:var(--purple-pale);border-color:var(--purple);color:var(--purple-text)}
 .mu-none{padding:18px 4px;color:var(--ink-meta)}
+.mu-credits{margin:44px 0 8px;padding-top:24px;border-top:1px solid var(--line)}
+.mu-credits h2{font-size:13px;font-weight:700;letter-spacing:.18em;color:var(--ink-meta);margin:0 0 10px}
+.mu-credits p{font-size:12px;line-height:1.9;color:var(--ink-meta);margin:0 0 8px}
+.mu-credits a{color:var(--purple-text);font-weight:700}
 .mu-filter-btn{border:1.5px solid var(--purple);background:transparent;color:var(--purple-text);border-radius:999px;padding:7px 18px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit}
 .mu-filter-btn:hover{background:var(--purple-pale)}
 .mu-active{display:inline-flex;flex-wrap:wrap;gap:6px;align-items:center}
@@ -236,6 +240,15 @@ body.mu-playing{padding-bottom:124px}
             </div>
           </div>
       </section>
+      <section class="mu-credits" aria-labelledby="muCreditsTitle">
+        <div class="wrap">
+          <h2 id="muCreditsTitle">著作権について</h2>
+          <p>本ページは非公式ファンサイトであり、長谷川育美さん本人・所属事務所・各権利者とは関係ありません。</p>
+          <p>本ページに掲載している楽曲・ジャケット画像・作品名等の著作権は、各権利者（レコード会社・制作会社等）に帰属します。ジャケット画像はApple Music（iTunes Search API）経由で表示しています。</p>
+          <p>Apple MusicはApple Inc.の商標です。YouTubeはGoogle LLCの商標です。試聴プレビューはApple Musicの提供によるものです。</p>
+          <p>権利者の方から削除・修正のご依頼があった場合は対応いたします。ご連絡は<a href="index.html#contact">トップページのお問い合わせ</a>からお願いいたします。</p>
+        </div>
+      </section>
 </main>
     <footer>
       <div class="wrap">
@@ -284,7 +297,7 @@ body.mu-playing{padding-bottom:124px}
 
 <script>
       /* ---------- Last updated stamp (定期更新のたびに、この日時を更新日時に打ち替える) ---------- */
-      var LAST_UPDATED = "2026年12月9日 22:40";
+      var LAST_UPDATED = "2026年12月9日 22:58";
       document.querySelectorAll(".last-updated").forEach(function(el){ el.textContent = LAST_UPDATED; });
 
 </script>

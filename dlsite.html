@@ -43,6 +43,10 @@ body.dl-blur .dl-jacket{filter:blur(14px) saturate(.7)}
 .dl-btn.main{background:var(--purple);color:#fff}
 .dl-btn.sub{border-color:var(--line-strong);color:var(--ink-meta);font-size:11.5px;padding:4px 10px}
 .dl-none{padding:18px 4px;color:var(--ink-meta)}
+.dl-credits{margin:44px 0 8px;padding-top:24px;border-top:1px solid var(--line)}
+.dl-credits h2{font-size:13px;font-weight:700;letter-spacing:.18em;color:var(--ink-meta);margin:0 0 10px}
+.dl-credits p{font-size:12px;line-height:1.9;color:var(--ink-meta);margin:0 0 8px}
+.dl-credits a{color:var(--purple-text);font-weight:700}
 .dl-filter-btn{border:1.5px solid var(--purple);background:transparent;color:var(--purple-text);border-radius:999px;padding:7px 18px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit}
 .dl-filter-btn:hover{background:var(--purple-pale)}
 .dl-blur-btn{border:1.5px solid var(--line-strong);background:transparent;color:var(--ink-meta);border-radius:999px;padding:7px 16px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit}
@@ -215,6 +219,15 @@ body.dl-playing{padding-bottom:130px}
             <button type="button" class="dl-pl-close" id="dlPlClose" aria-label="プレイヤーを閉じる"><svg class="dl-ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M18.3 5.7a1.2 1.2 0 0 0-1.7 0L12 10.3 7.4 5.7a1.2 1.2 0 1 0-1.7 1.7l4.6 4.6-4.6 4.6a1.2 1.2 0 1 0 1.7 1.7l4.6-4.6 4.6 4.6a1.2 1.2 0 1 0 1.7-1.7L13.7 12l4.6-4.6a1.2 1.2 0 0 0 0-1.7z"/></svg></button>
           </div>
       </section>
+      <section class="dl-credits" aria-labelledby="dlCreditsTitle">
+        <div class="wrap">
+          <h2 id="dlCreditsTitle">著作権について</h2>
+          <p>本ページは非公式ファンサイトであり、長谷川育美さん本人・所属事務所・各権利者とは関係ありません。</p>
+          <p>本ページに掲載している作品・ジャケット画像・作品名等の著作権は、各サークル・各権利者に帰属します。</p>
+          <p>DLsiteは株式会社エイシスのサービスです。試聴音声はDLsite系列の体験版サイトchobit経由で再生しています。</p>
+          <p>権利者の方から削除・修正のご依頼があった場合は対応いたします。ご連絡は<a href="index.html#contact">トップページのお問い合わせ</a>からお願いいたします。</p>
+        </div>
+      </section>
 </main>
     <footer>
       <div class="wrap">
@@ -263,7 +276,7 @@ body.dl-playing{padding-bottom:130px}
 
 <script>
       /* ---------- Last updated stamp (定期更新のたびに、この日時を更新日時に打ち替える) ---------- */
-      var LAST_UPDATED = "2026年12月9日 22:41";
+      var LAST_UPDATED = "2026年12月9日 22:58";
       document.querySelectorAll(".last-updated").forEach(function(el){ el.textContent = LAST_UPDATED; });
 
 </script>
