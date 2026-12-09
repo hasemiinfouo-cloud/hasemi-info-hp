@@ -113,7 +113,15 @@
 .mu-pl-btns{display:flex;align-items:center;gap:7px;flex:none}
 .mu-pl-toggle{width:46px;height:46px;border-radius:50%;border:0;background:var(--purple);color:#fff;font-size:17px;cursor:pointer;font-family:inherit;display:flex;align-items:center;justify-content:center}
 .mu-pl-link{font-size:11.5px;font-weight:700;text-decoration:none;border:1.5px solid var(--purple);color:var(--purple-text);border-radius:999px;padding:4px 10px;white-space:nowrap}
-.mu-pl-close{border:0;background:transparent;color:var(--ink-meta);font-size:18px;cursor:pointer;padding:6px;font-family:inherit;line-height:1}
+.mu-pl-close{border:0;background:transparent;color:var(--ink-meta);cursor:pointer;padding:6px;font-family:inherit;line-height:1;display:flex;align-items:center;justify-content:center}
+/* プレイヤー操作アイコン（絵文字・記号文字を使わずSVGで統一、色はcurrentColor） */
+.mu-ic{width:20px;height:20px;display:block;flex:none}
+.mu-pl-toggle .mu-ic{width:22px;height:22px}
+.mu-pl-close .mu-ic{width:16px;height:16px}
+.mu-btn .mu-ic{width:11px;height:11px}
+.mu-cd-none .mu-ic{width:28px;height:28px}
+.mu-jacket-none .mu-ic{width:34px;height:34px}
+.mu-card .mu-jacket-none .mu-ic{width:56px;height:56px}
 body.mu-playing{padding-bottom:124px}
 @media (max-width:640px){
   /* スマホ: 進行バーを2段目に全幅で置く */
@@ -223,8 +231,8 @@ body.mu-playing{padding-bottom:124px}
             <div class="mu-pl-btns">
               <a class="mu-pl-link" id="muPlApple" href="#" target="_blank" rel="noopener">Apple Music ↗</a>
               <a class="mu-pl-link" id="muPlYt" href="#" target="_blank" rel="noopener">YouTube ↗</a>
-              <button type="button" class="mu-pl-toggle" id="muPlToggle" aria-label="一時停止">❚❚</button>
-              <button type="button" class="mu-pl-close" id="muPlClose" aria-label="プレイヤーを閉じる">×</button>
+              <button type="button" class="mu-pl-toggle" id="muPlToggle" aria-label="一時停止"><svg class="mu-ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><rect x="6.5" y="5" width="4" height="14" rx="1"/><rect x="13.5" y="5" width="4" height="14" rx="1"/></svg></button>
+              <button type="button" class="mu-pl-close" id="muPlClose" aria-label="プレイヤーを閉じる"><svg class="mu-ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M18.3 5.7a1.2 1.2 0 0 0-1.7 0L12 10.3 7.4 5.7a1.2 1.2 0 1 0-1.7 1.7l4.6 4.6-4.6 4.6a1.2 1.2 0 1 0 1.7 1.7l4.6-4.6 4.6 4.6a1.2 1.2 0 1 0 1.7-1.7L13.7 12l4.6-4.6a1.2 1.2 0 0 0 0-1.7z"/></svg></button>
             </div>
           </div>
       </section>
@@ -276,7 +284,7 @@ body.mu-playing{padding-bottom:124px}
 
 <script>
       /* ---------- Last updated stamp (定期更新のたびに、この日時を更新日時に打ち替える) ---------- */
-      var LAST_UPDATED = "2026年12月9日 22:39";
+      var LAST_UPDATED = "2026年12月9日 22:40";
       document.querySelectorAll(".last-updated").forEach(function(el){ el.textContent = LAST_UPDATED; });
 
 </script>
@@ -367,6 +375,10 @@ var CAT_OF = { kessoku: "unit", character: "character", unit: "unit", solo: "sol
 var CAT_LABEL = {}; CATS.forEach(function(c){ CAT_LABEL[c[0]] = c[1]; });
 var state = { view: (location.hash === "#timeline" ? "timeline" : (location.hash === "#works" ? "works" : "list")), cat: "all", work: "", q: "", sort: "new" };
 var audio = new Audio(); var currentPreview = "";
+var MU_ICON_PLAY = '<svg class="mu-ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 5v14l11-7z"/></svg>';
+var MU_ICON_PAUSE = '<svg class="mu-ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><rect x="6.5" y="5" width="4" height="14" rx="1"/><rect x="13.5" y="5" width="4" height="14" rx="1"/></svg>';
+var MU_ICON_PLAY_SM = '<svg class="mu-ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 5v14l11-7z"/></svg>';
+var MU_ICON_NOTE = '<svg class="mu-ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg>';
 function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
 function releaseOf(s){ return (s.apple && s.apple.release_date) || s.release_date || ""; }
 function dateOf(s){ return releaseOf(s) || s.youtube_date || ""; }
@@ -412,10 +424,10 @@ function songRow(s, showWork){
   s.youtube.forEach(function(v){
     btns += '<a class="mu-btn" href="' + esc(v.url) + '" target="_blank" rel="noopener">YouTube' + (s.youtube.length > 1 ? "（" + esc(v.label) + "）" : "") + ' ↗</a>';
   });
-  if (s.apple && s.apple.preview_url) btns += '<button type="button" class="mu-btn mu-preview" data-preview="' + esc(s.apple.preview_url) + '" aria-pressed="false">30秒試聴</button>';
+  if (s.apple && s.apple.preview_url) btns += '<button type="button" class="mu-btn mu-preview" data-preview="' + esc(s.apple.preview_url) + '" aria-pressed="false">' + MU_ICON_PLAY_SM + '30秒試聴</button>';
   return '<article class="mu-song">' +
     (jacket ? '<img class="mu-jacket" src="' + esc(jacket) + '" alt="" loading="lazy" referrerpolicy="no-referrer">'
-            : '<div class="mu-jacket-none" aria-hidden="true">♪</div>') +
+            : '<div class="mu-jacket-none" aria-hidden="true">' + MU_ICON_NOTE + '</div>') +
     '<div class="mu-body"><div class="mu-title-row"><h4 class="mu-title">' + esc(s.title) + '</h4>' +
     tagsHtml(s, showWork) + '</div>' +
     (s.artist ? '<div class="mu-artist">' + esc(s.artist) + '</div>' : "") +
@@ -435,10 +447,10 @@ function renderList(list){
     s.youtube.forEach(function(v){
       btns += '<a class="mu-btn" href="' + esc(v.url) + '" target="_blank" rel="noopener">YouTube' + (s.youtube.length > 1 ? "（" + esc(v.label) + "）" : "") + ' ↗</a>';
     });
-    if (s.apple && s.apple.preview_url) btns += '<button type="button" class="mu-btn mu-preview" data-preview="' + esc(s.apple.preview_url) + '" aria-pressed="false">30秒試聴</button>';
+    if (s.apple && s.apple.preview_url) btns += '<button type="button" class="mu-btn mu-preview" data-preview="' + esc(s.apple.preview_url) + '" aria-pressed="false">' + MU_ICON_PLAY_SM + '30秒試聴</button>';
     return '<article class="mu-card">' +
       (jacket ? '<img class="mu-jacket" src="' + esc(jacket) + '" alt="" loading="lazy" referrerpolicy="no-referrer">'
-              : '<div class="mu-jacket-none" aria-hidden="true">♪</div>') +
+              : '<div class="mu-jacket-none" aria-hidden="true">' + MU_ICON_NOTE + '</div>') +
       '<div class="mu-card-body">' + tagsHtml(s, true) +
       '<h3 class="mu-title">' + esc(s.title) + '</h3>' +
       (s.artist ? '<div class="mu-artist">' + esc(s.artist) + '</div>' : "") +
@@ -548,7 +560,7 @@ function markPreviewBtns(){
   document.querySelectorAll(".mu-preview").forEach(function(b){
     var on = currentPreview && b.getAttribute("data-preview") === currentPreview && !audio.paused;
     b.classList.toggle("playing", !!on);
-    b.textContent = on ? "再生中…（停止）" : "30秒試聴";
+    b.innerHTML = on ? "再生中…（停止）" : (MU_ICON_PLAY_SM + "30秒試聴");
     b.setAttribute("aria-pressed", on ? "true" : "false");
   });
 }
@@ -598,7 +610,7 @@ function showPlayer(s){
   var jacket = jacketOf(s);
   document.getElementById("muCd").innerHTML = jacket
     ? '<img src="' + esc(jacket) + '" alt="" referrerpolicy="no-referrer">'
-    : '<div class="mu-cd-none" aria-hidden="true">♪</div>';
+    : '<div class="mu-cd-none" aria-hidden="true">' + MU_ICON_NOTE + '</div>';
   document.getElementById("muPlayer").hidden = false;
   muSetMarquee(document.getElementById("muPlTitle"), s.title);
   muSetMarquee(document.getElementById("muPlArtist"), s.artist || "");
@@ -687,13 +699,13 @@ audio.addEventListener("play", function(){
   var cd = document.getElementById("muCd");
   cd.classList.add("spin"); cd.classList.remove("paused");
   var t = document.getElementById("muPlToggle");
-  t.textContent = "❚❚"; t.setAttribute("aria-label", "一時停止");
+  t.innerHTML = MU_ICON_PAUSE; t.setAttribute("aria-label", "一時停止");
   markPreviewBtns();
 });
 audio.addEventListener("pause", function(){
   document.getElementById("muCd").classList.add("paused");
   var t = document.getElementById("muPlToggle");
-  t.textContent = "▶"; t.setAttribute("aria-label", "再生");
+  t.innerHTML = MU_ICON_PLAY; t.setAttribute("aria-label", "再生");
   markPreviewBtns();
 });
 audio.addEventListener("ended", function(){
@@ -701,7 +713,7 @@ audio.addEventListener("ended", function(){
   cd.classList.remove("spin", "paused");
   document.getElementById("muPlProg").style.width = "0%";
   var t = document.getElementById("muPlToggle");
-  t.textContent = "▶"; t.setAttribute("aria-label", "再生");
+  t.innerHTML = MU_ICON_PLAY; t.setAttribute("aria-label", "再生");
   markPreviewBtns();
 });
 audio.addEventListener("timeupdate", function(){

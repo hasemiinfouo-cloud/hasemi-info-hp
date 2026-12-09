@@ -97,7 +97,13 @@ body.dl-playing{padding-bottom:130px}
 .dl-pl-toggle{width:46px;height:46px;border-radius:50%;border:0;background:var(--purple);color:#fff;font-size:17px;cursor:pointer;font-family:inherit;display:flex;align-items:center;justify-content:center;padding:0}
 .dl-pl-links{display:flex;flex-direction:column;gap:4px}
 .dl-pl-link{font-size:11px;font-weight:700;text-decoration:none;border:1.5px solid var(--purple);color:var(--purple-text);border-radius:999px;padding:3px 9px;white-space:nowrap;text-align:center}
-.dl-pl-close{border:0;background:transparent;color:var(--ink-meta);font-size:18px;cursor:pointer;padding:6px;font-family:inherit;line-height:1}
+.dl-pl-close{border:0;background:transparent;color:var(--ink-meta);cursor:pointer;padding:6px;font-family:inherit;line-height:1;display:flex;align-items:center;justify-content:center}
+/* プレイヤー操作アイコン（絵文字・記号文字を使わずSVGで統一、色はcurrentColor） */
+.dl-ic{width:20px;height:20px;display:block;flex:none}
+.dl-pl-toggle .dl-ic{width:22px;height:22px}
+.dl-pl-close .dl-ic{width:16px;height:16px}
+.dl-btn .dl-ic{width:12px;height:12px}
+.dl-cd-none .dl-ic{width:28px;height:28px}
 @media (max-width:640px){
   /* スマホ: ボタン群が本文カラムを潰してシークバーが消えるため2段組みにする */
   .dl-player{bottom:10px;padding:12px;gap:4px 10px;display:grid;grid-template-columns:50px minmax(0,1fr) auto;grid-template-areas:"cd title close" "cd track close" "cd note close" "seek seek seek" "btns btns btns";align-items:center}
@@ -146,7 +152,7 @@ body.dl-playing{padding-bottom:130px}
       <section id="dlsite">
         <div class="wrap">
           <div class="sec-head"><h2>音声作品一覧</h2><span class="en">VOICE WORKS</span></div>
-          <p class="sec-sub">DLsiteで「長谷川育美」名義の出演が確認できた音声作品（ボイス・ASMR形式）のみを掲載しています。価格は定価（税込）で、セール価格はDLsiteの商品ページでご確認ください。「▶ 試聴を再生」はページ下部のプレイヤーで試聴音声（DLsite系列の体験版サイト chobit 経由）をそのまま再生します。「DLsiteで試聴」はDLsite Playの試聴ページ、「体験版DL」は試聴音声のダウンロード（zip）です。YouTubeに試聴・告知動画がある作品はあわせてリンクしています。</p>
+          <p class="sec-sub">DLsiteで「長谷川育美」名義の出演が確認できた音声作品（ボイス・ASMR形式）のみを掲載しています。価格は定価（税込）で、セール価格はDLsiteの商品ページでご確認ください。「試聴を再生」はページ下部のプレイヤーで試聴音声（DLsite系列の体験版サイト chobit 経由）をそのまま再生します。「DLsiteで試聴」はDLsite Playの試聴ページ、「体験版DL」は試聴音声のダウンロード（zip）です。YouTubeに試聴・告知動画がある作品はあわせてリンクしています。</p>
           <p class="dl-note">掲載作品はすべて全年齢指定です。ただしリンク先のDLsiteには年齢制限のあるコンテンツも含まれるため、閲覧・購入の際は各商品ページの年齢指定をご確認ください。ジャケット画像が気になる場合は「ジャケットをぼかす」ボタンでぼかせます。</p>
           <div class="dl-bar">
             <div class="dl-row">
@@ -196,17 +202,17 @@ body.dl-playing{padding-bottom:130px}
               </div>
             </div>
             <div class="dl-pl-btns">
-              <button type="button" class="dl-pl-ctl" id="dlPlPrev" aria-label="前の試聴へ">⏮</button>
-              <button type="button" class="dl-pl-ctl" id="dlPlBack" aria-label="10秒戻す">↺<small>10</small></button>
-              <button type="button" class="dl-pl-toggle" id="dlPlToggle" aria-label="一時停止">❚❚</button>
-              <button type="button" class="dl-pl-ctl" id="dlPlFwd" aria-label="10秒送る"><small>10</small>↻</button>
-              <button type="button" class="dl-pl-ctl" id="dlPlNext" aria-label="次の試聴へ">⏭</button>
+              <button type="button" class="dl-pl-ctl" id="dlPlPrev" aria-label="前の試聴へ"><svg class="dl-ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><rect x="5" y="5" width="2.6" height="14" rx="1"/><path d="M19.5 5.8v12.4c0 .8-.9 1.3-1.6.9L9.6 13a1.15 1.15 0 0 1 0-2l8.3-6.1c.7-.5 1.6 0 1.6.9z"/></svg></button>
+              <button type="button" class="dl-pl-ctl" id="dlPlBack" aria-label="10秒戻す"><svg class="dl-ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 5V1.8L6.8 6 12 10.2V7c3.31 0 6 2.69 6 6s-2.69 6-6 6-6-2.69-6-6H4c0 4.42 3.58 8 8 8s8-3.58 8-8-3.58-8-8-8z"/><text x="12" y="15.3" text-anchor="middle" font-size="6.5" font-weight="700" font-family="inherit" fill="currentColor">10</text></svg></button>
+              <button type="button" class="dl-pl-toggle" id="dlPlToggle" aria-label="一時停止"><svg class="dl-ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><rect x="6.5" y="5" width="4" height="14" rx="1"/><rect x="13.5" y="5" width="4" height="14" rx="1"/></svg></button>
+              <button type="button" class="dl-pl-ctl" id="dlPlFwd" aria-label="10秒送る"><svg class="dl-ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path transform="translate(24 0) scale(-1 1)" d="M12 5V1.8L6.8 6 12 10.2V7c3.31 0 6 2.69 6 6s-2.69 6-6 6-6-2.69-6-6H4c0 4.42 3.58 8 8 8s8-3.58 8-8-3.58-8-8-8z"/><text x="12" y="15.3" text-anchor="middle" font-size="6.5" font-weight="700" font-family="inherit" fill="currentColor">10</text></svg></button>
+              <button type="button" class="dl-pl-ctl" id="dlPlNext" aria-label="次の試聴へ"><svg class="dl-ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><rect x="16.4" y="5" width="2.6" height="14" rx="1"/><path d="M4.5 5.8v12.4c0 .8.9 1.3 1.6.9l8.3-6.1a1.15 1.15 0 0 0 0-2L6.1 4.9c-.7-.5-1.6 0-1.6.9z"/></svg></button>
             </div>
             <div class="dl-pl-links">
               <a class="dl-pl-link" id="dlPlDlsite" href="#" target="_blank" rel="noopener">DLsite ↗</a>
               <a class="dl-pl-link" id="dlPlPlay" href="#" target="_blank" rel="noopener">DLsite Play ↗</a>
             </div>
-            <button type="button" class="dl-pl-close" id="dlPlClose" aria-label="プレイヤーを閉じる">×</button>
+            <button type="button" class="dl-pl-close" id="dlPlClose" aria-label="プレイヤーを閉じる"><svg class="dl-ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M18.3 5.7a1.2 1.2 0 0 0-1.7 0L12 10.3 7.4 5.7a1.2 1.2 0 1 0-1.7 1.7l4.6 4.6-4.6 4.6a1.2 1.2 0 1 0 1.7 1.7l4.6-4.6 4.6 4.6a1.2 1.2 0 1 0 1.7-1.7L13.7 12l4.6-4.6a1.2 1.2 0 0 0 0-1.7z"/></svg></button>
           </div>
       </section>
 </main>
@@ -257,7 +263,7 @@ body.dl-playing{padding-bottom:130px}
 
 <script>
       /* ---------- Last updated stamp (定期更新のたびに、この日時を更新日時に打ち替える) ---------- */
-      var LAST_UPDATED = "2026年12月9日 22:39";
+      var LAST_UPDATED = "2026年12月9日 22:41";
       document.querySelectorAll(".last-updated").forEach(function(el){ el.textContent = LAST_UPDATED; });
 
 </script>
@@ -366,7 +372,7 @@ function card(w){
   if (w.release_date) meta.push(fmtDate(w.release_date) + (soon ? "発売予定" : "発売"));
   if (w.price_official) meta.push("定価 " + w.price_official.toLocaleString() + "円（税込）");
   var btns = '<a class="dl-btn main" href="' + esc(w.url) + '" target="_blank" rel="noopener">DLsiteで見る ↗</a>';
-  if (w.trial_audio && w.trial_audio.length) btns += '<button type="button" class="dl-btn" data-play="' + esc(w.id) + '">▶ 試聴を再生（' + w.trial_audio.length + 'トラック）</button>';
+  if (w.trial_audio && w.trial_audio.length) btns += '<button type="button" class="dl-btn" data-play="' + esc(w.id) + '"><svg class="dl-ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 5v14l11-7z"/></svg>試聴を再生（' + w.trial_audio.length + 'トラック）</button>';
   else if (w.trial_play) btns += '<a class="dl-btn" href="' + esc(w.trial_play) + '" target="_blank" rel="noopener">DLsiteで試聴 ↗</a>';
   if (w.trial_zip) btns += '<a class="dl-btn sub" href="' + esc(w.trial_zip) + '" target="_blank" rel="noopener">体験版DL</a>';
   if (w.youtube) btns += '<a class="dl-btn sub" href="' + esc(w.youtube.url) + '" target="_blank" rel="noopener">' + esc(w.youtube.label) + ' ↗</a>';
@@ -498,6 +504,8 @@ window.addEventListener("resize", function(){
   dlMqResizeTimer = setTimeout(dlRefreshMarquees, 200);
 });
 /* ---------- 試聴プレイヤー ---------- */
+var DL_ICON_PLAY = '<svg class="dl-ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 5v14l11-7z"/></svg>';
+var DL_ICON_PAUSE = '<svg class="dl-ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><rect x="6.5" y="5" width="4" height="14" rx="1"/><rect x="13.5" y="5" width="4" height="14" rx="1"/></svg>';
 var audio = new Audio();
 audio.preload = "metadata";
 var queue = [];   /* {work, track} の並び。表示中の作品順×トラック順 */
@@ -516,7 +524,7 @@ function fmtTime(s){
 function setCd(w){
   document.getElementById("dlCd").innerHTML = w.image
     ? '<img src="' + esc(w.image) + '" alt="" referrerpolicy="no-referrer">'
-    : '<div class="dl-cd-none" aria-hidden="true">♪</div>';
+    : '<div class="dl-cd-none" aria-hidden="true"><svg class="dl-ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg></div>';
 }
 function playAt(i){
   if (!queue.length) return;
@@ -543,7 +551,7 @@ function syncPlayer(){
   cd.classList.add("spin");
   cd.classList.toggle("paused", !playing);
   var toggle = document.getElementById("dlPlToggle");
-  toggle.textContent = playing ? "❚❚" : "▶";
+  toggle.innerHTML = playing ? DL_ICON_PAUSE : DL_ICON_PLAY;
   toggle.setAttribute("aria-label", playing ? "一時停止" : "再生");
 }
 audio.addEventListener("play", syncPlayer);
