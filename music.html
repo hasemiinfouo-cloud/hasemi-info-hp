@@ -114,11 +114,21 @@
 .mu-pl-toggle{width:46px;height:46px;border-radius:50%;border:0;background:var(--purple);color:#fff;font-size:17px;cursor:pointer;font-family:inherit;display:flex;align-items:center;justify-content:center}
 .mu-pl-link{font-size:11.5px;font-weight:700;text-decoration:none;border:1.5px solid var(--purple);color:var(--purple-text);border-radius:999px;padding:4px 10px;white-space:nowrap}
 .mu-pl-close{border:0;background:transparent;color:var(--ink-meta);font-size:18px;cursor:pointer;padding:6px;font-family:inherit;line-height:1}
+body.mu-playing{padding-bottom:124px}
 @media (max-width:640px){
-  .mu-player{bottom:10px;padding:10px 12px;gap:11px}
+  /* スマホ: 進行バーを2段目に全幅で置く */
+  .mu-player{bottom:10px;padding:12px;gap:4px 11px;display:grid;grid-template-columns:54px minmax(0,1fr) auto;grid-template-areas:"cd title close" "cd artist toggle" "cd note toggle" "bar bar bar";align-items:center}
+  .mu-pl-body,.mu-pl-btns{display:contents}
+  .mu-cd-wrap{grid-area:cd;align-self:center}
   .mu-cd-wrap,.mu-cd{width:54px;height:54px}
+  .mu-pl-title{grid-area:title;min-width:0}
+  .mu-pl-artist{grid-area:artist;min-width:0}
+  .mu-pl-note{grid-area:note}
+  .mu-pl-bar{grid-area:bar;width:100%;margin-top:10px;height:6px}
+  .mu-pl-toggle{grid-area:toggle;align-self:center;justify-self:end;width:44px;height:44px}
+  .mu-pl-close{grid-area:close;align-self:start;justify-self:end}
   .mu-pl-link{display:none}
-  .mu-pl-toggle{width:42px;height:42px}
+  body.mu-playing{padding-bottom:190px}
 }
 @media (max-width:640px){
   .mu-jacket,.mu-jacket-none{width:64px;height:64px;border-radius:8px}
@@ -266,7 +276,7 @@
 
 <script>
       /* ---------- Last updated stamp (定期更新のたびに、この日時を更新日時に打ち替える) ---------- */
-      var LAST_UPDATED = "2026年12月9日 22:37";
+      var LAST_UPDATED = "2026年12月9日 22:39";
       document.querySelectorAll(".last-updated").forEach(function(el){ el.textContent = LAST_UPDATED; });
 
 </script>
@@ -597,14 +607,14 @@ function showPlayer(s){
   if (s.youtube.length){ yt.href = s.youtube[0].url; yt.style.display = ""; } else { yt.style.display = "none"; }
   document.getElementById("muPlProg").style.width = "0%";
   document.getElementById("muPlayer").hidden = false;
-  document.body.style.paddingBottom = "124px";
+  document.body.classList.add("mu-playing");
 }
 function hidePlayer(){
   audio.pause();
   currentPreview = "";
   document.getElementById("muPlayer").hidden = true;
   document.getElementById("muCd").classList.remove("spin", "paused");
-  document.body.style.paddingBottom = "";
+  document.body.classList.remove("mu-playing");
   markPreviewBtns();
 }
 function render(){

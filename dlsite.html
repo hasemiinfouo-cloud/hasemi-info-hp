@@ -99,12 +99,21 @@ body.dl-playing{padding-bottom:130px}
 .dl-pl-link{font-size:11px;font-weight:700;text-decoration:none;border:1.5px solid var(--purple);color:var(--purple-text);border-radius:999px;padding:3px 9px;white-space:nowrap;text-align:center}
 .dl-pl-close{border:0;background:transparent;color:var(--ink-meta);font-size:18px;cursor:pointer;padding:6px;font-family:inherit;line-height:1}
 @media (max-width:640px){
-  .dl-player{bottom:10px;padding:10px 12px;gap:10px}
+  /* スマホ: ボタン群が本文カラムを潰してシークバーが消えるため2段組みにする */
+  .dl-player{bottom:10px;padding:12px;gap:4px 10px;display:grid;grid-template-columns:50px minmax(0,1fr) auto;grid-template-areas:"cd title close" "cd track close" "cd note close" "seek seek seek" "btns btns btns";align-items:center}
+  .dl-pl-body{display:contents}
+  .dl-cd-wrap{grid-area:cd;align-self:center}
   .dl-cd-wrap,.dl-cd{width:50px;height:50px}
+  .dl-pl-title{grid-area:title;min-width:0}
+  .dl-pl-track{grid-area:track;min-width:0}
+  .dl-pl-note{grid-area:note}
+  .dl-pl-seek{grid-area:seek;width:100%;margin-top:8px}
+  .dl-pl-btns{grid-area:btns;justify-content:center;margin-top:6px}
+  .dl-pl-close{grid-area:close;align-self:start;justify-self:end}
   .dl-pl-links{display:none}
-  .dl-pl-toggle{width:42px;height:42px}
-  .dl-pl-ctl{width:34px;height:34px}
-  body.dl-playing{padding-bottom:120px}
+  .dl-pl-toggle{width:44px;height:44px}
+  .dl-pl-ctl{width:38px;height:38px}
+  body.dl-playing{padding-bottom:220px}
 }
 </style>
 </head>
@@ -248,7 +257,7 @@ body.dl-playing{padding-bottom:130px}
 
 <script>
       /* ---------- Last updated stamp (定期更新のたびに、この日時を更新日時に打ち替える) ---------- */
-      var LAST_UPDATED = "2026年12月9日 22:37";
+      var LAST_UPDATED = "2026年12月9日 22:39";
       document.querySelectorAll(".last-updated").forEach(function(el){ el.textContent = LAST_UPDATED; });
 
 </script>
