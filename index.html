@@ -442,7 +442,7 @@
           requestAnimationFrame(function(){
           document.querySelectorAll("#youtube .marquee").forEach(function(mq){
             var dir = mq.classList.contains("rev") ? -1 : 1;
-            var speed = 65; /* px per second */
+            var speed = mq.closest(".music-band") ? 52 : 48; /* px per second */
             var paused = reduced, resumeAt = 0, last = null;
             function half(){ return mq.scrollWidth / 2; }
             if (dir < 0) mq.scrollLeft = half();
