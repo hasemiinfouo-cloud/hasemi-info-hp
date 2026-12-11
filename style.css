@@ -831,3 +831,39 @@
       .next-card .nd{ flex-wrap:wrap; }
       .next-card .gl{ font-size:12.5px; font-weight:700; }
       @media(max-width:640px){ .next-grid{ grid-template-columns:1fr; } .next-card.next-extra{ display:none; } }
+
+      /* ---------- YouTube/music thumbnail marquee (2026-12-12) ---------- */
+      .mile-grid{ display:grid; grid-template-columns:1fr 1fr; gap:8px 32px; align-items:start; }
+      @media(max-width:760px){ .mile-grid{ grid-template-columns:1fr; } }
+      .mile-grid .mile-sub{ margin-top:0; }
+      .yt-lists-head{ margin-top:36px; }
+      .plist-block{ margin-top:22px; }
+      .plist-head{ display:flex; align-items:center; gap:10px; margin-bottom:8px; }
+      .plist-head .no{ flex:none; width:24px; height:24px; border-radius:50%; background:var(--purple); color:#fff; display:inline-flex; align-items:center; justify-content:center; font-size:13px; font-weight:700; }
+      .plist-head h4{ margin:0; font-size:15.5px; }
+      .plist-head a{ margin-left:auto; font-size:13px; color:var(--purple-text); font-weight:700; text-decoration:none; white-space:nowrap; }
+      .marquee{ overflow:hidden; -webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent); mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent); }
+      .marquee .track{ display:flex; gap:12px; width:max-content; padding:6px 0; animation:yt-scroll 80s linear infinite; }
+      .marquee.rev .track{ animation-direction:reverse; }
+      .marquee:hover .track, .marquee:focus-within .track{ animation-play-state:paused; }
+      @keyframes yt-scroll{ from{ transform:translateX(0); } to{ transform:translateX(-50%); } }
+      .thumb{ position:relative; flex:none; width:208px; border-radius:12px; overflow:hidden; text-decoration:none; transition:transform .8s var(--spring-chev); box-shadow:0 2px 10px rgba(43,33,53,.12); }
+      .thumb img{ display:block; width:208px; height:117px; object-fit:cover; }
+      .thumb .t{ position:absolute; left:0; right:0; bottom:0; padding:18px 10px 7px; color:#fff; font-size:11.5px; font-weight:700; line-height:1.35; background:linear-gradient(transparent,rgba(20,12,28,.82)); display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+      .thumb:hover, .thumb:focus-visible{ transform:translateY(-4px) scale(1.03); }
+      .thumb.jacket{ width:117px; }
+      .thumb.jacket img{ width:117px; height:117px; }
+      .new-badge{ position:absolute; top:8px; left:8px; background:var(--red); color:#fff; font-size:11px; font-weight:700; border-radius:6px; padding:1px 7px; letter-spacing:.06em; z-index:2; }
+      .music-band{ background:linear-gradient(180deg,#f3edf7,#faf8fc); border:1px solid var(--line); border-radius:18px; padding:18px 18px 20px; margin-top:30px; }
+      :root[data-theme="dark"] .music-band{ background:linear-gradient(180deg,#2e2438,#241c2e); }
+      .music-band .plist-head{ margin-bottom:2px; }
+      .music-band h4{ font-size:17px; }
+      .count-badge{ background:var(--purple); color:#fff; border-radius:999px; padding:1px 10px; font-size:12px; font-weight:700; }
+      .music-sub{ color:var(--ink-soft); font-size:13.5px; margin:2px 0 10px; }
+      .music-cta{ display:block; text-align:center; background:var(--purple-900); color:#fff; font-weight:700; padding:14px; border-radius:12px; text-decoration:none; margin-top:14px; font-size:15px; }
+      .music-cta:hover{ background:var(--purple); }
+      .links-row{ display:flex; gap:12px; flex-wrap:wrap; margin-top:22px; }
+      .links-row a{ flex:1; min-width:240px; text-align:center; padding:13px; border:1.5px solid var(--purple); border-radius:12px; color:var(--purple-text); font-weight:700; text-decoration:none; background:var(--surface-raised); font-size:14px; }
+      .yt-credit{ color:var(--ink-meta); font-size:12px; margin:14px 0 0; }
+      @media(max-width:640px){ .thumb{ width:160px; } .thumb img{ width:160px; height:90px; } .thumb.jacket{ width:96px; } .thumb.jacket img{ width:96px; height:96px; } .marquee .track{ animation-duration:65s; } }
+      @media (prefers-reduced-motion: reduce){ .marquee .track{ animation:none; } .marquee{ overflow-x:auto; } .thumb{ transition:none; } }

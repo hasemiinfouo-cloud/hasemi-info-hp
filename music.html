@@ -310,7 +310,7 @@ body.mu-playing{padding-bottom:124px}
 
 <script>
       /* ---------- Last updated stamp (定期更新のたびに、この日時を更新日時に打ち替える) ---------- */
-      var LAST_UPDATED = "2026年12月12日 00:25";
+      var LAST_UPDATED = "2026年12月12日 00:46";
       document.querySelectorAll(".last-updated").forEach(function(el){ el.textContent = LAST_UPDATED; });
 
 </script>
@@ -399,7 +399,7 @@ function groupOf(s){ return WORK_GROUP[s.work] || s.work || "その他"; }
 var CATS = [["all","すべて"],["character","キャラクターソング"],["unit","ユニット・その他"],["solo","長谷川育美名義・カバー"]];
 var CAT_OF = { kessoku: "unit", character: "character", unit: "unit", solo: "solo" };
 var CAT_LABEL = {}; CATS.forEach(function(c){ CAT_LABEL[c[0]] = c[1]; });
-var state = { view: (location.hash === "#timeline" ? "timeline" : (location.hash === "#works" ? "works" : "list")), cat: "all", work: "", q: "", sort: "new" };
+var state = { view: (location.hash === "#timeline" ? "timeline" : (location.hash === "#works" ? "works" : "list")), cat: "all", work: "", q: (new URLSearchParams(location.search).get("q") || ""), sort: "new" };
 var audio = new Audio(); var currentPreview = "";
 var MU_ICON_PLAY = '<svg class="mu-ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 5v14l11-7z"/></svg>';
 var MU_ICON_PAUSE = '<svg class="mu-ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><rect x="6.5" y="5" width="4" height="14" rx="1"/><rect x="13.5" y="5" width="4" height="14" rx="1"/></svg>';
@@ -603,6 +603,7 @@ function renderSorts(){
 function clearAll(){
   state.cat = "all"; state.work = ""; state.q = ""; state.sort = "new";
   document.getElementById("muSearch").value = "";
+  if (state.q) document.getElementById("muSearch").value = state.q;
   renderCats(); renderWorkOptions(); renderSorts(); render();
 }
 function renderTabs(){
