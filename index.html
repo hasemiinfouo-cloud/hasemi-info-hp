@@ -444,19 +444,28 @@
             var dir = mq.classList.contains("rev") ? -1 : 1;
             var speed = 48; /* px per second, same for all rows */
             var paused = reduced, resumeAt = 0, last = null;
-            function half(){ return mq.scrollWidth / 2; }
-            if (dir < 0) mq.scrollLeft = half();
-            function wrap(){
+            /* Keep the position as a float: adding sub-pixel steps to
+               scrollLeft directly can round down every frame and stall. */
+            function half(){ return (mq.scrollWidth + 12) / 2; }
+            var pos = dir < 0 ? half() : 0;
+            mq.scrollLeft = pos;
+            function wrapPos(){
               var h = half();
-              if (mq.scrollLeft >= h) mq.scrollLeft -= h;
-              else if (mq.scrollLeft <= 0) mq.scrollLeft += h;
+              if (pos >= h) pos -= h;
+              else if (pos <= 0) pos += h;
+            }
+            function wrap(){
+              pos = mq.scrollLeft;
+              wrapPos();
+              mq.scrollLeft = pos;
             }
             function frame(ts){
               if (last === null) last = ts;
               var dt = Math.min(ts - last, 100) / 1000; last = ts;
               if (!paused && ts >= resumeAt){
-                mq.scrollLeft += dir * speed * dt;
-                wrap();
+                pos += dir * speed * dt;
+                wrapPos();
+                mq.scrollLeft = pos;
               }
               requestAnimationFrame(frame);
             }
@@ -468,6 +477,7 @@
             mq.addEventListener("focusout", function(){ paused = reduced; hold(400); });
             mq.addEventListener("touchstart", function(){ hold(60000); }, { passive: true });
             mq.addEventListener("touchend", function(){ wrap(); hold(2500); }, { passive: true });
+            mq.addEventListener("scroll", function(){ if (performance.now() < resumeAt) pos = mq.scrollLeft; }, { passive: true });
             mq.addEventListener("wheel", function(){ hold(2500); }, { passive: true });
             mq.addEventListener("scroll", function(){ if (performance.now() < resumeAt) wrap(); }, { passive: true });
             var drag = null;
@@ -488,6 +498,7 @@
               var moved = drag.moved;
               drag = null;
               mq.classList.remove("dragging");
+              pos = mq.scrollLeft;
               hold(2500);
               if (moved){
                 var block = function(ev){ ev.preventDefault(); ev.stopPropagation(); mq.removeEventListener("click", block, true); };
