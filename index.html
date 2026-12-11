@@ -590,7 +590,12 @@
       /* ---------- Detail sheet (2026-12-08) ---------- */
       var sheetOverlay = document.getElementById("sheetOverlay");
       var sheetBox = document.getElementById("sheetBox");
-      function closeSheet(){ sheetOverlay.classList.remove("open"); }
+      var sheetCloseTimer = null;
+      function closeSheet(){
+        sheetOverlay.classList.remove("shown");
+        clearTimeout(sheetCloseTimer);
+        sheetCloseTimer = setTimeout(function(){ sheetOverlay.classList.remove("open"); }, 320);
+      }
       sheetOverlay.addEventListener("click", function(e){ if (e.target === sheetOverlay) closeSheet(); });
       document.addEventListener("keydown", function(e){ if (e.key === "Escape") closeSheet(); });
       function openSheet(o){
@@ -607,7 +612,9 @@
           + (o.desc ? '<p class="desc">' + o.desc + '</p>' : '')
           + '<div class="sheet-fields">' + rows + '</div>'
           + (o.url ? '<a class="btn-main" href="' + o.url + '" target="_blank" rel="noopener">関連リンクを開く ↗</a>' : '');
+        clearTimeout(sheetCloseTimer);
         sheetOverlay.classList.add("open");
+        requestAnimationFrame(function(){ requestAnimationFrame(function(){ sheetOverlay.classList.add("shown"); }); });
         document.getElementById("sheetClose").addEventListener("click", closeSheet);
       }
       function openEventSheet(cur, day, e){

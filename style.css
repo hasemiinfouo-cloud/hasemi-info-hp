@@ -776,14 +776,20 @@
 .page-head p{margin:0;opacity:.92;font-size:13.5px}
 .more-box{text-align:center;margin-top:18px}
 .more-btn{display:inline-block;background:var(--purple);color:#fff;padding:11px 26px;border-radius:999px;font-weight:700;text-decoration:none}
-.acc-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s ease}
+/* Spring easings (2026-12-12, Motion css-spring style linear() curves, sampled approximations; no library) */
+:root{
+  --spring-sheet:linear(0 0%,0.0363 3.6%,0.1243 7.1%,0.2400 10.7%,0.3674 14.3%,0.4915 17.9%,0.6060 21.4%,0.7066 25.0%,0.7915 28.6%,0.8606 32.1%,0.9147 35.7%,0.9559 39.3%,0.9853 42.9%,1.0053 46.4%,1.0179 50.0%,1.0249 53.6%,1.0278 57.1%,1.0278 60.7%,1.0259 64.3%,1.0229 67.9%,1.0195 71.4%,1.0160 75.0%,1.0126 78.6%,1.0096 82.1%,1.0070 85.7%,1.0048 89.3%,1.0031 92.9%,1.0018 96.4%,1 100%);
+  --spring-acc:linear(0 0%,0.0379 3.6%,0.1257 7.1%,0.2322 10.7%,0.3444 14.3%,0.4489 17.9%,0.5450 21.4%,0.6273 25.0%,0.6975 28.6%,0.7573 32.1%,0.8058 35.7%,0.8461 39.3%,0.8781 42.9%,0.9042 46.4%,0.9247 50.0%,0.9410 53.6%,0.9541 57.1%,0.9642 60.7%,0.9723 64.3%,0.9785 67.9%,0.9834 71.4%,0.9872 75.0%,0.9901 78.6%,0.9924 82.1%,0.9941 85.7%,0.9955 89.3%,0.9966 92.9%,0.9974 96.4%,1 100%);
+  --spring-chev:linear(0 0%,0.0376 3.6%,0.1291 7.1%,0.2525 10.7%,0.3849 14.3%,0.5154 17.9%,0.6357 21.4%,0.7409 25.0%,0.8301 28.6%,0.9000 32.1%,0.9533 35.7%,0.9920 39.3%,1.0187 42.9%,1.0347 46.4%,1.0430 50.0%,1.0455 53.6%,1.0440 57.1%,1.0399 60.7%,1.0344 64.3%,1.0284 67.9%,1.0225 71.4%,1.0170 75.0%,1.0120 78.6%,1.0080 82.1%,1.0048 85.7%,1.0023 89.3%,1.0004 92.9%,0.9992 96.4%,1 100%);
+}
+.acc-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .76s var(--spring-acc)}
 .acc-body>.acc-inner{overflow:hidden;min-height:0}
 .acc-head{cursor:pointer}
 .acc-head.open + .acc-body{grid-template-rows:1fr}
-.acc-chev{display:inline-block;margin-left:8px;transition:transform .3s ease;font-size:.85em;color:var(--purple)}
+.acc-chev{display:inline-block;margin-left:8px;transition:transform .8s var(--spring-chev);font-size:.85em;color:var(--purple)}
 .acc-head.open .acc-chev{transform:rotate(180deg)}
 .acc-count{margin-left:10px;font-size:12px;color:var(--muted,#8a7a90);font-weight:700;white-space:nowrap}
-@media (prefers-reduced-motion: reduce){.acc-body,.acc-chev{transition:none}}
+@media (prefers-reduced-motion: reduce){.acc-body,.acc-chev,.sheet,.sheet-overlay{transition:none}.sheet{transform:none}}
 
       /* ---------- Countdown badge / NEXT strip / detail sheet (2026-12-08) ---------- */
       .cd-badge{ display:inline-block; background:var(--purple); color:#fff; border-radius:7px; padding:1px 9px; font-size:12px; font-weight:700; white-space:nowrap; }
@@ -802,9 +808,11 @@
       .cal-detail li.clickable, .dl-list li.clickable{ cursor:pointer; }
       .cal-detail li.clickable:hover .t{ color:var(--purple-text); }
       .dl-list li.clickable:hover{ color:var(--purple-text); }
-      .sheet-overlay{ position:fixed; inset:0; background:rgba(43,33,53,.45); display:none; align-items:flex-end; justify-content:center; z-index:80; }
+      .sheet-overlay{ position:fixed; inset:0; background:rgba(43,33,53,.45); display:none; align-items:flex-end; justify-content:center; z-index:80; opacity:0; transition:opacity .3s ease; }
       .sheet-overlay.open{ display:flex; }
-      .sheet{ background:var(--surface-raised); color:var(--ink); width:100%; max-width:640px; max-height:92vh; overflow:auto; border-radius:20px 20px 0 0; padding:22px 24px 28px; }
+      .sheet-overlay.open.shown{ opacity:1; }
+      .sheet{ background:var(--surface-raised); color:var(--ink); width:100%; max-width:640px; max-height:92vh; overflow:auto; border-radius:20px 20px 0 0; padding:22px 24px 28px; transform:translateY(36px); transition:transform 1.15s var(--spring-sheet); }
+      .sheet-overlay.open.shown .sheet{ transform:translateY(0); }
       @media(min-width:641px){ .sheet-overlay{ align-items:center; } .sheet{ border-radius:20px; margin:20px; } }
       .sheet-head{ display:flex; align-items:center; justify-content:space-between; margin-bottom:12px; }
       .g-pill{ display:inline-flex; align-items:center; gap:6px; border:1.5px solid; border-radius:999px; padding:3px 14px 3px 10px; font-weight:700; font-size:13px; background:#fff; }

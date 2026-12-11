@@ -61,9 +61,14 @@
   var box = overlay.querySelector('.sheet');
   var lastFocus = null;
 
+  var closeTimer = null;
   function closeSheet() {
-    overlay.classList.remove('open');
-    document.body.style.overflow = '';
+    overlay.classList.remove('shown');
+    clearTimeout(closeTimer);
+    closeTimer = setTimeout(function () {
+      overlay.classList.remove('open');
+      document.body.style.overflow = '';
+    }, 320);
     if (lastFocus && lastFocus.focus) lastFocus.focus();
   }
   overlay.addEventListener('click', function (e) { if (e.target === overlay) closeSheet(); });
@@ -186,7 +191,11 @@
       });
     }
     lastFocus = item;
+    clearTimeout(closeTimer);
     overlay.classList.add('open');
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () { overlay.classList.add('shown'); });
+    });
     document.body.style.overflow = 'hidden';
     document.getElementById('newsSheetClose').addEventListener('click', closeSheet);
     document.getElementById('newsSheetClose').focus();
