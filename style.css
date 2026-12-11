@@ -878,3 +878,20 @@
       .mq-toggle:hover{ background:var(--surface-section); }
       .music-band{ overflow:hidden; }
       .music-band .marquee{ margin:0 -18px; }
+
+      /* ---------- Cross-page View Transitions (2026-12-12) ----------
+         Chrome/Edge/Safari 18+ animate between pages; other browsers
+         navigate normally. Nav stays put, main slides/fades with the
+         spring curve. */
+      @view-transition{ navigation:auto; }
+      .nav{ view-transition-name:site-nav; }
+      main{ view-transition-name:page-main; }
+      ::view-transition-group(site-nav){ animation-duration:.35s; }
+      ::view-transition-old(root), ::view-transition-new(root){ animation-duration:.2s; }
+      ::view-transition-old(page-main){ animation:vt-main-out .26s ease-in both; }
+      ::view-transition-new(page-main){ animation:vt-main-in .55s var(--spring-acc) both; }
+      @keyframes vt-main-out{ to{ opacity:0; transform:translateY(-10px); } }
+      @keyframes vt-main-in{ from{ opacity:0; transform:translateY(18px); } }
+      @media (prefers-reduced-motion: reduce){
+        @view-transition{ navigation:none; }
+      }
