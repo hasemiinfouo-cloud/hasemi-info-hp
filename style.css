@@ -868,3 +868,13 @@
       .yt-credit{ color:var(--ink-meta); font-size:12px; margin:14px 0 0; }
       @media(max-width:640px){ .thumb{ width:160px; } .thumb img{ width:160px; height:90px; } .thumb.jacket{ width:96px; } .thumb.jacket img{ width:96px; height:96px; }  }
       @media (prefers-reduced-motion: reduce){ .thumb{ transition:none; } }
+
+      /* skip link + marquee pause toggle + music band edge alignment (2026-12-12 audit) */
+      .skip-link{ position:absolute; left:16px; top:-60px; z-index:200; background:var(--purple-900); color:#fff; padding:10px 18px; border-radius:0 0 10px 10px; font-weight:700; text-decoration:none; transition:top .2s; }
+      .skip-link:focus{ top:0; }
+      .yt-lists-head-row{ display:flex; align-items:center; gap:14px; }
+      .yt-lists-head-row .yt-lists-head{ margin-bottom:16px; }
+      .mq-toggle{ margin-left:auto; margin-top:36px; margin-bottom:16px; flex:none; border:1.5px solid var(--purple); background:var(--surface-raised); color:var(--purple-text); font-weight:700; font-size:13px; border-radius:999px; padding:7px 16px; cursor:pointer; font-family:inherit; }
+      .mq-toggle:hover{ background:var(--surface-section); }
+      .music-band{ overflow:hidden; }
+      .music-band .marquee{ margin:0 -18px; }
