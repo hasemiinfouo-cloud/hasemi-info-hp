@@ -874,7 +874,7 @@
       .skip-link:focus{ top:0; }
       .yt-lists-head-row{ display:flex; align-items:center; gap:14px; }
       .yt-lists-head-row .yt-lists-head{ margin-bottom:16px; }
-      .mq-toggle{ margin-left:auto; margin-top:36px; margin-bottom:16px; flex:none; border:1.5px solid var(--purple); background:var(--surface-raised); color:var(--purple-text); font-weight:700; font-size:13px; border-radius:999px; padding:7px 16px; cursor:pointer; font-family:inherit; }
+      .mq-toggle{ margin-left:auto; margin-top:36px; margin-bottom:16px; flex:none; width:40px; height:40px; display:inline-flex; align-items:center; justify-content:center; border:1.5px solid var(--purple); background:var(--surface-raised); color:var(--purple-text); border-radius:50%; padding:0; cursor:pointer; }
       .mq-toggle:hover{ background:var(--surface-section); }
       .music-band{ overflow:hidden; }
       .music-band .marquee{ margin:0 -18px; }

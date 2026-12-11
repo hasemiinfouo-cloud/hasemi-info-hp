@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261212c">
+<link rel="stylesheet" href="style.css?v=20261212d">
 </head>
 <body>
 <a class="skip-link" href="#main">本文へスキップ</a>
@@ -371,7 +371,7 @@
               </div>
             </div>
           </div>
-          <div class="yt-lists-head-row"><h3 class="yt-head yt-lists-head">長谷川育美 出演・歌唱等 YouTubeリスト</h3><button type="button" class="mq-toggle" id="mqToggle" aria-pressed="false">⏸ 一時停止</button></div>
+          <div class="yt-lists-head-row"><h3 class="yt-head yt-lists-head">長谷川育美 出演・歌唱等 YouTubeリスト</h3><button type="button" class="mq-toggle" id="mqToggle" aria-pressed="false" aria-label="サムネイルの自動スクロールを一時停止"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></button></div>
           <div id="ytLists"></div>
           <div class="music-band">
             <div class="plist-head"><span class="no">♪</span><h4>音楽ディスコグラフィー</h4><span class="count-badge" id="musicCount">全113曲</span></div>
@@ -443,11 +443,18 @@
           var userPaused = false;
           var toggle = document.getElementById("mqToggle");
           if (toggle){
-            if (reduced){ toggle.textContent = "▶ 再生"; toggle.setAttribute("aria-pressed", "true"); userPaused = true; }
+            var ICON_PAUSE = '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>';
+            var ICON_PLAY = '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
+            function paintToggle(){
+              toggle.innerHTML = userPaused ? ICON_PLAY : ICON_PAUSE;
+              toggle.setAttribute("aria-pressed", userPaused ? "true" : "false");
+              toggle.setAttribute("aria-label", userPaused ? "サムネイルの自動スクロールを再生" : "サムネイルの自動スクロールを一時停止");
+            }
+            if (reduced){ userPaused = true; }
+            paintToggle();
             toggle.addEventListener("click", function(){
               userPaused = !userPaused;
-              toggle.textContent = userPaused ? "▶ 再生" : "⏸ 一時停止";
-              toggle.setAttribute("aria-pressed", userPaused ? "true" : "false");
+              paintToggle();
             });
           }
           requestAnimationFrame(function(){
