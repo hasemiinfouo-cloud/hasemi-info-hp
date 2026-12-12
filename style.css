@@ -60,6 +60,7 @@
       }
       *{ box-sizing:border-box; }
       html{ scroll-behavior:smooth; }
+      html,body{ overflow-x:clip; }
       body{
         margin:0; background:var(--bg); color:var(--ink);
         font-family:"Figtree","Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;
@@ -97,11 +98,11 @@
       /* ---------- nav ---------- */
       .nav{
         position:sticky; top:0; z-index:50;
-        background:var(--purple); color:#fff;
+        background:var(--purple-800); color:#fff;
         border-bottom:3px solid var(--red);
       }
       .nav-in{ display:flex; align-items:center; gap:8px; max-width:1080px; margin:0 auto; padding:0 12px; }
-      .nav-links{ display:flex; align-items:center; gap:8px; overflow-x:auto; scrollbar-width:none; }
+      .nav-links{ display:flex; align-items:center; gap:2px; overflow-x:auto; scrollbar-width:none; }
       .nav-links::-webkit-scrollbar{ display:none; }
       .nav-toggle{
         display:none; margin-left:auto; flex:none; align-items:center; gap:8px;
@@ -109,17 +110,17 @@
         font:inherit; font-weight:700; font-size:13.5px; border-radius:var(--radius-sm); padding:8px 16px; cursor:pointer; min-height:2.75rem;
       }
       .nav-brand{
-        font-family:"Figtree","Zen Kaku Gothic New",sans-serif; font-weight:700; font-size:15px; white-space:nowrap;
-        padding:12px 12px 12px 8px; color:#fff; text-decoration:none; letter-spacing:.02em;
+        font-family:"Figtree","Zen Kaku Gothic New",sans-serif; font-weight:700; font-size:14px; white-space:nowrap;
+        padding:12px 6px 12px 8px; color:#fff; text-decoration:none; letter-spacing:.02em;
       }
-      .nav-brand small{ display:block; font-family:"Zen Kaku Gothic New",sans-serif; font-weight:500; font-size:9px; letter-spacing:.32em; color:var(--on-purple-soft); }
+      .nav-brand small{ display:block; font-family:"Zen Kaku Gothic New",sans-serif; font-weight:500; font-size:10px; letter-spacing:.32em; color:var(--on-purple-soft); }
       .nav-icon{
         flex:none; display:block; width:34px; height:34px; border-radius:50%;
         border:2px solid #fff; object-fit:cover; background:#fff;
       }
       .nav a.nl{
-        color:#fff; text-decoration:none; font-size:13.5px; font-weight:700; white-space:nowrap;
-        padding:12px; border-radius:var(--radius-sm);
+        color:#fff; text-decoration:none; font-size:13px; font-weight:700; white-space:nowrap;
+        padding:12px 6px; border-radius:var(--radius-sm);
       }
       .nav a.nl:hover{ background:rgba(255,255,255,.14); }
       .nav-toggle:hover{ background:rgba(255,255,255,.14); }
@@ -135,9 +136,21 @@
       .theme-toggle .ic-dark{ display:none; }
       :root[data-theme="dark"] .theme-toggle .ic-dark{ display:block; }
       :root[data-theme="dark"] .theme-toggle .ic-light{ display:none; }
-      .nav a.nl .nl-short{ display:none; }
+      .nav a.nl .nl-full{ display:none; }
+      .nav a.nl .nl-short{ display:inline; }
       /* Up to 1100px the full link row no longer fits beside the brand without a
          sideways scroll, so the same one-row header + menu panel as phones takes over */
+      @media (max-width:400px){
+        .nav-brand{ font-size:12px; }
+        .nav-brand small{ display:none; }
+        .nav-toggle{ padding:6px 8px; font-size:12.5px; }
+        .theme-toggle{ width:2.5rem; min-width:2.5rem; height:2.5rem; }
+      }
+      @media (max-width:640px){
+        .nav-icon{ display:none; }
+        .nav-brand{ font-size:13px; padding:10px 2px; }
+        .nav-toggle{ padding:8px 10px; }
+      }
       @media (max-width:1100px){
         .nav-in{ flex-wrap:nowrap; gap:8px; padding:0 12px; }
         .nav-brand{ flex:none; padding:10px 4px; font-size:14px; }
@@ -146,7 +159,7 @@
         .nav-links{
           position:absolute; top:100%; left:0; right:0; z-index:60;
           display:none; flex-direction:column; align-items:stretch; gap:0;
-          background:var(--purple); padding:8px 12px 12px; overflow:visible;
+          background:var(--purple-800); padding:8px 12px 12px; overflow:visible;
           border-bottom:3px solid var(--red); box-shadow:var(--shadow-pop);
         }
         .nav-links.open{ display:flex; }
@@ -160,7 +173,7 @@
       .hero{
         background:
           radial-gradient(1100px 480px at 85% -10%, rgba(255,255,255,.13), transparent 60%),
-          linear-gradient(160deg, var(--purple) 0%, var(--purple-800) 55%, var(--purple-900) 100%);
+          linear-gradient(160deg, #8a6a94 0%, var(--purple-800) 55%, var(--purple-900) 100%);
         color:#fff; position:relative; overflow:hidden;
       }
       .hero::after{
@@ -334,7 +347,7 @@
         font-weight:700; font-size:15px; line-height:1.4;
       }
       .ev .pill .mini{
-        display:inline-block; background:var(--red); color:#fff; font-size:10.5px; font-weight:700;
+        display:inline-block; background:var(--red); color:#fff; font-size:11.5px; font-weight:700;
         border-radius:var(--radius-xs); padding:0 8px; margin-right:8px; letter-spacing:.08em; vertical-align:2px; white-space:nowrap;
       }
       .ev .pill.hot{ box-shadow:0 0 0 2.5px var(--red); }
@@ -731,7 +744,7 @@
       :root[data-theme="dark"] body .nav-brand{ color:#fff; }
       :root[data-theme="dark"] body .nav-brand small{ color:#d9cdef; }
       :root[data-theme="dark"] body .nav a.nl{ color:#fff; }
-      :root[data-theme="dark"] body .nav-links{ background:#9874a0; }
+      :root[data-theme="dark"] body .nav-links{ background:#826892; }
       :root[data-theme="dark"] body .nav-toggle, :root[data-theme="dark"] body .theme-toggle{ color:#fff; border-color:rgba(255,255,255,.85); }
       :root[data-theme="dark"] body .hero{
         background:
@@ -898,3 +911,5 @@
 
       .sheet-links{ display:flex; flex-direction:column; gap:8px; margin-top:14px; }
       .sheet-links .btn-main{ margin-top:0; }
+
+      .next-card .nd{ filter:brightness(.78) saturate(1.15); }

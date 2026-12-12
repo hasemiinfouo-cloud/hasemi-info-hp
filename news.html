@@ -339,7 +339,7 @@
 </script>
 <script>
       /* ---------- back to top ---------- */
-      document.getElementById("toTop").addEventListener("click", function(){
+      (document.getElementById("toTop")||{addEventListener:function(){}}).addEventListener("click", function(){
         var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
         window.scrollTo({top:0, behavior: reduce ? "auto" : "smooth"});
       });
@@ -419,5 +419,19 @@
 })();
 </script>
 <script src="news-detail.js"></script>
+    <button type="button" class="to-top" id="toTop" aria-label="ページの先頭へ戻る">↑</button>
+    <script>
+      // Broken news thumbnails (hotlink-protected hosts etc.) fall back to the placeholder.
+      document.querySelectorAll("img.news-thumb").forEach(function(img){
+        function swap(){
+          var s = document.createElement("span");
+          s.className = "news-thumb news-thumb-none";
+          s.setAttribute("aria-hidden", "true");
+          img.replaceWith(s);
+        }
+        if (img.complete && img.naturalWidth === 0) swap();
+        else img.addEventListener("error", swap);
+      });
+    </script>
 </body>
 </html>
