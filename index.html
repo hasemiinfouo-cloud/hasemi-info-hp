@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261212t">
+<link rel="stylesheet" href="style.css?v=20261212u">
 </head>
 <body>
 <a class="skip-link" href="#main">本文へスキップ</a>
@@ -296,7 +296,7 @@
           <p class="sec-sub">3ヶ月後までの情報を閲覧可能です。</p>
           <div class="cal-nav" role="group" aria-label="表示する月を切り替え">
             <button type="button" class="cal-nav-btn" id="calPrev">&larr; 前の月</button>
-            <div class="cal-tabs" role="group" aria-label="月の一覧">
+            <div class="cal-tabs" role="group" aria-label="月の一覧"><span class="cal-tab-bar" aria-hidden="true"></span>
               <button type="button" class="cal-tab on" data-mi="0" aria-pressed="true">2026年12月</button>
               <button type="button" class="cal-tab" data-mi="1" aria-pressed="false">2027年1月</button>
               <button type="button" class="cal-tab" data-mi="2" aria-pressed="false">2027年2月</button>
@@ -1257,6 +1257,15 @@ lines:["サークル：神聖クラウディア帝国／劇団クラウディア
         var obs=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(a){a.classList.toggle('on',a.dataset.sec===e.target.id);});}});},{rootMargin:'-40% 0px -55% 0px'});
         ['news','week','schedule','youtube'].forEach(function(id){var el=document.getElementById(id);if(el)obs.observe(el);});
       }
+    })();
+    </script>
+    <script>
+    (function(){
+      var tabs=document.querySelector('.cal-tabs'); if(!tabs) return;
+      var bar=tabs.querySelector('.cal-tab-bar');
+      function move(){var on=tabs.querySelector('.cal-tab.on'); if(on&&bar){bar.style.left=on.offsetLeft+'px';bar.style.width=on.offsetWidth+'px';}}
+      new MutationObserver(move).observe(tabs,{attributes:true,subtree:true,attributeFilter:['class']});
+      window.addEventListener('resize',move); requestAnimationFrame(move); setTimeout(move,400);
     })();
     </script>
 </body>

@@ -31,9 +31,12 @@
 .mu-filter-btn{margin-left:auto}
 .mu-bar{margin:6px 0 20px;display:flex;flex-direction:column;gap:10px}
 .mu-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.mu-tabs{display:inline-flex;border:1.5px solid var(--purple);border-radius:999px;overflow:hidden}
-.mu-tab{border:0;background:transparent;color:var(--purple-text);padding:8px 26px;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit}
-.mu-tab.on{background:var(--purple);color:#fff}
+.mu-tabs{position:relative;display:inline-flex;gap:2px;padding:5px;border-radius:999px;background:var(--card);border:1px solid rgba(152,116,160,.45);box-shadow:0 8px 24px rgba(74,53,85,.12)}
+.mu-tab-pill{position:absolute;top:5px;bottom:5px;border-radius:999px;background:var(--purple-900);transition:left .45s cubic-bezier(.34,1.4,.4,1),width .45s cubic-bezier(.34,1.4,.4,1)}
+.mu-tab{position:relative;z-index:1;display:inline-flex;align-items:center;gap:7px;border:0;background:transparent;color:var(--ink-meta);padding:10px 20px;min-height:44px;border-radius:999px;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit;transition:color .25s}
+.mu-tab svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.mu-tab.on{color:#fff}
+@media (prefers-reduced-motion:reduce){.mu-tab-pill{transition:none}}
 .mu-chip{border:1.5px solid var(--purple);background:transparent;color:var(--purple-text);border-radius:999px;padding:5px 14px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit}
 .mu-chip.on{background:var(--purple);color:#fff}
 .mu-search{flex:1;min-width:180px;padding:8px 14px;border:1.5px solid var(--line-strong);border-radius:999px;background:var(--card,#fff);color:var(--ink);font-size:14px;font-family:inherit}
@@ -208,10 +211,10 @@ body.mu-playing{padding-bottom:124px}
           <p class="sec-sub">長谷川育美さんが歌った曲を集めたページ。<br>一覧（発売日順。分からない曲はYouTube投稿日）・作品別・年表の3つの見方でどうぞ。<br>試聴はApple Musicの30秒プレビューで、フルで聴くときはApple MusicやYouTubeのリンクから。<br>複数人で歌う曲は「歌唱メンバー」ボタンで全員が見られて、声優名でも検索可能です。</p>
           <div class="mu-bar">
             <div class="mu-row">
-              <div class="mu-tabs" role="tablist" aria-label="表示切替">
-                <button type="button" class="mu-tab" id="muTabList" role="tab" data-view="list">一覧</button>
-                <button type="button" class="mu-tab" id="muTabWorks" role="tab" data-view="works">作品別</button>
-                <button type="button" class="mu-tab" id="muTabTimeline" role="tab" data-view="timeline">年表</button>
+              <div class="mu-tabs" role="tablist" aria-label="表示切替"><span class="mu-tab-pill" aria-hidden="true"></span>
+                <button type="button" class="mu-tab" id="muTabList" role="tab" data-view="list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>一覧</button>
+                <button type="button" class="mu-tab" id="muTabWorks" role="tab" data-view="works"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg>作品別</button>
+                <button type="button" class="mu-tab" id="muTabTimeline" role="tab" data-view="timeline"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4v16M5 8h9M5 13h13M5 18h7"/></svg>年表</button>
               </div>
               <span class="mu-count" id="muCount"></span>
               <button type="button" class="mu-filter-btn" id="muFilterBtn" aria-haspopup="dialog">フィルター／ソート</button>
@@ -321,7 +324,7 @@ body.mu-playing{padding-bottom:124px}
 
 <script>
       /* ---------- Last updated stamp (定期更新のたびに、この日時を更新日時に打ち替える) ---------- */
-      var LAST_UPDATED = "2026年12月12日 18:31";
+      var LAST_UPDATED = "2026年12月12日 21:59";
       document.querySelectorAll(".last-updated").forEach(function(el){ el.textContent = LAST_UPDATED; });
 
 </script>
@@ -708,11 +711,13 @@ function render(){
     ? (state.view === "timeline" ? renderTimeline(list) : (state.view === "works" ? renderWorks(list) : renderList(list))) : "";
   markPreviewBtns();
 }
+function moveMuPill(){ var on=document.querySelector(".mu-tab.on"),pill=document.querySelector(".mu-tab-pill"); if(on&&pill){pill.style.left=on.offsetLeft+"px";pill.style.width=on.offsetWidth+"px";} }
+window.addEventListener("resize", moveMuPill);
 document.querySelector(".mu-tabs").addEventListener("click", function(e){
   var b = e.target.closest("[data-view]"); if (!b) return;
   state.view = b.getAttribute("data-view");
   try{ history.replaceState(null, "", "#" + state.view); }catch(err){}
-  renderTabs(); render();
+  renderTabs(); moveMuPill(); render();
 });
 document.getElementById("muCats").addEventListener("click", function(e){
   var b = e.target.closest("[data-cat]"); if (!b) return;
@@ -798,7 +803,7 @@ audio.addEventListener("timeupdate", function(){
   var d = audio.duration;
   if (d && isFinite(d)) document.getElementById("muPlProg").style.width = Math.min(100, audio.currentTime / d * 100) + "%";
 });
-renderTabs(); renderCats(); renderWorkOptions(); renderSorts(); render();
+renderTabs(); moveMuPill(); requestAnimationFrame(moveMuPill); renderCats(); renderWorkOptions(); renderSorts(); render();
 </script>
 </body>
 </html>

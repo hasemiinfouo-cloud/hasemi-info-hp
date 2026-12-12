@@ -361,11 +361,11 @@
   function row(label, values, key){
     var r = document.createElement('div'); r.className = 'nf-row';
     var all = document.createElement('button'); all.type='button'; all.className='nf-chip on'; all.textContent = label; all.dataset[key]=''; r.appendChild(all);
-    values.forEach(function(v){ var b=document.createElement('button'); b.type='button'; b.className='nf-chip'; b.textContent=v; b.dataset[key]=v; r.appendChild(b); });
+    values.forEach(function(v){ var b=document.createElement('button'); b.type='button'; b.className='nf-chip'; if(key==='genre'){ var sp=document.createElement('span'); sp.className='nf-label'; sp.textContent=v; b.appendChild(sp); } else { b.textContent=v; } b.dataset[key]=v; r.appendChild(b); });
     bar.appendChild(r); return r;
   }
   var rm = row('月：すべて', months, 'month');
-  var rg = row('ジャンル：すべて', genres, 'genre');
+  var rg = row('ジャンル：すべて', genres, 'genre'); rg.classList.add('nf-genre'); rg.querySelector('.nf-chip').classList.add('nf-all');
   var list = document.querySelector('.news-list');
   list.parentNode.insertBefore(bar, list);
   var none = document.createElement('div'); none.className='nf-none'; none.textContent='該当するニュースはありません。'; none.style.display='none'; list.parentNode.appendChild(none);
@@ -406,6 +406,12 @@
 .nf-chip{display:inline-flex;align-items:center}
 .nf-chip .n-ic{width:15px;height:15px;margin-right:4px}
 .nf-chip.on .n-ic{border-color:#fff}
+.nf-genre .nf-chip{height:46px;padding:0 14px;overflow:hidden;transition:all .45s cubic-bezier(.34,1.3,.4,1)}
+.nf-genre .nf-chip .n-ic{margin-right:0;width:19px;height:19px}
+.nf-genre .nf-label{max-width:0;opacity:0;white-space:nowrap;transition:all .45s cubic-bezier(.34,1.3,.4,1)}
+.nf-genre .nf-chip.on{gap:7px}
+.nf-genre .nf-chip.on .nf-label{max-width:120px;opacity:1}
+@media (prefers-reduced-motion:reduce){.nf-genre .nf-chip,.nf-genre .nf-label{transition:none}}
 </style>
 <script>
 (function(){
