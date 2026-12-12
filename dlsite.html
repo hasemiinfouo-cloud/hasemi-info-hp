@@ -21,6 +21,16 @@
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <style>
+.page-head{padding:26px 0 24px}
+.page-head .wrap{display:flex;align-items:center;gap:32px}
+.ph-main{flex:1;min-width:0}
+.ph-stat{flex:none;text-align:right;line-height:1.15}
+.ph-stat b{display:block;font-size:52px;font-weight:700;letter-spacing:.01em}
+.ph-stat span{font-size:13px;font-weight:700;letter-spacing:.14em;opacity:.92}
+@media (max-width:640px){.page-head .wrap{gap:18px}.ph-stat b{font-size:34px}}
+.dl-detail{margin:28px 0 0;border:1.5px solid var(--purple-soft);border-radius:12px;padding:14px 18px;font-size:13.5px;line-height:1.8;color:var(--ink-soft)}
+.dl-detail summary{cursor:pointer;font-weight:700;color:var(--purple-text)}
+.dl-detail p{margin:10px 0 0}
 .dl-bar{margin:6px 0 20px;display:flex;flex-direction:column;gap:10px}
 .dl-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .dl-count{color:var(--ink-meta);font-size:13px}
@@ -142,6 +152,7 @@ body.dl-playing{padding-bottom:130px}
         <a class="nl" href="index.html#schedule"><span class="nl-full">月間スケジュール</span><span class="nl-short">スケジュール</span></a>
         <a class="nl" href="index.html#upcoming"><span class="nl-full">出演予定</span><span class="nl-short">出演予定</span></a>
         <a class="nl" href="index.html#youtube"><span class="nl-full">YouTube・音楽</span><span class="nl-short">音楽</span></a>
+        <a class="nl" href="music.html"><span class="nl-full">音楽ディスコグラフィー</span><span class="nl-short">ディスコグラフィー</span></a>
         <a class="nl" href="index.html#links"><span class="nl-full">リンク</span><span class="nl-short">リンク</span></a>
         <a class="nl" href="index.html#contact"><span class="nl-full">お問い合わせ</span><span class="nl-short">お問い合わせ</span></a>
         <a class="nl" href="index.html#about"><span class="nl-full">About</span><span class="nl-short">About</span></a>
@@ -152,12 +163,12 @@ body.dl-playing{padding-bottom:130px}
         </button>
       </div>
     </nav>
-<header class="page-head"><div class="wrap"><h1>DLsite音声作品まとめ</h1><p>長谷川育美さんが出演するDLsiteの音声作品（ASMR・ボイスドラマ）をまとめています。全25作品。本ページはファンによる非公式運営です。所属事務所・各作品の公式とは関係ありません。</p></div></header>
+<header class="page-head"><div class="wrap"><div class="ph-main"><h1>DLsite音声作品まとめ</h1><p>長谷川育美さんが出演するDLsite音声作品まとめ。本ページはファンによる非公式運営です。所属事務所・各作品の公式とは関係ありません。</p></div><div class="ph-stat"><b>25</b><span>作品</span></div></div></header>
 <main>
       <section id="dlsite">
         <div class="wrap">
           <div class="sec-head"><h2>音声作品一覧</h2><span class="en">VOICE WORKS</span></div>
-          <p class="sec-sub">DLsiteで「長谷川育美」名義の出演が確認できた音声作品（ボイス・ASMR形式）のみを掲載しています。価格は定価（税込）で、セール価格はDLsiteの商品ページでご確認ください。「試聴を再生」はページ下部のプレイヤーで試聴音声（DLsite系列の体験版サイト chobit 経由）をそのまま再生します。「DLsiteで試聴」はDLsite Playの試聴ページ、「体験版DL」は試聴音声のダウンロード（zip）です。YouTubeに試聴・告知動画がある作品はあわせてリンクしています。</p>
+          <p class="sec-sub">DLsiteで「長谷川育美」名義の出演が確認できた音声作品（ボイス・ASMR形式）のみを掲載しています。価格は定価（税込）です。</p>
           <p class="dl-note">掲載作品はすべて全年齢指定です。ただしリンク先のDLsiteには年齢制限のあるコンテンツも含まれるため、閲覧・購入の際は各商品ページの年齢指定をご確認ください。ジャケット画像が気になる場合は「ジャケットをぼかす」ボタンでぼかせます。</p>
           <div class="dl-bar">
             <div class="dl-row">
@@ -169,6 +180,10 @@ body.dl-playing{padding-bottom:130px}
           </div>
           <div id="dlList"></div>
           <p class="dl-none" id="dlNone" hidden>該当する作品がありません。</p>
+          <details class="dl-detail">
+            <summary>試聴・リンクについて</summary>
+            <p>セール価格はDLsiteの商品ページでご確認ください。「試聴を再生」はページ下部のプレイヤーで試聴音声（DLsite系列の体験版サイト chobit 経由）をそのまま再生します。「DLsiteで試聴」はDLsite Playの試聴ページ、「体験版DL」は試聴音声のダウンロード（zip）です。YouTubeに試聴・告知動画がある作品はあわせてリンクしています。</p>
+          </details>
         </div>
           <div class="dl-overlay" id="dlOverlay" hidden>
             <div class="dl-panel" role="dialog" aria-modal="true" aria-labelledby="dlPanelTitle">
@@ -278,7 +293,7 @@ body.dl-playing{padding-bottom:130px}
 
 <script>
       /* ---------- Last updated stamp (定期更新のたびに、この日時を更新日時に打ち替える) ---------- */
-      var LAST_UPDATED = "2026年12月9日 23:25";
+      var LAST_UPDATED = "2026年12月12日 18:31";
       document.querySelectorAll(".last-updated").forEach(function(el){ el.textContent = LAST_UPDATED; });
 
 </script>
@@ -354,7 +369,7 @@ body.dl-playing{padding-bottom:130px}
 </script>
 <script>
       /* ---------- back to top ---------- */
-      document.getElementById("toTop").addEventListener("click", function(){
+      (document.getElementById("toTop")||{addEventListener:function(){}}).addEventListener("click", function(){
         var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
         window.scrollTo({top:0, behavior: reduce ? "auto" : "smooth"});
       });

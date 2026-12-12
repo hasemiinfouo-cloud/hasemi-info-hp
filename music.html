@@ -20,6 +20,15 @@
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <style>
+.page-head{padding:26px 0 24px}
+.page-head .wrap{display:flex;align-items:center;gap:32px}
+.ph-main{flex:1;min-width:0}
+.ph-stat{flex:none;text-align:right;line-height:1.15}
+.ph-stat b{display:block;font-size:52px;font-weight:700;letter-spacing:.01em}
+.ph-stat span{font-size:13px;font-weight:700;letter-spacing:.14em;opacity:.92}
+.ph-stat small{display:block;font-size:12px;opacity:.85;margin-top:4px}
+@media (max-width:640px){.page-head .wrap{gap:18px}.ph-stat b{font-size:34px}}
+.mu-filter-btn{margin-left:auto}
 .mu-bar{margin:6px 0 20px;display:flex;flex-direction:column;gap:10px}
 .mu-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .mu-tabs{display:inline-flex;border:1.5px solid var(--purple);border-radius:999px;overflow:hidden}
@@ -86,6 +95,7 @@
 .mu-credits a{color:var(--purple-text);font-weight:700}
 .mu-filter-btn{border:1.5px solid var(--purple);background:transparent;color:var(--purple-text);border-radius:999px;padding:7px 18px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit}
 .mu-filter-btn:hover{background:var(--purple-pale)}
+.mu-active-row:has(.mu-active:empty){display:none}
 .mu-active{display:inline-flex;flex-wrap:wrap;gap:6px;align-items:center}
 .mu-active-chip{display:inline-flex;align-items:center;gap:6px;background:var(--purple-pale);color:var(--purple-text);border-radius:999px;padding:3px 6px 3px 12px;font-size:12px;font-weight:700}
 .mu-active-chip button{border:0;background:transparent;color:inherit;cursor:pointer;font-size:13px;line-height:1;padding:2px 4px;font-family:inherit}
@@ -190,7 +200,7 @@ body.mu-playing{padding-bottom:124px}
         </button>
       </div>
     </nav>
-<header class="page-head"><div class="wrap"><h1>音楽ディスコグラフィー</h1><p>長谷川育美さんの歌唱楽曲をまとめています。全113曲（うちApple Musicリンク95曲）。本ページはファンによる非公式運営です。所属事務所・各作品の公式とは関係ありません。</p></div></header>
+<header class="page-head"><div class="wrap"><div class="ph-main"><h1>音楽ディスコグラフィー</h1><p>長谷川育美さんの歌唱楽曲まとめ。本ページはファンによる非公式運営です。所属事務所・各作品の公式とは関係ありません。</p></div><div class="ph-stat"><b>113</b><span>曲</span><small>うちApple Musicリンク95曲</small></div></div></header>
 <main>
       <section id="music">
         <div class="wrap">
@@ -204,9 +214,9 @@ body.mu-playing{padding-bottom:124px}
                 <button type="button" class="mu-tab" id="muTabTimeline" role="tab" data-view="timeline">年表</button>
               </div>
               <span class="mu-count" id="muCount"></span>
-            </div>
-            <div class="mu-row">
               <button type="button" class="mu-filter-btn" id="muFilterBtn" aria-haspopup="dialog">フィルター／ソート</button>
+            </div>
+            <div class="mu-row mu-active-row">
               <span class="mu-active" id="muActive"></span>
             </div>
           </div>
@@ -311,7 +321,7 @@ body.mu-playing{padding-bottom:124px}
 
 <script>
       /* ---------- Last updated stamp (定期更新のたびに、この日時を更新日時に打ち替える) ---------- */
-      var LAST_UPDATED = "2026年12月12日 01:18";
+      var LAST_UPDATED = "2026年12月12日 18:31";
       document.querySelectorAll(".last-updated").forEach(function(el){ el.textContent = LAST_UPDATED; });
 
 </script>
@@ -387,7 +397,7 @@ body.mu-playing{padding-bottom:124px}
 </script>
 <script>
       /* ---------- back to top ---------- */
-      document.getElementById("toTop").addEventListener("click", function(){
+      (document.getElementById("toTop")||{addEventListener:function(){}}).addEventListener("click", function(){
         var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
         window.scrollTo({top:0, behavior: reduce ? "auto" : "smooth"});
       });

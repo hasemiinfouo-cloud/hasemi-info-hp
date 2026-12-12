@@ -44,18 +44,25 @@
         </button>
       </div>
     </nav>
-<header class="page-head"><div class="wrap"><h1>出演作アーカイブ</h1><p>これまでの出演作と、担当キャラの誕生日・記念日。</p></div></header>
+<header class="page-head page-head-works"><div class="wrap works-head-in"><div><h1>出演作アーカイブ</h1><p>これまでの出演作と、担当キャラの誕生日・記念日。</p></div><p class="works-head-num"><span id="worksHeroTotal">467</span><small>件</small></p></div></header>
 <main>
       <section id="works">
         <div class="wrap">
           <div class="sec-head"><h2>作品アーカイブ</h2><span class="en">WORKS</span></div>
-          <p class="sec-sub">全<span id="worksTotal">466</span>件を対象に、年・ジャンル・メイン／サブ・検索と、「おすすめ順／年ごと」の並び替えを組み合わせて探せます。</p>
+          <p class="sec-sub">全<span id="worksTotal">467</span>件を対象に、年・ジャンル・メイン／サブ・検索と、「おすすめ順／年ごと」の並び替えを組み合わせて探せます。</p>
           <div class="works-tools">
             <label class="works-search">
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg>
               <input type="search" id="worksSearch" placeholder="作品名・役名で検索" aria-label="作品を検索" />
             </label>
-            <div role="group" aria-label="ジャンルで絞り込み">
+            <button type="button" class="works-filter-btn" id="worksFilterBtn" aria-haspopup="dialog">フィルター／ソート</button>
+            <span class="works-active" id="worksActive"></span>
+          </div>
+          <div class="works-overlay" id="worksOverlay" hidden>
+            <div class="works-panel" role="dialog" aria-modal="true" aria-labelledby="worksPanelTitle">
+              <h3 id="worksPanelTitle">フィルター／ソート</h3>
+              <div class="works-panel-sec"><h4>ジャンル</h4>
+                <div role="group" aria-label="ジャンルで絞り込み">
               <button class="chip on" data-cat="all" type="button" aria-pressed="true">すべて</button>
               <button class="chip" data-cat="anime" type="button" aria-pressed="false">アニメ</button>
               <button class="chip" data-cat="movie" type="button" aria-pressed="false">映画</button>
@@ -63,21 +70,33 @@
               <button class="chip" data-cat="audio" type="button" aria-pressed="false">音声作品</button>
               <button class="chip" data-cat="other" type="button" aria-pressed="false">その他</button>
             </div>
-            <div role="group" aria-label="並び替え">
-              <button class="sort-btn on" data-sort="curated" type="button" aria-pressed="true">おすすめ順</button>
-              <button class="sort-btn" data-sort="year" type="button" aria-pressed="false">年ごと（新しい順）</button>
-            </div>
-            <label class="works-year">年
+              </div>
+              <div class="works-panel-sec"><h4>年</h4>
+                <label class="works-year">年
               <select id="worksYear" aria-label="年で絞り込み">
                 <option value="all">全期間</option>
                 <option value="2027">2027年</option><option value="2026" selected>2026年</option><option value="2025">2025年</option><option value="2024">2024年</option><option value="2023">2023年</option><option value="2022">2022年</option><option value="2021">2021年</option><option value="2020">2020年</option><option value="2019">2019年</option><option value="2018">2018年</option><option value="2017">2017年</option><option value="2016">2016年</option>
                 <option value="0">年不明</option>
               </select>
             </label>
-            <div role="group" aria-label="メイン・サブで絞り込み">
+              </div>
+              <div class="works-panel-sec"><h4>メイン／サブ</h4>
+                <div role="group" aria-label="メイン・サブで絞り込み">
               <button class="rank-btn" data-rank="all" type="button" aria-pressed="false">メイン＋サブ</button>
               <button class="rank-btn on" data-rank="main" type="button" aria-pressed="true">メインのみ</button>
               <button class="rank-btn" data-rank="sub" type="button" aria-pressed="false">サブのみ</button>
+            </div>
+              </div>
+              <div class="works-panel-sec"><h4>並び替え</h4>
+                <div role="group" aria-label="並び替え">
+              <button class="sort-btn on" data-sort="curated" type="button" aria-pressed="true">おすすめ順</button>
+              <button class="sort-btn" data-sort="year" type="button" aria-pressed="false">年ごと（新しい順）</button>
+            </div>
+              </div>
+              <div class="works-panel-foot">
+                <button type="button" class="works-clear" id="worksClear">すべて解除</button>
+                <button type="button" class="works-panel-close" id="worksPanelClose">閉じる</button>
+              </div>
             </div>
           </div>
           <p class="works-count" id="worksCount" aria-live="polite"></p>
@@ -173,7 +192,7 @@
       var worksNone = document.getElementById("worksNone");
       var worksCount = document.getElementById("worksCount");
       var CATL = {anime:"アニメ", movie:"映画", game:"ゲーム", audio:"音声作品", other:"その他"};
-      var CATC = {anime:"#d9577a", movie:"#8e1f2f", game:"#4f7fa8", audio:"#9874a0", other:"#6f8f7a"};
+      var CATC = {anime:"#4f7ec2", movie:"#44579e", game:"#7c5cbf", audio:"#8e6cc8", other:"#71808f"};
       var LEAD_TITLES = ["ループ7回目の悪役令嬢は、元敵国で自由気ままな花嫁生活を満喫する","真夜中ぱんチ","転校先の清楚可憐な美少女が、昔男子と思って一緒に遊んだ幼馴染だった件","対ありでした。 〜お嬢さまは格闘ゲームなんてしない〜","ソアラと魔物の家","Destiny Unchain Online","99回断罪されたループ令嬢ですが今世は『超絶愛されモード』ですって!? 〜真の力に目覚めて始まる100回目の人生〜","悪役令嬢の追放後！ 教会改革ごはんで悠々シスター暮らし"];
       function isLead(w){ return LEAD_TITLES.indexOf(w.t) !== -1; }
       var curCat = "all";
@@ -242,9 +261,62 @@
           renderWorks();
         });
       });
+      /* ---------- Filter popup + active-condition summary ---------- */
+      var worksActive = document.getElementById("worksActive");
+      function syncFilterUI(){
+        document.querySelectorAll(".chip").forEach(function(x){
+          var on = x.getAttribute("data-cat") === curCat;
+          x.classList.toggle("on", on); x.setAttribute("aria-pressed", on ? "true" : "false");
+        });
+        document.querySelectorAll(".sort-btn").forEach(function(x){
+          var on = x.getAttribute("data-sort") === curSort;
+          x.classList.toggle("on", on); x.setAttribute("aria-pressed", on ? "true" : "false");
+        });
+        document.querySelectorAll(".rank-btn").forEach(function(x){
+          var on = x.getAttribute("data-rank") === curRank;
+          x.classList.toggle("on", on); x.setAttribute("aria-pressed", on ? "true" : "false");
+        });
+        document.getElementById("worksYear").value = curYear;
+      }
+      function renderActive(){
+        var chips = [];
+        if (curCat !== "all") chips.push(["cat", CATL[curCat]]);
+        if (curYear !== "all") chips.push(["year", curYear === "0" ? "年不明" : curYear + "年"]);
+        if (curRank !== "all") chips.push(["rank", curRank === "main" ? "メインのみ" : "サブのみ"]);
+        if (curSort !== "curated") chips.push(["sort", "年ごと（新しい順）"]);
+        worksActive.innerHTML = chips.map(function(c){
+          return '<span class="works-active-chip">' + c[1] + '<button type="button" data-clear="' + c[0] + '" aria-label="' + c[1] + 'を解除">×</button></span>';
+        }).join("");
+      }
+      var _renderWorks = renderWorks;
+      renderWorks = function(){ _renderWorks(); renderActive(); };
+      function clearFilter(k){
+        if (k === "cat") curCat = "all";
+        if (k === "year") curYear = "all";
+        if (k === "rank") curRank = "all";
+        if (k === "sort") curSort = "curated";
+        syncFilterUI(); renderWorks();
+      }
+      worksActive.addEventListener("click", function(e){
+        var b = e.target.closest("[data-clear]"); if (!b) return;
+        clearFilter(b.getAttribute("data-clear"));
+      });
+      document.getElementById("worksClear").addEventListener("click", function(){
+        curCat = "all"; curYear = "all"; curRank = "all"; curSort = "curated";
+        syncFilterUI(); renderWorks();
+      });
+      var worksOverlay = document.getElementById("worksOverlay");
+      function openWorksPanel(){ worksOverlay.hidden = false; document.getElementById("worksPanelClose").focus(); }
+      function closeWorksPanel(){ worksOverlay.hidden = true; document.getElementById("worksFilterBtn").focus(); }
+      document.getElementById("worksFilterBtn").addEventListener("click", openWorksPanel);
+      document.getElementById("worksPanelClose").addEventListener("click", closeWorksPanel);
+      worksOverlay.addEventListener("click", function(e){ if (e.target === worksOverlay) closeWorksPanel(); });
+      document.addEventListener("keydown", function(e){ if (e.key === "Escape" && !worksOverlay.hidden) closeWorksPanel(); });
       renderWorks();
       var worksTotalEl = document.getElementById("worksTotal");
       if (worksTotalEl) worksTotalEl.textContent = WORKS.length;
+      var worksHeroTotalEl = document.getElementById("worksHeroTotal");
+      if (worksHeroTotalEl) worksHeroTotalEl.textContent = WORKS.length;
 
 </script>
 <script>
