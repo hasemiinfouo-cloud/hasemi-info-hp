@@ -895,3 +895,6 @@
       @media (prefers-reduced-motion: reduce){
         @view-transition{ navigation:none; }
       }
+
+      .sheet-links{ display:flex; flex-direction:column; gap:8px; margin-top:14px; }
+      .sheet-links .btn-main{ margin-top:0; }
