@@ -366,6 +366,10 @@
   }
   var rm = row('月：すべて', months, 'month');
   var rg = row('ジャンル：すべて', genres, 'genre'); rg.classList.add('nf-genre'); rg.querySelector('.nf-chip').classList.add('nf-all');
+  var pill=document.createElement('span'); pill.className='nf-pill'; pill.setAttribute('aria-hidden','true'); rg.insertBefore(pill, rg.firstChild);
+  function movePill(){ var on=rg.querySelector('.nf-chip.on'); if(on){ pill.style.left=on.offsetLeft+'px'; pill.style.top=on.offsetTop+'px'; pill.style.width=on.offsetWidth+'px'; pill.style.height=on.offsetHeight+'px'; } }
+  rg.addEventListener('click',function(){ setTimeout(movePill,0); });
+  window.addEventListener('resize',movePill); setTimeout(movePill,60); setTimeout(movePill,500);
   var list = document.querySelector('.news-list');
   list.parentNode.insertBefore(bar, list);
   var none = document.createElement('div'); none.className='nf-none'; none.textContent='該当するニュースはありません。'; none.style.display='none'; list.parentNode.appendChild(none);
@@ -406,13 +410,13 @@
 .nf-chip{display:inline-flex;align-items:center}
 .nf-chip .n-ic{width:15px;height:15px;margin-right:4px}
 .nf-chip.on .n-ic{border-color:#fff}
-.nf-genre .nf-chip{height:46px;padding:0 14px;overflow:hidden;transition:all .45s cubic-bezier(.34,1.3,.4,1)}
-.nf-genre .nf-chip .n-ic{margin-right:0;width:19px;height:19px}
-.nf-genre .nf-label{max-width:0;opacity:0;white-space:nowrap;transition:all .45s cubic-bezier(.34,1.3,.4,1)}
-.nf-genre .nf-chip.on{gap:7px}
-.nf-genre .nf-chip.on .nf-label{max-width:120px;opacity:1}
-@media (prefers-reduced-motion:reduce){.nf-genre .nf-chip,.nf-genre .nf-label{transition:none}}
-</style>
+.nf-genre{position:relative;display:inline-flex;flex-wrap:wrap;gap:2px;padding:5px;border-radius:999px;background:var(--card,#fff);border:1px solid rgba(152,116,160,.45);box-shadow:0 8px 24px rgba(74,53,85,.12)}
+.nf-genre .nf-pill{position:absolute;border-radius:999px;background:#6f557d;transition:left .45s cubic-bezier(.34,1.4,.4,1),top .45s cubic-bezier(.34,1.4,.4,1),width .45s cubic-bezier(.34,1.4,.4,1),height .45s cubic-bezier(.34,1.4,.4,1)}
+.nf-genre .nf-chip{position:relative;z-index:1;border:none;background:transparent;color:var(--ink-meta,#6a617a);min-height:44px;padding:10px 16px;gap:7px;transition:color .25s}
+.nf-genre .nf-chip.on{background:transparent;color:#fff}
+.nf-genre .nf-chip .n-ic{margin-right:0;width:17px;height:17px;border:none}
+@media (prefers-reduced-motion:reduce){.nf-genre .nf-pill{transition:none}}
+@media (prefers-reduced-motion:reduce){</style>
 <script>
 (function(){
   var P = {
