@@ -181,7 +181,7 @@
         background:repeating-linear-gradient(90deg, var(--red) 0 64px, #fff 64px 72px, transparent 72px 136px);
         opacity:.9;
       }
-      .hero-in{ padding:56px 0 68px; display:grid; grid-template-columns:1.22fr .88fr; gap:48px; align-items:center; }
+      .hero .hero-in{ padding:56px 0 68px; display:grid; grid-template-columns:1.22fr .88fr; gap:48px; align-items:center; }
       .hero .unofficial{
         display:inline-block; border:1.5px solid #fff; border-radius:var(--radius-sm);
         font-size:12px; font-weight:700; letter-spacing:.18em; padding:4px 16px; margin-bottom:16px; white-space:nowrap;
@@ -207,7 +207,7 @@
       @media (max-width:640px){
         /* Keep the hero content on the same content edge as every section
            (.wrap already supplies it; extra padding here pushed it 24px in) */
-        .hero-in{ padding:52px 0 64px; }
+        .hero .hero-in{ padding:44px 28px 56px; }
         /* Mobile breathing room: widen the side padding so header and hero
            text end well inside the screen edge instead of running full-bleed.
            .wrap is shared by the hero and every section, so one value keeps
