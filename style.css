@@ -1021,3 +1021,5 @@
           color:var(--ink); text-decoration:none; font-size:14.5px; font-weight:700; }
         .bottom-sheet a:active{ background:rgba(152,116,160,.2); }
       }
+
+      svg path[fill="currentColor"]{ fill:currentColor; }
