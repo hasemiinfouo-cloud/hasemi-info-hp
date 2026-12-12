@@ -1023,3 +1023,7 @@
       }
 
       svg path[fill="currentColor"]{ fill:currentColor; }
+
+      @media (max-width:640px){
+        .ev .pill{ border-radius:18px; padding:10px 16px; }
+      }
