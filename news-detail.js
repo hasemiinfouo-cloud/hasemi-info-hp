@@ -153,6 +153,65 @@
     return '出典記事';
   }
 
+
+  /* Key points / summary / extra links (2026-12-12).
+     Items may carry:
+       data-keys='[["発売日","2026年12月25日（金）","2026-12-25"],["役名","織本千弦"],...]'
+         (3rd element optional ISO date; may include time "2026-12-14T23:59")
+       data-summary="1〜2文の要約"
+       data-links='[["公式サイト","https://..."],["動画を見る","https://..."]]'
+     Items without them keep the plain sheet. */
+  function parseJsonAttr(item, name) {
+    var raw = item.getAttribute(name);
+    if (!raw) return null;
+    try {
+      var v = JSON.parse(raw);
+      return Array.isArray(v) ? v : null;
+    } catch (e) { return null; }
+  }
+  function countdownLabel(iso) {
+    if (!iso) return '';
+    var m = /^(\d{4})-(\d{2})-(\d{2})(?:T(\d{2}):(\d{2}))?/.exec(iso);
+    if (!m) return '';
+    var hasTime = m[4] != null;
+    var dt = new Date(+m[1], +m[2] - 1, +m[3], hasTime ? +m[4] : 23, hasTime ? +m[5] : 59);
+    var diff = dt - new Date();
+    if (diff <= 0) return '';
+    if (diff < 86400000) {
+      var mins = Math.round(diff / 60000);
+      if (mins >= 60) return 'あと' + Math.floor(mins / 60) + '時間' + (mins % 60 ? (mins % 60) + '分' : '');
+      return 'あと' + Math.max(mins, 1) + '分';
+    }
+    var today = new Date(); today.setHours(0, 0, 0, 0);
+    var day = new Date(+m[1], +m[2] - 1, +m[3]);
+    var n = Math.round((day - today) / 86400000);
+    return n === 0 ? '本日' : 'あと' + n + '日';
+  }
+  function keysHtml(item) {
+    var keys = parseJsonAttr(item, 'data-keys');
+    if (!keys || !keys.length) return '';
+    var cells = keys.filter(function (k) { return k && k[0] && k[1]; }).map(function (k) {
+      var cd = countdownLabel(k[2]);
+      return '<div class="news-key"><p class="news-key-k">' + esc(String(k[0])) + '</p>'
+        + '<p class="news-key-v">' + esc(String(k[1]))
+        + (cd ? '<span class="news-key-cd">' + esc(cd) + '</span>' : '') + '</p></div>';
+    }).join('');
+    return cells ? '<div class="news-keys">' + cells + '</div>' : '';
+  }
+  function linksHtml(item, href) {
+    var links = parseJsonAttr(item, 'data-links') || [];
+    var btns = [];
+    if (href) btns.push('<a class="btn-main" href="' + esc(href) + '" target="_blank" rel="noopener">出典を開く ↗</a>');
+    links.forEach(function (l) {
+      if (l && l[0] && l[1] && l[1] !== href) {
+        btns.push('<a class="btn-sub" href="' + esc(String(l[1])) + '" target="_blank" rel="noopener">' + esc(String(l[0])) + ' ↗</a>');
+      }
+    });
+    var onIndex = /(^|\/)index\.html$/.test(window.location.pathname) || /\/$/.test(window.location.pathname);
+    btns.push('<a class="btn-sub" href="' + (onIndex ? '#schedule' : 'index.html#schedule') + '">月間スケジュールへ</a>');
+    return '<div class="news-sheet-links">' + btns.join('') + '</div>';
+  }
+
   function openSheet(item) {
     var dateEl = item.querySelector('.news-date');
     var tagEl = item.querySelector('.news-tag');
@@ -172,9 +231,10 @@
     }
     if (dateEl) html += '<p class="news-sheet-date">' + esc(dateEl.textContent.trim()) + '</p>';
     html += '<h3>' + titleHtml + '</h3>';
-    if (href) {
-      html += '<a class="btn-main" href="' + esc(href) + '" target="_blank" rel="noopener">出典を開く ↗</a>';
-    }
+    html += keysHtml(item);
+    var summary = item.getAttribute('data-summary');
+    if (summary && summary.trim()) html += '<p class="news-sheet-summary">' + esc(summary.trim()) + '</p>';
+    html += linksHtml(item, href);
     box.innerHTML = html;
     var ph = box.querySelector('.news-sheet-img.news-thumb-none');
     if (ph) fillPlaceholder(ph, item);
@@ -198,6 +258,8 @@
     });
     document.body.style.overflow = 'hidden';
     document.getElementById('newsSheetClose').addEventListener('click', closeSheet);
+    var schedLink = box.querySelector('.news-sheet-links a[href="#schedule"]');
+    if (schedLink) schedLink.addEventListener('click', closeSheet);
     document.getElementById('newsSheetClose').focus();
   }
 
