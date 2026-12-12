@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261212s">
+<link rel="stylesheet" href="style.css?v=20261212t">
 </head>
 <body>
 <a class="skip-link" href="#main">本文へスキップ</a>
@@ -1224,7 +1224,7 @@ lines:["サークル：神聖クラウディア帝国／劇団クラウディア
       <a href="#news" data-sec="news"><svg aria-hidden="true"><use href="#gi-news"></use></svg>ニュース</a>
       <a href="#week" data-sec="week"><svg aria-hidden="true"><use href="#gi-cal"></use></svg>今週</a>
       <a href="#schedule" data-sec="schedule"><svg aria-hidden="true"><use href="#gi-clock"></use></svg>スケジュール</a>
-      <a href="music.html"><svg aria-hidden="true"><use href="#gi-music"></use></svg>音楽</a>
+      <a href="#youtube" data-sec="youtube"><svg aria-hidden="true"><use href="#gi-music"></use></svg>音楽</a>
       <button type="button" id="bottomMenu"><svg aria-hidden="true"><use href="#gi-menu"></use></svg>メニュー</button>
     </nav>
     <button type="button" class="to-top" id="toTop" aria-label="ページの先頭へ戻る">↑</button>
@@ -1255,7 +1255,7 @@ lines:["サークル：神聖クラウディア帝国／劇団クラウディア
       var links=document.querySelectorAll('.bottom-nav a[data-sec]');
       if('IntersectionObserver' in window){
         var obs=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(a){a.classList.toggle('on',a.dataset.sec===e.target.id);});}});},{rootMargin:'-40% 0px -55% 0px'});
-        ['news','week','schedule'].forEach(function(id){var el=document.getElementById(id);if(el)obs.observe(el);});
+        ['news','week','schedule','youtube'].forEach(function(id){var el=document.getElementById(id);if(el)obs.observe(el);});
       }
     })();
     </script>
