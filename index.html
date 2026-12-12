@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261212i">
+<link rel="stylesheet" href="style.css?v=20261212j">
 </head>
 <body>
 <a class="skip-link" href="#main">本文へスキップ</a>
@@ -47,6 +47,7 @@
     </nav>
     <header class="hero" id="top">
       <div class="wrap hero-in">
+        <div class="hero-main">
         <span class="unofficial">非公式ファンサイト</span>
         <h1><span>長谷川育美</span><span>情報局（非公式）</span></h1>
         <p class="en">HASEMI INFO UNOFFICIAL</p>
@@ -56,15 +57,15 @@
           <a class="plain" href="https://x.com/hasemi_info_uo" target="_blank" rel="noopener">X（@hasemi_info_uo）</a>
         </div>
         <p class="hero-meta">最終更新：<b class="last-updated">2026年12月6日 17:40</b> ／ 本ページはファンによる非公式運営です。所属事務所・各作品の公式とは関係ありません。</p>
+        </div>
+        <aside class="next-card-box" id="nextCard" hidden aria-label="直近の予定">
+          <div class="ncb-head"><h2>直近の予定</h2><span class="en">NEXT UP</span></div>
+          <div class="ncb-list" id="nextList"></div>
+          <a class="ncb-more" href="#schedule">月間スケジュールを見る</a>
+        </aside>
       </div>
     </header>
 <main id="main">
-      <section class="next-strip" id="nextStrip" hidden>
-        <div class="wrap">
-          <div class="next-head"><h2>直近の予定</h2><span class="en">NEXT UP</span></div>
-          <div class="next-grid" id="nextGrid"></div>
-        </div>
-      </section>
       <section id="news">
         <div class="wrap">
           <div class="sec-head"><h2>最新ニュース</h2><span class="en">NEWS</span></div>
@@ -873,13 +874,13 @@
       })();
 
 </script>
-<script>      /* ---------- NEXT strip: nearest deadlines + events/lives ----------
+<script>      /* ---------- NEXT card in hero: nearest deadlines + events/lives ----------
          Mixed from MONTHS deadlines and calendar events whose genre is
-         event / live / stage, sorted by date+time at view time, top 6 (smartphone shows 4).
-         Cards open the detail sheet. */
+         event / live / stage, sorted by date+time at view time, top 5 (smartphone shows 4).
+         Rows open the detail sheet. */
       (function(){
-        var strip = document.getElementById("nextStrip");
-        var grid2 = document.getElementById("nextGrid");
+        var strip = document.getElementById("nextCard");
+        var grid2 = document.getElementById("nextList");
         if (!strip || !grid2) return;
         var now = new Date();
         var items = [];
@@ -904,29 +905,30 @@
           });
         });
         items.sort(function(a, b){ return a.dt - b.dt; });
-        items = items.slice(0, 6);
+        items = items.slice(0, 5);
         if (!items.length) return;
         grid2.innerHTML = items.map(function(u, i){
           var when = (u.dt.getMonth() + 1) + "/" + u.dt.getDate() + "（" + DOW[u.dt.getDay()] + "）";
           var badge = cdBadge(u.dt.getFullYear(), u.dt.getMonth() + 1, u.dt.getDate());
+          function row(gm, label, title, sub, red){
+            return '<button type="button" class="ncb-item" data-ni="' + i + '">'
+              + '<span class="ncb-ic" style="background:' + gm[1] + '"><svg width="13" height="13" style="width:13px;height:13px;display:block;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round" aria-hidden="true" focusable="false"><use href="#' + gm[0] + '"></use></svg></span>'
+              + '<span class="ncb-d' + (red ? " red" : "") + '">' + when + badge + '</span>'
+              + '<span class="ncb-t">' + title + '<small>' + label + (sub ? " ／ " + sub : "") + '</small></span></button>';
+          }
           if (u.kind === "dl"){
-            var gm = GENRE_META.ticket;
             var tm = u.x[0].match(/(\d{1,2}:\d{2})/);
             var dlLabel = u.x[1].indexOf("当落") !== -1 ? "当落" : "〆切";
-            return '<button type="button" class="next-card' + (i >= 4 ? " next-extra" : "") + '" data-ni="' + i + '"><span class="nd">'
-              + '<span class="c-ic" style="color:' + gm[1] + ';border-color:' + gm[1] + '"><svg width="12" height="12" style="width:12px;height:12px;display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round" aria-hidden="true" focusable="false"><use href="#' + gm[0] + '"></use></svg></span>'
-              + '<span class="gl">' + dlLabel + '</span>' + when + (tm ? " " + tm[1] : "") + badge + '</span><span class="nt">' + u.x[1] + '</span></button>';
+            return row(GENRE_META.ticket, dlLabel, u.x[1], tm ? tm[1] + "まで" : "", true);
           }
-          var gm2 = GENRE_META[u.g];
           var tm2 = (u.e.tm || "").match(/(\d{1,2}:\d{2})/);
           var evLabel = u.g === "stage" ? "舞台" : (GENRE_LABEL[u.g] || "");
-          return '<button type="button" class="next-card' + (i >= 4 ? " next-extra" : "") + '" data-ni="' + i + '"><span class="nd" style="color:' + gm2[1] + '">'
-            + '<span class="c-ic" style="color:' + gm2[1] + ';border-color:' + gm2[1] + '"><svg width="12" height="12" style="width:12px;height:12px;display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round" aria-hidden="true" focusable="false"><use href="#' + gm2[0] + '"></use></svg></span>'
-            + '<span class="gl">' + evLabel + '</span>' + when + (tm2 ? " " + tm2[1] : "") + badge + '</span><span class="nt">' + u.e.t + '</span></button>';
+          var sub2 = [u.e.loc || "", tm2 ? tm2[1] : ""].filter(Boolean).join(" ");
+          return row(GENRE_META[u.g], evLabel, u.e.t, sub2, false);
         }).join("");
         strip.hidden = false;
         grid2.addEventListener("click", function(e){
-          var b = e.target.closest(".next-card[data-ni]");
+          var b = e.target.closest(".ncb-item[data-ni]");
           if (!b) return;
           var u = items[Number(b.getAttribute("data-ni"))];
           if (u.kind === "dl") openDeadlineSheet(u.y, u.x);
