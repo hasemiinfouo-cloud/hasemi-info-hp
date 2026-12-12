@@ -631,5 +631,31 @@ document.getElementById("dlList").addEventListener("click", function(e){
 });
 render();
 </script>
+    <div class="bottom-sheet" id="bottomSheet" hidden>
+      <a href="index.html#news">ニュース</a><a href="index.html#week">今週の予定</a><a href="index.html#term">今期の長谷川育美</a>
+      <a href="index.html#schedule">月間スケジュール</a><a href="index.html#upcoming">出演予定</a><a href="index.html#youtube">YouTube・音楽</a>
+      <a href="music.html">音楽ディスコグラフィー</a><a href="works.html">作品アーカイブ・誕生日</a>
+      <a href="index.html#links">リンク</a><a href="index.html#contact">お問い合わせ</a><a href="index.html#about">About</a>
+    </div>
+    <nav class="bottom-nav" aria-label="主要メニュー">
+      <a href="index.html#news"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2Z"/><path d="M17 9h2.5v8a2 2 0 0 1-2 2"/><path d="M7 9h7M7 13h7M7 17h4"/></svg>ニュース</a>
+      <a href="index.html#week"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>今週</a>
+      <a href="index.html#schedule"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>スケジュール</a>
+      <a href="index.html#youtube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l10-2v14"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg>音楽</a>
+      <button type="button" id="bottomMenu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>メニュー</button>
+    </nav>
+    <script>
+    (function(){
+      var bm=document.getElementById('bottomMenu'),bs=document.getElementById('bottomSheet');
+      function closeSheet(){bs.hidden=true;bm.setAttribute('aria-expanded','false');}
+      if(bm&&bs){
+        bm.setAttribute('aria-expanded','false');bm.setAttribute('aria-controls','bottomSheet');
+        bm.addEventListener('click',function(e){e.stopPropagation();var open=bs.hidden;bs.hidden=!open;bm.setAttribute('aria-expanded',open?'true':'false');});
+        bs.addEventListener('click',function(e){if(e.target.closest('a'))closeSheet();});
+        document.addEventListener('click',function(e){if(!bs.hidden&&!bs.contains(e.target))closeSheet();});
+        document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!bs.hidden)closeSheet();});
+      }
+    })();
+    </script>
 </body>
 </html>
