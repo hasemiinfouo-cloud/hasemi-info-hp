@@ -912,4 +912,3 @@
       .sheet-links{ display:flex; flex-direction:column; gap:8px; margin-top:14px; }
       .sheet-links .btn-main{ margin-top:0; }
 
-      .next-card .nd{ filter:brightness(.78) saturate(1.15); }
