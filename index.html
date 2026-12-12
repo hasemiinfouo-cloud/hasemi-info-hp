@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261212y">
+<link rel="stylesheet" href="style.css?v=20261212z">
 </head>
 <body>
 <a class="skip-link" href="#main">本文へスキップ</a>
@@ -808,7 +808,15 @@
         var topic = document.getElementById("calTopic");
         if (cur.topic){ topic.innerHTML = cur.topic; topic.hidden = false; } else { topic.innerHTML = ""; topic.hidden = true; }
         document.getElementById("dlTitle").textContent = cur.m + "\u6708\u306e\u3006\u5207\u30fb\u5f53\u843d";
-        document.getElementById("dlList").innerHTML = cur.deadlines.length ? cur.deadlines.map(function(x, idx){
+        var now = new Date();
+        var dlVisible = cur.deadlines.map(function(x, idx){ return {x:x, idx:idx}; }).filter(function(o){
+          var dm = o.x[0].match(/^(\d{1,2})\/(\d{1,2})/); if (!dm) return true;
+          var tm = o.x[0].match(/(\d{1,2}):(\d{2})/);
+          var dt = new Date(cur.y, Number(dm[1]) - 1, Number(dm[2]), tm ? Number(tm[1]) : 23, tm ? Number(tm[2]) : 59);
+          return dt >= now;
+        });
+        document.getElementById("dlList").innerHTML = dlVisible.length ? dlVisible.map(function(o){
+          var x = o.x, idx = o.idx;
           var dm = x[0].match(/^(\d{1,2})\/(\d{1,2})/);
           var badge = dm ? cdBadge(cur.y, Number(dm[1]), Number(dm[2])) : "";
           return '<li class="clickable" data-di="' + idx + '"><span class="d">' + x[0] + '</span><span>' + x[1] + '</span>' + badge + '</li>';
