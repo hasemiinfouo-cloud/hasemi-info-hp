@@ -154,6 +154,23 @@
   }
 
 
+
+  /* Source button label by destination site. */
+  function sourceLabelOf(href) {
+    var host = hostOf(href);
+    if (!host) return '出典を開く';
+    if (isHost(host, 'x.com') || isHost(host, 'twitter.com')) return 'Xポストを見る';
+    if (isHost(host, 'dlsite.com')) return 'DLsiteを見る';
+    if (isHost(host, 'youtube.com') || isHost(host, 'youtu.be')) return 'YouTubeで見る';
+    if (isHost(host, 't.pia.jp') || isHost(host, 'pia.jp')) return 'チケットぴあを見る';
+    if (isHost(host, 'l-tike.com')) return 'ローチケを見る';
+    if (isHost(host, 'eplus.jp')) return 'e+を見る';
+    if (isHost(host, 'amazon.co.jp') || isHost(host, 'amazon.com')) return 'Amazonを見る';
+    var name = mediaNameOf(host);
+    if (name) return name + 'の記事を見る';
+    return '公式サイトを見る';
+  }
+
   /* Key points / summary / extra links (2026-12-12).
      Items may carry:
        data-keys='[["発売日","2026年12月25日（金）","2026-12-25"],["役名","織本千弦"],...]'
@@ -201,7 +218,7 @@
   function linksHtml(item, href) {
     var links = parseJsonAttr(item, 'data-links') || [];
     var btns = [];
-    if (href) btns.push('<a class="btn-main" href="' + esc(href) + '" target="_blank" rel="noopener">出典を開く ↗</a>');
+    if (href) btns.push('<a class="btn-main" href="' + esc(href) + '" target="_blank" rel="noopener">' + esc(sourceLabelOf(href)) + ' ↗</a>');
     links.forEach(function (l) {
       if (l && l[0] && l[1] && l[1] !== href) {
         btns.push('<a class="btn-sub" href="' + esc(String(l[1])) + '" target="_blank" rel="noopener">' + esc(String(l[0])) + ' ↗</a>');
