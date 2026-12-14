@@ -493,6 +493,15 @@ html{scroll-behavior:smooth}
 .mm-pt b{display:none}
 .mm-pt.hot b{display:block}
 }
+
+@media(max-width:760px){
+.minimap{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none;height:130px;padding:0}
+.minimap::-webkit-scrollbar{display:none}
+.mm-inner{position:relative;width:640px;height:100%;margin:0 18px}
+.mm-line{left:0;right:0;width:auto}
+.mm-label{display:block;font-size:12px}
+.mm-pt b{display:block}
+}
 </style>
 </head>
 <body>
@@ -686,6 +695,8 @@ const spy=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){jnLi
 const jn=document.querySelector(".jumpnav"),mmEl=document.querySelector(".minimap");
 const onScroll=()=>{const y=mmEl?mmEl.offsetTop+mmEl.offsetHeight:600;jn.classList.toggle("show",scrollY>y)};
 addEventListener("scroll",onScroll,{passive:true});onScroll();
+</script><script>
+if(innerWidth<=760){const mm=document.querySelector(".minimap");if(mm&&!mm.querySelector(".mm-inner")){const inner=document.createElement("div");inner.className="mm-inner";while(mm.firstChild)inner.appendChild(mm.firstChild);mm.appendChild(inner);}}
 </script>
 <footer>
       <div class="wrap">
