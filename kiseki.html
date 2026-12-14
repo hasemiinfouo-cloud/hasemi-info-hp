@@ -484,6 +484,15 @@ html{scroll-behavior:smooth}
 
 .mm-pt b{white-space:nowrap;width:max-content}
 .minimap{overflow:visible}
+
+@media(max-width:760px){
+.minimap{overflow:visible;height:110px;padding:0 18px}
+.mm-line{left:18px;right:18px;width:auto}
+.mm-label{display:none}
+.mm-pt.hot .mm-label{display:block;font-size:11px}
+.mm-pt b{display:none}
+.mm-pt.hot b{display:block}
+}
 </style>
 </head>
 <body>
@@ -668,7 +677,7 @@ document.querySelectorAll(".spot img").forEach(im=>{
 });
 </script><script>
 document.querySelectorAll("section.chapter").forEach((s,i)=>{if(i<5)s.id="ch"+(i+1)});
-if(innerWidth<=760){const mm=document.querySelector(".minimap");if(mm){const inner=document.createElement("div");inner.style.cssText="position:relative;width:648px;height:100%";while(mm.firstChild)inner.appendChild(mm.firstChild);mm.appendChild(inner);}}
+
 </script><script>
 const jnLinks=[...document.querySelectorAll(".jumpnav a")];
 const spy=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){jnLinks.forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+e.target.id))}})},{rootMargin:"-30% 0px -60% 0px"});
