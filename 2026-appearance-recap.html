@@ -40,15 +40,29 @@ html[data-theme="dark"] .recap .stat-tile.red{background:#3d2430}
 html[data-theme="dark"] .recap .stat-tile.lav{background:#322a4a}
 html[data-theme="dark"] .recap .stat-tile b{color:#c9aed4}
 html[data-theme="dark"] .recap .stat-tile.red b{color:#ff9aa2}
-.recap .switcher{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0 2px}
-.recap .switcher button{font:inherit;font-size:13px;font-weight:700;padding:9px 18px;min-height:44px;border-radius:999px;border:1px solid #9874a0;background:var(--tile);color:#6f557d;cursor:pointer}
-html[data-theme="dark"] .recap .switcher button{color:#c9aed4}
-.recap .switcher button[aria-pressed="true"]{background:#9874a0;color:#fff}
-.recap .filters{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:14px 0 0}
+.recap .seg{position:relative;display:inline-flex;gap:2px;background:var(--tile);border:1px solid rgba(152,116,160,.35);border-radius:999px;padding:4px;box-shadow:0 4px 16px rgba(111,85,125,.08)}
+.recap .seg-ind{position:absolute;top:4px;bottom:4px;left:0;width:0;border-radius:999px;background:#9874a0;z-index:0;transition:transform .5s cubic-bezier(.34,1.45,.64,1),width .5s cubic-bezier(.34,1.45,.64,1)}
+.recap .seg.no-anim .seg-ind{transition:none}
+.recap .seg button{position:relative;z-index:1;font:inherit;font-weight:700;background:transparent;border:none;color:#6f557d;cursor:pointer;border-radius:999px;transition:color .25s,transform .15s}
+html[data-theme="dark"] .recap .seg button{color:#c9aed4}
+.recap .seg button[aria-pressed="true"]{color:#fff}
+.recap .seg button:hover{transform:translateY(-1px)}
+.recap .seg button:active{transform:scale(.95)}
+.recap .switcher{margin:20px 0 2px}
+.recap .switcher button{font-size:13.5px;padding:10px 22px;min-height:44px}
+.recap .filters{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:14px 0 0}
 .recap .filters .lbl{font-size:12px;color:var(--muted);font-weight:700}
-.recap .filters button{font:inherit;font-size:12.5px;font-weight:700;padding:7px 14px;min-height:38px;border-radius:999px;border:1px solid #c9aed4;background:var(--tile);color:#6f557d;cursor:pointer}
-html[data-theme="dark"] .recap .filters button{color:#c9aed4}
-.recap .filters button[aria-pressed="true"]{background:#6f557d;border-color:#6f557d;color:#fff}
+.recap .filters .seg button{font-size:12.5px;padding:7px 15px;min-height:36px}
+.recap .filters .seg-ind{background:#6f557d}
+.recap .tier-nav{position:sticky;top:82px;z-index:40;display:flex;margin:18px 0 0;padding:5px;background:rgba(255,255,255,.86);backdrop-filter:blur(10px);box-shadow:0 10px 28px rgba(111,85,125,.16)}
+html[data-theme="dark"] .recap .tier-nav{background:rgba(42,33,56,.88)}
+.recap .tier-nav button{flex:1;font-size:14px;padding:11px 8px;min-height:46px}
+.recap .tier-nav .count{font-family:Figtree,sans-serif;font-size:12px;opacity:.75;margin-left:5px}
+.recap .tier{scroll-margin-top:156px}
+@media (prefers-reduced-motion: reduce){
+  .recap .seg-ind,.recap .seg button{transition:none}
+  .recap .seg button:hover,.recap .seg button:active{transform:none}
+}
 .recap .tier-head{display:flex;align-items:baseline;gap:12px;margin:32px 0 14px}
 .recap .tier-head .en{font-family:Figtree,sans-serif;letter-spacing:.28em;font-size:12px;font-weight:700;color:#9874a0}
 .recap .tier-head .jp{font-weight:700;font-size:17px}
@@ -142,22 +156,27 @@ html[data-theme="dark"] .recap .badge{background:#3a2f4d;color:#c9aed4}
   <div class="hero-tile"><div class="hero-year">2026<span>.</span></div><h1 id="recapTitle">長谷川育美 — 全出演まとめ</h1></div>
   <div id="recapStats" style="display:contents"></div>
 </div>
-<div class="switcher" role="group" aria-label="表示切り替え">
+<div class="switcher seg" id="modeSeg" role="group" aria-label="表示切り替え"><span class="seg-ind"></span>
 <button type="button" data-mode="all" aria-pressed="true">全部</button>
 <button type="button" data-mode="anime" aria-pressed="false">アニメ</button>
 <button type="button" data-mode="game" aria-pressed="false">ゲーム</button>
 </div>
 <div class="filters" role="group" aria-label="絞り込み">
-<span class="lbl">季節で絞る</span>
+<span class="lbl">季節で絞る</span><div class="seg" id="seasonSeg"><span class="seg-ind"></span>
 <button type="button" data-season="all" aria-pressed="true">すべて</button>
 <button type="button" data-season="winter" aria-pressed="false">冬</button>
 <button type="button" data-season="spring" aria-pressed="false">春</button>
 <button type="button" data-season="summer" aria-pressed="false">夏</button>
 <button type="button" data-season="autumn" aria-pressed="false">秋</button>
 <a href="#lead">主演</a><a href="#main">メイン</a><a href="#sub">サブ</a>
-</div>
+</div></div>
+<nav class="tier-nav seg" id="tierNav" aria-label="セクション移動"><span class="seg-ind"></span>
+<button type="button" data-target="lead" aria-pressed="true">主演<span class="count" data-all="5" data-anime="2" data-game="3">5</span></button>
+<button type="button" data-target="main" aria-pressed="false">メイン<span class="count" data-all="15" data-anime="11" data-game="4">15</span></button>
+<button type="button" data-target="sub" aria-pressed="false">サブ<span class="count" data-all="31" data-anime="12" data-game="19">31</span></button>
+</nav>
 <section class="tier" id="lead">
-<div class="tier-head"><span class="en">LEAD</span><span class="jp">主演</span><span class="count" data-all="5役" data-anime="2役" data-game="3役">5役</span></div>
+<div class="tier-head"><span class="en">LEAD</span><span class="jp">主演</span></div>
 <div class="grid lead-grid">
 <article class="tile lead-tile" data-medium="anime" data-season="summer" style="--wc:#2447a8"><div class="t-img"><img src="assets/2026/a01.jpg" alt="深月綾"></div><div class="t-body"><div class="t-badges"><span class="badge medium">ANIME</span><span class="badge season">夏</span></div><h3>深月綾</h3><div class="t-work">対ありでした。～お嬢さまは格闘ゲームなんてしない～</div></div></article>
 <article class="tile lead-tile" data-medium="anime" data-season="summer" style="--wc:#1f7a5a"><div class="t-img"><img src="assets/2026/a02.jpg" alt="二階堂春希"></div><div class="t-body"><div class="t-badges"><span class="badge medium">ANIME</span><span class="badge season">夏</span></div><h3>二階堂春希</h3><div class="t-work">転校先の清楚可憐な美少女が、昔男子と思って一緒に遊んだ幼馴染だった件</div></div></article>
@@ -167,7 +186,7 @@ html[data-theme="dark"] .recap .badge{background:#3a2f4d;color:#c9aed4}
 </div>
 </section>
 <section class="tier" id="main">
-<div class="tier-head"><span class="en">MAIN</span><span class="jp">メイン</span><span class="count" data-all="15役" data-anime="11役" data-game="4役">15役</span></div>
+<div class="tier-head"><span class="en">MAIN</span><span class="jp">メイン</span></div>
 <div class="grid main-grid">
 <article class="tile main-tile featured" data-medium="anime" data-season="winter" style="--wc:#e86a92"><div class="duo2"><div class="half left"><img src="assets/2026/a03.jpg" alt="帆羽くれあ"></div><div class="half right"><img src="assets/2026/a04.jpg" alt="キュアエクレール"></div></div><div class="t-body"><div class="t-badges"><span class="badge medium">ANIME</span><span class="badge season">冬〜継続中</span></div><h3>帆羽くれあ／キュアエクレール</h3><div class="t-work">名探偵プリキュア！</div></div></article>
 <article class="tile main-tile" data-medium="anime" data-season="summer" style="--wc:#d97706"><div class="t-img"><img src="assets/2026/a05.jpg" alt="五番町霧子"></div><div class="t-body"><div class="t-badges"><span class="badge medium">ANIME</span><span class="badge season">夏</span></div><h3>五番町霧子</h3><div class="t-work">鉄鍋のジャン！</div></div></article>
@@ -187,7 +206,7 @@ html[data-theme="dark"] .recap .badge{background:#3a2f4d;color:#c9aed4}
 </div>
 </section>
 <section class="tier" id="sub">
-<div class="tier-head"><span class="en">SUB</span><span class="jp">サブ以下</span><span class="count" data-all="31役" data-anime="12役" data-game="19役">31役</span></div>
+<div class="tier-head"><span class="en">SUB</span><span class="jp">サブ以下</span></div>
 <div class="sub-tile"><ul class="sub-list">
 <li data-medium="anime" data-season="summer" style="--wc:#8a6d1f"><span class="s-role"><i></i>カレラ</span><span class="s-badges"><span class="badge medium">ANIME</span><span class="badge season">夏</span></span><span class="s-work">転生したらスライムだった件 第4期</span></li>
 <li data-medium="anime" data-season="spring" style="--wc:#b85c7a"><span class="s-role"><i></i>小日向鈴句</span><span class="s-badges"><span class="badge medium">ANIME</span><span class="badge season">春</span></span><span class="s-work">ポンコツ風紀委員とスカート丈が不適切なJKの話</span></li>
@@ -626,15 +645,60 @@ html[data-theme="dark"] .recap .badge{background:#3a2f4d;color:#c9aed4}
     document.title = '2026年の' + d.t.replace('長谷川育美 — ','') + ' | 長谷川育美情報（非公式）ホームページ';
     applyVisibility();
   }
-  root.querySelectorAll('.switcher button').forEach(function(b){ b.addEventListener('click', function(){ setMode(b.dataset.mode); }); });
+  var RM = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function moveInd(track){
+    if (!track) return;
+    var ind = track.querySelector('.seg-ind');
+    var btn = track.querySelector('button[aria-pressed="true"]');
+    if (!ind || !btn) return;
+    ind.style.width = btn.offsetWidth + 'px';
+    ind.style.transform = 'translateX(' + btn.offsetLeft + 'px)';
+  }
+  function moveAllInds(){
+    requestAnimationFrame(function(){
+      moveInd(document.getElementById('modeSeg'));
+      moveInd(document.getElementById('seasonSeg'));
+      moveInd(document.getElementById('tierNav'));
+    });
+  }
+  root.querySelectorAll('.switcher button').forEach(function(b){ b.addEventListener('click', function(){ setMode(b.dataset.mode); moveAllInds(); }); });
   root.querySelectorAll('button[data-season]').forEach(function(btn){
     btn.addEventListener('click', function(){
       root.querySelectorAll('button[data-season]').forEach(function(b){ b.setAttribute('aria-pressed','false'); });
       btn.setAttribute('aria-pressed','true');
       applyVisibility();
+      moveAllInds();
     });
   });
+  var tierNav = document.getElementById('tierNav');
+  function setActiveTier(id){
+    tierNav.querySelectorAll('button').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.target === id ? 'true' : 'false'); });
+    moveInd(tierNav);
+  }
+  tierNav.querySelectorAll('button').forEach(function(b){
+    b.addEventListener('click', function(){
+      setActiveTier(b.dataset.target);
+      var sec = document.getElementById(b.dataset.target);
+      if (sec) sec.scrollIntoView({behavior: RM ? 'auto' : 'smooth', block: 'start'});
+    });
+  });
+  if ('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if (e.isIntersecting) setActiveTier(e.target.id); });
+    }, {rootMargin: '-25% 0px -65% 0px'});
+    root.querySelectorAll('.tier').forEach(function(s){ io.observe(s); });
+  }
+  var resizeTimer;
+  window.addEventListener('resize', function(){
+    root.querySelectorAll('.seg').forEach(function(s){ s.classList.add('no-anim'); });
+    moveAllInds();
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(function(){ root.querySelectorAll('.seg').forEach(function(s){ s.classList.remove('no-anim'); }); }, 120);
+  });
   setMode('all');
+  moveAllInds();
+  window.addEventListener('load', moveAllInds);
+  setTimeout(moveAllInds, 350);
 })();
 </script>
 </body>
