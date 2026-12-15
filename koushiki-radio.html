@@ -243,6 +243,17 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:"Figtree","Zen K
 .rp .view-anim {animation:viewIn .38s cubic-bezier(.22,1.2,.36,1)}
 @keyframes viewIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.rp .view-anim{animation:none}.rp .tab{transition:none}.rp .pm-seg button{transition:none}.rp .chip{transition:none}.rp .more{transition:none}}
+
+/* card entrance + photo hover */
+.rp .card-in {animation:cardIn .45s cubic-bezier(.22,1.15,.36,1) both}
+@keyframes cardIn{from{opacity:0;transform:translateY(14px) scale(.99)}to{opacity:1;transform:none}}
+.rp .pm-insta img,.rp .pm-grid img,.rp .photo-strip img {transition:transform .35s cubic-bezier(.22,1,.36,1)}
+.rp .pm-insta button,.rp .pm-grid button,.rp .photo-strip button {transition:transform .15s}
+@media(hover:hover){
+.rp .pm-insta button:hover img,.rp .pm-grid button:hover img,.rp .photo-strip button:hover img {transform:scale(1.07)}
+}
+.rp .pm-insta button:active,.rp .pm-grid button:active,.rp .photo-strip button:active {transform:scale(.97)}
+@media(prefers-reduced-motion:reduce){.rp .card-in{animation:none}.rp .pm-insta img,.pm-grid img,.photo-strip img{transition:none}}
 .rp{background:#faf8fc;color:#2b2135}
 </style>
 </head>
@@ -395,13 +406,13 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:"Figtree","Zen K
           </div>
         </div>
         <div class="foot-note">
-          <span>最終更新：<span class="last-updated">2026年12月15日 19:45</span></span>
+          <span>最終更新：<span class="last-updated">2026年12月15日 20:31</span></span>
           <span>本サイトは非公式ファンサイトです。各作品・画像の権利は各権利者に帰属します。</span>
         </div>
       </div>
     </footer>
 <script>
-var LAST_UPDATED = "2026年12月15日 19:45";
+var LAST_UPDATED = "2026年12月15日 20:31";
 document.querySelectorAll(".last-updated").forEach(function(el){ el.textContent = LAST_UPDATED; });
 (function(){
   var toggle = document.getElementById("navToggle");
@@ -629,7 +640,8 @@ function render(){
   $("#count").innerHTML = `${r.length}件 <small>／ 全${STATS.total}件</small>`;
   $("#empty").style.display = r.length ? "none" : "block";
   const shown = r.slice(0, state.limit);
-  $("#grid").innerHTML = shown.map(cardHtml).join("");
+  $("#grid").innerHTML = shown.map((e,i) =>
+    cardHtml(e).replace('class="card"', `class="card card-in" style="animation-delay:${Math.min(i,11)*35}ms"`)).join("");
   const mb = $("#moreBtn");
   mb.style.display = r.length > state.limit ? "inline-block" : "none";
   mb.textContent = `もっと見る（残り${r.length - state.limit}件）`;
