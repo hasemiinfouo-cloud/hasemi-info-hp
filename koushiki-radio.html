@@ -221,6 +221,22 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:"Figtree","Zen K
 .rp .pm-insta a {border-radius:0}
 .rp .pm-insta .n {font-size:10px;padding:0 6px;left:5px;bottom:5px;border-radius:4px}
 @media(max-width:640px){.rp .ig-head{gap:16px;padding:18px}.rp .ig-avatar{width:72px;height:72px}.rp .ig-stats{gap:18px}}
+
+/* motion-style sliding pill tabs */
+.rp .tabs-in {position:relative}
+.rp .tab-ind {position:absolute;top:10px;left:16px;height:calc(100% - 20px);background:var(--purple);border-radius:12px;z-index:0;will-change:transform,width;box-shadow:0 6px 16px rgba(111,85,125,.35)}
+.rp .tab {position:relative;z-index:1;background:transparent;border-color:transparent;transition:color .25s,transform .15s}
+.rp .tab.on {background:transparent;border-color:transparent}
+.rp .tab:hover {transform:translateY(-1px)}
+.rp .tab:active {transform:scale(.97)}
+.rp .pm-seg {position:relative}
+.rp .pm-ind {position:absolute;top:0;left:0;height:100%;background:var(--purple);border-radius:9px;z-index:0;will-change:transform,width}
+.rp .pm-seg button {position:relative;z-index:1;background:transparent;transition:color .25s,transform .15s}
+.rp .pm-seg button.on {background:transparent}
+.rp .pm-seg button:active {transform:scale(.96)}
+.rp .view-anim {animation:viewIn .38s cubic-bezier(.22,1.2,.36,1)}
+.rp @keyframes viewIn {from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.rp .view-anim{animation:none}.rp .tab,.pm-seg button{transition:none}}
 .rp{background:#faf8fc;color:#2b2135}
 </style>
 </head>
@@ -273,7 +289,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:"Figtree","Zen K
       </div>
 </section>
 
-<div class="tabs"><div class="tabs-in" role="tablist">
+<div class="tabs"><div class="tabs-in" role="tablist"><span class="tab-ind" id="tabInd"></span>
   <button class="tab on" data-view="episodes" role="tab">エピソード<small id="tabEpCount"></small></button>
   <button class="tab" data-view="photomemory" role="tab">フォトメモリー<small id="tabPmCount"></small></button>
   <button class="tab" data-view="news" role="tab">ニュース<small id="tabNewsCount"></small></button>
@@ -303,7 +319,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:"Figtree","Zen K
   <section id="view-photomemory" hidden>
     <div class="toolbar" style="padding-top:20px">
       <div class="count" id="pmCount"></div><div class="sp"></div>
-      <div class="pm-seg" role="group" aria-label="フォトメモリー表示切替">
+      <div class="pm-seg" role="group" aria-label="フォトメモリー表示切替"><span class="pm-ind" id="pmInd"></span>
         <button id="pmViewGroup">回ごと</button><button id="pmViewGrid" class="on">写真一覧</button>
       </div>
       <select id="pmSort" aria-label="フォトメモリーの並び順">
@@ -373,13 +389,13 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:"Figtree","Zen K
           </div>
         </div>
         <div class="foot-note">
-          <span>最終更新：<span class="last-updated">2026年12月15日 19:31</span></span>
+          <span>最終更新：<span class="last-updated">2026年12月15日 19:38</span></span>
           <span>本サイトは非公式ファンサイトです。各作品・画像の権利は各権利者に帰属します。</span>
         </div>
       </div>
     </footer>
 <script>
-var LAST_UPDATED = "2026年12月15日 19:31";
+var LAST_UPDATED = "2026年12月15日 19:38";
 document.querySelectorAll(".last-updated").forEach(function(el){ el.textContent = LAST_UPDATED; });
 (function(){
   var toggle = document.getElementById("navToggle");
@@ -427,6 +443,9 @@ function setView(v){
   ["episodes","photomemory","news"].forEach(k => $("#view-" + k).hidden = k !== v);
   $("#searchWrap").hidden = v !== "episodes";
   syncUrl();
+  const sec = $("#view-" + v);
+  sec.classList.remove("view-anim"); void sec.offsetWidth; sec.classList.add("view-anim");
+  requestAnimationFrame(syncInds);
 }
 document.querySelectorAll(".tab").forEach(t => t.onclick = () => setView(t.dataset.view));
 document.querySelectorAll('.nav-links a[href^="#"]').forEach(a =>
@@ -679,6 +698,42 @@ function renderNews(){
     h.onclick = () => h.parentElement.classList.toggle("open"));
 }
 
+
+/* spring sliding indicators (Motion-style layout animation, vanilla) */
+function springTo(el, x, w){
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches){
+    el.style.transform = `translateX(${x}px)`; el.style.width = w + "px"; return;
+  }
+  const cur = el._s || {x, w, vx:0, vw:0};
+  el._s = cur; cur.tx = x; cur.tw = w;
+  if(el._raf) return;
+  let last = performance.now();
+  const step = now => {
+    const dt = Math.min((now - last) / 1000, .032); last = now;
+    const k = 320, d = 26;
+    cur.vx += ((cur.tx - cur.x) * k - cur.vx * d) * dt;
+    cur.vw += ((cur.tw - cur.w) * k - cur.vw * d) * dt;
+    cur.x += cur.vx * dt; cur.w += cur.vw * dt;
+    el.style.transform = `translateX(${cur.x}px)`;
+    el.style.width = Math.max(cur.w, 0) + "px";
+    if(Math.abs(cur.tx-cur.x) < .1 && Math.abs(cur.vx) < 1 && Math.abs(cur.tw-cur.w) < .1){
+      cur.x = cur.tx; cur.w = cur.tw;
+      el.style.transform = `translateX(${cur.x}px)`; el.style.width = cur.w + "px";
+      el._raf = null; return;
+    }
+    el._raf = requestAnimationFrame(step);
+  };
+  el._raf = requestAnimationFrame(step);
+}
+function moveInd(ind, btn, pad){
+  if(!btn) return;
+  springTo(ind, btn.offsetLeft - pad, btn.offsetWidth);
+}
+function syncInds(){
+  moveInd($("#tabInd"), document.querySelector(".tab.on"), 16);
+  moveInd($("#pmInd"), document.querySelector(".pm-seg button.on"), 0);
+}
+addEventListener("resize", syncInds);
 /* controls */
 let qTimer;
 $("#q").addEventListener("input", e => {
@@ -689,15 +744,15 @@ $("#q").addEventListener("input", e => {
 $("#clearQ").onclick = () => { $("#q").value = ""; state.q = ""; $("#searchbox").classList.remove("has"); render(); $("#q").focus(); };
 $("#sort").addEventListener("change", e => { state.sort = e.target.value; render(); });
 $("#pmSort").addEventListener("change", e => { state.pmSort = e.target.value; renderPm(); });
-$("#pmViewGroup").onclick = () => { state.pmView = "group"; $("#pmViewGroup").classList.add("on"); $("#pmViewGrid").classList.remove("on"); renderPm(); };
-$("#pmViewGrid").onclick = () => { state.pmView = "grid"; $("#pmViewGrid").classList.add("on"); $("#pmViewGroup").classList.remove("on"); renderPm(); };
+$("#pmViewGroup").onclick = () => { state.pmView = "group"; $("#pmViewGroup").classList.add("on"); $("#pmViewGrid").classList.remove("on"); renderPm(); syncInds(); };
+$("#pmViewGrid").onclick = () => { state.pmView = "grid"; $("#pmViewGrid").classList.add("on"); $("#pmViewGroup").classList.remove("on"); renderPm(); syncInds(); };
 
 $("#moreBtn").onclick = () => { state.limit += 24; render(); };
 (function(){
   const p = new URLSearchParams(location.search);
   if(p.get("q")){ state.q = p.get("q"); $("#q").value = state.q; $("#searchbox").classList.add("has"); }
   if(p.get("corner")) state.corner = p.get("corner");
-  buildFilters(); render(); renderPm(); renderNews();
+  buildFilters(); render(); renderPm(); renderNews(); requestAnimationFrame(syncInds);
   const v = p.get("view") || location.hash.slice(1);
   if(["episodes","photomemory","news"].includes(v)) setView(v);
 })();
