@@ -27,7 +27,8 @@ html[data-theme="dark"] .recap{--muted:#b6a8c4;--tile:#2a2138;--ink2:#f2ecf8;bac
 .recap .bento{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
 .recap .hero-tile{grid-column:span 2;grid-row:span 2;background:linear-gradient(150deg,#9874a0,#6f557d);color:#fff;border-radius:26px;padding:30px;position:relative;overflow:hidden}
 .recap .hero-tile::after{content:"";position:absolute;left:0;right:0;bottom:0;height:8px;background:repeating-linear-gradient(90deg,#c0272d 0 56px,#fff 56px 63px,transparent 63px 119px);opacity:.9}
-.recap .hero-year{font-family:Figtree,sans-serif;font-size:76px;font-weight:700;line-height:.9}
+.recap .hero-year{font-family:Figtree,sans-serif;font-size:76px;font-weight:700;line-height:.9;color:transparent;-webkit-text-stroke:2.5px rgba(255,255,255,.78)}
+.recap .hero-year span{-webkit-text-stroke:0;color:#ff9aa2}
 .recap .hero-tile h1{font-size:28px;margin:10px 0 6px;color:#fff}
 .recap .hero-tile p{margin:0;color:rgba(255,255,255,.88);font-size:14px}
 .recap .stat-tile{background:var(--tile);border-radius:26px;padding:22px;display:flex;flex-direction:column;justify-content:center;box-shadow:0 6px 24px rgba(111,85,125,.08)}
@@ -58,9 +59,13 @@ html[data-theme="dark"] .recap .filters button{color:#c9aed4}
 .recap[data-mode="all"] .lead-tile:nth-child(-n+2){grid-column:span 3}
 .recap[data-mode="anime"] .lead-tile{grid-column:span 3}
 .recap .main-grid{grid-template-columns:repeat(4,1fr)}
+.recap .main-tile.featured{grid-column:span 2}
+.recap .main-tile.featured .duo2{height:196px}
+.recap .main-tile.featured h3{font-size:20px}
 .recap .tile{background:var(--tile);border-radius:24px;overflow:hidden;box-shadow:inset 0 3px 0 var(--wc),0 6px 24px rgba(111,85,125,.10)}
 .recap .t-img{height:150px;overflow:hidden;background:#eadff0}
 .recap .lead-tile .t-img{height:196px}
+.recap[data-mode="all"] .lead-tile:nth-child(-n+2) .t-img,.recap[data-mode="anime"] .lead-tile .t-img{height:244px}
 .recap .t-img img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
 .recap .t-ph{display:flex;align-items:center;justify-content:center;font-size:44px;font-weight:700;color:#9874a0}
 .recap .duo2{position:relative;height:150px;overflow:hidden;background:#fff}
@@ -92,6 +97,7 @@ html[data-theme="dark"] .recap .badge{background:#3a2f4d;color:#c9aed4}
 @media (max-width:900px){
   .recap .bento{grid-template-columns:repeat(2,1fr)}
   .recap .main-grid{grid-template-columns:repeat(2,1fr)}
+  .recap .main-tile.featured{grid-column:span 2}
   .recap .lead-grid{grid-template-columns:repeat(2,1fr)}
   .recap .lead-tile,.recap[data-mode="all"] .lead-tile:nth-child(-n+2),.recap[data-mode="anime"] .lead-tile{grid-column:span 1}
   .recap[data-mode="all"] .lead-tile:first-child{grid-column:span 2}
@@ -133,7 +139,7 @@ html[data-theme="dark"] .recap .badge{background:#3a2f4d;color:#c9aed4}
 <main class="wrap">
 <div class="recap" id="recapRoot" data-mode="all">
 <div class="bento">
-  <div class="hero-tile"><div class="hero-year">2026</div><h1 id="recapTitle">長谷川育美 — 全出演まとめ</h1><p id="recapLead">アニメとゲーム、51の役どころ。</p></div>
+  <div class="hero-tile"><div class="hero-year">2026<span>.</span></div><h1 id="recapTitle">長谷川育美 — 全出演まとめ</h1></div>
   <div id="recapStats" style="display:contents"></div>
 </div>
 <div class="switcher" role="group" aria-label="表示切り替え">
@@ -163,7 +169,7 @@ html[data-theme="dark"] .recap .badge{background:#3a2f4d;color:#c9aed4}
 <section class="tier" id="main">
 <div class="tier-head"><span class="en">MAIN</span><span class="jp">メイン</span><span class="count" data-all="15役" data-anime="11役" data-game="4役">15役</span></div>
 <div class="grid main-grid">
-<article class="tile main-tile" data-medium="anime" data-season="winter" style="--wc:#e86a92"><div class="duo2"><div class="half left"><img src="assets/2026/a03.jpg" alt="帆羽くれあ"></div><div class="half right"><img src="assets/2026/a04.jpg" alt="キュアエクレール"></div></div><div class="t-body"><div class="t-badges"><span class="badge medium">ANIME</span><span class="badge season">冬〜継続中</span></div><h3>帆羽くれあ／キュアエクレール</h3><div class="t-work">名探偵プリキュア！</div></div></article>
+<article class="tile main-tile featured" data-medium="anime" data-season="winter" style="--wc:#e86a92"><div class="duo2"><div class="half left"><img src="assets/2026/a03.jpg" alt="帆羽くれあ"></div><div class="half right"><img src="assets/2026/a04.jpg" alt="キュアエクレール"></div></div><div class="t-body"><div class="t-badges"><span class="badge medium">ANIME</span><span class="badge season">冬〜継続中</span></div><h3>帆羽くれあ／キュアエクレール</h3><div class="t-work">名探偵プリキュア！</div></div></article>
 <article class="tile main-tile" data-medium="anime" data-season="summer" style="--wc:#d97706"><div class="t-img"><img src="assets/2026/a05.jpg" alt="五番町霧子"></div><div class="t-body"><div class="t-badges"><span class="badge medium">ANIME</span><span class="badge season">夏</span></div><h3>五番町霧子</h3><div class="t-work">鉄鍋のジャン！</div></div></article>
 <article class="tile main-tile" data-medium="anime" data-season="winter autumn" style="--wc:#3f7fbf"><div class="t-img"><img src="assets/2026/a06.jpg" alt="石川クルミ"></div><div class="t-body"><div class="t-badges"><span class="badge medium">ANIME</span><span class="badge season">冬＋秋</span></div><h3>石川クルミ</h3><div class="t-work">ヴァンガード Divinez 幻真星戦編／運命星戦編</div></div></article>
 <article class="tile main-tile" data-medium="anime" data-season="autumn" style="--wc:#9874a0"><div class="t-img"><img src="assets/2026/a07.jpg" alt="ノア・ティターン"></div><div class="t-body"><div class="t-badges"><span class="badge medium">ANIME</span><span class="badge season">秋</span></div><h3>ノア・ティターン</h3><div class="t-work">信者ゼロの女神サマと始める異世界攻略</div></div></article>
@@ -580,8 +586,7 @@ html[data-theme="dark"] .recap .badge{background:#3a2f4d;color:#c9aed4}
 (function(){
   var root = document.getElementById('recapRoot');
   var title = document.getElementById('recapTitle');
-  var lead = document.getElementById('recapLead');
-  var stats = document.getElementById('recapStats');
+    var stats = document.getElementById('recapStats');
   var filters = root.querySelector('.filters');
   var MODES = {
     all:   {t:'長谷川育美 — 全出演まとめ', l:'アニメとゲーム、51の役どころ。', s:[['51','掲載役数',''],['5','主演','red'],['15','メイン',''],['31','サブ以下','lav']]},
@@ -613,7 +618,7 @@ html[data-theme="dark"] .recap .badge{background:#3a2f4d;color:#c9aed4}
     mode = m;
     root.setAttribute('data-mode', m);
     var d = MODES[m];
-    title.textContent = d.t; lead.textContent = d.l;
+    title.textContent = d.t;
     stats.innerHTML = d.s.map(function(x){ return '<div class="stat-tile '+x[2]+'"><b>'+x[0]+'</b><span>'+x[1]+'</span></div>'; }).join('');
     root.querySelectorAll('.count').forEach(function(c){ c.textContent = c.dataset[m]; });
     if (filters) filters.style.display = (m === 'anime') ? '' : 'none';
