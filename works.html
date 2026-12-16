@@ -4,9 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="color-scheme" content="light">
-<script>
-(function(){ try{ if (window.localStorage.getItem("hasemi-theme") === "dark"){ document.documentElement.setAttribute("data-theme", "dark"); } }catch(e){} })();
-</script>
 <title>出演作アーカイブ | 長谷川育美情報（非公式）ホームページ</title>
 <meta name="description" content="長谷川育美さんの出演作アーカイブです。">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -39,10 +36,6 @@
         <a class="nl" href="index.html#contact"><span class="nl-full">お問い合わせ</span><span class="nl-short">お問い合わせ</span></a>
         <a class="nl" href="index.html#about"><span class="nl-full">About</span><span class="nl-short">About</span></a>
         </div>
-        <button type="button" class="theme-toggle" id="themeToggle" aria-pressed="false" aria-label="ダークモード" title="テーマ切り替え">
-          <svg class="ic-light" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
-          <svg class="ic-dark" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
-        </button>
       </div>
     </nav>
 <header class="page-head page-head-works"><div class="wrap works-head-in"><div><h1>出演作アーカイブ</h1><p>これまでの出演作と、担当キャラの誕生日・記念日。</p></div><p class="works-head-num"><span id="worksHeroTotal" data-countup>467</span><small>件</small></p></div></header>
@@ -386,25 +379,7 @@
       })();
 
 </script>
-<script>
-      /* ---------- Theme toggle (light by default; dark only by choice, saved) ---------- */
-      (function(){
-        var btn = document.getElementById("themeToggle");
-        if (!btn) return;
-        function sync(){
-          btn.setAttribute("aria-pressed", document.documentElement.getAttribute("data-theme") === "dark" ? "true" : "false");
-        }
-        sync();
-        btn.addEventListener("click", function(){
-          var dark = document.documentElement.getAttribute("data-theme") !== "dark";
-          if (dark){ document.documentElement.setAttribute("data-theme", "dark"); }
-          else { document.documentElement.removeAttribute("data-theme"); }
-          try{ window.localStorage.setItem("hasemi-theme", dark ? "dark" : "light"); }catch(e){}
-          sync();
-        });
-      })();
 
-</script>
 <script>
       /* ---------- ScrollProgress (Magic UI, reimplemented) ----------
          The fixed 3px bar above the header mirrors the page scroll position
@@ -432,10 +407,30 @@
 </script>
 <script>
       /* ---------- back to top ---------- */
-      (document.getElementById("toTop")||{addEventListener:function(){}}).addEventListener("click", function(){
-        var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        window.scrollTo({top:0, behavior: reduce ? "auto" : "smooth"});
-      });
+      /* The button element sits after this script in several pages, so
+         look it up after DOM parsing (the old code grabbed it immediately,
+         got null, and attached the handler to a dummy object). */
+      (function(){
+        function init(){
+          var btn = document.getElementById("toTop");
+          if (!btn){
+            btn = document.createElement("button");
+            btn.type = "button"; btn.className = "to-top"; btn.id = "toTop";
+            btn.setAttribute("aria-label", "ページの先頭へ戻る");
+            btn.textContent = "\u2191";
+            document.body.appendChild(btn);
+          }
+          function sync(){ btn.classList.toggle("show", window.scrollY > 400); }
+          window.addEventListener("scroll", sync, { passive: true });
+          sync();
+          btn.addEventListener("click", function(){
+            var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+            window.scrollTo({top:0, behavior: reduce ? "auto" : "smooth"});
+          });
+        }
+        if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+        else init();
+      })();
 </script>
     <button type="button" class="to-top" id="toTop" aria-label="ページの先頭へ戻る">↑</button>
     <div class="bottom-sheet" id="bottomSheet" hidden>
