@@ -133,7 +133,6 @@
       .nav-brand small{ display:block; font-family:"Zen Kaku Gothic New",sans-serif; font-weight:500; font-size:10px; letter-spacing:.32em; color:var(--on-purple-soft); }
       .nav-icon{
         flex:none; display:block; width:34px; height:34px; border-radius:50%;
-        border:2px solid var(--white); object-fit:cover; background:var(--white);
       }
       .nav a.nl{
         color:var(--white); text-decoration:none; font-size:13px; font-weight:700; white-space:nowrap;
