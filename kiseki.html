@@ -386,17 +386,21 @@ html{scroll-behavior:smooth}
 .mm-pt b{display:block}
 }
 
-/* 大きい節目6枚のみ: 縦長アーチマスク（試作 kiseki-arch.html 案2） */
-.spot-arch .spot-media{aspect-ratio:3/4;min-height:0;overflow:hidden}
-.spot-arch .spot-bgword{position:absolute;top:-2px;left:50%;transform:translateX(-50%);z-index:1;
-  font-size:88px;font-weight:800;letter-spacing:.02em;color:transparent;
-  -webkit-text-stroke:1.5px rgba(152,116,160,.55);white-space:nowrap;pointer-events:none}
-.spot-arch img{z-index:2;border-radius:999px 999px 0 0;object-fit:cover}
+/* 大きい節目6枚のみ: 高さを抑えたアーチ＋年号が覗く（試作 kiseki-arch2.html 案A、2026-12-16採用） */
+.spot-arch .spot-media{height:220px;min-height:0;overflow:hidden}
+.spot-arch .spot-bgword{position:absolute;top:2px;left:50%;transform:translateX(-50%);z-index:1;
+  font-size:62px;font-weight:800;letter-spacing:.04em;line-height:1;color:transparent;
+  -webkit-text-stroke:1.6px rgba(122,84,140,.75);white-space:nowrap;pointer-events:none}
+.spot-arch img{top:46px;left:14px;right:14px;bottom:0;width:calc(100% - 28px);height:calc(100% - 46px);
+  z-index:2;border-radius:96px 96px 0 0;object-fit:cover}
 .spot-arch img.portrait{object-fit:cover;object-position:top center}
+.spot-arch .glass-credit{left:22px;bottom:8px;max-width:calc(100% - 44px);z-index:3}
 .spot-arch .spot-body{align-self:center}
 @media(max-width:640px){
-.spot-arch .spot-media{aspect-ratio:4/3}
-.spot-arch .spot-bgword{font-size:84px}
+.spot-arch .spot-media{height:252px;aspect-ratio:auto}
+.spot-arch .spot-bgword{font-size:72px;top:4px}
+.spot-arch img{top:54px;left:30px;right:30px;width:calc(100% - 60px);height:calc(100% - 54px);border-radius:140px 140px 0 0}
+.spot-arch .glass-credit{left:38px;max-width:calc(100% - 76px)}
 }
 
 .spot p{color:#463a52}
@@ -642,7 +646,7 @@ if(innerWidth<=760){const mm=document.querySelector(".minimap");if(mm&&!mm.query
 
 <script>
       /* ---------- Last updated stamp (定期更新のたびに、この日時を更新日時に打ち替える) ---------- */
-      var LAST_UPDATED = "2026年12月16日 18:04";
+      var LAST_UPDATED = "2026年12月16日 18:42";
       document.querySelectorAll(".last-updated").forEach(function(el){ el.textContent = LAST_UPDATED; });
 
 </script>
