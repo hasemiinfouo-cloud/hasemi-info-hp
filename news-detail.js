@@ -72,6 +72,7 @@
     if (lastFocus && lastFocus.focus) lastFocus.focus();
   }
   overlay.addEventListener('click', function (e) { if (e.target === overlay) closeSheet(); });
+  if (window.attachSheetDrag) attachSheetDrag(box, { overlay: overlay, close: closeSheet });
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && overlay.classList.contains('open')) closeSheet();
   });

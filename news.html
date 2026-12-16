@@ -477,7 +477,7 @@
 .nf-chip.on .n-ic{border-color:#fff}
 .n-ic svg path[fill="currentColor"]{fill:currentColor}
 .nf-genre{position:relative;display:inline-flex;flex-wrap:wrap;gap:2px;padding:5px;border-radius:28px;max-width:100%;background:var(--card,#fff);border:1px solid rgba(152,116,160,.45);box-shadow:0 8px 24px rgba(74,53,85,.12)}
-.nf-genre .nf-pill{position:absolute;border-radius:23px;background:#6f557d;transition:left .45s cubic-bezier(.34,1.4,.4,1),top .45s cubic-bezier(.34,1.4,.4,1),width .45s cubic-bezier(.34,1.4,.4,1),height .45s cubic-bezier(.34,1.4,.4,1)}
+.nf-genre .nf-pill{position:absolute;border-radius:23px;background:#6f557d;transition:left .45s var(--spring-seg),top .45s var(--spring-seg),width .45s var(--spring-seg),height .45s var(--spring-seg)}
 .nf-genre .nf-chip{position:relative;z-index:1;border:none;background:transparent;color:var(--ink-meta,#6a617a);min-height:44px;padding:10px 16px;gap:7px;transition:color .25s}
 .nf-genre .nf-chip.on{background:transparent;color:#fff}
 .nf-genre .nf-chip .n-ic{margin-right:0;width:17px;height:17px;border:none}
@@ -499,6 +499,7 @@
   var rows=document.querySelectorAll('.nf-row'); if(rows.length>1){ rows[1].querySelectorAll('.nf-chip').forEach(function(c){ var ic=icon(c.dataset.genre||''); if(ic) c.insertBefore(ic, c.firstChild); }); }
 })();
 </script>
+<script src="sheet-drag.js"></script>
 <script src="news-detail.js"></script>
     <button type="button" class="to-top" id="toTop" aria-label="ページの先頭へ戻る">↑</button>
     <script>
