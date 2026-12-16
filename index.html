@@ -957,84 +957,132 @@
       /* ---------- This term （今期の長谷川育美） ----------
          クール毎のセットを TERM_SETS に時系列で追加していく。
          表示時に現在のクール（1〜3月=冬／4〜6月=春／7〜9月=夏／10〜12月=秋）を判定し、
-         該当セットが無ければ直近の利用可能なセットを表示する。 */
+         該当セットが無ければ直近の利用可能なセットを表示する。
+         各項目は main（表面に出す主要放送・最速配信などの行）と
+         lines（「詳細を見る」で開く全情報）を持つ。 */
 var TERM_SETS = [
 { key:"2026-autumn", start:[2026,10], label:"2026年 秋（10〜12月）",
 cats:[
 { name:"Anime", jp:"アニメ", items:[
-{ date:"10/11（日）開始", title:"信者ゼロの女神サマと始める異世界攻略", url:"https://zero-believers-anime.com/", role:"ノア役",
+{ date:"10/11（日）開始", title:"信者ゼロの女神サマと始める異世界攻略", url:"https://zero-believers-anime.com/", role:"ノア役", main:[["放送", "毎週日曜23:30〜 BS朝日"], ["最速配信", "毎週日曜23:30〜 dアニメストア・U-NEXT・アニメ放題（放送同時）"]],
 lines:["BS朝日：10月11日より毎週日曜23:30〜","TOKYO MX：10月12日より毎週月曜24:00〜","AT-X：10月13日より毎週火曜21:00〜（リピート：木曜9:00〜・月曜15:00〜）","dアニメストア／U-NEXT／アニメ放題：10月11日より毎週日曜23:30〜放送同時・見放題配信","その他見放題：10月17日より毎週土曜23:30以降順次配信（ABEMA、Amazon Prime Video、DMM TV、Hulu、J:COM STREAM、Lemino、milplus、TELASA、アニメタイムズ、バンダイチャンネル）","都度課金（レンタル）：Prime Video、FOD、J:COM STREAM、milplus、music.jp、TELASA、カンテレドーガ、ニコニコチャンネル、バンダイチャンネル、ビデオマーケット","ニコニコ生放送：10月17日以降 毎週土曜23:30〜"]},
-{ date:"10/13（火）開始", title:"千歳くんはラムネ瓶のなか 第2クール", url:"https://chiramune.com/", role:"七瀬悠月役",
+{ date:"10/13（火）開始", title:"千歳くんはラムネ瓶のなか 第2クール", url:"https://chiramune.com/", role:"七瀬悠月役", main:[["放送", "毎週火曜24:30〜 TOKYO MX・BS11・サンテレビ・KBS京都"], ["最速配信", "毎週火曜24:30〜 ABEMA・dアニメストア（地上波同時）"]],
 lines:["TOKYO MX・BS11・サンテレビ・KBS京都：10月13日より毎週火曜24:30〜","福井放送：毎週火曜24:59〜","テレビ愛知：毎週火曜26:05〜","AT-X：毎週火曜23:00〜（テレビ最速／リピート：木曜11:00〜・月曜17:00〜）","ABEMA／dアニメストア：毎週火曜24:30〜（地上波同時・最速配信。ABEMAはプレミアム会員のみ、無料版は10月16日より毎週金曜24:30〜1週間限定）","他見放題等：10月16日より毎週金曜24:30〜順次配信（Amazon Prime Video、DMM TV、FOD、Hulu、Lemino、music.jp、U-NEXT、アニメタイムズ、アニメ放題、カンテレドーガ、バンダイチャンネル、ビデオマーケット、ニコニコチャンネル）","遅れて開始：ビデックス 土曜10:00〜／J:COM STREAM・milplus・TELASA 土曜24:00〜／ニコニコ生放送 土曜24:30〜／TVer（無料見逃し）日曜24:00〜／Google TV・YouTube（レンタル）月曜12:00〜／HAPPY!動画 木曜12:00〜"]},
-{ date:"11/7（土）開始", title:"カードファイト!! ヴァンガード DivineZ 運命星戦編", url:"https://anime.cf-vanguard.com/vgd/", role:"石川クルミ役（全3話＝#13〜15）",
+{ date:"11/7（土）開始", title:"カードファイト!! ヴァンガード DivineZ 運命星戦編", url:"https://anime.cf-vanguard.com/vgd/", role:"石川クルミ役（全3話＝#13〜15）", main:[["放送", "毎週土曜8:00〜 テレビ愛知・テレ東系列6局ネット"], ["配信", "11月7日より16サービスで順次配信"]],
 lines:["テレビ愛知・テレ東系列6局ネット：11月7日より毎週土曜8:00〜","BS日テレ：毎週土曜23:30〜","配信：2026年11月7日より16サービスで順次配信（ABEMA、DMM TV、dアニメストア、FOD、J:COM STREAM、Lemino、Locipo、music.jp、milplus、TELASA、Prime Video、U-NEXT、カンテレドーガ、バンダイチャンネル、ビデオマーケット、ニコニコ）","YouTubeでの国内向け本編配信はなし"]},
-{ date:"2/1（日）開始", title:"名探偵プリキュア！", url:"https://www.toei-anim.co.jp/tv/star-detective_precure/", role:"キュアエクレール／帆羽くれあ役",
+{ date:"2/1（日）開始", title:"名探偵プリキュア！", url:"https://www.toei-anim.co.jp/tv/star-detective_precure/", role:"キュアエクレール／帆羽くれあ役", main:[["放送", "毎週日曜8:30〜 ABCテレビ・テレビ朝日系列"], ["最速配信", "毎週日曜9:00〜 TVer（無料）・U-NEXT・アニメ放題"]],
 lines:["ABCテレビ・テレビ朝日系列全国24局ネット：2月1日より毎週日曜8:30〜","BSS山陰放送：2月8日より毎週日曜6:15〜","最速見逃し配信：TVer（無料）／U-NEXT／アニメ放題 毎週日曜9:00〜","見放題：毎週水曜0:00〜順次（ABEMA、Prime Video、dアニメストア、DMM TV、Hulu、J:COMオンデマンド、milplus、Pontaパス、TELASA、東映アニメチャンネル）","レンタル配信：毎週水曜0:00〜順次（バンダイチャンネル、HAPPY!動画、Lemino、ビデックス、ニコニコ）","無料配信：放送翌週の日曜9:00〜順次（ABEMA、ニコニコ動画）"]}
 ]},
 { name:"Movie", jp:"映画", items:[
-{ date:"10/2（金）", title:"カードファイト!! ヴァンガード DivineZ 運命星戦編", url:"https://anime.cf-vanguard.com/vgd/", role:"石川クルミ役（劇場先行上映）",
+{ date:"10/2（金）", title:"カードファイト!! ヴァンガード DivineZ 運命星戦編", url:"https://anime.cf-vanguard.com/vgd/", role:"石川クルミ役（劇場先行上映）", main:[["上映", "各所劇場にて上映（劇場先行上映）"]],
 lines:["各所劇場にて上映。11/7（土）からTV放送されるものの先行上映の形","価格：2000円（均一）"]},
-{ date:"11/6（金）", title:"GROTESQQQUE-グロテスク-", url:"https://movie-gtq123.com/", role:"『夜露死駆☆少女』名無し役",
+{ date:"11/6（金）", title:"GROTESQQQUE-グロテスク-", url:"https://movie-gtq123.com/", role:"『夜露死駆☆少女』名無し役", main:[["上映", "全国各地の映画館にてロードショー"]],
 lines:["全国各地の映画館にてロードショー","3作品が一つになっている短編映画集"]}
 ]},
 { name:"Game", jp:"ゲーム", items:[
-{ date:"12/4（金）", title:"プチプラネット", role:"グレン役",
+{ date:"12/4（金）", title:"プチプラネット", role:"グレン役", main:[["対応", "PC（Windows）・iOS・Android（基本プレイ無料）"]],
 lines:["HoYoverse","対応機種：PC（Windows）・iOS・Android、基本プレイ無料","事前ダウンロード：12月1日開始"]},
-{ date:"12/10（木）", title:"Sugar Lies（Steam版）", role:"桜美夜夢衣役",
+{ date:"12/10（木）", title:"Sugar Lies（Steam版）", role:"桜美夜夢衣役", main:[["対応", "Steam／¥2,860"]],
 lines:["工画堂スタジオ","価格：¥2,860（ローンチセール10%OFF ¥2,574、12月23日まで）","Switch版は2027年春予定"]},
-{ date:"12/14（月）", title:"白銀の城（Silver Palace）", role:"探偵（女性主人公）役",
+{ date:"12/14（月）", title:"白銀の城（Silver Palace）", role:"探偵（女性主人公）役", main:[["対応", "PC・PS5・iOS・Android（全世界同時リリース）"]],
 lines:["Elementa","全世界同時リリース","対応機種：PC・PS5・iOS・Android"]},
 { date:"12/21（月）", title:"グリザイア 集結の百果", role:"榊由真役",
 lines:["正式リリース"]}
 ]},
 { name:"Event", jp:"イベント", items:[
-{ date:"10/10（土）", title:"小原好美と長谷川育美の Be With Me！",
+{ date:"10/10（土）", title:"小原好美と長谷川育美の Be With Me！", main:[["開演", "13:00／東京科学大学 大岡山キャンパス 70周年記念講堂"]],
 lines:["開場12:30／開演13:00／終演14:30","場所：東京科学大学 大岡山キャンパス 70周年記念講堂（東京都）","出演：小原好美、長谷川育美"]},
-{ date:"10/10（土）", title:"『GROTESQQQUE』完成披露上映会 舞台挨拶",
+{ date:"10/10（土）", title:"『GROTESQQQUE』完成披露上映会 舞台挨拶", main:[["開催", "都内開催・舞台挨拶"]],
 lines:["都内開催","出演：市ノ瀬加那、南沙良、長谷川育美（名無し役）、井上和、中西アルノ、一ノ瀬美空、冨里奈央"]},
-{ date:"10/18（日）", title:"マチ★アソビ vol.31『いせれべ』ステージ",
+{ date:"10/18（日）", title:"マチ★アソビ vol.31『いせれべ』ステージ", main:[["場所", "新町橋東公園（徳島市）"]],
 lines:["場所：新町橋東公園（徳島市）","出演：松岡禎丞、前田佳織里、長谷川育美（イリス・ノウブレード役）"]},
-{ date:"11/7（土）", title:"『GROTESQQQUE』公開記念舞台挨拶",
+{ date:"11/7（土）", title:"『GROTESQQQUE』公開記念舞台挨拶", main:[["場所", "新宿バルト9"]],
 lines:["『夜露死駆☆少女』回（11/6〜8の日替わり挨拶のうち長谷川育美は11/7のみ）","場所：新宿バルト9","出演：錦織敦史監督、南沙良、長谷川育美、安済知佳、富田美憂、釘宮理恵"]},
-{ date:"11/15（日）", title:"『GROTESQQQUE』公開御礼舞台挨拶",
+{ date:"11/15（日）", title:"『GROTESQQQUE』公開御礼舞台挨拶", main:[["場所", "グランドシネマサンシャイン池袋（11:40の回）"]],
 lines:["場所：グランドシネマサンシャイン池袋（11:40の回、上映後挨拶）","出演：市ノ瀬加那、南沙良、長谷川育美、安済知佳、大久保瑠美"]},
-{ date:"11/28（土）〜29（日）", title:"READING WORLD 世界文化遺産 日光東照宮「眠り猫は眠っているか」",
+{ date:"11/28（土）〜29（日）", title:"READING WORLD 世界文化遺産 日光東照宮「眠り猫は眠っているか」", main:[["場所", "日光東照宮 客殿（全4公演）"]],
 lines:["場所：日光東照宮 客殿（全4公演）","脚本：吉田玲子","演出：岡本昌也（AOI MANAGEMENT）","出演：古川登志夫、関俊彦、緑川光、長谷川育美"]},
-{ date:"12/25（金）", title:"『いせれべ』2nd Season 先行上映会＆トークショー", url:"https://www.iseleve.com/news/20261113-01/",
+{ date:"12/25（金）", title:"『いせれべ』2nd Season 先行上映会＆トークショー", main:[["開演", "18:00の回／TOHOシネマズ六本木ヒルズ"]], url:"https://www.iseleve.com/news/20261113-01/",
 lines:["18:00の回、上映後トークショー（19:50頃終了予定／Blu-ray上映）","場所：TOHOシネマズ六本木ヒルズ","料金：3,000円","出演：松岡禎丞（天上優夜役）、鬼頭明里（宝城佳織役）、前田佳織里（レクシア・フォン・アルセリア役）、長谷川育美（イリス・ノウブレード役）、雨宮天（神楽坂舞役）"]}
 ]},
 { name:"Live", jp:"ライブ", items:[
-{ date:"10/3（土）", title:"名探偵プリキュア！LIVE2026 キュアッと熱唱！はなまるShowtime☆",
+{ date:"10/3（土）", title:"名探偵プリキュア！LIVE2026 キュアッと熱唱！はなまるShowtime☆", main:[["開演", "13:00／18:00 パシフィコ横浜 国立大ホール"]],
 lines:["ひらめきDay公演：開場12:00／開演13:00","ミステリーNight公演：開場17:00／開演18:00","場所：パシフィコ横浜 国立大ホール","出演者：千賀光莉、本渡楓、長谷川育美、東山奈央、石井あみ、熊井茜音、増井優花、吉武千颯"]},
-{ date:"11/1（日）", title:"ZeppがSHELTERになります DAY1",
+{ date:"11/1（日）", title:"ZeppがSHELTERになります DAY1", main:[["開演", "17:30／Zepp DiverCity (TOKYO)"]],
 lines:["開場16:30／開演17:30","場所：Zepp DiverCity (TOKYO)","出演：青山吉能、鈴代紗弓、水野朔、長谷川育美","バンド：三井律郎(Gt.)、比田井修(Dr.)、高間有一(Ba.)、akkin(Gt.)"]},
-{ date:"12/13（日）", title:"新宿LOFT50周年記念 DREAM MATCH 2026",
+{ date:"12/13（日）", title:"新宿LOFT50周年記念 DREAM MATCH 2026", main:[["開演", "17:00／新宿LOFT"]],
 lines:["開場16:00／開演17:00","場所：新宿LOFT","出演：結束バンド、SAKANAMON","結束バンド出演者：長谷川育美(Vo.)、三井律郎(Gt.)、比田井修(Dr.)、高間有一(Ba.)、akkin(Gt.)"]}
 ]},
 { name:"Radio", jp:"ラジオ", items:[
-{ date:"毎週火曜 19:00", title:"長谷川育美 公式ラジオ（決）", url:"https://audee-membership.jp/hasegawa-ikumi/",
+{ date:"毎週火曜 19:00", title:"長谷川育美 公式ラジオ（決）", main:[["配信", "ポッドキャストメンバーシップ（冒頭5分程度無料）"]], url:"https://audee-membership.jp/hasegawa-ikumi/",
 lines:["長谷川育美のノンタイアップソロラジオ。ポッドキャストメンバーシップ（旧AuDeeメンバーシップ）","冒頭5分程度無料・以降有料（通常プラン550円/月、スペシャルプラン1,650円/月・税込）","会員は過去回アーカイブ聴き放題、スペシャルプランでは毎月格言グッズ配送","配信は動画方式（映像なし・静止画表示）"]},
-{ date:"月2回（第2・第4月曜）21:30〜22:30", title:"長谷川育美・川井田夏海のなんにもしたくありません", url:"https://www.openrec.tv/user/nanari_official",
+{ date:"月2回（第2・第4月曜）21:30〜22:30", title:"長谷川育美・川井田夏海のなんにもしたくありません", main:[["配信", "mellow-fan（メイン）・YouTube・ニコニコチャンネル"]], url:"https://www.openrec.tv/user/nanari_official",
 lines:["ベルガモ制作のノンタイアップラジオ（音声のみ生配信）。パーソナリティ：長谷川育美・川井田夏海","メイン配信は mellow-fan（OPENRECから名称変更）で継続","ベルガモ YouTube チャンネル（無料パートのみ）・ニコニコチャンネルでも配信"]},
-{ date:"隔週水曜 18:00", title:"ぼっち・ざ・らじお！", url:"https://www.youtube.com/playlist?list=PLZ9lCr9Pk6mU",
+{ date:"隔週水曜 18:00", title:"ぼっち・ざ・らじお！", main:[["配信", "音泉・アニプレックス YouTube チャンネル"]], url:"https://www.youtube.com/playlist?list=PLZ9lCr9Pk6mU",
 lines:["ぼっち・ざ・ろっく！のタイアップラジオ。青山吉能がパーソナリティ、交代制パーソナリティを長谷川育美が務める","音泉（最新回無料、それ以前と「おまけ」は音泉PREMIUM限定）・アニプレックス YouTube チャンネル","秋の長谷川育美出演回：第117回 11月18日","秋の日程：第114回 10月9日（金・イレギュラー）／第115回 10月21日／第116回 11月4日／第117回 11月18日／第118回 12月2日"]}
 ]},
 { name:"BroadCast", jp:"配信番組", items:[
-{ date:"毎月10・20・30日 21:00", title:"石見舞菜香・長谷川育美のふたりば", url:"https://vod.bs11.jp/hutariba",
+{ date:"毎月10・20・30日 21:00", title:"石見舞菜香・長谷川育美のふたりば", main:[["配信", "BS11+（全編有料）／2026年12月で終了"]], url:"https://vod.bs11.jp/hutariba",
 lines:["BS11制作のノンタイアップ配信番組。パーソナリティ：石見舞菜香・長谷川育美","BS11+（全編有料）：音声のみプラン月額500円／プレミアムプラン月額2,000円（いずれも税別）。ロケ映像・おまけ・オフショットはプレミアム限定","2026年12月で終了。最終配信は12月30日・第70回の予定"]},
-{ date:"11/21（土）", title:"『カードファイト!! ヴァンガード DivineZ 運命星戦編』最終回（第15話）同時視聴スペース",
+{ date:"11/21（土）", title:"『カードファイト!! ヴァンガード DivineZ 運命星戦編』最終回（第15話）同時視聴スペース", main:[["配信", "X Space 07:55頃〜08:35"]],
 lines:["X Space配信：07:55頃〜08:35","出演：宮田俊哉（明導アキナ役）、長谷川育美（石川クルミ役）、校條春（シリーズ構成・脚本）"]}
 ]},
 { name:"ASMR", jp:"ASMR", items:[
-{ date:"11/20（金）", title:"転校先の清楚可憐な美少女に癒される件", role:"二階堂春希役",
+{ date:"11/20（金）", title:"転校先の清楚可憐な美少女に癒される件", role:"二階堂春希役", main:[["配信", "DLsite／定価¥1,980"]],
 lines:["発売元：角川スニーカー文庫（KADOKAWA）","DLsite（RJ01763568）で配信開始","定価¥1,980、35%OFF ¥1,287（2026年12月17日23:59まで。初回購入特典の配布も同日まで）"]},
-{ date:"12/12（土）", title:"メイドのバニーのご奉仕企画～『Sugar Lies』ASMR～", role:"桜美夜夢衣役",
+{ date:"12/12（土）", title:"メイドのバニーのご奉仕企画～『Sugar Lies』ASMR～", role:"桜美夜夢衣役", main:[["配信", "DLsite／通常¥660（税込）"]],
 lines:["雪平明星役：飯田ヒカルとの2人作品","発売元：工画堂スタジオ","DLsite（RJ01754732）","通常¥660（税込）、発売記念¥528（2027年1月8日まで）"]},
-{ date:"12/25（金）", title:"距離感がおかしいお姉さんに甘やかされる!? ～年上幼馴染と過ごす癒しの休日～", role:"織本千弦役", lines:["カラフルボイスコレクション","DLsite（RJ01794451）で配信開始予定","予定価格¥1,980、購入＆レビュー投稿で直筆サイン入り色紙が抽選で3名に当たるキャンペーン（2027年1月25日23:59まで）"]}, { date:"12/30（水）", title:"アネリーシュ！～隣のちょいウザお姉さんに愛で倒されるASMR～", role:"稲浪円楓役",
+{ date:"12/25（金）", title:"距離感がおかしいお姉さんに甘やかされる!? ～年上幼馴染と過ごす癒しの休日～", role:"織本千弦役", main:[["配信", "DLsite／予定価格¥1,980"]], lines:["カラフルボイスコレクション","DLsite（RJ01794451）で配信開始予定","予定価格¥1,980、購入＆レビュー投稿で直筆サイン入り色紙が抽選で3名に当たるキャンペーン（2027年1月25日23:59まで）"]}, { date:"12/30（水）", title:"アネリーシュ！～隣のちょいウザお姉さんに愛で倒されるASMR～", role:"稲浪円楓役", main:[["頒布", "コミックマーケット109（東京ビッグサイト 東7ホール H-20b）"]],
 lines:["サークル：神聖クラウディア帝国／劇団クラウディア","コミックマーケット109（2日目、東京ビッグサイト 東7ホール H-20b）にて頒布"]}
 ]}
 ]
 }
+,{ key:"2027-winter", start:[2027,1], label:"2027年 冬（1〜3月）",
+cats:[
+{ name:"Anime", jp:"アニメ", items:[
+{ date:"継続中", title:"名探偵プリキュア！", url:"https://www.toei-anim.co.jp/tv/star-detective_precure/", role:"帆羽くれあ／キュアエクレール役", main:[["放送","毎週日曜8:30〜 ABCテレビ・テレビ朝日系列"],["最速配信","毎週日曜9:00〜 TVer（無料）・U-NEXT・アニメ放題"]],
+lines:["ABCテレビ・テレビ朝日系列全国24局ネット：毎週日曜8:30〜","BSS山陰放送：毎週日曜6:15〜","最速見逃し配信：TVer（無料）／U-NEXT／アニメ放題 毎週日曜9:00〜","見放題：毎週水曜0:00〜順次（ABEMA、Prime Video、dアニメストア、DMM TV、Hulu、J:COMオンデマンド、milplus、Pontaパス、TELASA、東映アニメチャンネル）","レンタル配信：毎週水曜0:00〜順次（バンダイチャンネル、HAPPY!動画、Lemino、ビデックス、ニコニコ）","無料配信：放送翌週の日曜9:00〜順次（ABEMA、ニコニコ動画）","最終回日は公式未発表（2027年1月末見込み）"]},
+{ date:"1/2（土）開始", title:"望まぬ不死の冒険者（第1期再放送）", url:"https://nozomanufushi-anime.jp/", role:"シェイラ・イバルス役", main:[["放送","毎週土曜24:00〜 BS日テレ"]],
+lines:["BS日テレ：2027年1月2日より毎週土曜24:00〜","TOKYO MX：2027年1月4日より毎週月曜24:00〜","第2期『望まぬ不死の冒険者Ⅱ』は2027年4月放送開始（春クール）"]},
+{ date:"1/12（火）開始", title:"異世界でチート能力を手にした俺は、現実世界をも無双する ～レベルアップは人生を変えた～ 2nd Season", url:"https://www.iseleve.com/", role:"イリス・ノウブレード役", main:[["放送","毎週火曜24:30〜 TOKYO MX・BS11・サンテレビ・KBS京都"],["最速配信","毎週月曜24:30〜 FOD（放送前日・単独最速）"]],
+lines:["TOKYO MX・BS11・サンテレビ・KBS京都：2027年1月12日より毎週火曜24:30〜","AT-X：2027年1月15日より毎週金曜22:00〜（リピート：火曜10:00〜・木曜16:00〜）","FOD：2027年1月11日より毎週月曜24:30〜単独最速配信","FODチャンネル for Prime Video：2027年1月12日8:30〜","dアニメストア／dアニメストア ニコニコ支店／dアニメストア for Prime Video／dアニメストア for LINEマンガ：2027年1月12日25:00〜","その他配信：2027年1月14日25:00以降順次配信"]}
+]},
+{ name:"Game", jp:"ゲーム", items:[
+{ date:"1/7（木）", title:"Fenestra: my focus, her future", url:"https://store.steampowered.com/app/4555310/", role:"フェネストラ役", main:[["対応","PC（Steam）"]],
+lines:["集中支援×育成ADV","対応機種：PC（Steam）"]},
+{ date:"1/28（木）", title:"Fate/EXTRA Record", url:"https://fate-extra-record.typemoon.com/", role:"臥藤のサーヴァント役", main:[["対応","PS5・PS4・Switch 2・Switch・Steam"]],
+lines:["アニプレックス／TYPE-MOON","対応機種：PS5・PS4・Nintendo Switch 2・Nintendo Switch・PC（Steam）","価格：通常版 ¥8,910（税込）"]},
+{ date:"2/4（木）", title:"ロマンシング サガ3 デスティニーユナイテッド", url:"https://www.jp.square-enix.com/rs3r/", role:"エレン・カーソン役", main:[["対応","Switch 2・Switch・PS5・Xbox Series X|S・Xbox on PC（Steam版は2/5）"]],
+lines:["スクウェア・エニックス。主人公8人の1人・エレン役","対応機種：Nintendo Switch 2・Nintendo Switch・PS5・Xbox Series X|S・Xbox on PC・Steam（Steam版は2月5日発売）","価格：通常版 ¥7,480（税込）"]},
+{ date:"3/4（木）", title:"続ポートピア連続殺人事件：忘却の埋葬", url:"https://gmodecorp.com/cs/portpia", role:"三宅涼子役", main:[["対応","Switch・Switch 2・Steam"]],
+lines:["対応機種：Nintendo Switch・Nintendo Switch 2・Steam"]}
+]},
+{ name:"Event", jp:"イベント", items:[
+{ date:"1/17（日）", title:"長谷川育美 公式ラジオ（イベント'27）", main:[["開演","第1部13:30／第2部18:00 有楽町朝日ホール"]],
+lines:["場所：有楽町朝日ホール","第1部：開場12:30／開演13:30（長谷川育美）","第2部：開場17:00／開演18:00（長谷川育美／藤原夏海）","各部公演時間は90分予定"]},
+{ date:"1/23（土）", title:"『名探偵プリキュア！』Blu-ray vol.1購入者限定イベント", main:[["場所","セシオン杉並ホール"]],
+lines:["場所：セシオン杉並ホール","長谷川育美登壇"]},
+{ date:"1/30（土）", title:"『映画名探偵プリキュア！不思議な庭と2人の秘密』Blu-ray＆DVD発売記念イベント", main:[["開演","13:00／ソフマップAKIBAアミューズメント館8F"]],
+lines:["開場12:30／開演13:00","場所：ソフマップAKIBAアミューズメント館8Fイベントスペース","出演：千賀光莉、本渡楓、長谷川育美、東山奈央","対象商品をLivePocketで予約した人の抽選制"]},
+{ date:"2/20（土）・21（日）", title:"名探偵プリキュア！感謝祭 プレミアム公演", main:[["開演","20日18:00／21日16:00 パシフィコ横浜 国立大ホール"]],
+lines:["場所：パシフィコ横浜 国立大ホール","DAY1プレミアム公演：2月20日18:00開演／DAY2プレミアム公演：2月21日16:00開演（開場は開演1時間前）","長谷川育美はプレミアム公演に出演"]}
+]},
+{ name:"Live", jp:"ライブ", items:[
+{ date:"3/13（土）・14（日）", title:"結束バンド ASIA TOUR 2027 \"To Asia.\" 大阪公演", main:[["開演","DAY1 18:00／DAY2 13:00 インテックス大阪5号館"]],
+lines:["場所：インテックス大阪5号館","DAY1：3月13日 開場16:30／開演18:00","DAY2：3月14日 開場11:30／開演13:00","出演：青山吉能、鈴代紗弓、水野朔、長谷川育美"]},
+{ date:"3/17（水）", title:"結束バンド 新シングル発売", role:"喜多郁代役（Vo.）", main:[["発売","EP「We will」以来約2年半ぶりの新曲リリース"]],
+lines:["結束バンドの新シングル"]}
+]},
+{ name:"Radio", jp:"ラジオ", items:[
+{ date:"毎週火曜 19:00", title:"長谷川育美 公式ラジオ（決）", url:"https://audee-membership.jp/hasegawa-ikumi/", main:[["配信","ポッドキャストメンバーシップ（冒頭5分程度無料）"]],
+lines:["長谷川育美のノンタイアップソロラジオ。ポッドキャストメンバーシップ（旧AuDeeメンバーシップ）","冒頭5分程度無料・以降有料（通常プラン550円/月、スペシャルプラン1,650円/月・税込）","会員は過去回アーカイブ聴き放題","配信は動画方式（映像なし・静止画表示）"]},
+{ date:"月2回（第2・第4月曜）21:30〜22:30", title:"長谷川育美・川井田夏海のなんにもしたくありません", main:[["配信","mellow-fan（メイン）・YouTube・ニコニコチャンネル"]],
+lines:["ベルガモ制作のノンタイアップラジオ（音声のみ生配信）。パーソナリティ：長谷川育美・川井田夏海","メイン配信は mellow-fan で継続","ベルガモ YouTube チャンネル（無料パートのみ）・ニコニコチャンネルでも配信"]},
+{ date:"隔週水曜 18:00", title:"ぼっち・ざ・らじお！", main:[["配信","音泉・アニプレックス YouTube チャンネル"]],
+lines:["ぼっち・ざ・ろっく！のタイアップラジオ。青山吉能がパーソナリティ、交代制パーソナリティを長谷川育美が務める","音泉（最新回無料、それ以前と「おまけ」は音泉PREMIUM限定）・アニプレックス YouTube チャンネル"]}
+]}
+]}
+
 ];
       function currentTermSet(){
         var now = new Date();
@@ -1071,15 +1119,31 @@ lines:["サークル：神聖クラウディア帝国／劇団クラウディア
                 var idx = ln.indexOf("：");
                 return idx > 0 ? '<li><b>' + ln.slice(0, idx) + '</b>：' + ln.slice(idx + 1) + '</li>' : '<li>' + ln + '</li>';
               }).join("");
-              return '<div class="term-item"><div class="term-date">' + it.date + '</div><div class="term-body"><div>' + title + role + '</div><ul class="term-lines">' + lines + '</ul></div></div>';
+              var main = (it.main || []).map(function(row, ri){
+                return '<div class="term-main-row"><span class="term-tag' + (ri > 0 ? ' sub' : '') + '">' + row[0] + '</span><span>' + row[1] + '</span></div>';
+              }).join("");
+              var detail = lines
+                ? '<button type="button" class="term-more" aria-expanded="false">詳細を見る<span class="term-chev" aria-hidden="true">▾</span></button>'
+                  + '<div class="term-detail"><div class="term-detail-inner"><ul class="term-lines">' + lines + '</ul></div></div>'
+                : '';
+              return '<div class="term-item"><div class="term-date">' + it.date + '</div><div class="term-body"><div>' + title + role + '</div>'
+                + (main ? '<div class="term-main">' + main + '</div>' : '') + detail + '</div></div>';
             }).join("") + '</div>';
         }).join("");
+        body.addEventListener("click", function(e){
+          var btn = e.target.closest(".term-more");
+          if (!btn) return;
+          var item = btn.closest(".term-item");
+          var open = item.classList.toggle("detail-open");
+          btn.setAttribute("aria-expanded", open ? "true" : "false");
+          btn.firstChild.textContent = open ? "閉じる" : "詳細を見る";
+        });
       })();
 
 </script>
 <script>
       /* ---------- Last updated stamp (定期更新のたびに、この日時を更新日時に打ち替える) ---------- */
-      var LAST_UPDATED = "2026年12月16日 18:32";
+      var LAST_UPDATED = "2026年12月16日 18:54";
       document.querySelectorAll(".last-updated").forEach(function(el){ el.textContent = LAST_UPDATED; });
 
 </script>
