@@ -73,8 +73,9 @@ html[data-theme="dark"] .recap .tier-nav{background:rgba(42,33,56,.88)}
 .recap .lead-tile{grid-column:span 2}
 .recap[data-mode="all"] .lead-tile:nth-child(-n+2){grid-column:span 3}
 .recap[data-mode="anime"] .lead-tile{grid-column:span 3}
-.recap .main-grid{grid-template-columns:repeat(4,1fr)}
-.recap .main-tile.featured{grid-column:span 2}
+.recap .main-grid{display:flex;flex-wrap:wrap;justify-content:center}
+.recap .main-tile{flex:0 0 calc((100% - 36px)/4)}
+.recap .main-tile.featured{flex-basis:calc((100% - 12px)/2)}
 .recap .main-tile.featured .duo2{height:196px}
 .recap .main-tile.featured h3{font-size:20px}
 .recap .tile{background:var(--tile);border-radius:24px;overflow:hidden;box-shadow:inset 0 3px 0 var(--wc),0 6px 24px rgba(111,85,125,.10)}
@@ -113,8 +114,8 @@ html[data-theme="dark"] .recap .badge.format{background:#46283a;color:#f0aec6}
 .recap .credits-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:5px 36px;font-size:11.5px;color:var(--muted);line-height:1.7}
 @media (max-width:900px){
   .recap .bento{grid-template-columns:repeat(2,1fr)}
-  .recap .main-grid{grid-template-columns:repeat(2,1fr)}
-  .recap .main-tile.featured{grid-column:span 2}
+  .recap .main-tile{flex-basis:calc((100% - 12px)/2)}
+  .recap .main-tile.featured{flex-basis:100%}
   .recap .lead-grid{grid-template-columns:repeat(2,1fr)}
   .recap .lead-tile,.recap[data-mode="all"] .lead-tile:nth-child(-n+2),.recap[data-mode="anime"] .lead-tile{grid-column:span 1}
   .recap[data-mode="all"] .lead-tile:first-child{grid-column:span 2}
@@ -124,7 +125,6 @@ html[data-theme="dark"] .recap .badge.format{background:#46283a;color:#f0aec6}
   .recap{padding:18px 14px;border-radius:20px}
   .recap .hero-year{font-size:56px}
   .recap .stat-tile b{font-size:34px}
-  .recap .main-grid{grid-template-columns:1fr 1fr}
   .recap .t-img{height:110px}.recap .lead-tile .t-img{height:150px}
 }
 
@@ -175,8 +175,8 @@ html[data-theme="dark"] .recap .badge.format{background:#46283a;color:#f0aec6}
 </div></div>
 <nav class="tier-nav seg" id="tierNav" aria-label="セクション移動"><span class="seg-ind"></span>
 <button type="button" data-target="lead" aria-pressed="true">主演<span class="count" data-all="5" data-anime="2" data-game="3">5</span></button>
-<button type="button" data-target="main" aria-pressed="false">メイン<span class="count" data-all="15" data-anime="11" data-game="4">15</span></button>
-<button type="button" data-target="sub" aria-pressed="false">サブ<span class="count" data-all="35" data-anime="16" data-game="19">35</span></button>
+<button type="button" data-target="main" aria-pressed="false">メイン<span class="count" data-all="16" data-anime="12" data-game="4">16</span></button>
+<button type="button" data-target="sub" aria-pressed="false">サブ<span class="count" data-all="34" data-anime="15" data-game="19">34</span></button>
 </nav>
 <section class="tier" id="lead">
 <div class="tier-head"><span class="en">LEAD</span><span class="jp">主演</span></div>
@@ -202,6 +202,7 @@ html[data-theme="dark"] .recap .badge.format{background:#46283a;color:#f0aec6}
 <article class="tile main-tile" data-medium="anime" data-season="winter" style="--wc:#d97706"><div class="t-img"><img src="assets/2026/a12.jpg" alt="宇留千絵"></div><div class="t-body"><div class="t-badges"><span class="badge medium">ANIME</span><span class="badge season">冬</span></div><h3>宇留千絵</h3><div class="t-work">ハイスクール！奇面組（2026年版）</div></div></article>
 <article class="tile main-tile" data-medium="anime" data-season="spring" style="--wc:#6b4a3a"><div class="t-img"><img src="assets/2026/a13.jpg" alt="飯嶋司"></div><div class="t-body"><div class="t-badges"><span class="badge medium">ANIME</span><span class="badge season">春</span></div><h3>飯嶋司</h3><div class="t-work">百鬼夜行抄</div></div></article>
 <article class="tile main-tile" data-medium="anime" data-season="summer" style="--wc:#c2410c"><div class="t-img"><img src="assets/2026/a14.jpg" alt="ミレイ・カタリア"></div><div class="t-body"><div class="t-badges"><span class="badge medium">ANIME</span><span class="badge season">夏</span></div><h3>ミレイ・カタリア</h3><div class="t-work">ブチ切れ令嬢は報復を誓いました。</div></div></article>
+<article class="tile main-tile" data-medium="anime" data-season="" style="--wc:#4a4a55"><div class="t-img"><img src="assets/2026/a15.jpg" alt="名無し"></div><div class="t-body"><div class="t-badges"><span class="badge medium">ANIME</span><span class="badge season">映画</span></div><h3>名無し</h3><div class="t-work">GROTESQQQUE -グロテスク-</div></div></article>
 <article class="tile main-tile" data-medium="game" data-season="" style="--wc:#d16a9e"><div class="t-img"><img src="assets/2026/g04.jpg" alt="桜美夜夢衣"></div><div class="t-body"><div class="t-badges"><span class="badge medium">GAME</span></div><h3>桜美夜夢衣</h3><div class="t-work">Sugar Lies</div></div></article>
 <article class="tile main-tile" data-medium="game" data-season="" style="--wc:#9c2b2e"><div class="t-img"><img src="assets/2026/g05.jpg" alt="緋月レナ"></div><div class="t-body"><div class="t-badges"><span class="badge medium">GAME</span></div><h3>緋月レナ</h3><div class="t-work">神貌のクリファ</div></div></article>
 <article class="tile main-tile" data-medium="game" data-season="" style="--wc:#7a4a6e"><div class="t-img"><img src="assets/2026/g06.jpg" alt="榊由真"></div><div class="t-body"><div class="t-badges"><span class="badge medium">GAME</span></div><h3>榊由真</h3><div class="t-work">グリザイア 集結の百果</div></div></article>
@@ -223,7 +224,6 @@ html[data-theme="dark"] .recap .badge.format{background:#46283a;color:#f0aec6}
 <li data-medium="anime" data-season="summer" style="--wc:#5a6e8c"><span class="s-role"><i></i>ジェナ</span><span class="s-badges"><span class="badge medium">ANIME</span><span class="badge season">夏</span></span><span class="s-work">モブせか 第2期</span></li>
 <li data-medium="anime" data-season="autumn" style="--wc:#8c8c8c"><span class="s-role"><i></i>リヴィオ〈幼少期〉</span><span class="s-badges"><span class="badge medium">ANIME</span><span class="badge season">秋</span></span><span class="s-work">TRIGUN STARGAZE</span></li>
 <li data-medium="anime" data-season="" style="--wc:#9a8aa6"><span class="s-role"><i></i>女性社員</span><span class="s-badges"><span class="badge medium">ANIME</span></span><span class="s-work">おじさんはカワイイものがお好き。</span></li>
-<li data-medium="anime" data-season="" style="--wc:#4a4a55"><span class="s-role"><i></i>名無し</span><span class="s-badges"><span class="badge medium">ANIME</span><span class="badge format">映画</span></span><span class="s-work">GROTESQQQUE -グロテスク-</span></li>
 <li data-medium="anime" data-season="" style="--wc:#d98a3d"><span class="s-role"><i></i>先生</span><span class="s-badges"><span class="badge medium">ANIME</span><span class="badge format">Web</span></span><span class="s-work">ミームのやーつ</span></li>
 <li data-medium="anime" data-season="" style="--wc:#d4708f"><span class="s-role"><i></i>影山エイコ</span><span class="s-badges"><span class="badge medium">ANIME</span><span class="badge format">Web・音声ドラマ</span></span><span class="s-work">ときめきの教典</span></li>
 <li data-medium="anime" data-season="" style="--wc:#7a9e43"><span class="s-role"><i></i>ミホノブルボン</span><span class="s-badges"><span class="badge medium">ANIME</span><span class="badge format">Web</span></span><span class="s-work">うまゆる ふるげ〜と！</span></li>
@@ -485,8 +485,8 @@ html[data-theme="dark"] .recap .badge.format{background:#46283a;color:#f0aec6}
     var stats = document.getElementById('recapStats');
   var filters = root.querySelector('.filters');
   var MODES = {
-    all:   {t:'長谷川育美 — 全出演まとめ', l:'アニメとゲーム、55の役どころ。', s:[['55','掲載役数',''],['5','主演','red'],['15','メイン',''],['35','サブ以下','lav']]},
-    anime: {t:'長谷川育美 — アニメ出演まとめ', l:'2026年のアニメ、29の役どころ。', s:[['29','掲載役数',''],['2','主演','red'],['11','メイン',''],['16','サブ以下','lav']]},
+    all:   {t:'長谷川育美 — 全出演まとめ', l:'アニメとゲーム、55の役どころ。', s:[['55','掲載役数',''],['5','主演','red'],['16','メイン',''],['34','サブ以下','lav']]},
+    anime: {t:'長谷川育美 — アニメ出演まとめ', l:'2026年のアニメ、29の役どころ。', s:[['29','掲載役数',''],['2','主演','red'],['12','メイン',''],['15','サブ以下','lav']]},
     game:  {t:'長谷川育美 — ゲーム出演まとめ', l:'2026年のゲーム、26の役どころ。', s:[['26','掲載役数',''],['3','主演','red'],['4','メイン',''],['19','サブ以下','lav']]}
   };
   var mode = 'all';
