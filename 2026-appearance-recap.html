@@ -93,6 +93,8 @@ html[data-theme="dark"] .recap .tier-nav{background:rgba(42,33,56,.88)}
 .recap .badge{font-family:Figtree,sans-serif;font-size:9px;letter-spacing:.22em;font-weight:700;padding:3px 8px;border-radius:999px;background:#eadff0;color:#6f557d;display:inline-flex;align-items:center}
 html[data-theme="dark"] .recap .badge{background:#3a2f4d;color:#c9aed4}
 .recap .badge.season{background:transparent;border:1px solid #c9aed4}
+.recap .badge.format{background:#f6e3ec;color:#a03d63;letter-spacing:.08em}
+html[data-theme="dark"] .recap .badge.format{background:#46283a;color:#f0aec6}
 .recap .badge.medium{display:none}
 .recap[data-mode="all"] .badge.medium{display:inline-flex}
 .recap .tile h3{font-size:19px;margin:8px 0 0;line-height:1.35}
@@ -174,7 +176,7 @@ html[data-theme="dark"] .recap .badge{background:#3a2f4d;color:#c9aed4}
 <nav class="tier-nav seg" id="tierNav" aria-label="セクション移動"><span class="seg-ind"></span>
 <button type="button" data-target="lead" aria-pressed="true">主演<span class="count" data-all="5" data-anime="2" data-game="3">5</span></button>
 <button type="button" data-target="main" aria-pressed="false">メイン<span class="count" data-all="15" data-anime="11" data-game="4">15</span></button>
-<button type="button" data-target="sub" aria-pressed="false">サブ<span class="count" data-all="31" data-anime="12" data-game="19">31</span></button>
+<button type="button" data-target="sub" aria-pressed="false">サブ<span class="count" data-all="35" data-anime="16" data-game="19">35</span></button>
 </nav>
 <section class="tier" id="lead">
 <div class="tier-head"><span class="en">LEAD</span><span class="jp">主演</span></div>
@@ -221,6 +223,10 @@ html[data-theme="dark"] .recap .badge{background:#3a2f4d;color:#c9aed4}
 <li data-medium="anime" data-season="summer" style="--wc:#5a6e8c"><span class="s-role"><i></i>ジェナ</span><span class="s-badges"><span class="badge medium">ANIME</span><span class="badge season">夏</span></span><span class="s-work">モブせか 第2期</span></li>
 <li data-medium="anime" data-season="autumn" style="--wc:#8c8c8c"><span class="s-role"><i></i>リヴィオ〈幼少期〉</span><span class="s-badges"><span class="badge medium">ANIME</span><span class="badge season">秋</span></span><span class="s-work">TRIGUN STARGAZE</span></li>
 <li data-medium="anime" data-season="" style="--wc:#9a8aa6"><span class="s-role"><i></i>女性社員</span><span class="s-badges"><span class="badge medium">ANIME</span></span><span class="s-work">おじさんはカワイイものがお好き。</span></li>
+<li data-medium="anime" data-season="" style="--wc:#4a4a55"><span class="s-role"><i></i>名無し</span><span class="s-badges"><span class="badge medium">ANIME</span><span class="badge format">映画</span></span><span class="s-work">GROTESQQQUE -グロテスク-</span></li>
+<li data-medium="anime" data-season="" style="--wc:#d98a3d"><span class="s-role"><i></i>先生</span><span class="s-badges"><span class="badge medium">ANIME</span><span class="badge format">Web</span></span><span class="s-work">ミームのやーつ</span></li>
+<li data-medium="anime" data-season="" style="--wc:#d4708f"><span class="s-role"><i></i>影山エイコ</span><span class="s-badges"><span class="badge medium">ANIME</span><span class="badge format">Web・音声ドラマ</span></span><span class="s-work">ときめきの教典</span></li>
+<li data-medium="anime" data-season="" style="--wc:#7a9e43"><span class="s-role"><i></i>ミホノブルボン</span><span class="s-badges"><span class="badge medium">ANIME</span><span class="badge format">Web</span></span><span class="s-work">うまゆる ふるげ〜と！</span></li>
 <li data-medium="game" data-season="" style="--wc:#3f7fbf"><span class="s-role"><i></i>明音凛</span><span class="s-badges"><span class="badge medium">GAME</span></span><span class="s-work">NTE: Neverness to Everness</span></li>
 <li data-medium="game" data-season="" style="--wc:#c25e4a"><span class="s-role"><i></i>赤悠</span><span class="s-badges"><span class="badge medium">GAME</span></span><span class="s-work">Ved：リキュア</span></li>
 <li data-medium="game" data-season="" style="--wc:#e58bb1"><span class="s-role"><i></i>コロネリア</span><span class="s-badges"><span class="badge medium">GAME</span></span><span class="s-work">まじかる☆プリンセス</span></li>
@@ -271,6 +277,10 @@ html[data-theme="dark"] .recap .badge{background:#3a2f4d;color:#c9aed4}
 <li data-medium="anime">© 2026 内藤泰弘・少年画報社／「TRIGUN STARGAZE」製作委員会</li>
 <li data-medium="anime">Ⓒ漆原侑来（秋田書店）／桃源暗鬼製作委員会</li>
 <li data-medium="anime">©ツトム・COMICポラリス／おじカワ製作委員会</li>
+<li data-medium="anime">©Atsushi Nishigori, CloverWorks/Project GTQ</li>
+<li data-medium="anime">©ミームのやーつ</li>
+<li data-medium="anime">©imagica infos Co., Ltd.</li>
+<li data-medium="anime">© Cygames, Inc.</li>
 <li data-medium="game">© elementa. All Rights Reserved.</li>
 <li data-medium="game">©Team Tapas Co., Ltd. All rights reserved.</li>
 <li data-medium="game">© KOGADO STUDIO,inc.</li>
@@ -475,8 +485,8 @@ html[data-theme="dark"] .recap .badge{background:#3a2f4d;color:#c9aed4}
     var stats = document.getElementById('recapStats');
   var filters = root.querySelector('.filters');
   var MODES = {
-    all:   {t:'長谷川育美 — 全出演まとめ', l:'アニメとゲーム、51の役どころ。', s:[['51','掲載役数',''],['5','主演','red'],['15','メイン',''],['31','サブ以下','lav']]},
-    anime: {t:'長谷川育美 — アニメ出演まとめ', l:'2026年のTVアニメ、25の役どころ。', s:[['25','掲載役数',''],['2','主演','red'],['11','メイン',''],['12','サブ以下','lav']]},
+    all:   {t:'長谷川育美 — 全出演まとめ', l:'アニメとゲーム、55の役どころ。', s:[['55','掲載役数',''],['5','主演','red'],['15','メイン',''],['35','サブ以下','lav']]},
+    anime: {t:'長谷川育美 — アニメ出演まとめ', l:'2026年のアニメ、29の役どころ。', s:[['29','掲載役数',''],['2','主演','red'],['11','メイン',''],['16','サブ以下','lav']]},
     game:  {t:'長谷川育美 — ゲーム出演まとめ', l:'2026年のゲーム、26の役どころ。', s:[['26','掲載役数',''],['3','主演','red'],['4','メイン',''],['19','サブ以下','lav']]}
   };
   var mode = 'all';
