@@ -106,8 +106,17 @@
       /* ---------- nav ---------- */
       .nav{
         position:sticky; top:0; z-index:50;
-        background:var(--purple-800); color:var(--white);
+        /* Translucent material (2026-12-16 apple-design pass 2): purple-900 at
+           86% over the page ground composites to roughly the old opaque
+           purple-800, so white text keeps ~4.6:1 while scrolled content
+           shows through faintly, blurred. */
+        background:rgba(111,85,125,.86); color:var(--white);
+        -webkit-backdrop-filter:blur(18px) saturate(1.5);
+        backdrop-filter:blur(18px) saturate(1.5);
         border-bottom:3px solid var(--red);
+      }
+      @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+        .nav{ background:var(--purple-800); }
       }
       .nav-in{ display:flex; align-items:center; gap:8px; max-width:1080px; margin:0 auto; padding:0 12px; }
       .nav-links{ display:flex; align-items:center; gap:2px; overflow-x:auto; scrollbar-width:none; }
@@ -167,7 +176,9 @@
         .nav-links{
           position:absolute; top:100%; left:0; right:0; z-index:60;
           display:none; flex-direction:column; align-items:stretch; gap:0;
-          background:var(--purple-800); padding:8px 12px 12px; overflow:visible;
+          background:rgba(111,85,125,.94); padding:8px 12px 12px; overflow:visible;
+          -webkit-backdrop-filter:blur(18px) saturate(1.5);
+          backdrop-filter:blur(18px) saturate(1.5);
           border-bottom:3px solid var(--red); box-shadow:var(--shadow-pop);
         }
         .nav-links.open{ display:flex; }
@@ -196,7 +207,7 @@
       }
       .hero h1{
         font-family:"Figtree","Zen Kaku Gothic New",sans-serif; font-weight:700;
-        font-size:clamp(34px, 6.4vw, 58px); line-height:1.35; text-wrap:balance; margin:0 0 8px; letter-spacing:.02em;
+        font-size:clamp(34px, 6.4vw, 58px); line-height:1.35; text-wrap:balance; margin:0 0 8px; letter-spacing:-.015em;
       }
       .hero .en{ font-size:clamp(11px,2vw,14px); letter-spacing:.42em; font-weight:700; color:var(--on-purple-soft); margin:0 0 24px; }
       .hero .lead{ max-width:640px; font-size:15.5px; color:var(--on-purple); margin:0 0 24px; }
@@ -254,7 +265,7 @@
       .sec-head{ display:flex; align-items:baseline; gap:16px; margin-bottom:14px; flex-wrap:wrap; }
       .sec-head h2{
         font-family:"Figtree","Zen Kaku Gothic New",sans-serif; font-weight:700; font-size:clamp(26px,4.6vw,38px);
-        margin:0; letter-spacing:.03em;
+        margin:0; letter-spacing:-.01em;
       }
       .sec-head .en{ font-size:11px; letter-spacing:.30em; font-weight:700; color:var(--purple-text); }
       .sec-sub{ color:var(--ink-soft); font-size:14px; line-height:1.8; margin:0 0 30px; }
@@ -771,11 +782,11 @@
          1) header brand + hero title area: brand purple ground, white text
          2) deadline box (〆切・当落): pale-red ground, ink text, full red dates
          3) this-week band: purple gradient ground, white text, white badges */
-      :root[data-theme="dark"] body .nav{ background:var(--purple); color:var(--white); border-bottom-color:var(--red); }
+      :root[data-theme="dark"] body .nav{ background:rgba(111,85,125,.88); color:var(--white); border-bottom-color:var(--red); }
       :root[data-theme="dark"] body .nav-brand{ color:var(--white); }
       :root[data-theme="dark"] body .nav-brand small{ color:#d9cdef; }
       :root[data-theme="dark"] body .nav a.nl{ color:var(--white); }
-      :root[data-theme="dark"] body .nav-links{ background:var(--purple-800); }
+      :root[data-theme="dark"] body .nav-links{ background:rgba(111,85,125,.95); }
       :root[data-theme="dark"] body .nav-toggle, :root[data-theme="dark"] body .theme-toggle{ color:var(--white); border-color:rgba(255,255,255,.85); }
       :root[data-theme="dark"] body .hero{
         background:
@@ -816,7 +827,7 @@
       :root[data-theme="dark"] body #week .ev-none{ color:var(--white); }
 /* ---------- v2 multi-page additions ---------- */
 .page-head{background:linear-gradient(160deg,var(--purple) 0%,var(--purple-800) 55%,var(--purple-900) 100%);color:var(--white);padding:34px 0 30px}
-.page-head h1{font-size:26px;margin:0 0 6px;letter-spacing:.04em}
+.page-head h1{font-size:26px;margin:0 0 6px;letter-spacing:-.01em}
 .page-head p{margin:0;opacity:.92;font-size:13.5px}
 .more-box{text-align:center;margin-top:18px}
 .more-btn{display:inline-flex;align-items:center;min-height:44px;background:var(--purple);color:var(--white);padding:11px 26px;border-radius:999px;font-weight:700;text-decoration:none}
@@ -980,7 +991,7 @@
       .page-head-works{ padding:26px 0 24px; }
       .works-head-in{ display:flex; align-items:center; justify-content:space-between; gap:24px; }
       .page-head .works-head-num{ margin:0; font-family:"Figtree","Zen Kaku Gothic New",sans-serif; font-weight:700;
-        font-size:64px; line-height:1; letter-spacing:.01em; font-variant-numeric:tabular-nums; white-space:nowrap; }
+        font-size:64px; line-height:1; letter-spacing:-.02em; font-variant-numeric:tabular-nums; white-space:nowrap; }
       .page-head .works-head-num small{ font-size:20px; font-weight:700; margin-left:4px; }
       @media (max-width:640px){
         .page-head-works{ padding:22px 0 20px; }
@@ -1090,3 +1101,27 @@
 }
 .sheet-head, .works-panel > h3, .mu-panel > h3{ touch-action:none; cursor:grab; }
 .sheet-head:active, .works-panel > h3:active, .mu-panel > h3:active{ cursor:grabbing; }
+
+/* ---------- Apple-design pass 2 (2026-12-16): reduced transparency ----------
+   Translucent materials (header, bottom nav/sheet) go back to solid
+   grounds with no blur for visitors who ask for reduced transparency. */
+@media (prefers-reduced-transparency: reduce){
+  .nav, :root[data-theme="dark"] body .nav{
+    background:var(--purple-800);
+    -webkit-backdrop-filter:none; backdrop-filter:none;
+  }
+  .nav-links, :root[data-theme="dark"] body .nav-links{
+    background:var(--purple-800);
+    -webkit-backdrop-filter:none; backdrop-filter:none;
+  }
+  .bottom-nav, :root[data-theme="dark"] .bottom-nav{
+    background:var(--white);
+    -webkit-backdrop-filter:none; backdrop-filter:none;
+  }
+  :root[data-theme="dark"] .bottom-nav{ background:#261c34; }
+  .bottom-sheet, :root[data-theme="dark"] .bottom-sheet{
+    background:var(--white);
+    -webkit-backdrop-filter:none; backdrop-filter:none;
+  }
+  :root[data-theme="dark"] .bottom-sheet{ background:#261c34; }
+}
