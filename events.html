@@ -36,7 +36,7 @@ body.ev-body::after{content:"";position:fixed;inset:0;pointer-events:none;z-inde
 .ev-subline{display:flex;gap:16px;align-items:baseline;flex-wrap:wrap;margin:20px 0 6px}
 .ev-subline .jp{font-size:clamp(19px,3vw,26px);font-weight:900;letter-spacing:.04em}
 .ev-subline .note{color:var(--ev-muted);font-size:13px;max-width:56ch}
-.ev-marquee{margin:30px -22px 34px;border-block:1px solid var(--ev-line);padding:9px 0;overflow:hidden;white-space:nowrap;font-weight:900;letter-spacing:.18em;font-size:12px;color:var(--ev-purple)}
+.ev-marquee{margin:30px -22px 20px;border-block:1px solid var(--ev-line);padding:9px 0;overflow:hidden;white-space:nowrap;font-weight:900;letter-spacing:.18em;font-size:12px;color:var(--ev-purple)}
 .ev-marquee:hover div{animation-play-state:paused}
 .ev-marquee div{display:inline-block;animation:ev-slide 52s linear infinite}
 @keyframes ev-slide{to{transform:translateX(-50%)}}
@@ -118,8 +118,14 @@ dl.ev-spec dd{margin:0}
 .ev-btn.sub{background:transparent;color:inherit;border:1.5px solid var(--ev-line)}
 .ev-note{margin-top:26px;color:var(--ev-muted);font-size:12.5px}
 @media(max-width:860px){
- .ev-mega{font-size:clamp(44px,15vw,72px)}
- .ev-main{padding:34px 18px 80px}
+ .ev-mega{font-size:clamp(40px,13vw,64px)}
+ .ev-main{padding:20px 18px 80px}
+ .ev-subline{margin:14px 0 2px}
+ .ev-subline .note{font-size:12px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+ .ev-marquee{margin-top:16px;margin-bottom:14px;padding:6px 0}
+ .ev-controls{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+ .ev-controls::-webkit-scrollbar{display:none}
+ .ev-tab{flex:none;padding:7px 14px}
  .ev-row{grid-template-columns:80px 1fr 34px;gap:12px;padding:18px 2px;align-items:start}
  .ev-row .bigdate span{font-size:10px;letter-spacing:.1em}
  .ev-row.next{padding-inline:10px;margin-inline:-4px}
@@ -139,7 +145,7 @@ dl.ev-spec dd{margin:0}
 }
 /* ===== 締切・当日カレンダー（2026-12-17 試作第3版 index-v3.html を本番移植） =====
    案C「次の節目」常設＋案A Planner（PC）／M1縦タイムライン（スマホ〜860px） */
-.evcal{--c-deep:#4a3352;--c-violet:#6d4c78;--c-amber:#8a5a00;--c-amberbg:#fff1d6;--c-pay:#b45309;--c-ink:#241c2a;margin:0 0 38px}
+.evcal{--c-deep:#4a3352;--c-violet:#6d4c78;--c-amber:#8a5a00;--c-amberbg:#fff1d6;--c-pay:#b45309;--c-ink:#241c2a;margin:0}
 .evcal-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin:26px 0 4px}
 .evcal-head h2{font-size:clamp(19px,3vw,26px);font-weight:900;margin:0;letter-spacing:-.01em}
 .evcal-head h2 .en{font-family:ui-monospace,Menlo,monospace;font-size:10.5px;letter-spacing:.24em;color:var(--ev-pink);margin-left:10px;font-weight:700}
@@ -154,11 +160,11 @@ dl.ev-spec dd{margin:0}
 .evcal-badge.result{background:var(--c-amberbg);color:var(--c-amber)}
 .evcal-badge.sale{background:#fbe9f0;color:#a83a63}
 /* 案C */
-.evcal-hero{display:flex;gap:18px;align-items:center;background:linear-gradient(100deg,rgba(192,57,43,.10),rgba(207,79,126,.08) 55%,rgba(152,116,160,.12));border:1px solid #f0d9dc;border-radius:22px;padding:18px 20px;margin-bottom:6px;text-decoration:none;color:inherit}
+.evcal-hero{display:flex;gap:18px;align-items:center;background:linear-gradient(100deg,rgba(192,57,43,.10),rgba(207,79,126,.08) 55%,rgba(152,116,160,.12));border:1px solid #f0d9dc;border-radius:18px;padding:14px 16px;text-decoration:none;color:inherit}
 .evcal-hero .cd{text-align:center;flex:none}
-.evcal-hero .cd b{font-size:44px;font-weight:900;line-height:1;letter-spacing:-.04em;color:var(--ev-red)}
+.evcal-hero .cd b{font-size:38px;font-weight:900;line-height:1;letter-spacing:-.04em;color:var(--ev-red)}
 .evcal-hero .cd span{display:block;font-size:10.5px;font-weight:900;letter-spacing:.14em;color:var(--ev-muted);margin-top:3px}
-.evcal-hero .t{font-weight:900;font-size:17px;line-height:1.4;word-break:auto-phrase}
+.evcal-hero .t{font-weight:900;font-size:15.5px;line-height:1.4;word-break:auto-phrase}
 .evcal-hero .s{color:var(--ev-muted);font-size:13px;word-break:auto-phrase}
 .evcal-group-h{display:flex;align-items:baseline;gap:12px;margin:20px 0 4px}
 .evcal-group-h h3{margin:0;font-size:15px;font-weight:900;letter-spacing:.06em}
@@ -176,16 +182,27 @@ dl.ev-spec dd{margin:0}
 .evcal-left{font-size:12px;font-weight:900;color:var(--ev-muted);white-space:nowrap;text-align:right}
 .evcal-left b{display:block;font-size:17px;color:var(--c-ink)}
 .evcal-left.urgent b{color:var(--ev-red)}
-.evcal-acc{border:1px solid var(--ev-line);border-radius:18px;margin-top:14px;background:rgba(255,255,255,.55);overflow:hidden}
-.evcal-acc-btn{width:100%;display:flex;align-items:center;gap:8px;border:none;background:transparent;padding:15px 18px;text-align:left;font:inherit;font-weight:900;font-size:14.5px;color:var(--c-violet);cursor:pointer;min-height:0}
-.evcal-acc-btn .range{font-size:12px;font-weight:800;color:var(--ev-muted);letter-spacing:.04em}
-.evcal-acc-btn .cnt{margin-left:auto;font-size:11.5px;font-weight:900;color:#fff;background:var(--ev-purple);border-radius:999px;padding:2px 11px;white-space:nowrap}
-.evcal-acc-btn .chev{flex:none;width:26px;height:26px;border-radius:50%;border:1.5px solid var(--ev-line);display:grid;place-items:center;font-size:13px;color:var(--ev-purple);transition:transform .4s var(--ev-spring)}
-.evcal-acc.open .chev{transform:rotate(180deg)}
-.evcal-acc-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s var(--ev-spring)}
-.evcal-acc.open .evcal-acc-body{grid-template-rows:1fr}
-.evcal-acc-inner{overflow:hidden;min-height:0}
-.evcal-acc-inner .pad{padding:2px 12px 10px;border-top:1px dashed var(--ev-line)}
+/* NEXT 3 カード＋セグメンテッド（第5版） */
+.evcal-next3{background:rgba(255,255,255,.78);backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%);border:1px solid var(--ev-line);border-radius:24px;box-shadow:0 18px 40px -22px rgba(74,51,82,.28);padding:14px;margin-bottom:14px}
+.evcal-next3 h2{font-size:15px;margin:0 0 10px;letter-spacing:.04em}
+.evcal-next3 h2 small{color:var(--ev-muted);font-size:11px;font-weight:800;letter-spacing:.14em;margin-left:8px}
+.evcal-srow{display:grid;grid-template-columns:44px auto 1fr auto;gap:8px;align-items:center;padding:8px 4px;border-bottom:1px solid #f0e8f3;text-decoration:none;color:inherit;font-size:13px;border-radius:10px;transition:background .2s}
+.evcal-srow:hover{background:rgba(152,116,160,.07)}
+.evcal-srow:last-child{border-bottom:none;padding-bottom:2px}
+.evcal-srow .sd{font-weight:900;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.15}
+.evcal-srow .sd small{display:block;font-size:9.5px;color:var(--ev-purple);font-weight:800}
+.evcal-srow .st{font-weight:800;font-size:12.5px;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.evcal-srow .sl{font-size:11px;font-weight:900;color:var(--ev-muted);white-space:nowrap}
+.evcal-srow .sl b{color:var(--ev-red);font-size:12.5px}
+.ev-seg{display:flex;gap:3px;background:#f1eaf4;border:1px solid var(--ev-line);border-radius:999px;padding:3px;margin:0 0 16px}
+.ev-seg button{flex:1;border:none;background:transparent;border-radius:999px;padding:10px;font:inherit;font-size:14px;font-weight:900;color:var(--ev-muted);cursor:pointer;min-height:0;transition:all .25s var(--ev-spring)}
+.ev-seg button:active{transform:scale(.98)}
+.ev-seg button[aria-selected="true"]{background:#4a3352;color:#fff;box-shadow:0 6px 14px -6px rgba(74,51,82,.55)}
+.ev-seg button:focus-visible,.evcal-srow:focus-visible,.evcal-hero:focus-visible{outline:2.5px solid var(--ev-pink);outline-offset:2px}
+.evcal-panel[hidden],#ev-list-panel[hidden]{display:none}
+.evcal-card h2{font-size:15px;margin:0 0 10px;letter-spacing:.04em}
+.evcal-card h2 small{color:var(--ev-muted);font-size:11px;font-weight:800;letter-spacing:.14em;margin-left:8px}
+.evcal-card+.evcal-card{margin-top:16px}
 /* 案A Planner（PC） */
 .evcal-planner-scroll{overflow-x:auto;overflow-y:hidden;border-radius:18px;scrollbar-width:thin}
 .evcal-planner{position:relative;min-width:1060px}
@@ -285,8 +302,10 @@ dl.ev-spec dd{margin:0}
  .evcal-mrow .evcal-left{grid-column:2;text-align:left}
  .evcal-mrow .evcal-left b{display:inline;font-size:14px;margin-right:6px}
  .evcal-mdate b{font-size:20px}
- .evcal-hero .cd b{font-size:34px}
- .evcal-acc-btn{flex-wrap:wrap}
+ .evcal-hero .cd b{font-size:30px}
+ .evcal-hero{padding:12px 14px;gap:12px}
+ .ev-seg button{padding:8px}
+ .evcal-next3{padding:12px;border-radius:20px}
 }
 </style>
 </head>
@@ -404,6 +423,7 @@ dl.ev-spec dd{margin:0}
    +'<span class="note">長谷川育美が出演するイベント・ライブの内容・出演者・チケット・配信・物販・会場情報。未発表は「未発表」と明示し、前回・前年の実績は参考として併記します。</span></div>'
    +(strip?'<div class="ev-marquee" aria-hidden="true"><div>'+esc(strip)+esc(strip)+'</div></div>':'')
    +'<section class="evcal" id="ev-cal" aria-label="締切・当日カレンダー"></section>'
+   +'<div id="ev-list-panel">'
    +'<div class="ev-controls">'
    +'<button type="button" class="ev-tab" data-tab="upcoming" aria-pressed="true">今後のイベント</button>'
    +'<button type="button" class="ev-tab" data-tab="past" aria-pressed="false">過去のイベント</button>'
@@ -413,6 +433,7 @@ dl.ev-spec dd{margin:0}
    +'<button type="button" class="ev-tab" data-filter="live" aria-pressed="false">ライブ</button>'
    +'</div>'
    +'<div id="ev-rows-wrap"></div>'
+   +'</div>'
    +'<p class="ev-note">掲載情報は公式発表を基に要約したもので、最終的には各公式案内を優先してください。画像の著作権は各権利者に帰属します。</p>';
   document.querySelectorAll('[data-tab]').forEach(function(b){b.addEventListener('click',function(){tab=b.dataset.tab;renderRows()})});
   document.querySelectorAll('[data-filter]').forEach(function(b){b.addEventListener('click',function(){filter=b.dataset.filter;renderRows()})});
@@ -422,7 +443,8 @@ dl.ev-spec dd{margin:0}
 })();
 </script>
 <script>
-/* 締切・当日カレンダー：案C常設＋Planner（PC）／M1縦タイムライン（スマホ）。
+/* 締切・当日カレンダー第5版：NEXT 3常設＋セグメンテッド切替（初期は一覧）。
+   カレンダー側は節目一覧（4件目以降）＋Planner（PC）／M1縦タイムライン（スマホ）。
    節目データは台帳 tickets の構造化フィールドから生成側で抽出して埋め込み、
    今日線・あと○日・経過プログレスは閲覧時に Asia/Tokyo 基準で計算する。 */
 var CAL={"events": [{"id": "iseleve-2026", "short": "いせれべ先行上映", "date": "2026-12-25", "endDate": null, "venueShort": "TOHOシネマズ六本木", "unannounced": false}, {"id": "radio-2027", "short": "公式ラジオ イベント'27", "date": "2027-01-17", "endDate": null, "venueShort": "有楽町朝日ホール", "unannounced": false}, {"id": "tanpri-bd1-2027", "short": "たんプリBD vol.1限定", "date": "2027-01-23", "endDate": null, "venueShort": "セシオン杉並", "unannounced": false}, {"id": "tanpri-sofmap-2027", "short": "たんプリ映画BD ソフマップ", "date": "2027-01-30", "endDate": null, "venueShort": "ソフマップAKIBA", "unannounced": false}, {"id": "tanpri-kanshasai-2027", "short": "名探偵プリキュア！感謝祭", "date": "2027-02-20", "endDate": "2027-02-21", "venueShort": "パシフィコ横浜", "unannounced": false}, {"id": "kessoku-osaka-2027", "short": "結束バンド 大阪", "date": "2027-03-13", "endDate": "2027-03-14", "venueShort": "インテックス大阪", "unannounced": true}, {"id": "kessoku-seoul-2027", "short": "結束バンド ソウル", "date": "2027-05-08", "endDate": null, "venueShort": "KINTEX", "unannounced": false}, {"id": "kessoku-hongkong-2027", "short": "結束バンド 香港", "date": "2027-05-22", "endDate": null, "venueShort": "AsiaWorld-Expo", "unannounced": true}], "periods": [{"ev": "iseleve-2026", "type": "deadline", "start": "2026-12-08", "end": "2026-12-24", "title": "いせれべ 一般販売", "sub": "チケットぴあ", "startLabel": "受付中 一般販売", "endLabel": "〜12/24（木）16:00 販売終了", "startIcon": null, "endIcon": "〆"}, {"ev": "radio-2027", "type": "sale", "start": "2026-11-28", "end": null, "title": "公式ラジオ 一般発売", "sub": "先着・特典付きの販売なし", "startLabel": "販売中 一般発売", "endLabel": "販売中（終了未発表）", "startIcon": null, "endIcon": null}, {"ev": "tanpri-bd1-2027", "type": "pay", "start": null, "end": "2027-01-21", "title": "たんプリBD vol.1 当選者入金期間", "sub": "要公式確認", "startLabel": "入金受付中", "endLabel": "〜1/21（木）23:59 入金〆 要公式確認", "startIcon": null, "endIcon": "¥"}, {"ev": "tanpri-sofmap-2027", "type": "deadline", "start": "2026-11-13", "end": "2027-01-04", "title": "ソフマップ 抽選対象期間", "sub": "LivePocketで対象Blu-ray購入者が自動抽選対象", "startLabel": "受付中 抽選対象", "endLabel": "〜1/4（月）対象期間終了", "startIcon": null, "endIcon": "〆"}, {"ev": "tanpri-kanshasai-2027", "type": "sale", "start": "2026-12-20", "end": null, "title": "感謝祭 一般発売・先着", "sub": "なくなり次第終了", "startLabel": "12/20（日）9:00 一般発売開始", "endLabel": "販売中（なくなり次第）", "startIcon": "▶", "endIcon": null}, {"ev": "kessoku-osaka-2027", "type": "pay", "start": "2026-12-22", "end": "2026-12-25", "title": "結束バンド大阪 2次先行 当落・入金期間", "sub": "当落発表と入金開始が同時", "startLabel": "12/22（火）15:00 当落・入金開始", "endLabel": "12/25（金）入金〆", "startIcon": "✓", "endIcon": "¥"}, {"ev": "kessoku-seoul-2027", "type": "sale", "start": "2026-12-10", "end": null, "title": "結束バンド ソウル チケット販売", "sub": "Melon Ticket", "startLabel": "販売中 Melon Ticket", "endLabel": "販売中（終了未発表）", "startIcon": null, "endIcon": null}], "points": [{"ev": "iseleve-2026", "date": "2026-12-24", "type": "deadline", "title": "いせれべ 一般販売 終了", "sub": "12/24（木）16:00まで（チケットぴあ）", "approx": false, "inTimeline": false, "seq": 1}, {"ev": "iseleve-2026", "date": "2026-12-25", "end": null, "type": "day", "title": "いせれべ 先行上映会＆トークショー", "sub": "12/25（金）18:00の回 TOHOシネマズ六本木ヒルズ", "seq": 2}, {"ev": "radio-2027", "date": "2027-01-17", "end": null, "type": "day", "title": "公式ラジオ（イベント'27）当日", "sub": "1/17（日）第1部13:30／第2部18:00 有楽町朝日ホール", "seq": 3}, {"ev": "tanpri-bd1-2027", "date": "2026-12-23", "type": "result", "title": "たんプリBD vol.1 当落確認開始", "sub": "12/23（水）15:00〜（要公式確認）", "approx": false, "inTimeline": true, "seq": 4}, {"ev": "tanpri-bd1-2027", "date": "2027-01-21", "type": "pay", "title": "たんプリBD vol.1 当選者入金〆", "sub": "1/21（木）23:59まで（要公式確認）", "approx": false, "inTimeline": false, "seq": 5}, {"ev": "tanpri-bd1-2027", "date": "2027-01-23", "end": null, "type": "day", "title": "たんプリBD vol.1 購入者限定イベント", "sub": "1/23（土）時刻未発表 セシオン杉並ホール", "seq": 6}, {"ev": "tanpri-sofmap-2027", "date": "2027-01-04", "type": "deadline", "title": "ソフマップ 抽選対象期間 終了", "sub": "1/4（月）まで LivePocketで対象Blu-ray購入者が自動抽選対象", "approx": false, "inTimeline": false, "seq": 7}, {"ev": "tanpri-sofmap-2027", "date": "2027-01-12", "type": "result", "title": "ソフマップ 当選発表", "sub": "1/12（火）頃 登録メール宛", "approx": true, "inTimeline": true, "seq": 8}, {"ev": "tanpri-sofmap-2027", "date": "2027-01-30", "end": null, "type": "day", "title": "たんプリ映画BD 発売記念イベント", "sub": "1/30（土）開場12:30／開演13:00（要確認）ソフマップAKIBA", "seq": 9}, {"ev": "tanpri-kanshasai-2027", "date": "2026-12-20", "type": "sale", "title": "感謝祭 一般発売・先着 開始", "sub": "12/20（日）9:00〜 なくなり次第終了", "approx": false, "inTimeline": false, "seq": 10}, {"ev": "tanpri-kanshasai-2027", "date": "2027-02-20", "end": "2027-02-21", "type": "day", "title": "名探偵プリキュア！感謝祭", "sub": "2/20（土）・21（日）パシフィコ横浜 ※長谷川育美はプレミアム公演のみ", "seq": 11}, {"ev": "kessoku-osaka-2027", "date": "2026-12-22", "type": "result", "title": "結束バンド大阪 2次先行 当落発表・入金開始", "sub": "12/22（火）15:00〜 入金は12/25まで", "approx": false, "inTimeline": false, "seq": 12}, {"ev": "kessoku-osaka-2027", "date": "2026-12-25", "type": "pay", "title": "結束バンド大阪 2次先行 入金〆", "sub": "12/25（金）まで（当落・入金期間 12/22 15:00〜12/25）", "approx": false, "inTimeline": false, "seq": 13}, {"ev": "kessoku-osaka-2027", "date": "2027-03-13", "end": "2027-03-14", "type": "day", "title": "結束バンド ASIA TOUR 大阪公演", "sub": "3/13（土）・14（日）インテックス大阪5号館", "seq": 14}, {"ev": "kessoku-seoul-2027", "date": "2027-05-08", "end": null, "type": "day", "title": "結束バンド ASIA TOUR ソウル公演", "sub": "5/8（土）19:00開演（韓国時間）KINTEX", "seq": 15}, {"ev": "kessoku-hongkong-2027", "date": "2027-05-22", "end": null, "type": "day", "title": "結束バンド ASIA TOUR 香港公演", "sub": "5/22（土）時刻未発表 AsiaWorld-Expo", "seq": 16}]};
@@ -443,7 +465,7 @@ var CAL={"events": [{"id": "iseleve-2026", "short": "いせれべ先行上映", 
  function url(id){return 'event-'+id+'.html'}
  var evById={}; CAL.events.forEach(function(e){evById[e.id]=e});
 
- /* ---- 案C：次の節目 ---- */
+ /* ---- 次の節目（NEXT 3＋残り） ---- */
  var points=CAL.points.filter(function(m){return daysLeft(m.date)>=0})
   .sort(function(a,b){return D(a.date)-D(b.date)||a.seq-b.seq});
  function mrow(m){
@@ -455,31 +477,33 @@ var CAL={"events": [{"id": "iseleve-2026", "short": "いせれべ先行上映", 
    +' <span class="t">'+esc(m.title)+'</span><br><span class="s">'+esc(m.sub)+'</span></span>'
    +'<span class="evcal-left'+(left<=7?' urgent':'')+'"><b>'+leftTxt+'</b></span></a>';
  }
- function accHtml(title,items){
-  if(!items.length)return '';
-  var range=md(items[0].date)+'〜'+md(items[items.length-1].end||items[items.length-1].date);
-  return '<div class="evcal-acc"><button type="button" class="evcal-acc-btn" aria-expanded="false">'
-   +esc(title)+'<span class="range">'+range+'</span><span class="cnt">'+items.length+'件</span><span class="chev">⌄</span></button>'
-   +'<div class="evcal-acc-body"><div class="evcal-acc-inner"><div class="pad">'+items.map(mrow).join('')+'</div></div></div></div>';
+ function srow(m){
+  var left=daysLeft(m.date);
+  var leftTxt=left===0?'<b>今日</b>':left===1?'<b>明日</b>':'あと<b>'+left+'日</b>';
+  return '<a class="evcal-srow" href="'+url(m.ev)+'" title="'+esc(m.title)+'">'
+   +'<span class="sd">'+md(m.date).replace('/', '.')+(m.approx?'頃':'')+'<small>'+wd(m.date)+'曜</small></span>'
+   +'<span class="evcal-badge '+m.type+'">'+TYPE[m.type].label+'</span>'
+   +'<span class="st">'+esc(m.title)+'</span>'
+   +'<span class="sl">'+leftTxt+'</span></a>';
  }
- function renderNext(){
+ function renderNext3(){
   if(!points.length)return '';
   var next=points[0],left=daysLeft(next.date);
-  var visible=points.filter(function(m){return daysLeft(m.date)<=7});
-  var rest=points.filter(function(m){return visible.indexOf(m)===-1});
-  var html='<a class="evcal-hero" href="'+url(next.ev)+'">'
+  var html='<section class="evcal-next3" aria-label="次の節目"><h2>次の節目<small>NEXT '+Math.min(3,points.length)+'</small></h2>'
+   +'<a class="evcal-hero" href="'+url(next.ev)+'">'
    +'<span class="cd"><b>'+left+'</b><span>DAYS TO GO</span></span>'
    +'<span><span class="evcal-badge '+next.type+'">'+TYPE[next.type].label+'</span>'
-   +' <span class="t">次の節目：'+esc(next.title)+'</span><br><span class="s">'+esc(next.sub)+'</span></span></a>';
-  var list=visible.filter(function(m){return m!==next});
-  if(list.length)html+='<div class="evcal-group-h"><h3>直近7日の節目</h3><span class="rule"></span><small>'+list.length+'件</small></div>'+list.map(mrow).join('');
-  /* アコーディオン2段：翌月末まで／その翌月以降（12/17時点では「1月末まで」「2月以降」） */
-  var tp=TODAY.split('-').map(Number);
-  var splitEnd=iso(Date.UTC(tp[0],tp[1]+1,0)); /* 翌月末日 */
-  var sp=splitEnd.split('-').map(Number);
-  html+=accHtml(sp[1]+'月末までの節目',rest.filter(function(m){return m.date<=splitEnd}));
-  html+=accHtml((sp[1]%12+1)+'月以降の節目',rest.filter(function(m){return m.date>splitEnd}));
+   +' <span class="t">'+md(next.date)+'（'+wd(next.date)+'）'+(next.approx?'頃':'')+' '+esc(next.title)+'</span>'
+   +'<br><span class="s">'+esc(next.sub)+'</span></span></a>'
+   +points.slice(1,3).map(srow).join('')
+   +'</section>';
   return html;
+ }
+ function renderRest(){
+  var rest=points.slice(3);
+  if(!rest.length)return '';
+  return '<div class="evcal-card"><h2>節目一覧<small>4件目以降・全'+points.length+'件</small></h2>'
+   +rest.map(mrow).join('')+'</div>';
  }
 
  /* ---- Planner / M1 共通アイテム ---- */
@@ -671,42 +695,66 @@ var CAL={"events": [{"id": "iseleve-2026", "short": "いせれべ先行上映", 
   document.getElementById('evcal-vtimeline').innerHTML=html;
  }
 
- /* ---- 組み立て ---- */
+ /* ---- 組み立て（第5版：NEXT 3＋セグメンテッド、初期は一覧） ---- */
  var root=document.getElementById('ev-cal');
  if(!root)return;
  if(!points.length&&!periods.length){root.remove();return}
- root.innerHTML=
-  '<div class="evcal-head"><h2>次の節目<span class="en">NEXT MILESTONES</span></h2></div>'
-  +'<p class="evcal-note">応募・入金の締切、当落、発売開始、イベント当日を近い順に。直近7日分を表示し、それ以降はアコーディオンに畳んでいます。</p>'
+ var listPanel=document.getElementById('ev-list-panel');
+ root.innerHTML=renderNext3()
+  +'<div class="ev-seg" role="tablist" aria-label="表示切替">'
+  +'<button type="button" role="tab" id="ev-tab-list" aria-controls="ev-list-panel" aria-selected="true">イベント一覧</button>'
+  +'<button type="button" role="tab" id="ev-tab-cal" aria-controls="ev-cal-panel" aria-selected="false" tabindex="-1">締切カレンダー</button></div>'
+  +'<div class="evcal-panel" id="ev-cal-panel" role="tabpanel" aria-labelledby="ev-tab-cal" tabindex="0" hidden>'
+  +renderRest()
+  +'<div class="evcal-card"><h2>締切タイムライン<small>DEADLINE TIMELINE</small></h2>'
+  +'<p class="evcal-note">期間系は開始〜終了のバーで、両端に開始・終了日時を表示しています。左端が薄いバーは開始が過去、右端が薄いバーは終了未発表・なくなり次第です。</p>'
   +'<div class="evcal-legend">'
   +'<span><i style="background:var(--ev-red)"></i>応募・受付〆</span>'
   +'<span><i style="background:repeating-linear-gradient(45deg,#fdf0e2 0 4px,#fbe3c8 4px 8px);border:2px solid var(--c-pay)"></i>入金期間</span>'
   +'<span><i style="background:var(--c-amberbg);border:1px solid #ecd9a8"></i>当落</span>'
   +'<span><i style="background:var(--ev-pink)"></i>発売・販売中</span>'
   +'<span><i style="background:var(--c-deep)"></i>イベント当日</span></div>'
-  +'<div class="evcal-card">'+renderNext()+'</div>'
-  +'<div class="evcal-head"><h2>締切タイムライン<span class="en">DEADLINE TIMELINE</span></h2></div>'
-  +'<p class="evcal-note">期間系は開始〜終了のバーで、両端に開始・終了日時を表示しています。左端が薄いバーは開始が過去、右端が薄いバーは終了未発表・なくなり次第です。</p>'
-  +'<div class="evcal-card"><div class="evcal-planner-wrap">'
+  +'<div class="evcal-planner-wrap">'
   +'<div class="evcal-planner-scroll"><div class="evcal-planner" id="evcal-planner"></div></div>'
   +'<div class="evcal-after" id="evcal-after"></div></div>'
-  +'<div class="evcal-mobile" id="evcal-vtimeline"></div></div>';
- root.querySelectorAll('.evcal-acc-btn').forEach(function(b){
-  b.addEventListener('click',function(){
-   var open=b.parentElement.classList.toggle('open');
-   b.setAttribute('aria-expanded',open);
+  +'<div class="evcal-mobile" id="evcal-vtimeline"></div></div></div>';
+ var calPanel=document.getElementById('ev-cal-panel');
+ var tabs=[document.getElementById('ev-tab-list'),document.getElementById('ev-tab-cal')];
+ if(listPanel){listPanel.setAttribute('role','tabpanel');listPanel.setAttribute('aria-labelledby','ev-tab-list');listPanel.setAttribute('tabindex','0')}
+ var plannerRendered=false;
+ function selectTab(i,focus){
+  tabs.forEach(function(t,j){
+   t.setAttribute('aria-selected',j===i?'true':'false');
+   t.tabIndex=j===i?0:-1;
   });
+  if(listPanel)listPanel.hidden=i!==0;
+  calPanel.hidden=i!==1;
+  if(i===1&&!plannerRendered){plannerRendered=true;renderPlanner();}
+  if(focus)tabs[i].focus();
+ }
+ tabs.forEach(function(t,i){t.addEventListener('click',function(){selectTab(i,false)})});
+ root.querySelector('.ev-seg').addEventListener('keydown',function(ev){
+  var i=tabs.indexOf(document.activeElement);
+  if(i<0)return;
+  var n=null;
+  if(ev.key==='ArrowRight')n=(i+1)%tabs.length;
+  else if(ev.key==='ArrowLeft')n=(i+tabs.length-1)%tabs.length;
+  else if(ev.key==='Home')n=0;
+  else if(ev.key==='End')n=tabs.length-1;
+  if(n!==null){ev.preventDefault();selectTab(n,true);}
  });
- renderPlanner();
  renderMobile();
  var rz;
- addEventListener('resize',function(){clearTimeout(rz);rz=setTimeout(renderPlanner,150)});
+ addEventListener('resize',function(){
+  clearTimeout(rz);
+  rz=setTimeout(function(){if(plannerRendered&&!calPanel.hidden)renderPlanner()},150);
+ });
 })();
 </script>
 
 <script>
       /* ---------- Last updated stamp (定期更新のたびに、この日時を更新日時に打ち替える) ---------- */
-      var LAST_UPDATED = "2026年12月17日 21:46";
+      var LAST_UPDATED = "2026年12月17日 22:04";
       document.querySelectorAll(".last-updated").forEach(function(el){ el.textContent = LAST_UPDATED; });
 
 </script>
