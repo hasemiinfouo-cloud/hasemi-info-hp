@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261213g">
+<link rel="stylesheet" href="style.css?v=20261213h">
 </head>
 <body>
 <a class="skip-link" href="#main">本文へスキップ</a>
@@ -633,10 +633,10 @@
             ["12/14（月）23:59","結束バンド ASIA TOUR 2027 大阪公演 オフィシャル2次先行 応募〆切","https://l-tike.com/concert/mevent/?mid=723274"],
             ["12/17\uff08\u6728\uff0923:59","\u300e\u60aa\u5f79\u4ee4\u5b22\u306e\u8ffd\u653e\u5f8c\uff01\u300f\u30d7\u30ec\u30bc\u30f3\u30c8\u30ad\u30e3\u30f3\u30da\u30fc\u30f3 \u5fdc\u52df\u3006\u5207","https://tsuihou-sister.com"],
             ["12/18\uff08\u91d1\uff0911:59","\u30e2\u30f3\u30b9\u30c8\u30af\u30ea\u30b9\u30de\u30b92026 \u30ac\u30c1\u30e3\u7d42\u4e86"],
-            ["12/20（日）9:00","『名探偵プリキュア！感謝祭』チケット一般発売開始（先着）","https://w.pia.jp/t/precure-kanshasai/"],
+            ["12/20（日）9:00","『名探偵プリキュア！感謝祭』チケット一般発売開始（先着）","https://w.pia.jp/t/precure-kanshasai/","start"],
             ["12/22（火）15:00頃","結束バンド ASIA TOUR 2027 大阪公演 オフィシャル2次先行 当落発表","https://l-tike.com/concert/mevent/?mid=723274"],
             ["12/23（水）","『Sugar Lies』Steam版発売記念セール 終了","https://x.com/DEAR_MF_PR/status/2131297937120706824"],
-            ["12/23\uff08\u6c34\uff0915:00","\u305f\u3093\u30d7\u30eaBD\u8cfc\u5165\u8005\u9650\u5b9a\u30a4\u30d9\u30f3\u30c8 \u5f53\u843d\u78ba\u8a8d\u30fb\u5f53\u9078\u5165\u91d1\u671f\u9593 \u958b\u59cb\uff08\u301c1/21\uff08\u6728\uff09\uff09"]
+            ["12/23\uff08\u6c34\uff0915:00","\u305f\u3093\u30d7\u30eaBD\u8cfc\u5165\u8005\u9650\u5b9a\u30a4\u30d9\u30f3\u30c8 \u5f53\u843d\u78ba\u8a8d\u30fb\u5f53\u9078\u5165\u91d1\u671f\u9593 \u958b\u59cb\uff08\u301c1/21\uff08\u6728\uff09\uff09",null,"start"]
           ,
             ["12/27（日）19:59","ぱかライブTV Vol.5 アーカイブ再公開終了","https://youtube.com/live/UiYI90aY0OA"],
             ["12/27（日）23:59","結束バンド DREAM MATCH 2026グッズ事後通販終了","https://online.aniplex.co.jp/wFuUXvUr"],
@@ -765,7 +765,7 @@
         var dm = x[0].match(/^(\d{1,2})\/(\d{1,2})/);
         var m = dm ? Number(dm[1]) : 1, d = dm ? Number(dm[2]) : 1;
         var dow = new Date(y, m - 1, d).getDay();
-        var label = x[1].indexOf("当落") !== -1 ? "当落" : "〆切";
+        var label = x[3] === "start" ? "開始" : (x[1].indexOf("当落") !== -1 ? "当落" : "〆切");
         openSheet({ genre: "ticket", title: x[1], desc: "",
           rows: [["日付", y + "年" + m + "月" + d + "日（" + DOW[dow] + "）" + cdBadge(y, m, d)],
                  ["種別", label], ["日時", x[0]]],
@@ -812,7 +812,8 @@
           var x = o.x, idx = o.idx;
           var dm = x[0].match(/^(\d{1,2})\/(\d{1,2})/);
           var tm2 = x[0].match(/(\d{1,2}):(\d{2})/); var badge = dm ? cdBadge(cur.y, Number(dm[1]), Number(dm[2]), tm2 ? Number(tm2[1]) : null, tm2 ? Number(tm2[2]) : 0) : "";
-          return '<li class="clickable" data-di="' + idx + '"><span class="d">' + x[0] + '</span><span>' + x[1] + '</span>' + badge + '</li>';
+          var isStart = x[3] === "start";
+          return '<li class="clickable' + (isStart ? " start" : "") + '" data-di="' + idx + '"><span class="d">' + x[0] + '</span><span>' + (isStart ? '<span class="dl-kind">開始</span>' : "") + x[1] + '</span>' + badge + '</li>';
         }).join("") : '<li><span>この月の〆切・当落はありません。</span></li>';
         grid.setAttribute("aria-label", cur.y + "\u5e74" + cur.m + "\u6708\u306e\u30ab\u30ec\u30f3\u30c0\u30fc");
         var html = "";
@@ -923,8 +924,9 @@
           }
           if (u.kind === "dl"){
             var tm = u.x[0].match(/(\d{1,2}:\d{2})/);
-            var dlLabel = u.x[1].indexOf("当落") !== -1 ? "当落" : "〆切";
-            return row(GENRE_META.ticket, dlLabel, u.x[1], tm ? tm[1] + "まで" : "", true);
+            var isStart = u.x[3] === "start";
+            var dlLabel = isStart ? "開始" : (u.x[1].indexOf("当落") !== -1 ? "当落" : "〆切");
+            return row(GENRE_META.ticket, dlLabel, u.x[1], tm ? tm[1] + (isStart ? "〜" : "まで") : "", !isStart);
           }
           var tm2 = (u.e.tm || "").match(/(\d{1,2}:\d{2})/);
           var evLabel = u.g === "stage" ? "舞台" : (GENRE_LABEL[u.g] || "");
