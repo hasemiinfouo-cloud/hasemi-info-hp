@@ -137,6 +137,157 @@ dl.ev-spec dd{margin:0}
 @media(prefers-reduced-motion:reduce){
  .ev-main *{animation:none!important;transition:none!important}
 }
+/* ===== 締切・当日カレンダー（2026-12-17 試作第3版 index-v3.html を本番移植） =====
+   案C「次の節目」常設＋案A Planner（PC）／M1縦タイムライン（スマホ〜860px） */
+.evcal{--c-deep:#4a3352;--c-violet:#6d4c78;--c-amber:#8a5a00;--c-amberbg:#fff1d6;--c-pay:#b45309;--c-ink:#241c2a;margin:0 0 38px}
+.evcal-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin:26px 0 4px}
+.evcal-head h2{font-size:clamp(19px,3vw,26px);font-weight:900;margin:0;letter-spacing:-.01em}
+.evcal-head h2 .en{font-family:ui-monospace,Menlo,monospace;font-size:10.5px;letter-spacing:.24em;color:var(--ev-pink);margin-left:10px;font-weight:700}
+.evcal-note{color:var(--ev-muted);font-size:13px;margin:0 0 14px;max-width:92ch}
+.evcal-legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:12px;font-weight:800;color:var(--ev-muted);margin:0 0 16px}
+.evcal-legend i{display:inline-block;width:22px;height:10px;border-radius:999px;vertical-align:-1px;margin-right:6px}
+.evcal-card{background:rgba(255,255,255,.78);backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%);border:1px solid var(--ev-line);border-radius:28px;box-shadow:0 18px 40px -22px rgba(74,51,82,.28);padding:22px}
+.evcal-badge{display:inline-block;font-size:11px;font-weight:900;border-radius:999px;padding:3px 11px;white-space:nowrap;line-height:1.5}
+.evcal-badge.day{background:var(--c-deep);color:#fff}
+.evcal-badge.deadline{background:var(--ev-red);color:#fff}
+.evcal-badge.pay{background:#fdf0e2;color:var(--c-pay);border:1.5px solid var(--c-pay)}
+.evcal-badge.result{background:var(--c-amberbg);color:var(--c-amber)}
+.evcal-badge.sale{background:#fbe9f0;color:#a83a63}
+/* 案C */
+.evcal-hero{display:flex;gap:18px;align-items:center;background:linear-gradient(100deg,rgba(192,57,43,.10),rgba(207,79,126,.08) 55%,rgba(152,116,160,.12));border:1px solid #f0d9dc;border-radius:22px;padding:18px 20px;margin-bottom:6px;text-decoration:none;color:inherit}
+.evcal-hero .cd{text-align:center;flex:none}
+.evcal-hero .cd b{font-size:44px;font-weight:900;line-height:1;letter-spacing:-.04em;color:var(--ev-red)}
+.evcal-hero .cd span{display:block;font-size:10.5px;font-weight:900;letter-spacing:.14em;color:var(--ev-muted);margin-top:3px}
+.evcal-hero .t{font-weight:900;font-size:17px;line-height:1.4;word-break:auto-phrase}
+.evcal-hero .s{color:var(--ev-muted);font-size:13px;word-break:auto-phrase}
+.evcal-group-h{display:flex;align-items:baseline;gap:12px;margin:20px 0 4px}
+.evcal-group-h h3{margin:0;font-size:15px;font-weight:900;letter-spacing:.06em}
+.evcal-group-h .rule{flex:1;height:1px;background:var(--ev-line)}
+.evcal-group-h small{color:var(--ev-muted);font-weight:800;font-size:11.5px;letter-spacing:.08em}
+.evcal-mrow{display:grid;grid-template-columns:92px 1fr auto;gap:16px;align-items:center;padding:13px 10px;border-bottom:1px solid #f0e8f3;text-decoration:none;color:inherit;border-radius:14px;transition:background .2s}
+.evcal-mrow:last-child{border-bottom:none}
+.evcal-mrow:hover{background:rgba(152,116,160,.07)}
+.evcal-mdate{line-height:1.1}
+.evcal-mdate b{font-size:25px;font-weight:900;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.evcal-mdate span{display:block;font-size:10.5px;font-weight:800;letter-spacing:.08em;color:var(--ev-purple);margin-top:2px}
+.evcal-mbody{min-width:0}
+.evcal-mbody .t{font-weight:900;font-size:15px;line-height:1.4;word-break:auto-phrase}
+.evcal-mbody .s{color:var(--ev-muted);font-size:12.5px;word-break:auto-phrase}
+.evcal-left{font-size:12px;font-weight:900;color:var(--ev-muted);white-space:nowrap;text-align:right}
+.evcal-left b{display:block;font-size:17px;color:var(--c-ink)}
+.evcal-left.urgent b{color:var(--ev-red)}
+.evcal-acc{border:1px solid var(--ev-line);border-radius:18px;margin-top:14px;background:rgba(255,255,255,.55);overflow:hidden}
+.evcal-acc-btn{width:100%;display:flex;align-items:center;gap:8px;border:none;background:transparent;padding:15px 18px;text-align:left;font:inherit;font-weight:900;font-size:14.5px;color:var(--c-violet);cursor:pointer;min-height:0}
+.evcal-acc-btn .range{font-size:12px;font-weight:800;color:var(--ev-muted);letter-spacing:.04em}
+.evcal-acc-btn .cnt{margin-left:auto;font-size:11.5px;font-weight:900;color:#fff;background:var(--ev-purple);border-radius:999px;padding:2px 11px;white-space:nowrap}
+.evcal-acc-btn .chev{flex:none;width:26px;height:26px;border-radius:50%;border:1.5px solid var(--ev-line);display:grid;place-items:center;font-size:13px;color:var(--ev-purple);transition:transform .4s var(--ev-spring)}
+.evcal-acc.open .chev{transform:rotate(180deg)}
+.evcal-acc-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s var(--ev-spring)}
+.evcal-acc.open .evcal-acc-body{grid-template-rows:1fr}
+.evcal-acc-inner{overflow:hidden;min-height:0}
+.evcal-acc-inner .pad{padding:2px 12px 10px;border-top:1px dashed var(--ev-line)}
+/* 案A Planner（PC） */
+.evcal-planner-scroll{overflow-x:auto;overflow-y:hidden;border-radius:18px;scrollbar-width:thin}
+.evcal-planner{position:relative;min-width:1060px}
+.evcal-p-head,.evcal-p-row{display:grid;grid-template-columns:var(--labelw,168px) 1fr;position:relative;z-index:1}
+.evcal-p-corner{font-size:11px;font-weight:900;letter-spacing:.14em;color:var(--ev-muted);padding:8px 10px 4px;position:sticky;left:0;z-index:5;background:rgba(255,255,255,.92);backdrop-filter:blur(8px)}
+.evcal-p-axis{position:relative;height:76px;border-bottom:1.5px solid var(--ev-line)}
+.evcal-p-month{position:absolute;top:0;height:24px;display:flex;align-items:center;gap:8px;padding-left:8px;font-size:14px;font-weight:900;letter-spacing:.06em;color:var(--c-deep);border-left:2px solid var(--ev-purple);white-space:nowrap;overflow:hidden}
+.evcal-p-month small{font-size:10px;font-weight:900;letter-spacing:.16em;color:var(--ev-purple)}
+.evcal-p-month.first{border-left:none;padding-left:2px}
+.evcal-p-week{position:absolute;top:28px;font-size:11px;font-weight:900;letter-spacing:.06em;color:var(--c-violet);white-space:nowrap;border-left:1px solid #e2d5ea;padding-left:6px;height:20px}
+.evcal-p-week small{font-weight:800;color:var(--ev-muted)}
+.evcal-p-week.thisweek{color:var(--ev-red)}
+.evcal-p-daynum{position:absolute;top:52px;transform:translateX(-50%);white-space:nowrap;font-size:10px;font-weight:800;color:#b3a4bd;font-variant-numeric:tabular-nums}
+.evcal-p-daynum.sat{color:#7d9cc4}.evcal-p-daynum.sun{color:#d98aa9}
+.evcal-p-daynum.today-num{background:var(--c-ink);color:#fff;border-radius:999px;padding:0 6px;font-weight:900}
+.evcal-p-row{border-bottom:1px solid #f0e8f3;min-height:88px}
+.evcal-p-row:last-child{border-bottom:none}
+.evcal-p-label{position:sticky;left:0;z-index:3;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);padding:12px 12px 10px 4px;font-size:13px;font-weight:900;line-height:1.35;word-break:auto-phrase}
+.evcal-p-label small{display:block;font-size:10.5px;font-weight:700;color:var(--ev-muted)}
+.evcal-p-track{position:relative;background-image:repeating-linear-gradient(90deg,transparent 0,transparent calc(var(--dayw) - 1px),#f3ecf6 calc(var(--dayw) - 1px),#f3ecf6 var(--dayw))}
+.evcal-p-bg{position:absolute;top:76px;bottom:0;z-index:0;pointer-events:none}
+.evcal-p-bg .wknd{position:absolute;top:0;bottom:0;background:rgba(207,79,126,.07)}
+.evcal-p-bg .wknd.sat{background:rgba(91,127,184,.08)}
+.evcal-p-bg .monthline{position:absolute;top:-76px;bottom:0;width:2px;background:var(--ev-purple);opacity:.55}
+.evcal-p-bg .monthtag{position:absolute;bottom:8px;transform:translateX(-50%);font-size:10px;font-weight:900;letter-spacing:.1em;color:#fff;background:var(--ev-purple);border-radius:999px;padding:2px 9px;white-space:nowrap}
+.evcal-pill{position:absolute;display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 13px;border-radius:999px;font-size:12px;font-weight:900;white-space:nowrap;text-decoration:none;box-shadow:0 8px 18px -8px rgba(36,28,42,.45);transition:scale .25s var(--ev-spring);z-index:2}
+.evcal-pill:hover{scale:1.04}
+.evcal-pill .ic{width:19px;height:19px;border-radius:50%;display:grid;place-items:center;font-size:11px;flex:none}
+.evcal-pill.day{background:var(--c-deep);color:#fff}.evcal-pill.day .ic{background:rgba(255,255,255,.18)}
+.evcal-pill.deadline{background:var(--ev-red);color:#fff}.evcal-pill.deadline .ic{background:rgba(255,255,255,.2)}
+.evcal-pill.pay{background:#fff;color:var(--c-pay);border:2px solid var(--c-pay)}.evcal-pill.pay .ic{background:#fdf0e2}
+.evcal-pill.result{background:var(--c-amberbg);color:var(--c-amber);border:1.5px solid #ecd9a8}.evcal-pill.result .ic{background:#fff}
+.evcal-pill.sale{background:var(--ev-pink);color:#fff}.evcal-pill.sale .ic{background:rgba(255,255,255,.2)}
+.evcal-bar-wrap{position:absolute;z-index:2;text-decoration:none}
+.evcal-bar-startlabel,.evcal-bar-endlabel{position:absolute;font-size:11.5px;font-weight:900;white-space:nowrap;line-height:1.25;z-index:3;pointer-events:none}
+.evcal-bar-startlabel{left:0;bottom:calc(100% + 5px);color:var(--c-violet)}
+.evcal-bar-endlabel{right:0;top:calc(100% + 5px);text-align:right}
+.evcal-bar-endlabel.deadline{color:var(--ev-red)}
+.evcal-bar-endlabel.pay{color:var(--c-pay)}
+.evcal-bar-endlabel.sale{color:#a83a63}
+.evcal-bar-endlabel.day{color:var(--c-deep)}
+.evcal-bar-startlabel::after,.evcal-bar-endlabel::before{content:"";position:absolute;width:2px;height:5px;background:currentColor;opacity:.55}
+.evcal-bar-startlabel::after{left:1px;top:100%}
+.evcal-bar-endlabel::before{right:1px;bottom:100%}
+.evcal-bar{position:relative;height:24px;border-radius:999px;box-shadow:0 8px 16px -9px rgba(36,28,42,.5)}
+.evcal-bar.deadline{background:linear-gradient(90deg,#e8a49c,var(--ev-red) 78%)}
+.evcal-bar.pay{background:repeating-linear-gradient(45deg,#fdf0e2 0 8px,#fbe3c8 8px 16px);border:2px solid var(--c-pay)}
+.evcal-bar.result{background:var(--c-amberbg);border:1.5px solid #e3c87e}
+.evcal-bar.sale{background:linear-gradient(90deg,#f3c3d4,var(--ev-pink) 82%)}
+.evcal-bar.day{background:var(--c-deep)}
+.evcal-bar.clip-start{border-top-left-radius:4px;border-bottom-left-radius:4px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 26px);mask-image:linear-gradient(90deg,transparent,#000 26px)}
+.evcal-bar.open-end{border-top-right-radius:4px;border-bottom-right-radius:4px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 64px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 64px),transparent)}
+.evcal-bar .endcap{position:absolute;right:3px;top:50%;transform:translateY(-50%);width:17px;height:17px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center;font-size:10px;font-weight:900}
+.evcal-bar.deadline .endcap{color:var(--ev-red)}.evcal-bar.pay .endcap{color:var(--c-pay);background:#fff}.evcal-bar.sale .endcap{color:var(--ev-pink)}
+.evcal-bar .startcap{position:absolute;left:3px;top:50%;transform:translateY(-50%);width:17px;height:17px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center;font-size:10px;font-weight:900;color:var(--c-amber)}
+.evcal-bar.sale .startcap{color:var(--ev-pink)}
+.evcal-ghost{position:absolute;top:50%;transform:translateY(-50%);font-size:12px;font-weight:800;color:#c4b6cc;white-space:nowrap}
+.evcal-today-line{position:absolute;top:0;bottom:0;width:2.5px;background:var(--c-ink);z-index:2;pointer-events:none;border-radius:2px}
+.evcal-today-tag{position:absolute;top:47px;transform:translateX(-50%);background:var(--c-ink);color:#fff;font-size:11px;font-weight:900;letter-spacing:.06em;border-radius:999px;padding:4px 12px;white-space:nowrap;z-index:4;box-shadow:0 8px 16px -6px rgba(36,28,42,.6)}
+.evcal-after{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;font-size:12.5px}
+.evcal-after span{font-weight:900;color:var(--ev-muted);align-self:center}
+.evcal-after a{text-decoration:none;font-weight:800;color:var(--c-violet);background:#f1eaf4;border-radius:999px;padding:6px 14px}
+/* M1 縦タイムライン（スマホ） */
+.evcal-mobile{display:none}
+.evcal-v-week{position:sticky;top:56px;z-index:2;display:flex;align-items:baseline;gap:10px;background:linear-gradient(180deg,rgba(251,249,252,.97),rgba(251,249,252,.88));backdrop-filter:blur(6px);padding:10px 2px 6px;font-weight:900;font-size:13.5px;color:var(--c-violet)}
+.evcal-v-week.thisweek{color:var(--ev-red)}
+.evcal-v-week small{color:var(--ev-muted);font-weight:800;font-size:11px}
+.evcal-v-week .rule{flex:1;height:1px;background:var(--ev-line)}
+.evcal-v-list{position:relative;margin-left:8px;padding-left:22px;border-left:2px solid #eadff0}
+.evcal-v-item{position:relative;padding:9px 0 11px;text-decoration:none;color:inherit;display:block}
+.evcal-v-item::before{content:"";position:absolute;left:-29px;top:15px;width:12px;height:12px;border-radius:50%;background:#fff;border:3px solid var(--ev-purple)}
+.evcal-v-item.deadline::before{border-color:var(--ev-red);background:var(--ev-red)}
+.evcal-v-item.day::before{border-color:var(--c-deep);background:var(--c-deep)}
+.evcal-v-item.pay::before{border-color:var(--c-pay)}
+.evcal-v-item.result::before{border-color:#d9b64a;background:var(--c-amberbg)}
+.evcal-v-item.sale::before{border-color:var(--ev-pink);background:var(--ev-pink)}
+.evcal-v-item .when{font-size:12px;font-weight:900;color:var(--ev-muted);font-variant-numeric:tabular-nums;word-break:auto-phrase}
+.evcal-v-item .when b{color:var(--c-ink);font-size:14px}
+.evcal-v-item .when .left{color:var(--ev-red);margin-left:6px}
+.evcal-v-item .t{font-weight:900;font-size:14.5px;line-height:1.4;word-break:auto-phrase}
+.evcal-v-item .s{color:var(--ev-muted);font-size:12px;word-break:auto-phrase}
+.evcal-v-prog{margin-top:7px;background:#f1eaf4;border-radius:999px;height:10px;position:relative}
+.evcal-v-prog i{position:absolute;left:0;top:0;bottom:0;border-radius:999px;background:linear-gradient(90deg,#c9a8d2,var(--ev-purple))}
+.evcal-v-prog.pay i{background:repeating-linear-gradient(45deg,#f2c894 0 6px,var(--c-pay) 6px 12px)}
+.evcal-v-prog.deadline i{background:linear-gradient(90deg,#e8a49c,var(--ev-red))}
+.evcal-v-prog.sale i{background:linear-gradient(90deg,#f3c3d4,var(--ev-pink))}
+.evcal-v-prog.day i{background:var(--c-deep)}
+.evcal-v-prog .todaydot{position:absolute;top:50%;width:14px;height:14px;border-radius:50%;background:var(--c-ink);border:2.5px solid #fff;transform:translate(-50%,-50%);box-shadow:0 3px 8px rgba(36,28,42,.4)}
+.evcal-v-prog-labels{display:flex;justify-content:space-between;gap:10px;font-size:10.5px;word-break:auto-phrase;font-weight:900;color:var(--ev-muted);margin-top:4px;font-variant-numeric:tabular-nums}
+.evcal-v-prog-labels .end-deadline{color:var(--ev-red)}
+.evcal-v-prog-labels .end-pay{color:var(--c-pay)}
+@media(max-width:860px){
+ .evcal-card{padding:16px 14px;border-radius:22px}
+ .evcal-planner-wrap{display:none}
+ .evcal-mobile{display:block}
+ .evcal-mrow{grid-template-columns:70px 1fr;gap:12px}
+ .evcal-mrow .evcal-left{grid-column:2;text-align:left}
+ .evcal-mrow .evcal-left b{display:inline;font-size:14px;margin-right:6px}
+ .evcal-mdate b{font-size:20px}
+ .evcal-hero .cd b{font-size:34px}
+ .evcal-acc-btn{flex-wrap:wrap}
+}
 </style>
 </head>
 <body class="ev-body">
@@ -205,7 +356,7 @@ dl.ev-spec dd{margin:0}
     </footer>
 <script>
 (function(){
- var EVENTS=[{"id": "iseleve-2026", "genre": "event", "genreLabel": "イベント", "title": "『いせれべ』2nd Season 先行上映会＆トークショー", "dateLabel": "2026年12月25日（金）18:00の回", "date": "2026-12-25", "img": "https://www.iseleve.com/wp-content/uploads/2026/11/news-screening-2nd-banner-1113a.jpg", "badges": [["一般販売中（12/24 16:00まで）", "hot"]], "venue": "TOHOシネマズ六本木ヒルズ"}, {"id": "radio-2027", "genre": "event", "genreLabel": "イベント", "title": "長谷川育美 公式ラジオ（イベント'27）in 有楽町朝日ホール", "dateLabel": "2027年1月17日（日）第1部13:30／第2部18:00", "date": "2027-01-17", "img": "https://www.tfm.co.jp/event/upload/event/1665_1.jpg", "badges": [["一般発売 受付中", "hot"], ["終演目安あり", ""]], "venue": "有楽町朝日ホール（有楽町マリオン11F）"}, {"id": "tanpri-bd1-2027", "genre": "event", "genreLabel": "イベント", "title": "『名探偵プリキュア！』Blu-ray vol.1 購入者限定イベント", "dateLabel": "2027年1月23日（土）時刻未発表", "date": "2027-01-23", "img": "https://prcdn.freetls.fastly.net/release_image/16719/2278/16719-2278-670c1a493ee2d810d7830cd04b9be3a2-2559x1280.jpg", "badges": [["当落確認 12/23〜", "warn"], ["時刻未発表", "gray"]], "venue": "セシオン杉並 ホール"}, {"id": "tanpri-sofmap-2027", "genre": "event", "genreLabel": "イベント", "title": "『映画名探偵プリキュア！』Blu-ray＆DVD発売記念イベント", "dateLabel": "2027年1月30日（土）開場12:30／開演13:00（要確認）", "date": "2027-01-30", "img": "https://prcdn.freetls.fastly.net/release_image/16719/2351/16719-2351-98759fdb7aa8141fe824a82f2391965e-1000x1414.jpg", "badges": [["抽選受付 〜1/4", "hot"], ["開演時刻 要確認", "warn"]], "venue": "ソフマップAKIBAアミューズメント館8Fイベントスペース"}, {"id": "tanpri-kanshasai-2027", "genre": "event", "genreLabel": "イベント", "title": "名探偵プリキュア！感謝祭", "dateLabel": "2027年2月20日（土）・21日（日）", "date": "2027-02-20", "img": "https://precure-kanshasai.com/assets/img/og-image.jpg", "badges": [["一般発売 12/20 9:00〜", "hot"], ["長谷川育美はプレミアム公演のみ", ""]], "venue": "パシフィコ横浜 国立大ホール"}, {"id": "kessoku-osaka-2027", "genre": "live", "genreLabel": "ライブ", "title": "結束バンド ASIA TOUR 2027 “To Asia.” 大阪公演", "dateLabel": "2027年3月13日（土）・14日（日）", "date": "2027-03-13", "img": null, "badges": [["2次先行 当落・入金 12/22〜", "warn"]], "venue": "インテックス大阪5号館"}, {"id": "kessoku-seoul-2027", "genre": "live", "genreLabel": "ライブ", "title": "結束バンド ASIA TOUR 2027 “To Asia.” ソウル公演", "dateLabel": "2027年5月8日（土）19:00開演（韓国時間）", "date": "2027-05-08", "img": null, "badges": [["チケット販売中", "hot"], ["終演目安あり", ""]], "venue": "KINTEX 第1展示場 Hall 1, 2（京畿道高陽市）"}, {"id": "kessoku-hongkong-2027", "genre": "live", "genreLabel": "ライブ", "title": "結束バンド ASIA TOUR 2027 “To Asia.” 香港公演", "dateLabel": "2027年5月22日（土）時刻未発表", "date": "2027-05-22", "img": null, "badges": [["チケット未発表", "gray"], ["時刻未発表", "gray"]], "venue": "AsiaWorld-Expo（ホール未発表）"}];
+ var EVENTS=[{"id": "iseleve-2026", "genre": "event", "genreLabel": "イベント", "title": "『いせれべ』2nd Season 先行上映会＆トークショー", "dateLabel": "2026年12月25日（金）18:00の回", "date": "2026-12-25", "img": "https://www.iseleve.com/wp-content/uploads/2026/11/news-screening-2nd-banner-1113a.jpg", "badges": [["一般販売中（12/24 16:00まで）", "hot"]], "venue": "TOHOシネマズ六本木ヒルズ"}, {"id": "radio-2027", "genre": "event", "genreLabel": "イベント", "title": "長谷川育美 公式ラジオ（イベント'27）in 有楽町朝日ホール", "dateLabel": "2027年1月17日（日）第1部13:30／第2部18:00", "date": "2027-01-17", "img": "https://www.tfm.co.jp/event/upload/event/1665_1.jpg", "badges": [["一般発売 受付中", "hot"], ["終演目安あり", ""]], "venue": "有楽町朝日ホール（有楽町マリオン11F）"}, {"id": "tanpri-bd1-2027", "genre": "event", "genreLabel": "イベント", "title": "『名探偵プリキュア！』Blu-ray vol.1 購入者限定イベント", "dateLabel": "2027年1月23日（土）時刻未発表", "date": "2027-01-23", "img": "https://prcdn.freetls.fastly.net/release_image/16719/2278/16719-2278-670c1a493ee2d810d7830cd04b9be3a2-2559x1280.jpg", "badges": [["当落確認 12/23〜", "warn"], ["時刻未発表", "gray"]], "venue": "セシオン杉並 ホール"}, {"id": "tanpri-sofmap-2027", "genre": "event", "genreLabel": "イベント", "title": "『映画名探偵プリキュア！』Blu-ray＆DVD発売記念イベント", "dateLabel": "2027年1月30日（土）開場12:30／開演13:00（要確認）", "date": "2027-01-30", "img": "https://prcdn.freetls.fastly.net/release_image/16719/2351/16719-2351-98759fdb7aa8141fe824a82f2391965e-1000x1414.jpg", "badges": [["抽選受付 〜1/4", "hot"], ["開演時刻 要確認", "warn"]], "venue": "ソフマップAKIBAアミューズメント館8Fイベントスペース"}, {"id": "tanpri-kanshasai-2027", "genre": "event", "genreLabel": "イベント", "title": "名探偵プリキュア！感謝祭", "dateLabel": "2027年2月20日（土）・21日（日）", "date": "2027-02-20", "endDate": "2027-02-21", "img": "https://precure-kanshasai.com/assets/img/og-image.jpg", "badges": [["一般発売 12/20 9:00〜", "hot"], ["長谷川育美はプレミアム公演のみ", ""]], "venue": "パシフィコ横浜 国立大ホール"}, {"id": "kessoku-osaka-2027", "genre": "live", "genreLabel": "ライブ", "title": "結束バンド ASIA TOUR 2027 “To Asia.” 大阪公演", "dateLabel": "2027年3月13日（土）・14日（日）", "date": "2027-03-13", "endDate": "2027-03-14", "img": null, "badges": [["2次先行 当落・入金 12/22〜", "warn"]], "venue": "インテックス大阪5号館"}, {"id": "kessoku-seoul-2027", "genre": "live", "genreLabel": "ライブ", "title": "結束バンド ASIA TOUR 2027 “To Asia.” ソウル公演", "dateLabel": "2027年5月8日（土）19:00開演（韓国時間）", "date": "2027-05-08", "img": null, "badges": [["チケット販売中", "hot"], ["終演目安あり", ""]], "venue": "KINTEX 第1展示場 Hall 1, 2（京畿道高陽市）"}, {"id": "kessoku-hongkong-2027", "genre": "live", "genreLabel": "ライブ", "title": "結束バンド ASIA TOUR 2027 “To Asia.” 香港公演", "dateLabel": "2027年5月22日（土）時刻未発表", "date": "2027-05-22", "img": null, "badges": [["チケット未発表", "gray"], ["時刻未発表", "gray"]], "venue": "AsiaWorld-Expo（ホール未発表）"}];
  var filter='all',tab='upcoming';
  var WD=['日','月','火','水','木','金','土'];
  var MON=['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
@@ -215,15 +366,12 @@ dl.ev-spec dd{margin:0}
  function daysUntil(s){return Math.round((utcMs(s)-utcMs(todayJstStr()))/86400000)}
  function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
  function badgeHtml(b){return b.map(function(x){return '<span class="ev-badge '+esc(x[1]||'')+'">'+esc(x[0])+'</span>'}).join('')}
- function render(){
+ function renderRows(){
   var t=utcMs(todayJstStr());
   var pool=EVENTS.filter(function(e){
-    var past=utcMs(e.date)<t;
+    var past=utcMs(e.endDate||e.date)<t;
     return (tab==='past'?past:!past)&&(filter==='all'||e.genre===filter);
   }).sort(function(a,b){return tab==='past'?b.date.localeCompare(a.date):a.date.localeCompare(b.date)});
-  var upcoming=EVENTS.filter(function(e){return utcMs(e.date)>=t})
-    .sort(function(a,b){return a.date.localeCompare(b.date)});
-  var strip=upcoming.map(function(e){var p=dparts(e.date);return MON[p.m-1]+' '+p.d+' — '+e.venue}).join('　✦　')+(upcoming.length?'　✦　':'');
   var rows=pool.map(function(e,i){
     var p=dparts(e.date),days=daysUntil(e.date);
     var when=p.y+' '+MON[p.m-1]+' '+p.w;
@@ -240,32 +388,325 @@ dl.ev-spec dd{margin:0}
   var empty=tab==='past'
     ?'<section class="ev-box"><h2>過去のイベント</h2><p class="ev-unpub" style="margin:0">終了したイベントはここへ自動で移動し、詳細ページはそのまま残ります。</p></section>'
     :'<section class="ev-box"><h2>今後のイベント</h2><p class="ev-unpub" style="margin:0">該当する予定は現在ありません。</p></section>';
+  document.getElementById('ev-rows-wrap').innerHTML=pool.length?'<div class="ev-rows">'+rows+'</div>':empty;
+  document.querySelectorAll('[data-tab]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.tab===tab)});
+  document.querySelectorAll('[data-filter]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.filter===filter)});
+ }
+ function render(){
+  var t=utcMs(todayJstStr());
+  var upcoming=EVENTS.filter(function(e){return utcMs(e.endDate||e.date)>=t})
+    .sort(function(a,b){return a.date.localeCompare(b.date)});
+  var strip=upcoming.map(function(e){var p=dparts(e.date);return MON[p.m-1]+' '+p.d+' — '+e.venue}).join('　✦　')+(upcoming.length?'　✦　':'');
   document.getElementById('ev-app').innerHTML=
    '<div class="ev-arc" aria-hidden="true"></div>'
    +'<h1 class="ev-mega">Events<br><span class="out">&amp; Live</span> <span class="it">stage</span></h1>'
    +'<div class="ev-subline"><span class="jp">イベント・ライブ詳細</span>'
    +'<span class="note">長谷川育美が出演するイベント・ライブの内容・出演者・チケット・配信・物販・会場情報。未発表は「未発表」と明示し、前回・前年の実績は参考として併記します。</span></div>'
    +(strip?'<div class="ev-marquee" aria-hidden="true"><div>'+esc(strip)+esc(strip)+'</div></div>':'')
+   +'<section class="evcal" id="ev-cal" aria-label="締切・当日カレンダー"></section>'
    +'<div class="ev-controls">'
-   +'<button type="button" class="ev-tab" data-tab="upcoming" aria-pressed="'+(tab==='upcoming')+'">今後のイベント</button>'
-   +'<button type="button" class="ev-tab" data-tab="past" aria-pressed="'+(tab==='past')+'">過去のイベント</button>'
+   +'<button type="button" class="ev-tab" data-tab="upcoming" aria-pressed="true">今後のイベント</button>'
+   +'<button type="button" class="ev-tab" data-tab="past" aria-pressed="false">過去のイベント</button>'
    +'<span style="flex:1"></span>'
-   +'<button type="button" class="ev-tab" data-filter="all" aria-pressed="'+(filter==='all')+'">すべて</button>'
-   +'<button type="button" class="ev-tab" data-filter="event" aria-pressed="'+(filter==='event')+'">イベント</button>'
-   +'<button type="button" class="ev-tab" data-filter="live" aria-pressed="'+(filter==='live')+'">ライブ</button>'
+   +'<button type="button" class="ev-tab" data-filter="all" aria-pressed="true">すべて</button>'
+   +'<button type="button" class="ev-tab" data-filter="event" aria-pressed="false">イベント</button>'
+   +'<button type="button" class="ev-tab" data-filter="live" aria-pressed="false">ライブ</button>'
    +'</div>'
-   +(pool.length?'<div class="ev-rows">'+rows+'</div>':empty)
+   +'<div id="ev-rows-wrap"></div>'
    +'<p class="ev-note">掲載情報は公式発表を基に要約したもので、最終的には各公式案内を優先してください。画像の著作権は各権利者に帰属します。</p>';
-  document.querySelectorAll('[data-tab]').forEach(function(b){b.addEventListener('click',function(){tab=b.dataset.tab;render()})});
-  document.querySelectorAll('[data-filter]').forEach(function(b){b.addEventListener('click',function(){filter=b.dataset.filter;render()})});
+  document.querySelectorAll('[data-tab]').forEach(function(b){b.addEventListener('click',function(){tab=b.dataset.tab;renderRows()})});
+  document.querySelectorAll('[data-filter]').forEach(function(b){b.addEventListener('click',function(){filter=b.dataset.filter;renderRows()})});
+  renderRows();
  }
  render();
+})();
+</script>
+<script>
+/* 締切・当日カレンダー：案C常設＋Planner（PC）／M1縦タイムライン（スマホ）。
+   節目データは台帳 tickets の構造化フィールドから生成側で抽出して埋め込み、
+   今日線・あと○日・経過プログレスは閲覧時に Asia/Tokyo 基準で計算する。 */
+var CAL={"events": [{"id": "iseleve-2026", "short": "いせれべ先行上映", "date": "2026-12-25", "endDate": null, "venueShort": "TOHOシネマズ六本木", "unannounced": false}, {"id": "radio-2027", "short": "公式ラジオ イベント'27", "date": "2027-01-17", "endDate": null, "venueShort": "有楽町朝日ホール", "unannounced": false}, {"id": "tanpri-bd1-2027", "short": "たんプリBD vol.1限定", "date": "2027-01-23", "endDate": null, "venueShort": "セシオン杉並", "unannounced": false}, {"id": "tanpri-sofmap-2027", "short": "たんプリ映画BD ソフマップ", "date": "2027-01-30", "endDate": null, "venueShort": "ソフマップAKIBA", "unannounced": false}, {"id": "tanpri-kanshasai-2027", "short": "名探偵プリキュア！感謝祭", "date": "2027-02-20", "endDate": "2027-02-21", "venueShort": "パシフィコ横浜", "unannounced": false}, {"id": "kessoku-osaka-2027", "short": "結束バンド 大阪", "date": "2027-03-13", "endDate": "2027-03-14", "venueShort": "インテックス大阪", "unannounced": true}, {"id": "kessoku-seoul-2027", "short": "結束バンド ソウル", "date": "2027-05-08", "endDate": null, "venueShort": "KINTEX", "unannounced": false}, {"id": "kessoku-hongkong-2027", "short": "結束バンド 香港", "date": "2027-05-22", "endDate": null, "venueShort": "AsiaWorld-Expo", "unannounced": true}], "periods": [{"ev": "iseleve-2026", "type": "deadline", "start": "2026-12-08", "end": "2026-12-24", "title": "いせれべ 一般販売", "sub": "チケットぴあ", "startLabel": "受付中 一般販売", "endLabel": "〜12/24（木）16:00 販売終了", "startIcon": null, "endIcon": "〆"}, {"ev": "radio-2027", "type": "sale", "start": "2026-11-28", "end": null, "title": "公式ラジオ 一般発売", "sub": "先着・特典付きの販売なし", "startLabel": "販売中 一般発売", "endLabel": "販売中（終了未発表）", "startIcon": null, "endIcon": null}, {"ev": "tanpri-bd1-2027", "type": "pay", "start": null, "end": "2027-01-21", "title": "たんプリBD vol.1 当選者入金期間", "sub": "要公式確認", "startLabel": "入金受付中", "endLabel": "〜1/21（木）23:59 入金〆 要公式確認", "startIcon": null, "endIcon": "¥"}, {"ev": "tanpri-sofmap-2027", "type": "deadline", "start": "2026-11-13", "end": "2027-01-04", "title": "ソフマップ 抽選対象期間", "sub": "LivePocketで対象Blu-ray購入者が自動抽選対象", "startLabel": "受付中 抽選対象", "endLabel": "〜1/4（月）対象期間終了", "startIcon": null, "endIcon": "〆"}, {"ev": "tanpri-kanshasai-2027", "type": "sale", "start": "2026-12-20", "end": null, "title": "感謝祭 一般発売・先着", "sub": "なくなり次第終了", "startLabel": "12/20（日）9:00 一般発売開始", "endLabel": "販売中（なくなり次第）", "startIcon": "▶", "endIcon": null}, {"ev": "kessoku-osaka-2027", "type": "pay", "start": "2026-12-22", "end": "2026-12-25", "title": "結束バンド大阪 2次先行 当落・入金期間", "sub": "当落発表と入金開始が同時", "startLabel": "12/22（火）15:00 当落・入金開始", "endLabel": "12/25（金）入金〆", "startIcon": "✓", "endIcon": "¥"}, {"ev": "kessoku-seoul-2027", "type": "sale", "start": "2026-12-10", "end": null, "title": "結束バンド ソウル チケット販売", "sub": "Melon Ticket", "startLabel": "販売中 Melon Ticket", "endLabel": "販売中（終了未発表）", "startIcon": null, "endIcon": null}], "points": [{"ev": "iseleve-2026", "date": "2026-12-24", "type": "deadline", "title": "いせれべ 一般販売 終了", "sub": "12/24（木）16:00まで（チケットぴあ）", "approx": false, "inTimeline": false, "seq": 1}, {"ev": "iseleve-2026", "date": "2026-12-25", "end": null, "type": "day", "title": "いせれべ 先行上映会＆トークショー", "sub": "12/25（金）18:00の回 TOHOシネマズ六本木ヒルズ", "seq": 2}, {"ev": "radio-2027", "date": "2027-01-17", "end": null, "type": "day", "title": "公式ラジオ（イベント'27）当日", "sub": "1/17（日）第1部13:30／第2部18:00 有楽町朝日ホール", "seq": 3}, {"ev": "tanpri-bd1-2027", "date": "2026-12-23", "type": "result", "title": "たんプリBD vol.1 当落確認開始", "sub": "12/23（水）15:00〜（要公式確認）", "approx": false, "inTimeline": true, "seq": 4}, {"ev": "tanpri-bd1-2027", "date": "2027-01-21", "type": "pay", "title": "たんプリBD vol.1 当選者入金〆", "sub": "1/21（木）23:59まで（要公式確認）", "approx": false, "inTimeline": false, "seq": 5}, {"ev": "tanpri-bd1-2027", "date": "2027-01-23", "end": null, "type": "day", "title": "たんプリBD vol.1 購入者限定イベント", "sub": "1/23（土）時刻未発表 セシオン杉並ホール", "seq": 6}, {"ev": "tanpri-sofmap-2027", "date": "2027-01-04", "type": "deadline", "title": "ソフマップ 抽選対象期間 終了", "sub": "1/4（月）まで LivePocketで対象Blu-ray購入者が自動抽選対象", "approx": false, "inTimeline": false, "seq": 7}, {"ev": "tanpri-sofmap-2027", "date": "2027-01-12", "type": "result", "title": "ソフマップ 当選発表", "sub": "1/12（火）頃 登録メール宛", "approx": true, "inTimeline": true, "seq": 8}, {"ev": "tanpri-sofmap-2027", "date": "2027-01-30", "end": null, "type": "day", "title": "たんプリ映画BD 発売記念イベント", "sub": "1/30（土）開場12:30／開演13:00（要確認）ソフマップAKIBA", "seq": 9}, {"ev": "tanpri-kanshasai-2027", "date": "2026-12-20", "type": "sale", "title": "感謝祭 一般発売・先着 開始", "sub": "12/20（日）9:00〜 なくなり次第終了", "approx": false, "inTimeline": false, "seq": 10}, {"ev": "tanpri-kanshasai-2027", "date": "2027-02-20", "end": "2027-02-21", "type": "day", "title": "名探偵プリキュア！感謝祭", "sub": "2/20（土）・21（日）パシフィコ横浜 ※長谷川育美はプレミアム公演のみ", "seq": 11}, {"ev": "kessoku-osaka-2027", "date": "2026-12-22", "type": "result", "title": "結束バンド大阪 2次先行 当落発表・入金開始", "sub": "12/22（火）15:00〜 入金は12/25まで", "approx": false, "inTimeline": false, "seq": 12}, {"ev": "kessoku-osaka-2027", "date": "2026-12-25", "type": "pay", "title": "結束バンド大阪 2次先行 入金〆", "sub": "12/25（金）まで（当落・入金期間 12/22 15:00〜12/25）", "approx": false, "inTimeline": false, "seq": 13}, {"ev": "kessoku-osaka-2027", "date": "2027-03-13", "end": "2027-03-14", "type": "day", "title": "結束バンド ASIA TOUR 大阪公演", "sub": "3/13（土）・14（日）インテックス大阪5号館", "seq": 14}, {"ev": "kessoku-seoul-2027", "date": "2027-05-08", "end": null, "type": "day", "title": "結束バンド ASIA TOUR ソウル公演", "sub": "5/8（土）19:00開演（韓国時間）KINTEX", "seq": 15}, {"ev": "kessoku-hongkong-2027", "date": "2027-05-22", "end": null, "type": "day", "title": "結束バンド ASIA TOUR 香港公演", "sub": "5/22（土）時刻未発表 AsiaWorld-Expo", "seq": 16}]};
+(function(){
+ var DAY=86400000, WD=['日','月','火','水','木','金','土'];
+ var MON=['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
+ var TYPE={deadline:{label:'応募・受付〆',icon:'〆'},pay:{label:'入金〆',icon:'¥'},
+  result:{label:'当落',icon:'✓'},sale:{label:'発売開始',icon:'▶'},day:{label:'当日',icon:'★'}};
+ function todayStr(){return new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Tokyo',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date())}
+ var TODAY=todayStr();
+ function D(s){return new Date(s+'T00:00:00Z').getTime()}
+ function iso(t){return new Date(t).toISOString().slice(0,10)}
+ function md(s){var p=s.split('-');return Number(p[1])+'/'+Number(p[2])}
+ function wd(s){return WD[new Date(D(s)).getUTCDay()]}
+ function daysLeft(s){return Math.round((D(s)-D(TODAY))/DAY)}
+ function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+ function mondayOf(s){var dow=(new Date(D(s)).getUTCDay()+6)%7;return iso(D(s)-dow*DAY)}
+ function url(id){return 'event-'+id+'.html'}
+ var evById={}; CAL.events.forEach(function(e){evById[e.id]=e});
+
+ /* ---- 案C：次の節目 ---- */
+ var points=CAL.points.filter(function(m){return daysLeft(m.date)>=0})
+  .sort(function(a,b){return D(a.date)-D(b.date)||a.seq-b.seq});
+ function mrow(m){
+  var left=daysLeft(m.date);
+  var leftTxt=left===0?'今日':left===1?'明日':'あと'+left+'日';
+  return '<a class="evcal-mrow" href="'+url(m.ev)+'">'
+   +'<span class="evcal-mdate"><b>'+md(m.date)+(m.approx?'頃':'')+'</b><span>'+m.date.slice(0,4)+' '+wd(m.date)+'曜'+(m.end?'〜'+md(m.end):'')+'</span></span>'
+   +'<span class="evcal-mbody"><span class="evcal-badge '+m.type+'">'+TYPE[m.type].label+'</span>'
+   +' <span class="t">'+esc(m.title)+'</span><br><span class="s">'+esc(m.sub)+'</span></span>'
+   +'<span class="evcal-left'+(left<=7?' urgent':'')+'"><b>'+leftTxt+'</b></span></a>';
+ }
+ function accHtml(title,items){
+  if(!items.length)return '';
+  var range=md(items[0].date)+'〜'+md(items[items.length-1].end||items[items.length-1].date);
+  return '<div class="evcal-acc"><button type="button" class="evcal-acc-btn" aria-expanded="false">'
+   +esc(title)+'<span class="range">'+range+'</span><span class="cnt">'+items.length+'件</span><span class="chev">⌄</span></button>'
+   +'<div class="evcal-acc-body"><div class="evcal-acc-inner"><div class="pad">'+items.map(mrow).join('')+'</div></div></div></div>';
+ }
+ function renderNext(){
+  if(!points.length)return '';
+  var next=points[0],left=daysLeft(next.date);
+  var visible=points.filter(function(m){return daysLeft(m.date)<=7});
+  var rest=points.filter(function(m){return visible.indexOf(m)===-1});
+  var html='<a class="evcal-hero" href="'+url(next.ev)+'">'
+   +'<span class="cd"><b>'+left+'</b><span>DAYS TO GO</span></span>'
+   +'<span><span class="evcal-badge '+next.type+'">'+TYPE[next.type].label+'</span>'
+   +' <span class="t">次の節目：'+esc(next.title)+'</span><br><span class="s">'+esc(next.sub)+'</span></span></a>';
+  var list=visible.filter(function(m){return m!==next});
+  if(list.length)html+='<div class="evcal-group-h"><h3>直近7日の節目</h3><span class="rule"></span><small>'+list.length+'件</small></div>'+list.map(mrow).join('');
+  /* アコーディオン2段：翌月末まで／その翌月以降（12/17時点では「1月末まで」「2月以降」） */
+  var tp=TODAY.split('-').map(Number);
+  var splitEnd=iso(Date.UTC(tp[0],tp[1]+1,0)); /* 翌月末日 */
+  var sp=splitEnd.split('-').map(Number);
+  html+=accHtml(sp[1]+'月末までの節目',rest.filter(function(m){return m.date<=splitEnd}));
+  html+=accHtml((sp[1]%12+1)+'月以降の節目',rest.filter(function(m){return m.date>splitEnd}));
+  return html;
+ }
+
+ /* ---- Planner / M1 共通アイテム ---- */
+ var periods=CAL.periods.filter(function(p){return !p.end||daysLeft(p.end)>=0});
+ var dayPoints=CAL.points.filter(function(m){return m.type==='day'&&daysLeft(m.date)>=0});
+ var timelinePoints=CAL.points.filter(function(m){return m.inTimeline&&daysLeft(m.date)>=0});
+
+ /* ---- 案A Planner（PC） ---- */
+ function renderPlanner(){
+  var start=mondayOf(TODAY), totalDays=49, end=iso(D(start)+(totalDays-1)*DAY);
+  var labelW=168;
+  var el=document.getElementById('evcal-planner');
+  if(!el)return;
+  var tw=el.clientWidth-labelW, dayw=tw/totalDays;
+  el.style.setProperty('--labelw',labelW+'px');
+  el.style.setProperty('--dayw',dayw+'px');
+  function xOf(s){return (D(s)-D(start))/DAY*dayw}
+  function idx(s){return Math.round((D(s)-D(start))/DAY)}
+  /* 日付軸 */
+  var axis='';
+  var cur=start;
+  while(cur<=end){
+   var cp=cur.split('-').map(Number);
+   var monthEnd=iso(Date.UTC(cp[0],cp[1],0));
+   var segEnd=monthEnd<end?monthEnd:end;
+   axis+='<span class="evcal-p-month'+(cur===start?' first':'')+'" style="left:'+xOf(cur)+'px;width:'+(xOf(segEnd)+dayw-xOf(cur))+'px">'
+    +cp[1]+'月<small>'+MON[cp[1]-1]+' '+cp[0]+'</small></span>';
+   cur=iso(D(segEnd)+DAY);
+  }
+  for(var i=0;i<totalDays;i+=7){
+   var ws=iso(D(start)+i*DAY);
+   var isThis=TODAY>=ws&&TODAY<=iso(D(ws)+6*DAY);
+   axis+='<span class="evcal-p-week'+(isThis?' thisweek':'')+'" style="left:'+(i*dayw)+'px">'+md(ws)+'の週'+(isThis?' <small>今週</small>':'')+'</span>';
+  }
+  for(var j=0;j<totalDays;j++){
+   var ds=iso(D(start)+j*DAY),dow=new Date(D(ds)).getUTCDay();
+   axis+='<span class="evcal-p-daynum '+(dow===0?'sun':dow===6?'sat':'')+(ds===TODAY?' today-num':'')+'" style="left:'+(j*dayw+dayw/2)+'px">'+Number(ds.slice(8))+'</span>';
+  }
+  var html='<div class="evcal-p-head"><div class="evcal-p-corner">EVENT ↓<br><span style="letter-spacing:.02em">'+md(start)+'〜'+md(end)+'</span></div><div class="evcal-p-axis">'+axis+'</div></div>';
+  /* 背景：土日シェーディング＋月境界 */
+  var bg='';
+  for(var k=0;k<totalDays;k++){
+   var bs=iso(D(start)+k*DAY),bdow=new Date(D(bs)).getUTCDay();
+   if(bdow===0||bdow===6)bg+='<span class="wknd'+(bdow===6?' sat':'')+'" style="left:'+(k*dayw)+'px;width:'+dayw+'px"></span>';
+   if(bs.slice(8)==='01'&&bs!==start){
+    var bp=bs.split('-').map(Number);
+    bg+='<span class="monthline" style="left:'+xOf(bs)+'px"></span>'
+      +'<span class="monthtag" style="left:'+xOf(bs)+'px">'+(bp[1]===1?'年越し → '+bp[0]:bp[1]+'/1')+'</span>';
+   }
+  }
+  html+='<div class="evcal-p-bg" style="left:'+labelW+'px;right:0">'+bg+'</div>';
+  /* 行 */
+  CAL.events.forEach(function(ev){
+   if(daysLeft(ev.endDate||ev.date)<0)return;
+   var items=[];
+   periods.filter(function(p){return p.ev===ev.id}).forEach(function(p){
+    if(p.start&&p.start>end)return;
+    items.push({kind:'bar',type:p.type,start:p.start,end:p.end,startLabel:p.startLabel,endLabel:p.endLabel,
+     startIcon:p.startIcon,endIcon:p.endIcon,title:p.title,
+     span:[p.start?Math.max(0,idx(p.start)):0,p.end?Math.min(totalDays-1,idx(p.end)):totalDays-1]});
+   });
+   dayPoints.filter(function(m){return m.ev===ev.id}).forEach(function(m){
+    if(m.date>end)return;
+    if(m.end&&m.end>m.date){
+     items.push({kind:'bar',type:'day',start:m.date,end:m.end,
+      startLabel:md(m.date)+'（'+wd(m.date)+'）当日',endLabel:md(m.end)+'（'+wd(m.end)+'）',
+      title:m.title,span:[idx(m.date),Math.min(totalDays-1,idx(m.end))]});
+    }else{
+     items.push({kind:'pill',type:'day',date:m.date,label:'当日 '+md(m.date),title:m.title,
+      span:[idx(m.date),Math.min(totalDays-1,idx(m.date)+5)]});
+    }
+   });
+   timelinePoints.filter(function(m){return m.ev===ev.id}).forEach(function(m){
+    if(m.date>end)return;
+    items.push({kind:'pill',type:m.type,date:m.date,
+     label:TYPE[m.type].label+' '+md(m.date)+(m.approx?'頃':''),title:m.title,
+     span:[idx(m.date),Math.min(totalDays-1,idx(m.date)+6)]});
+   });
+   items.sort(function(a,b){return a.span[0]-b.span[0]||a.span[1]-b.span[1]});
+   var lanes=[];
+   items.forEach(function(it){
+    var lane=0;
+    while(lanes[lane]&&lanes[lane].some(function(s){return it.span[0]<=s[1]&&s[0]<=it.span[1]}))lane++;
+    (lanes[lane]=lanes[lane]||[]).push(it.span);
+    it.lane=lane;
+   });
+   var laneCount=Math.max(1,lanes.length);
+   var rowH=laneCount===1?88:40+(laneCount-1)*56+48;
+   function laneTop(l){return laneCount===1?52:40+l*56}
+   var parts=items.map(function(it){
+    if(it.kind==='pill'){
+     var flip=D(it.date)>D(end)-7*DAY;
+     return '<a class="evcal-pill '+it.type+'" style="left:'+(xOf(it.date)+(flip?dayw-2:2))+'px;'
+      +(flip?'transform:translateX(-100%);':'')+'top:'+(laneTop(it.lane)-16)+'px" href="'+url(ev.id)+'" title="'+esc(it.title)+'">'
+      +'<span class="ic">'+TYPE[it.type].icon+'</span>'+esc(it.label)+'</a>';
+    }
+    var clipStart=!it.start||it.start<start;
+    var openEnd=!it.end||it.end>end;
+    var bx=clipStart?0:xOf(it.start);
+    var bw=(it.end&&it.end<=end?xOf(it.end)+dayw:totalDays*dayw)-bx-4;
+    return '<a class="evcal-bar-wrap" style="left:'+(bx+2)+'px;width:'+bw+'px;top:'+(laneTop(it.lane)-12)+'px" href="'+url(ev.id)+'" title="'+esc(it.title)+'">'
+     +'<span class="evcal-bar-startlabel">'+esc(it.startLabel)+'</span>'
+     +'<span class="evcal-bar-endlabel '+it.type+'">'+esc(it.endLabel)+'</span>'
+     +'<span class="evcal-bar '+it.type+(clipStart?' clip-start':'')+(openEnd?' open-end':'')+'" style="display:block">'
+     +(it.startIcon?'<span class="startcap">'+esc(it.startIcon)+'</span>':'')
+     +(it.endIcon?'<span class="endcap">'+esc(it.endIcon)+'</span>':'')
+     +'</span></a>';
+   }).join('');
+   if(!items.length&&ev.unannounced)
+    parts='<span class="evcal-ghost" style="left:'+(xOf(TODAY)+dayw+10)+'px">チケット未発表</span>';
+   var sub=md(ev.date)+(ev.endDate?'・'+Number(ev.endDate.slice(8)):'')+' '+ev.venueShort;
+   html+='<div class="evcal-p-row" style="min-height:'+rowH+'px"><div class="evcal-p-label">'+esc(ev.short)
+    +'<small>'+esc(sub)+'</small></div><div class="evcal-p-track">'+parts+'</div></div>';
+  });
+  var tx=labelW+xOf(TODAY)+dayw/2;
+  html+='<div class="evcal-today-line" style="left:'+tx+'px"></div>'
+   +'<div class="evcal-today-tag" style="left:'+tx+'px">今日 '+md(TODAY)+'（'+wd(TODAY)+'）</div>';
+  el.innerHTML=html;
+  var after=dayPoints.filter(function(m){return m.date>end});
+  document.getElementById('evcal-after').innerHTML=after.length
+   ?'<span>'+Number(iso(D(end)+DAY).slice(5,7))+'月以降の当日 →</span>'+after.map(function(m){
+     return '<a href="'+url(m.ev)+'">'+md(m.date)+(m.end?'・'+Number(m.end.slice(8)):'')+' '+esc(evById[m.ev].short)+'</a>'}).join('')
+   :'';
+ }
+
+ /* ---- M1 縦タイムライン（スマホ） ---- */
+ function renderMobile(){
+  var items=[];
+  periods.forEach(function(p){
+   items.push({kind:'period',type:p.type,ev:p.ev,start:p.start,end:p.end,
+    title:p.title,sub:p.sub,startLabel:p.startLabel,endLabel:p.endLabel});
+  });
+  timelinePoints.forEach(function(m){
+   items.push({kind:'point',type:m.type,ev:m.ev,date:m.date,approx:m.approx,title:m.title,sub:m.sub});
+  });
+  dayPoints.forEach(function(m){
+   if(m.end&&m.end>m.date){
+    items.push({kind:'period',type:'day',ev:m.ev,start:m.date,end:m.end,title:m.title,sub:m.sub,
+     startLabel:md(m.date)+'（'+wd(m.date)+'）',endLabel:md(m.end)+'（'+wd(m.end)+'）'});
+   }else{
+    items.push({kind:'point',type:'day',ev:m.ev,date:m.date,title:m.title,sub:m.sub});
+   }
+  });
+  function actionDate(v){
+   if(v.kind==='point')return v.date;
+   return (v.start&&daysLeft(v.start)>0)?v.start:(v.end||TODAY);
+  }
+  items.sort(function(a,b){return D(actionDate(a))-D(actionDate(b))});
+  var html='',curWeek=null;
+  items.forEach(function(v){
+   var wk=mondayOf(actionDate(v));
+   if(wk!==curWeek){
+    if(curWeek!==null)html+='</div>';
+    curWeek=wk;
+    var isThis=wk===mondayOf(TODAY);
+    html+='<div class="evcal-v-week'+(isThis?' thisweek':'')+'">'+md(wk)+'の週'+(isThis?' <small>今週</small>':'')
+     +'<span class="rule"></span><small>'+md(wk)+'〜'+md(iso(D(wk)+6*DAY))+'</small></div><div class="evcal-v-list">';
+   }
+   var when,extra='',badge;
+   if(v.kind==='period'){
+    var started=!v.start||daysLeft(v.start)<=0;
+    when='<b>'+esc(v.startLabel)+'</b> 〜 '+esc(v.endLabel)
+     +(started?'':'<span class="left">あと'+daysLeft(v.start)+'日で開始</span>');
+    badge=v.type==='pay'?'入金期間':v.type==='day'?'当日'
+     :v.type==='sale'?(started?'販売中':'発売開始'):'受付期間';
+    if(v.start&&v.end){
+     var total=Math.max(1,(D(v.end)-D(v.start))/DAY);
+     var elapsed=Math.min(total,Math.max(0,(D(TODAY)-D(v.start))/DAY));
+     var pct=Math.round(elapsed/total*100);
+     extra='<div class="evcal-v-prog '+v.type+'"><i style="width:'+pct+'%"></i>'
+      +(started?'<span class="todaydot" style="left:'+pct+'%"></span>':'')+'</div>'
+      +'<div class="evcal-v-prog-labels"><span>'+esc(v.startLabel)+'</span><span class="end-'+v.type+'">'+esc(v.endLabel)+'</span></div>';
+    }else{
+     extra='<div class="evcal-v-prog '+v.type+'"><i style="width:100%;opacity:.55"></i></div>'
+      +'<div class="evcal-v-prog-labels"><span>'+esc(v.startLabel)+'</span><span>'+esc(v.endLabel)+'</span></div>';
+    }
+   }else{
+    var left=daysLeft(v.date);
+    when='<b>'+md(v.date)+(v.approx?'頃':'')+'（'+wd(v.date)+'）</b><span class="left">'
+     +(left===0?'今日':left===1?'明日':'あと'+left+'日')+'</span>';
+    badge=TYPE[v.type].label;
+   }
+   html+='<a class="evcal-v-item '+v.type+'" href="'+url(v.ev)+'">'
+    +'<span class="when">'+when+'</span>'
+    +'<div class="t"><span class="evcal-badge '+v.type+'">'+badge+'</span> '+esc(v.title)+'</div>'
+    +'<div class="s">'+esc(v.sub)+'</div>'+extra+'</a>';
+  });
+  if(curWeek!==null)html+='</div>';
+  document.getElementById('evcal-vtimeline').innerHTML=html;
+ }
+
+ /* ---- 組み立て ---- */
+ var root=document.getElementById('ev-cal');
+ if(!root)return;
+ if(!points.length&&!periods.length){root.remove();return}
+ root.innerHTML=
+  '<div class="evcal-head"><h2>次の節目<span class="en">NEXT MILESTONES</span></h2></div>'
+  +'<p class="evcal-note">応募・入金の締切、当落、発売開始、イベント当日を近い順に。直近7日分を表示し、それ以降はアコーディオンに畳んでいます。</p>'
+  +'<div class="evcal-legend">'
+  +'<span><i style="background:var(--ev-red)"></i>応募・受付〆</span>'
+  +'<span><i style="background:repeating-linear-gradient(45deg,#fdf0e2 0 4px,#fbe3c8 4px 8px);border:2px solid var(--c-pay)"></i>入金期間</span>'
+  +'<span><i style="background:var(--c-amberbg);border:1px solid #ecd9a8"></i>当落</span>'
+  +'<span><i style="background:var(--ev-pink)"></i>発売・販売中</span>'
+  +'<span><i style="background:var(--c-deep)"></i>イベント当日</span></div>'
+  +'<div class="evcal-card">'+renderNext()+'</div>'
+  +'<div class="evcal-head"><h2>締切タイムライン<span class="en">DEADLINE TIMELINE</span></h2></div>'
+  +'<p class="evcal-note">期間系は開始〜終了のバーで、両端に開始・終了日時を表示しています。左端が薄いバーは開始が過去、右端が薄いバーは終了未発表・なくなり次第です。</p>'
+  +'<div class="evcal-card"><div class="evcal-planner-wrap">'
+  +'<div class="evcal-planner-scroll"><div class="evcal-planner" id="evcal-planner"></div></div>'
+  +'<div class="evcal-after" id="evcal-after"></div></div>'
+  +'<div class="evcal-mobile" id="evcal-vtimeline"></div></div>';
+ root.querySelectorAll('.evcal-acc-btn').forEach(function(b){
+  b.addEventListener('click',function(){
+   var open=b.parentElement.classList.toggle('open');
+   b.setAttribute('aria-expanded',open);
+  });
+ });
+ renderPlanner();
+ renderMobile();
+ var rz;
+ addEventListener('resize',function(){clearTimeout(rz);rz=setTimeout(renderPlanner,150)});
 })();
 </script>
 
 <script>
       /* ---------- Last updated stamp (定期更新のたびに、この日時を更新日時に打ち替える) ---------- */
-      var LAST_UPDATED = "2026年12月17日 15:00";
+      var LAST_UPDATED = "2026年12月17日 21:46";
       document.querySelectorAll(".last-updated").forEach(function(el){ el.textContent = LAST_UPDATED; });
 
 </script>
