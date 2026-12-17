@@ -60,10 +60,11 @@ body.ev-body::after{content:"";position:fixed;inset:0;pointer-events:none;z-inde
 /* 日付の割れ対策：月＋ドットと日はそれぞれ割らず、改行はドットの後でのみ */
 .ev-row .bigdate b .ev-md,.evcal-mdate b .ev-md{display:inline;font-size:inherit;letter-spacing:inherit;color:inherit;margin:0}
 .ev-md .md-m,.ev-md .md-d,.ev-row .bigdate b .md-m,.ev-row .bigdate b .md-d,.evcal-mdate b .md-m,.evcal-mdate b .md-d{white-space:nowrap;display:inline-block;margin:0;font-size:inherit;letter-spacing:inherit;color:inherit}
-.ev-row .bigdate b{position:relative;display:inline-block}
-.ev-row .bigdate b .d2{position:absolute;right:-1.75em;bottom:-.58em;font-size:.42em;font-weight:900;letter-spacing:0;color:#fff;background:var(--ev-purple);border-radius:999px;padding:.18em .5em;transform:rotate(-6deg);box-shadow:0 6px 14px -6px rgba(74,51,82,.55);white-space:nowrap}
-.ev-row.live .bigdate b .d2{background:var(--ev-pink)}
-.ev-row .bigdate.multi>span:first-of-type{margin-top:20px}
+/* 2Daysは両日同じ大きさで2段積み（案B）。曜日は各行に付ける */
+.ev-row .bigdate.multi b{font-size:34px;display:block;line-height:1.02}
+.ev-row .bigdate.multi b i{font-style:normal;font-size:13px;font-weight:800;letter-spacing:.1em;margin-left:8px;color:var(--ev-purple-ink,#6d4c78);vertical-align:6px}
+.ev-row.live .bigdate.multi b i{color:var(--ev-pink-ink,#b83a68)}
+.ev-row .bigdate.multi b i.sun{color:var(--ev-red)}
 .ev-row h2{hyphens:none;word-break:auto-phrase;text-wrap:balance;margin:0 0 5px;font-size:clamp(18px,2.4vw,24px);line-height:1.35;letter-spacing:-.015em}
 .ev-row .meta{word-break:auto-phrase;color:var(--ev-muted);font-size:13px}
 .ev-row .thumb{height:118px;border-radius:16px;overflow:hidden;background:linear-gradient(135deg,#c9a8d2,#9874a0);display:grid;place-items:center;font-weight:900;letter-spacing:.2em;font-size:11px;color:var(--ev-purple)}
@@ -142,7 +143,7 @@ dl.ev-spec dd{margin:0}
  .ev-row .no{display:none}
  .ev-row .thumb{display:block;grid-column:2/4;height:104px;margin-top:4px}
  .ev-row .bigdate b{font-size:clamp(27px,8.6vw,32px)}
- .ev-row .bigdate b .d2{right:-1.05em;bottom:-.62em}
+ .ev-row .bigdate.multi b{font-size:25px}
  dl.ev-spec{grid-template-columns:76px 1fr;gap:10px 12px}
  .ev-dhero{min-height:420px}
  .ev-dhero .tx{padding:24px}
@@ -594,7 +595,7 @@ dl.ev-spec{font-size:15px;line-height:1.8}
 
 <script>
       /* ---------- Last updated stamp (定期更新のたびに、この日時を更新日時に打ち替える) ---------- */
-      var LAST_UPDATED = "2026年12月18日 05:37";
+      var LAST_UPDATED = "2026年12月18日 05:43";
       document.querySelectorAll(".last-updated").forEach(function(el){ el.textContent = LAST_UPDATED; });
 
 </script>
