@@ -522,7 +522,7 @@ dl.ev-spec{font-size:15px;line-height:1.8}
   var num=hero.querySelector('.cd b');
   if(badge&&num){
    if(badge.classList.contains('sale'))num.classList.add('sale');
-   hero.setAttribute('aria-label','次の節目：あと'+num.textContent+'日、'+hero.textContent.replace(/\s+/g,' ').trim());
+   hero.setAttribute('aria-label','次の締切・日程：あと'+num.textContent+'日、'+hero.textContent.replace(/\s+/g,' ').trim());
   }
  }
  document.querySelectorAll('.evcal-srow,.evcal-mrow').forEach(function(r){
@@ -586,7 +586,7 @@ dl.ev-spec{font-size:15px;line-height:1.8}
 
 <script>
       /* ---------- Last updated stamp (定期更新のたびに、この日時を更新日時に打ち替える) ---------- */
-      var LAST_UPDATED = "2026年12月18日 00:03";
+      var LAST_UPDATED = "2026年12月18日 05:31";
       document.querySelectorAll(".last-updated").forEach(function(el){ el.textContent = LAST_UPDATED; });
 
 </script>

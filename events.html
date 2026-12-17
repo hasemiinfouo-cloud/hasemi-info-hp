@@ -546,7 +546,8 @@ dl.ev-spec{font-size:15px;line-height:1.8}
 </script>
 <script>
 /* 締切・当日カレンダー第6版：NEXT 3常設＋セグメンテッド切替（初期は一覧）。
-   カレンダー側は第2セグメンテッド「節目一覧（1件目から全件）／タイムライン」（初期はタイムライン）。
+   カレンダー側は第2セグメンテッド「締切・日程一覧（1件目から全件）／タイムライン」
+   （初期はスマホ幅〜860pxでは一覧、それ以外はタイムライン）。
    節目データは台帳 tickets の構造化フィールドから生成側で抽出して埋め込み、
    今日線・あと○日・経過プログレスは閲覧時に Asia/Tokyo 基準で計算する。 */
 var CAL={"events": [{"id": "iseleve-2026", "short": "いせれべ先行上映", "date": "2026-12-25", "endDate": null, "venueShort": "TOHOシネマズ六本木", "unannounced": false}, {"id": "radio-2027", "short": "公式ラジオ イベント'27", "date": "2027-01-17", "endDate": null, "venueShort": "有楽町朝日ホール", "unannounced": false}, {"id": "tanpri-bd1-2027", "short": "たんプリBD vol.1限定", "date": "2027-01-23", "endDate": null, "venueShort": "セシオン杉並", "unannounced": false}, {"id": "tanpri-sofmap-2027", "short": "たんプリ映画BD ソフマップ", "date": "2027-01-30", "endDate": null, "venueShort": "ソフマップAKIBA", "unannounced": false}, {"id": "tanpri-kanshasai-2027", "short": "名探偵プリキュア！感謝祭", "date": "2027-02-20", "endDate": "2027-02-21", "venueShort": "パシフィコ横浜", "unannounced": false}, {"id": "kessoku-osaka-2027", "short": "結束バンド 大阪", "date": "2027-03-13", "endDate": "2027-03-14", "venueShort": "インテックス大阪", "unannounced": true}, {"id": "kessoku-seoul-2027", "short": "結束バンド ソウル", "date": "2027-05-08", "endDate": null, "venueShort": "KINTEX", "unannounced": false}, {"id": "kessoku-hongkong-2027", "short": "結束バンド 香港", "date": "2027-05-22", "endDate": null, "venueShort": "AsiaWorld-Expo", "unannounced": true}], "periods": [{"ev": "iseleve-2026", "type": "deadline", "start": "2026-12-08", "end": "2026-12-24", "title": "いせれべ 一般販売", "sub": "チケットぴあ", "startLabel": "受付中 一般販売", "endLabel": "〜12/24（木）16:00 販売終了", "startIcon": null, "endIcon": "〆"}, {"ev": "radio-2027", "type": "sale", "start": "2026-11-28", "end": null, "title": "公式ラジオ 一般発売", "sub": "先着・特典付きの販売なし", "startLabel": "販売中 一般発売", "endLabel": "販売中（終了未発表）", "startIcon": null, "endIcon": null}, {"ev": "tanpri-bd1-2027", "type": "pay", "start": null, "end": "2027-01-21", "title": "たんプリBD vol.1 当選者入金期間", "sub": "要公式確認", "startLabel": "入金受付中", "endLabel": "〜1/21（木）23:59 入金〆 要公式確認", "startIcon": null, "endIcon": "¥"}, {"ev": "tanpri-sofmap-2027", "type": "deadline", "start": "2026-11-13", "end": "2027-01-04", "title": "ソフマップ 抽選対象期間", "sub": "LivePocketで対象Blu-ray購入者が自動抽選対象", "startLabel": "受付中 抽選対象", "endLabel": "〜1/4（月）対象期間終了", "startIcon": null, "endIcon": "〆"}, {"ev": "tanpri-kanshasai-2027", "type": "sale", "start": "2026-12-20", "end": null, "title": "感謝祭 一般発売・先着", "sub": "なくなり次第終了", "startLabel": "12/20（日）9:00 一般発売開始", "endLabel": "販売中（なくなり次第）", "startIcon": "▶", "endIcon": null}, {"ev": "kessoku-osaka-2027", "type": "pay", "start": "2026-12-22", "end": "2026-12-25", "title": "結束バンド大阪 2次先行 当落・入金期間", "sub": "当落発表と入金開始が同時", "startLabel": "12/22（火）15:00 当落・入金開始", "endLabel": "12/25（金）入金〆", "startIcon": "✓", "endIcon": "¥"}, {"ev": "kessoku-seoul-2027", "type": "sale", "start": "2026-12-10", "end": null, "title": "結束バンド ソウル チケット販売", "sub": "Melon Ticket", "startLabel": "販売中 Melon Ticket", "endLabel": "販売中（終了未発表）", "startIcon": null, "endIcon": null}], "points": [{"ev": "iseleve-2026", "date": "2026-12-24", "type": "deadline", "title": "いせれべ 一般販売 終了", "sub": "12/24（木）16:00まで（チケットぴあ）", "approx": false, "inTimeline": false, "seq": 1}, {"ev": "iseleve-2026", "date": "2026-12-25", "end": null, "type": "day", "title": "いせれべ 先行上映会＆トークショー", "sub": "12/25（金）18:00の回 TOHOシネマズ六本木ヒルズ", "seq": 2}, {"ev": "radio-2027", "date": "2027-01-17", "end": null, "type": "day", "title": "公式ラジオ（イベント'27）当日", "sub": "1/17（日）第1部13:30／第2部18:00 有楽町朝日ホール", "seq": 3}, {"ev": "tanpri-bd1-2027", "date": "2026-12-23", "type": "result", "title": "たんプリBD vol.1 当落確認開始", "sub": "12/23（水）15:00〜（要公式確認）", "approx": false, "inTimeline": true, "seq": 4}, {"ev": "tanpri-bd1-2027", "date": "2027-01-21", "type": "pay", "title": "たんプリBD vol.1 当選者入金〆", "sub": "1/21（木）23:59まで（要公式確認）", "approx": false, "inTimeline": false, "seq": 5}, {"ev": "tanpri-bd1-2027", "date": "2027-01-23", "end": null, "type": "day", "title": "たんプリBD vol.1 購入者限定イベント", "sub": "1/23（土）時刻未発表 セシオン杉並ホール", "seq": 6}, {"ev": "tanpri-sofmap-2027", "date": "2027-01-04", "type": "deadline", "title": "ソフマップ 抽選対象期間 終了", "sub": "1/4（月）まで LivePocketで対象Blu-ray購入者が自動抽選対象", "approx": false, "inTimeline": false, "seq": 7}, {"ev": "tanpri-sofmap-2027", "date": "2027-01-12", "type": "result", "title": "ソフマップ 当選発表", "sub": "1/12（火）頃 登録メール宛", "approx": true, "inTimeline": true, "seq": 8}, {"ev": "tanpri-sofmap-2027", "date": "2027-01-30", "end": null, "type": "day", "title": "たんプリ映画BD 発売記念イベント", "sub": "1/30（土）開場12:30／開演13:00（要確認）ソフマップAKIBA", "seq": 9}, {"ev": "tanpri-kanshasai-2027", "date": "2026-12-20", "type": "sale", "title": "感謝祭 一般発売・先着 開始", "sub": "12/20（日）9:00〜 なくなり次第終了", "approx": false, "inTimeline": false, "seq": 10}, {"ev": "tanpri-kanshasai-2027", "date": "2027-02-20", "end": "2027-02-21", "type": "day", "title": "名探偵プリキュア！感謝祭", "sub": "2/20（土）・21（日）パシフィコ横浜 ※長谷川育美はプレミアム公演のみ", "seq": 11}, {"ev": "kessoku-osaka-2027", "date": "2026-12-22", "type": "result", "title": "結束バンド大阪 2次先行 当落発表・入金開始", "sub": "12/22（火）15:00〜 入金は12/25まで", "approx": false, "inTimeline": false, "seq": 12}, {"ev": "kessoku-osaka-2027", "date": "2026-12-25", "type": "pay", "title": "結束バンド大阪 2次先行 入金〆", "sub": "12/25（金）まで（当落・入金期間 12/22 15:00〜12/25）", "approx": false, "inTimeline": false, "seq": 13}, {"ev": "kessoku-osaka-2027", "date": "2027-03-13", "end": "2027-03-14", "type": "day", "title": "結束バンド ASIA TOUR 大阪公演", "sub": "3/13（土）・14（日）インテックス大阪5号館", "seq": 14}, {"ev": "kessoku-seoul-2027", "date": "2027-05-08", "end": null, "type": "day", "title": "結束バンド ASIA TOUR ソウル公演", "sub": "5/8（土）19:00開演（韓国時間）KINTEX", "seq": 15}, {"ev": "kessoku-hongkong-2027", "date": "2027-05-22", "end": null, "type": "day", "title": "結束バンド ASIA TOUR 香港公演", "sub": "5/22（土）時刻未発表 AsiaWorld-Expo", "seq": 16}]};
@@ -567,7 +568,7 @@ var CAL={"events": [{"id": "iseleve-2026", "short": "いせれべ先行上映", 
  function url(id){return 'event-'+id+'.html'}
  var evById={}; CAL.events.forEach(function(e){evById[e.id]=e});
 
- /* ---- 次の節目（NEXT 3＋残り） ---- */
+ /* ---- 次の締切・日程（NEXT 3＋残り） ---- */
  var points=CAL.points.filter(function(m){return daysLeft(m.date)>=0})
   .sort(function(a,b){return D(a.date)-D(b.date)||a.seq-b.seq});
  function mrow(m){
@@ -592,7 +593,7 @@ var CAL={"events": [{"id": "iseleve-2026", "short": "いせれべ先行上映", 
  function renderNext3(){
   if(!points.length)return '';
   var next=points[0],left=daysLeft(next.date);
-  var html='<section class="evcal-next3" aria-label="次の節目"><h2>次の節目<small>NEXT '+Math.min(3,points.length)+'</small></h2>'
+  var html='<section class="evcal-next3" aria-label="次の締切・日程"><h2>次の締切・日程<small>NEXT '+Math.min(3,points.length)+'</small></h2>'
    +'<a class="evcal-hero" href="'+url(next.ev)+'">'
    +'<span class="cd"><b'+(next.type==='sale'?' class="sale"':'')+'>'+left+'</b><span>DAYS TO GO</span></span>'
    +'<span><span class="evcal-badge '+next.type+'">'+TYPE[next.type].label+'</span>'
@@ -604,7 +605,7 @@ var CAL={"events": [{"id": "iseleve-2026", "short": "いせれべ先行上映", 
  }
  function renderAll(){
   if(!points.length)return '';
-  return '<div class="evcal-card"><h2>節目一覧<small>全'+points.length+'件</small></h2>'
+  return '<div class="evcal-card"><h2>締切・日程一覧<small>全'+points.length+'件</small></h2>'
    +points.map(mrow).join('')+'</div>';
  }
 
@@ -802,17 +803,18 @@ var CAL={"events": [{"id": "iseleve-2026", "short": "いせれべ先行上映", 
  if(!root)return;
  if(!points.length&&!periods.length){root.remove();return}
  var listPanel=document.getElementById('ev-list-panel');
+ var subInit=matchMedia('(max-width:860px)').matches?0:1;
  root.innerHTML=renderNext3()
   +'<div class="ev-seg" data-active="0" role="tablist" aria-label="表示切替"><span class="thumb" aria-hidden="true"></span>'
   +'<button type="button" role="tab" id="ev-tab-list" aria-controls="ev-list-panel" aria-selected="true">イベント一覧</button>'
   +'<button type="button" role="tab" id="ev-tab-cal" aria-controls="ev-cal-panel" aria-selected="false" tabindex="-1">締切カレンダー</button></div>'
   +'<div class="evcal-panel" id="ev-cal-panel" role="tabpanel" aria-labelledby="ev-tab-cal" tabindex="0" hidden>'
-  +'<div class="ev-seg sub" data-active="1" role="tablist" aria-label="締切カレンダー表示切替"><span class="thumb" aria-hidden="true"></span>'
-  +'<button type="button" role="tab" id="ev-subtab-list" aria-controls="ev-subpanel-list" aria-selected="false" tabindex="-1">節目一覧</button>'
-  +'<button type="button" role="tab" id="ev-subtab-tl" aria-controls="ev-subpanel-tl" aria-selected="true">タイムライン</button></div>'
-  +'<div class="evcal-subpanel" id="ev-subpanel-list" role="tabpanel" aria-labelledby="ev-subtab-list" tabindex="0" hidden>'
+  +'<div class="ev-seg sub" data-active="'+subInit+'" role="tablist" aria-label="締切カレンダー表示切替"><span class="thumb" aria-hidden="true"></span>'
+  +'<button type="button" role="tab" id="ev-subtab-list" aria-controls="ev-subpanel-list" aria-selected="'+(subInit===0)+'"'+(subInit===0?'':' tabindex="-1"')+'>締切・日程一覧</button>'
+  +'<button type="button" role="tab" id="ev-subtab-tl" aria-controls="ev-subpanel-tl" aria-selected="'+(subInit===1)+'"'+(subInit===1?'':' tabindex="-1"')+'>タイムライン</button></div>'
+  +'<div class="evcal-subpanel" id="ev-subpanel-list" role="tabpanel" aria-labelledby="ev-subtab-list" tabindex="0"'+(subInit===0?'':' hidden')+'>'
   +renderAll()+'</div>'
-  +'<div class="evcal-subpanel" id="ev-subpanel-tl" role="tabpanel" aria-labelledby="ev-subtab-tl" tabindex="0">'
+  +'<div class="evcal-subpanel" id="ev-subpanel-tl" role="tabpanel" aria-labelledby="ev-subtab-tl" tabindex="0"'+(subInit===1?'':' hidden')+'>'
   +'<div class="evcal-card"><h2>締切タイムライン<small>DEADLINE TIMELINE</small></h2>'
   +'<p class="evcal-note">期間系は開始〜終了のバーで、両端に開始・終了日時を表示しています。左端が薄いバーは開始が過去、右端が薄いバーは終了未発表・なくなり次第です。</p>'
   +'<div class="evcal-legend">'
@@ -890,7 +892,7 @@ var CAL={"events": [{"id": "iseleve-2026", "short": "いせれべ先行上映", 
   var num=hero.querySelector('.cd b');
   if(badge&&num){
    if(badge.classList.contains('sale'))num.classList.add('sale');
-   hero.setAttribute('aria-label','次の節目：あと'+num.textContent+'日、'+hero.textContent.replace(/\s+/g,' ').trim());
+   hero.setAttribute('aria-label','次の締切・日程：あと'+num.textContent+'日、'+hero.textContent.replace(/\s+/g,' ').trim());
   }
  }
  document.querySelectorAll('.evcal-srow,.evcal-mrow').forEach(function(r){
@@ -954,7 +956,7 @@ var CAL={"events": [{"id": "iseleve-2026", "short": "いせれべ先行上映", 
 
 <script>
       /* ---------- Last updated stamp (定期更新のたびに、この日時を更新日時に打ち替える) ---------- */
-      var LAST_UPDATED = "2026年12月18日 00:03";
+      var LAST_UPDATED = "2026年12月18日 05:31";
       document.querySelectorAll(".last-updated").forEach(function(el){ el.textContent = LAST_UPDATED; });
 
 </script>
