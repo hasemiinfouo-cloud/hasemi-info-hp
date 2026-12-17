@@ -57,6 +57,13 @@ body.ev-body::after{content:"";position:fixed;inset:0;pointer-events:none;z-inde
 .ev-row .bigdate span{display:block;font-size:11px;font-weight:800;letter-spacing:.16em;color:var(--ev-purple);margin-top:4px}
 .ev-row.live .bigdate span{color:var(--ev-pink)}
 .ev-row .bigdate .left{color:var(--ev-muted);letter-spacing:.08em}
+/* 日付の割れ対策：月＋ドットと日はそれぞれ割らず、改行はドットの後でのみ */
+.ev-row .bigdate b .ev-md,.evcal-mdate b .ev-md{display:inline;font-size:inherit;letter-spacing:inherit;color:inherit;margin:0}
+.ev-md .md-m,.ev-md .md-d,.ev-row .bigdate b .md-m,.ev-row .bigdate b .md-d,.evcal-mdate b .md-m,.evcal-mdate b .md-d{white-space:nowrap;display:inline-block;margin:0;font-size:inherit;letter-spacing:inherit;color:inherit}
+.ev-row .bigdate b{position:relative;display:inline-block}
+.ev-row .bigdate b .d2{position:absolute;right:-1.75em;bottom:-.58em;font-size:.42em;font-weight:900;letter-spacing:0;color:#fff;background:var(--ev-purple);border-radius:999px;padding:.18em .5em;transform:rotate(-6deg);box-shadow:0 6px 14px -6px rgba(74,51,82,.55);white-space:nowrap}
+.ev-row.live .bigdate b .d2{background:var(--ev-pink)}
+.ev-row .bigdate.multi>span:first-of-type{margin-top:20px}
 .ev-row h2{hyphens:none;word-break:auto-phrase;text-wrap:balance;margin:0 0 5px;font-size:clamp(18px,2.4vw,24px);line-height:1.35;letter-spacing:-.015em}
 .ev-row .meta{word-break:auto-phrase;color:var(--ev-muted);font-size:13px}
 .ev-row .thumb{height:118px;border-radius:16px;overflow:hidden;background:linear-gradient(135deg,#c9a8d2,#9874a0);display:grid;place-items:center;font-weight:900;letter-spacing:.2em;font-size:11px;color:var(--ev-purple)}
@@ -134,7 +141,8 @@ dl.ev-spec dd{margin:0}
  .ev-row .arrow{grid-column:3;grid-row:1;width:34px;height:34px;margin-top:2px}
  .ev-row .no{display:none}
  .ev-row .thumb{display:block;grid-column:2/4;height:104px;margin-top:4px}
- .ev-row .bigdate b{font-size:32px}
+ .ev-row .bigdate b{font-size:clamp(27px,8.6vw,32px)}
+ .ev-row .bigdate b .d2{right:-1.05em;bottom:-.62em}
  dl.ev-spec{grid-template-columns:76px 1fr;gap:10px 12px}
  .ev-dhero{min-height:420px}
  .ev-dhero .tx{padding:24px}
@@ -496,13 +504,15 @@ dl.ev-spec{font-size:15px;line-height:1.8}
   }).sort(function(a,b){return tab==='past'?b.date.localeCompare(a.date):a.date.localeCompare(b.date)});
   var rows=pool.map(function(e,i){
     var p=dparts(e.date),days=daysUntil(e.date);
+    var multi=e.endDate&&e.endDate!==e.date;
+    var d2=multi?'<span class="d2" aria-label="2日目 '+Number(e.endDate.slice(8))+'日">・'+Number(e.endDate.slice(8))+'</span>':'';
     var when=p.y+' '+MON[p.m-1]+' '+p.w;
     var left=tab==='past'?'終了':(days===0?'本日':'あと'+days+'日');
     var thumb=e.img?'<img src="'+esc(e.img)+'" alt="" loading="lazy" referrerpolicy="no-referrer"'+(e.imgPos?' style="object-position:'+esc(e.imgPos)+'"':'')+' onerror="this.remove()">'
       :'<span class="ev-poster"><b>'+(e.genre==='live'?'LIVE':'EVENT')+'</b><small>'+esc(e.venue)+'</small></span>';
     return '<a class="ev-row '+e.genre+(i===0&&tab==='upcoming'?' next':'')+'" style="animation-delay:'+(i*70)+'ms" href="event-'+esc(e.id)+'.html">'
       +'<span class="no">'+String(i+1).padStart(2,'0')+' / '+String(pool.length).padStart(2,'0')+'</span>'
-      +'<span class="bigdate"><b>'+p.m+'.'+p.d+'</b><span>'+when+'</span><span class="left">'+left+'</span></span>'
+      +'<span class="bigdate'+(multi?' multi':'')+'"><b><span class="ev-md"><span class="md-m">'+p.m+'.</span><span class="md-d">'+p.d+'</span></span>'+d2+'</b><span>'+when+(multi?'〜'+dparts(e.endDate).w:'')+'</span><span class="left">'+left+'</span></span>'
       +'<span><h2>'+esc(e.title)+'</h2><span class="meta">'+esc(e.dateLabel).replace(/／/g,'／<wbr>')+'／<wbr>'+esc(e.venue)+'</span>'
       +'<span class="ev-badges"><span class="ev-badge '+(e.genre==='live'?'live':'')+'">'+esc(e.genreLabel)+'</span>'+badgeHtml(e.badges)+'</span></span>'
       +'<span class="thumb">'+thumb+'</span><span class="arrow">→</span></a>';
@@ -561,6 +571,7 @@ var CAL={"events": [{"id": "iseleve-2026", "short": "いせれべ先行上映", 
  function D(s){return new Date(s+'T00:00:00Z').getTime()}
  function iso(t){return new Date(t).toISOString().slice(0,10)}
  function md(s){var p=s.split('-');return Number(p[1])+'/'+Number(p[2])}
+ function mdHtml(s,sep){var p=s.split('-');return '<span class="ev-md"><span class="md-m">'+Number(p[1])+(sep||'/')+'</span><span class="md-d">'+Number(p[2])+'</span></span>'}
  function wd(s){return WD[new Date(D(s)).getUTCDay()]}
  function daysLeft(s){return Math.round((D(s)-D(TODAY))/DAY)}
  function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
@@ -575,7 +586,7 @@ var CAL={"events": [{"id": "iseleve-2026", "short": "いせれべ先行上映", 
   var left=daysLeft(m.date);
   var leftTxt=left===0?'今日':left===1?'明日':'あと'+left+'日';
   return '<a class="evcal-mrow" href="'+url(m.ev)+'">'
-   +'<span class="evcal-mdate"><b>'+md(m.date)+(m.approx?'頃':'')+'</b><span>'+m.date.slice(0,4)+' '+wd(m.date)+'曜'+(m.end?'〜'+md(m.end):'')+'</span></span>'
+   +'<span class="evcal-mdate"><b>'+mdHtml(m.date)+(m.approx?'頃':'')+'</b><span>'+m.date.slice(0,4)+' '+wd(m.date)+'曜'+(m.end?'〜'+md(m.end):'')+'</span></span>'
    +'<span class="evcal-mbody"><span class="evcal-badge '+m.type+'">'+TYPE[m.type].label+'</span>'
    +' <span class="t">'+esc(m.title)+'</span><br><span class="s">'+esc(m.sub)+'</span></span>'
    +'<span class="evcal-left'+(left<=7?' urgent':'')+'"><b>'+leftTxt+'</b></span></a>';
@@ -585,7 +596,7 @@ var CAL={"events": [{"id": "iseleve-2026", "short": "いせれべ先行上映", 
   var sc=m.type==='sale'?' class="sale"':'';
   var leftTxt=left===0?'<b'+sc+'>今日</b>':left===1?'<b'+sc+'>明日</b>':'あと<b'+sc+'>'+left+'日</b>';
   return '<a class="evcal-srow" href="'+url(m.ev)+'" title="'+esc(m.title)+'">'
-   +'<span class="sd">'+md(m.date).replace('/', '.')+(m.approx?'頃':'')+'<small>'+wd(m.date)+'曜</small></span>'
+   +'<span class="sd">'+mdHtml(m.date,'.')+(m.approx?'頃':'')+'<small>'+wd(m.date)+'曜</small></span>'
    +'<span class="evcal-badge '+m.type+'">'+TYPE[m.type].label+'</span>'
    +'<span class="st">'+esc(m.title)+'</span>'
    +'<span class="sl">'+leftTxt+'</span></a>';
@@ -597,7 +608,7 @@ var CAL={"events": [{"id": "iseleve-2026", "short": "いせれべ先行上映", 
    +'<a class="evcal-hero" href="'+url(next.ev)+'">'
    +'<span class="cd"><b'+(next.type==='sale'?' class="sale"':'')+'>'+left+'</b><span>DAYS TO GO</span></span>'
    +'<span><span class="evcal-badge '+next.type+'">'+TYPE[next.type].label+'</span>'
-   +' <span class="t">'+md(next.date)+'（'+wd(next.date)+'）'+(next.approx?'頃':'')+' '+esc(next.title)+'</span>'
+   +' <span class="t">'+mdHtml(next.date)+'（'+wd(next.date)+'）'+(next.approx?'頃':'')+' '+esc(next.title)+'</span>'
    +'<br><span class="s">'+esc(next.sub)+'</span></span></a>'
    +points.slice(1,3).map(srow).join('')
    +'</section>';
@@ -785,7 +796,7 @@ var CAL={"events": [{"id": "iseleve-2026", "short": "いせれべ先行上映", 
     }
    }else{
     var left=daysLeft(v.date);
-    when='<b>'+md(v.date)+(v.approx?'頃':'')+'（'+wd(v.date)+'）</b><span class="left">'
+    when='<b>'+mdHtml(v.date)+(v.approx?'頃':'')+'（'+wd(v.date)+'）</b><span class="left">'
      +(left===0?'今日':left===1?'明日':'あと'+left+'日')+'</span>';
     badge=TYPE[v.type].label;
    }
@@ -956,7 +967,7 @@ var CAL={"events": [{"id": "iseleve-2026", "short": "いせれべ先行上映", 
 
 <script>
       /* ---------- Last updated stamp (定期更新のたびに、この日時を更新日時に打ち替える) ---------- */
-      var LAST_UPDATED = "2026年12月18日 05:31";
+      var LAST_UPDATED = "2026年12月18日 05:37";
       document.querySelectorAll(".last-updated").forEach(function(el){ el.textContent = LAST_UPDATED; });
 
 </script>
