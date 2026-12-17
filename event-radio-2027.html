@@ -28,7 +28,7 @@ body.ev-body::before{content:"";position:fixed;inset:0;pointer-events:none;z-ind
  radial-gradient(80vw 50vh at 92% 78%,rgba(152,116,160,.20),transparent 64%),
  radial-gradient(60vw 40vh at -8% 88%,rgba(207,79,126,.14),transparent 64%)}
 body.ev-body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.5;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.14'/%3E%3C/svg%3E")}
-.ev-main{--ev-line:#e7dfeb;--ev-purple:#9874a0;--ev-pink:#cf4f7e;--ev-red:#c0392b;--ev-muted:#756a80;--ev-spring:cubic-bezier(.22,1,.36,1);position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:52px 22px 90px;line-height:1.65;letter-spacing:normal}
+.ev-main{--ev-line:#e7dfeb;--ev-purple:#9874a0;--ev-pink:#cf4f7e;--ev-red:#c0392b;--ev-muted:#756a80;--ev-spring:cubic-bezier(.22,1,.36,1);--ev-spring-crit:linear(0 0%,.044 5%,.142 10%,.261 15%,.380 20%,.491 25%,.589 30%,.671 35%,.740 40%,.796 45%,.841 50%,.877 55%,.905 60%,.928 65%,.945 70%,.958 75%,.968 80%,.976 85%,.982 90%,.986 95%,1 100%);position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:52px 22px 90px;line-height:1.65;letter-spacing:normal}
 .ev-arc{position:absolute;left:50%;top:120px;width:120vw;height:60vw;transform:translateX(-50%);border-radius:50%;border-top:2px solid rgba(207,79,126,.35);box-shadow:0 -18px 60px rgba(228,165,194,.55);pointer-events:none}
 .ev-mega{position:relative;font-size:clamp(52px,11vw,132px);font-weight:900;line-height:.94;letter-spacing:-.045em;margin:0;text-transform:uppercase}
 .ev-mega .out{color:transparent;-webkit-text-stroke:2px #9874a0}
@@ -110,6 +110,7 @@ dl.ev-spec dd{margin:0}
 .ev-goods{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px}
 .ev-good{border:1px solid var(--ev-line);border-radius:16px;overflow:hidden;background:#fff}
 .ev-good img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
+.ev-good .noimg{width:100%;aspect-ratio:1;display:grid;place-items:center;background:linear-gradient(135deg,#f1eaf4,#fbe9f0);color:var(--ev-purple);font-weight:900;letter-spacing:.14em;font-size:12px}
 .ev-good div{padding:10px 12px;font-size:13px}
 .ev-good b{display:block}
 .ev-btns{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}
@@ -194,12 +195,18 @@ dl.ev-spec dd{margin:0}
 .evcal-srow .st{font-weight:800;font-size:12.5px;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .evcal-srow .sl{font-size:11px;font-weight:900;color:var(--ev-muted);white-space:nowrap}
 .evcal-srow .sl b{color:var(--ev-red);font-size:12.5px}
-.ev-seg{display:flex;gap:3px;background:#f1eaf4;border:1px solid var(--ev-line);border-radius:999px;padding:3px;margin:0 0 16px}
-.ev-seg button{flex:1;border:none;background:transparent;border-radius:999px;padding:10px;font:inherit;font-size:14px;font-weight:900;color:var(--ev-muted);cursor:pointer;min-height:0;transition:all .25s var(--ev-spring)}
-.ev-seg button:active{transform:scale(.98)}
-.ev-seg button[aria-selected="true"]{background:#4a3352;color:#fff;box-shadow:0 6px 14px -6px rgba(74,51,82,.55)}
+.ev-seg{position:relative;display:flex;gap:3px;background:#f1eaf4;border:1px solid var(--ev-line);border-radius:999px;padding:3px;margin:0 0 16px}
+.ev-seg .thumb{position:absolute;top:3px;bottom:3px;left:3px;width:calc((100% - 9px)/2);background:#4a3352;border-radius:999px;box-shadow:0 6px 14px -6px rgba(74,51,82,.55);transition:transform .6s var(--ev-spring-crit);pointer-events:none}
+.ev-seg[data-active="1"] .thumb{transform:translateX(calc(100% + 3px))}
+.ev-seg button{position:relative;z-index:1;flex:1;border:none;background:transparent;border-radius:999px;padding:10px;font:inherit;font-size:14px;font-weight:900;color:var(--ev-muted);cursor:pointer;min-height:0;transition:color .3s,transform .1s ease-out;-webkit-tap-highlight-color:transparent}
+.ev-seg button:active{transform:scale(.97)}
+.ev-seg button[aria-selected="true"]{color:#fff}
+.ev-seg.sub{max-width:520px;margin:0 auto 16px}
+.ev-seg.sub button{font-size:13px;padding:8px}
+@keyframes ev-panel-in{from{opacity:0;transform:translateY(10px) scale(.995)}to{opacity:1;transform:none}}
+.ev-panel-in{animation:ev-panel-in .45s var(--ev-spring-crit) both}
 .ev-seg button:focus-visible,.evcal-srow:focus-visible,.evcal-hero:focus-visible{outline:2.5px solid var(--ev-pink);outline-offset:2px}
-.evcal-panel[hidden],#ev-list-panel[hidden]{display:none}
+.evcal-panel[hidden],#ev-list-panel[hidden],.evcal-subpanel[hidden]{display:none}
 .evcal-card h2{font-size:15px;margin:0 0 10px;letter-spacing:.04em}
 .evcal-card h2 small{color:var(--ev-muted);font-size:11px;font-weight:800;letter-spacing:.14em;margin-left:8px}
 .evcal-card+.evcal-card{margin-top:16px}
@@ -336,7 +343,7 @@ dl.ev-spec dd{margin:0}
   <div class="count" data-count="2027-01-17" hidden><b></b><span>DAYS TO GO</span></div>
   <div class="tx"><span class="genre">EVENT — 2027年1月17日（日）第1部13:30／第2部18:00</span>
   <h1>長谷川育美 公式ラジオ（イベント&#x27;27）in 有楽町朝日ホール</h1><div class="meta">有楽町朝日ホール（有楽町マリオン11F）</div>
-  <div class="ev-badges" style="margin-top:14px"><span class="ev-badge hot">一般発売 受付中</span><span class="ev-badge ">終演目安あり</span></div></div>
+  <div class="ev-badges" style="margin-top:14px"><span class="ev-badge hot">一般発売 受付中</span><span class="ev-badge ">終演目安あり</span><span class="ev-badge ">内容・物販 発表</span></div></div>
  </div>
  <div class="ev-src">画像出典：TOKYO FM公式ページ</div>
  <nav class="ev-jump" aria-label="セクション"><a href="#sec-overview">概要</a><a href="#sec-cast">出演者</a><a href="#sec-ticket">チケット</a><a href="#sec-stream">配信</a><a href="#sec-goods">物販</a><a href="#sec-access">アクセス</a></nav>
@@ -344,12 +351,12 @@ dl.ev-spec dd{margin:0}
   <dt>日時</dt><dd>第1部 開場12:30／開演13:30／終演15:00頃（各部90分予定から算出）<br>第2部 開場17:00／開演18:00／終演19:30頃（同上）</dd><dt>会場</dt><dd>有楽町朝日ホール（有楽町マリオン11F）</dd><dt>キャパ</dt><dd>636〜772席（舞台形式により変動）</dd></dl></section>
  <section class="ev-box" id="sec-cast"><h2>出演者<span class="en">CAST</span></h2>
   <div class="ev-cast"><span class="me">長谷川育美 <small>（第1部・第2部）</small></span><span class="">藤原夏海 <small>（第2部ゲスト）</small></span></div></section>
- <section class="ev-box"><h2>内容<span class="en">PROGRAM</span></h2><p style="margin:0">内容・コーナーは未発表です。</p></section>
+ <section class="ev-box"><h2>内容<span class="en">PROGRAM</span></h2><p style="margin:0">第1部はカラオケ、第2部は朗読（ゲスト：藤原夏海）が発表されています。その他のコーナー・詳細は未発表です。</p></section>
  <section class="ev-box"><h2>お便り・メール募集<span class="en">MAIL</span></h2><p style="margin:0">イベント向けお便り募集は未発表です。当日は出演者への手紙・プレゼントをプレゼントBOXで受け付けます。</p></section>
  <section class="ev-box" id="sec-ticket"><h2>チケット<span class="en">TICKET</span></h2><p style="margin:0">特典付き 8,800円／一般 5,500円（全席指定・税込）。特典は第1部「公式推しうちわ」、第2部「公式推しタオル」（当日渡し）</p>
   <ul class="ev-timeline"><li class="done"><span class="when">2026-09-22〜10-04</span>スペシャルプラン会員先行抽選（終了）</li><li class="done"><span class="when">2026-10-06〜10-18</span>メンバーシップ会員先行抽選（終了）</li><li class="done"><span class="when">2026-10-24〜11-23</span>オフィシャル先行・先着（終了）</li><li class=""><span class="when">2026-11-28 12:00〜</span>一般発売・先着（受付中。特典付きの販売なし）</li></ul></section>
  <section class="ev-box" id="sec-stream"><h2>配信<span class="en">STREAMING</span></h2><p style="margin:0"><b>未発表</b></p><div class="ev-ref"><b>参考：</b>前回開催（2026年2月15日・同会場・2部制）でも配信チケットの案内は確認できませんでした。<br><span class="ev-unpub">※前回・前年の実績であり、今回の実施を保証するものではありません。</span></div></section>
- <section class="ev-box" id="sec-goods"><h2>物販<span class="en">GOODS</span></h2><p style="margin:0 0 0">物販ラインナップは未発表です。開催が近づいてから発表される可能性があります。</p></section>
+ <section class="ev-box" id="sec-goods"><h2>物販<span class="en">GOODS</span></h2><p style="margin:0 0 14px">価格・販売時刻等の詳細は未発表です。ラインナップとして、公式ぬいぐるみ（スズキハルカデザイン）、法被、証明写真風シール、ランダムサイン入りブロマイドが案内されています。前回イベントグッズのアクリルチャーム・ぷっくりシール・ペンライトなども若干数販売される模様です。公式ページでの詳細発表があり次第更新します。</p><div class="ev-goods"><div class="ev-good"><img src="https://cdn.audee-membership.jp/public_html/contents/video_pages/111952/thumbnail_path?time=1797321893" alt="" loading="lazy" referrerpolicy="no-referrer" style="object-position:38% 38%"><div><b>公式ぬいぐるみ（スズキハルカデザイン）</b>価格未発表<div class="ev-src">画像出典：公式ラジオ第123回サムネイル（法被着用・ぬいぐるみ所持）</div></div></div><div class="ev-good"><img src="https://cdn.audee-membership.jp/public_html/contents/video_pages/111952/thumbnail_path?time=1797321893" alt="" loading="lazy" referrerpolicy="no-referrer" style="object-position:62% 45%"><div><b>法被</b>価格未発表<div class="ev-src">画像出典：公式ラジオ第123回サムネイル（法被着用・ぬいぐるみ所持）</div></div></div><div class="ev-good"><div class="noimg">画像未発表</div><div><b>証明写真風シール</b>価格未発表</div></div><div class="ev-good"><div class="noimg">画像未発表</div><div><b>ランダムサイン入りブロマイド</b>価格未発表</div></div><div class="ev-good"><div class="noimg">画像未発表</div><div><b>前回イベントグッズ（アクリルチャーム・ぷっくりシール・ペンライト等）</b>若干数販売の模様・価格未発表</div></div></div></section>
  <section class="ev-box" id="sec-access"><h2>会場・アクセス<span class="en">ACCESS</span></h2>
   <dl class="ev-spec"><dt>会場</dt><dd>有楽町朝日ホール（有楽町マリオン11F）</dd><dt>キャパ</dt><dd>636〜772席（舞台形式により変動）</dd><dt>アクセス</dt><dd>JR「有楽町駅」中央口・銀座口から徒歩1〜2分／東京メトロ「銀座駅」C4出口から徒歩1〜2分</dd></dl>
   <div class="ev-btns"><a class="ev-btn sub" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%9C%89%E6%A5%BD%E7%94%BA%E6%9C%9D%E6%97%A5%E3%83%9B%E3%83%BC%E3%83%AB">地図で開く ↗</a></div></section>
@@ -411,7 +418,7 @@ dl.ev-spec dd{margin:0}
 
 <script>
       /* ---------- Last updated stamp (定期更新のたびに、この日時を更新日時に打ち替える) ---------- */
-      var LAST_UPDATED = "2026年12月17日 22:04";
+      var LAST_UPDATED = "2026年12月17日 22:17";
       document.querySelectorAll(".last-updated").forEach(function(el){ el.textContent = LAST_UPDATED; });
 
 </script>
