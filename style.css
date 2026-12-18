@@ -449,6 +449,17 @@
         transition:color .25s;
       }
       .cal-tab.on{ color:var(--purple-900); }
+      @media (max-width:760px){
+        .cal-nav{ flex-wrap:nowrap; gap:6px; }
+        .cal-nav-btn{ flex:none; min-width:2.75rem; padding:8px 10px; white-space:nowrap; }
+        .cal-nav-label{ display:none; }
+        .cal-tabs{ flex:1 1 auto; min-width:0; flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; -webkit-overflow-scrolling:touch; }
+        .cal-tabs::-webkit-scrollbar{ display:none; }
+        .cal-tab{ flex:none; padding:12px 10px; font-size:13.5px; white-space:nowrap; }
+        .cal-title{ flex-wrap:wrap; row-gap:2px; }
+        .cal-title .ym{ white-space:nowrap; }
+        .cal-title .en{ letter-spacing:.18em; white-space:nowrap; }
+      }
       @media (prefers-reduced-motion:reduce){ .cal-tab-bar{ transition:none; } }
       .cal-topic{
         margin:0 0 16px; font-size:13.5px; background:var(--surface-section); border-radius:var(--radius-sm); padding:8px 16px; color:var(--ink-soft);

@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261213i">
+<link rel="stylesheet" href="style.css?v=20261213j">
 </head>
 <body>
 <a class="skip-link" href="#main">本文へスキップ</a>
@@ -425,14 +425,14 @@
     })();
     </script>
           <div class="cal-nav" role="group" aria-label="表示する月を切り替え">
-            <button type="button" class="cal-nav-btn" id="calPrev">&larr; 前の月</button>
+            <button type="button" class="cal-nav-btn" id="calPrev" aria-label="前の月"><span aria-hidden="true">&larr;</span><span class="cal-nav-label"> 前の月</span></button>
             <div class="cal-tabs" role="group" aria-label="月の一覧"><span class="cal-tab-bar" aria-hidden="true"></span>
               <button type="button" class="cal-tab on" data-mi="0" aria-pressed="true">2026年12月</button>
               <button type="button" class="cal-tab" data-mi="1" aria-pressed="false">2027年1月</button>
               <button type="button" class="cal-tab" data-mi="2" aria-pressed="false">2027年2月</button>
               <button type="button" class="cal-tab" data-mi="3" aria-pressed="false">2027年3月</button>
             </div>
-            <button type="button" class="cal-nav-btn" id="calNext">次の月 &rarr;</button>
+            <button type="button" class="cal-nav-btn" id="calNext" aria-label="次の月"><span class="cal-nav-label">次の月 </span><span aria-hidden="true">&rarr;</span></button>
           </div>
           <div class="cal-layout">
             <div>
@@ -1494,7 +1494,10 @@ lines:["ぼっち・ざ・ろっく！のタイアップラジオ。青山吉能
     (function(){
       var tabs=document.querySelector('.cal-tabs'); if(!tabs) return;
       var bar=tabs.querySelector('.cal-tab-bar');
-      function move(){var on=tabs.querySelector('.cal-tab.on'); if(on&&bar){bar.style.left=on.offsetLeft+'px';bar.style.width=on.offsetWidth+'px';}}
+      function move(){var on=tabs.querySelector('.cal-tab.on'); if(on&&bar){bar.style.left=on.offsetLeft+'px';bar.style.width=on.offsetWidth+'px';
+        if(tabs.scrollWidth>tabs.clientWidth){var l=on.offsetLeft,r=l+on.offsetWidth;
+          if(l<tabs.scrollLeft)tabs.scrollTo({left:l-8,behavior:'smooth'});
+          else if(r>tabs.scrollLeft+tabs.clientWidth)tabs.scrollTo({left:r-tabs.clientWidth+8,behavior:'smooth'});}}}
       new MutationObserver(move).observe(tabs,{attributes:true,subtree:true,attributeFilter:['class']});
       window.addEventListener('resize',move); requestAnimationFrame(move); setTimeout(move,400);
     })();
