@@ -516,6 +516,13 @@
       }
 
       /* ---------- upcoming timeline ---------- */
+
+      .tl-filter{ display:flex; gap:8px; flex-wrap:wrap; margin:0 0 24px; }
+      .tl-filter-btn{ border:1.5px solid var(--purple); background:var(--card); color:var(--purple-text); border-radius:999px; font:inherit; font-weight:700; font-size:13.5px; padding:8px 20px; cursor:pointer; min-height:2.75rem; transition:background .25s,color .25s,transform .15s; }
+      .tl-filter-btn:active{ transform:scale(.96); }
+      .tl-filter-btn.on{ background:var(--purple); color:#fff; }
+      .tl-filter-btn:focus-visible{ outline:3px solid var(--purple-900); outline-offset:2px; }
+      @media (prefers-reduced-motion:reduce){ .tl-filter-btn{ transition:none; } }
       .tl-group{ margin-bottom:32px; }
       .tl-group:last-child{ margin-bottom:0; }
       .tl-group-head{ display:flex; align-items:center; gap:12px; margin-bottom:16px; }
