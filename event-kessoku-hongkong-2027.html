@@ -95,8 +95,12 @@ body.ev-body::after{content:"";position:fixed;inset:0;pointer-events:none;z-inde
 .ev-src{font-size:11.5px;color:var(--ev-muted);margin-top:10px}
 .ev-jump{-webkit-mask-image:linear-gradient(90deg,#000 92%,transparent);mask-image:linear-gradient(90deg,#000 92%,transparent);position:sticky;top:64px;z-index:15;display:flex;gap:7px;overflow-x:auto;padding:12px 2px 4px;scrollbar-width:none}
 .ev-jump::-webkit-scrollbar{display:none}
-.ev-jump a{flex:none;text-decoration:none;font-size:12.5px;font-weight:800;color:#6d4c78;background:rgba(255,255,255,.82);backdrop-filter:blur(10px);border:1px solid var(--ev-line);border-radius:999px;padding:6px 14px}
+.ev-jump a{position:relative;z-index:1;flex:none;text-decoration:none;font-size:12.5px;font-weight:800;color:#6d4c78;background:rgba(255,255,255,.82);backdrop-filter:blur(10px);border:1px solid var(--ev-line);border-radius:999px;padding:6px 14px;transition:color .35s,background-color .35s,border-color .35s,transform .15s var(--ev-spring)}
 .ev-jump a:active{transform:scale(.95)}
+/* 現在セクション表示：選択ピルが臨界減衰スプリングでスライド追随（2026-12-18） */
+.ev-jump .thumb{position:absolute;top:12px;left:2px;height:44px;width:64px;border-radius:999px;background:#4a3352;box-shadow:0 6px 14px -6px rgba(74,51,82,.55);transition:transform .6s var(--ev-spring-crit),width .6s var(--ev-spring-crit);pointer-events:none;opacity:0}
+.ev-jump.ready .thumb{opacity:1}
+.ev-jump a[aria-current="true"]{color:#fff;background:transparent;border-color:transparent}
 section.ev-box{scroll-margin-top:118px;background:rgba(255,255,255,.72);backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%);box-shadow:0 14px 34px -18px rgba(74,51,82,.25);border:1px solid var(--ev-line);border-radius:24px;padding:24px 28px;margin-top:16px}
 section.ev-box h2{margin:0 0 16px;font-size:19px;letter-spacing:-.01em}
 section.ev-box h2 .en{font-family:ui-monospace,Menlo,monospace;font-size:10.5px;letter-spacing:.24em;color:var(--ev-pink);margin-left:10px;font-weight:700}
@@ -452,7 +456,7 @@ dl.ev-spec{font-size:15px;line-height:1.8}
   <div class="ev-badges" style="margin-top:14px"><span class="ev-badge gray">チケット未発表</span><span class="ev-badge gray">時刻未発表</span></div></div>
  </div>
  <div class="ev-src">画像出典：公式X投稿画像</div>
- <nav class="ev-jump" aria-label="セクション"><a href="#sec-overview">概要</a><a href="#sec-cast">出演者</a><a href="#sec-ticket">チケット</a><a href="#sec-stream">配信</a><a href="#sec-goods">物販</a><a href="#sec-access">アクセス</a></nav>
+ <nav class="ev-jump" aria-label="セクション"><span class="thumb" aria-hidden="true"></span><a href="#sec-overview" aria-current="true">概要</a><a href="#sec-cast">出演者</a><a href="#sec-ticket">チケット</a><a href="#sec-stream">配信</a><a href="#sec-goods">物販</a><a href="#sec-access">アクセス</a></nav>
  <section class="ev-box" id="sec-overview"><h2>概要<span class="en">OVERVIEW</span></h2><dl class="ev-spec">
   <dt>日時</dt><dd>開場・開演・終演とも未発表です（香港時間＝日本時間−1時間）。</dd><dt>会場</dt><dd>AsiaWorld-Expo（ホール未発表）</dd><dt>キャパ</dt><dd>ホール未発表のため確定不可（Arena 12,500人／Summit 5,000人／Runway 11 3,800人など）</dd></dl></section>
  <section class="ev-box" id="sec-cast"><h2>出演者<span class="en">CAST</span></h2>
@@ -585,6 +589,57 @@ dl.ev-spec{font-size:15px;line-height:1.8}
  }
  plannerHint();addEventListener('resize',plannerHint);
  document.addEventListener('click',function(){setTimeout(plannerHint,80)});
+ /* [17] 詳細ジャンプナビ現在位置：選択ピルがスプリングで追随（2026-12-18） */
+ var jump=document.querySelector('.ev-jump');
+ if(jump){
+  var jlinks=[].slice.call(jump.querySelectorAll('a[href^="#sec-"]'));
+  var thumb=jump.querySelector('.thumb');
+  var secs=jlinks.map(function(a){return document.querySelector(a.getAttribute('href'))}).filter(Boolean);
+  var current=null,lockUntil=0;
+  function place(link){
+   if(!thumb||!link)return;
+   thumb.style.width=link.offsetWidth+'px';
+   thumb.style.height=link.offsetHeight+'px';
+   thumb.style.transform='translateX('+(link.offsetLeft-2)+'px)';
+  }
+  function setCurrent(link,scrollNav){
+   if(!link||link===current){place(link);return}
+   current=link;
+   jlinks.forEach(function(a){
+    if(a===link)a.setAttribute('aria-current','true');
+    else a.removeAttribute('aria-current');
+   });
+   place(link);
+   if(scrollNav&&jump.scrollWidth>jump.clientWidth+4){
+    var left=link.offsetLeft-(jump.clientWidth-link.offsetWidth)/2;
+    if(link.offsetLeft<jump.scrollLeft+8||link.offsetLeft+link.offsetWidth>jump.scrollLeft+jump.clientWidth-8){
+     jump.scrollTo({left:Math.max(0,left),behavior:reduced?'auto':'smooth'});
+    }
+   }
+  }
+  function fromScroll(){
+   if(Date.now()<lockUntil)return;
+   var line=scrollY+140,cur=secs[0];
+   secs.forEach(function(s){if(s.getBoundingClientRect().top+scrollY<=line)cur=s});
+   if(scrollY+innerHeight>=document.documentElement.scrollHeight-4)cur=secs[secs.length-1];
+   var link=jlinks[secs.indexOf(cur)];
+   setCurrent(link,true);
+  }
+  jlinks.forEach(function(a){
+   a.addEventListener('click',function(){
+    lockUntil=Date.now()+900;
+    setCurrent(a,true);
+   });
+  });
+  if('IntersectionObserver' in window){
+   var io=new IntersectionObserver(fromScroll,{rootMargin:'-130px 0px -55% 0px'});
+   secs.forEach(function(s){io.observe(s)});
+  }
+  addEventListener('scroll',function(){requestAnimationFrame(fromScroll)},{passive:true});
+  addEventListener('resize',function(){place(current)});
+  setCurrent(jlinks[0],false);
+  requestAnimationFrame(function(){jump.classList.add('ready');fromScroll()});
+ }
  /* [15] 詳細ヒーロー／物販画像の読込失敗時に壊れアイコンを出さない */
  document.querySelectorAll('.ev-dhero img.bg,.ev-good img').forEach(function(img){
   img.addEventListener('error',function(){img.remove()});
@@ -595,7 +650,7 @@ dl.ev-spec{font-size:15px;line-height:1.8}
 
 <script>
       /* ---------- Last updated stamp (定期更新のたびに、この日時を更新日時に打ち替える) ---------- */
-      var LAST_UPDATED = "2026年12月18日 05:43";
+      var LAST_UPDATED = "2026年12月18日 11:44";
       document.querySelectorAll(".last-updated").forEach(function(el){ el.textContent = LAST_UPDATED; });
 
 </script>
@@ -685,7 +740,7 @@ dl.ev-spec{font-size:15px;line-height:1.8}
       <a href="index.html#links">リンク</a><a href="index.html#contact">お問い合わせ</a><a href="index.html#about">About</a>
     </div>
     <nav class="bottom-nav" aria-label="主要メニュー">
-      <a href="index.html#news" class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2Z"/><path d="M17 9h2.5v8a2 2 0 0 1-2 2"/><path d="M7 9h7M7 13h7M7 17h4"/></svg>ニュース</a>
+      <a href="index.html#news"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2Z"/><path d="M17 9h2.5v8a2 2 0 0 1-2 2"/><path d="M7 9h7M7 13h7M7 17h4"/></svg>ニュース</a>
       <a href="index.html#week"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>今週</a>
       <a href="index.html#schedule"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>スケジュール</a>
       <a href="index.html#youtube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l10-2v14"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg>音楽</a>
