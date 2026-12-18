@@ -402,13 +402,13 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:"Figtree","Zen K
           </div>
         </div>
         <div class="foot-note">
-          <span>最終更新：<span class="last-updated">2026年12月16日 20:41</span></span>
+          <span>最終更新：<span class="last-updated">2026年12月18日 22:34</span></span>
           <span>本サイトは非公式ファンサイトです。各作品・画像の権利は各権利者に帰属します。</span>
         </div>
       </div>
     </footer>
 <script>
-var LAST_UPDATED = "2026年12月16日 20:41";
+var LAST_UPDATED = "2026年12月18日 22:34";
 document.querySelectorAll(".last-updated").forEach(function(el){ el.textContent = LAST_UPDATED; });
 (function(){
   var toggle = document.getElementById("navToggle");
@@ -608,7 +608,7 @@ function cardHtml(e){
       <h3>${esc(epTitle(e))}</h3>
       <div class="tags">${tags}</div>
       <p class="excerpt">${esc((e.desc||"").split("\n")[0])}</p>
-      ${e.photo_theme ? `<p class="photo-note">📷 フォトメモリー：${esc(e.photo_theme)}${items.length ? `（写真${items.length}枚）` : ""}</p>` : ""}
+      ${e.photo_theme ? `<p class="photo-note"><svg class="ui-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg> フォトメモリー：${esc(e.photo_theme)}${items.length ? `（写真${items.length}枚）` : ""}</p>` : ""}
       ${items.length ? `<div class="photo-strip">${items.map(it =>
         photoLink(it, `第${e.num}回 フォトメモリー写真`)).join("")}</div>` : ""}
       <div class="detail"><p class="desc">${esc(e.desc)}</p>${e.dokokara?`<p class="photo-note">あなたの長谷川育美はどこから：${esc(e.dokokara)}</p>`:""}${e.guest?`<p class="photo-note">ゲスト：${esc(e.guest)}</p>`:""}</div>
@@ -664,7 +664,7 @@ function renderPm(){
           <div class="ig-bio"><b>フォトメモリー</b><br>公式ラジオのコーナー「フォトメモリー」で投稿された写真のまとめ（非公式）。写真を押すと元のXポストが開きます。</div>
         </div>
       </div>
-      <div class="ig-tabs"><span class="on">▦ 写真</span><span>回ごと表示は上の切替から</span></div>
+      <div class="ig-tabs"><span class="on"><svg class="ui-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="4" width="7" height="7"/><rect x="13" y="4" width="7" height="7"/><rect x="4" y="13" width="7" height="7"/><rect x="13" y="13" width="7" height="7"/></svg> 写真</span><span>回ごと表示は上の切替から</span></div>
       <div class="pm-insta">${all.map(it =>
       photoLink(it, `第${it.num}回 フォトメモリー写真`, `<span class="n">#${it.num}</span>`)).join("")}</div></div>`;
     return;
