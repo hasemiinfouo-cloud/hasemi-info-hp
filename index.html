@@ -1456,7 +1456,7 @@ lines:["ぼっち・ざ・ろっく！のタイアップラジオ。青山吉能
       <a href="#news" data-sec="news"><svg aria-hidden="true"><use href="#gi-news"></use></svg>ニュース</a>
       <a href="#week" data-sec="week"><svg aria-hidden="true"><use href="#gi-cal"></use></svg>今週</a>
       <a href="#schedule" data-sec="schedule"><svg aria-hidden="true"><use href="#gi-clock"></use></svg>スケジュール</a>
-      <a href="#youtube" data-sec="youtube"><svg aria-hidden="true"><use href="#gi-music"></use></svg>音楽</a>
+      <a href="events.html"><svg aria-hidden="true"><use href="#gi-tent"></use></svg>イベント</a>
       <button type="button" id="bottomMenu"><svg aria-hidden="true"><use href="#gi-menu"></use></svg>メニュー</button>
     </nav>
     <button type="button" class="to-top" id="toTop" aria-label="ページの先頭へ戻る"><svg class="ui-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
@@ -1487,7 +1487,7 @@ lines:["ぼっち・ざ・ろっく！のタイアップラジオ。青山吉能
       var links=document.querySelectorAll('.bottom-nav a[data-sec]');
       if('IntersectionObserver' in window){
         var obs=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(a){a.classList.toggle('on',a.dataset.sec===e.target.id);});}});},{rootMargin:'-40% 0px -55% 0px'});
-        ['news','week','schedule','youtube'].forEach(function(id){var el=document.getElementById(id);if(el)obs.observe(el);});
+        ['news','week','schedule'].forEach(function(id){var el=document.getElementById(id);if(el)obs.observe(el);});
       }
     })();
     </script>
