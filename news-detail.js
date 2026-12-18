@@ -219,10 +219,10 @@
   function linksHtml(item, href) {
     var links = parseJsonAttr(item, 'data-links') || [];
     var btns = [];
-    if (href) btns.push('<a class="btn-main" href="' + esc(href) + '" target="_blank" rel="noopener">' + esc(sourceLabelOf(href)) + ' ↗</a>');
+    if (href) btns.push('<a class="btn-main" href="' + esc(href) + '" target="_blank" rel="noopener">' + esc(sourceLabelOf(href)) + ' <svg class="ui-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9 7h8v8"/></svg></a>');
     links.forEach(function (l) {
       if (l && l[0] && l[1] && l[1] !== href) {
-        btns.push('<a class="btn-sub" href="' + esc(String(l[1])) + '" target="_blank" rel="noopener">' + esc(String(l[0])) + ' ↗</a>');
+        btns.push('<a class="btn-sub" href="' + esc(String(l[1])) + '" target="_blank" rel="noopener">' + esc(String(l[0])) + ' <svg class="ui-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9 7h8v8"/></svg></a>');
       }
     });
     var onIndex = /(^|\/)index\.html$/.test(window.location.pathname) || /\/$/.test(window.location.pathname);
@@ -236,11 +236,11 @@
     var titleEl = item.querySelector('.news-title');
     var img = item.querySelector('img.news-thumb');
     var href = item.tagName === 'A' ? item.getAttribute('href') : null;
-    var titleHtml = titleEl ? titleEl.innerHTML.replace(/\s*↗\s*$/, '') : '';
+    var titleHtml = titleEl ? titleEl.innerHTML.replace(/\s*<svg class="ui-ic"[\s\S]*?<\/svg>\s*$/, '') : '';
     var html = '<div class="sheet-head">';
     if (tagEl) html += '<span class="' + esc(tagEl.className) + ' news-sheet-tag">' + tagEl.innerHTML + '</span>';
     else html += '<span></span>';
-    html += '<button type="button" class="sheet-close" id="newsSheetClose" aria-label="閉じる">×</button></div>';
+    html += '<button type="button" class="sheet-close" id="newsSheetClose" aria-label="閉じる"><svg class="ui-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>';
     if (img && img.getAttribute('src')) {
       html += '<img class="news-sheet-img" src="' + esc(img.getAttribute('src')) + '" alt="" referrerpolicy="no-referrer">';
       html += '<p class="news-sheet-source">画像出典：' + esc(imageSourceOf(img, href)) + '</p>';

@@ -131,7 +131,6 @@
         .nav-toggle{ padding:6px 8px; font-size:12.5px; }
       }
       @media (max-width:640px){
-        .nav-icon{ display:none; }
         .nav-brand{ font-size:13px; padding:10px 2px; }
         .nav-toggle{ padding:8px 10px; }
       }
@@ -1106,4 +1105,18 @@ a{ color:var(--purple-ink); }
 @media (max-width:1100px){
   .nav-links{ margin-left:0; }
   .nav-toggle{ margin-left:auto; }
+}
+
+/* ---------- UI SVG icons (2026-12-18: emoji -> vector) ---------- */
+.ui-ic{ width:.95em; height:.95em; display:inline-block; vertical-align:-.12em; flex:none; }
+.ui-ic-fill{ fill:currentColor; stroke:none; }
+.nav-toggle .ui-ic{ width:16px; height:16px; }
+.to-top{ display:flex; align-items:center; justify-content:center; }
+.to-top .ui-ic{ width:20px; height:20px; }
+.sheet-close .ui-ic{ width:18px; height:18px; }
+.l-ic .ui-ic{ width:11px; height:11px; }
+.acc-chev .ui-ic, .term-chev .ui-ic, .mu-singers-arrow .ui-ic{ width:14px; height:14px; vertical-align:-.18em; }
+@media (max-width:400px){
+  .nav-icon{ width:28px; height:28px; }
+  .nav-brand{ font-size:12.5px; }
 }
