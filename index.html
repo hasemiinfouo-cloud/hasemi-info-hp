@@ -60,6 +60,128 @@
         </aside>
       </div>
     </header>
+    <!-- イベント・ライブ誘導バナー（2026-12-18追加。データは events/gen_events.py が
+         EVB-DATA マーカー間を台帳から自動更新する。次回イベント／次のチケット節目は閲覧時計算） -->
+    <style>
+      .evb-band{ padding:36px 0 0; }
+      #news{ padding-top:56px; }
+      .evb-card{ position:relative; overflow:hidden; border-radius:20px; border:1px solid #e6d5ee;
+        background:linear-gradient(115deg,#f4eaf8 0%,#efe4f5 42%,#fdeef3 100%);
+        padding:26px 30px; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.15fr); gap:14px 40px; align-items:center; }
+      .evb-card::before{ content:"EVENTS & LIVE"; position:absolute; right:-8px; top:-26px; z-index:0;
+        font-family:"Figtree",sans-serif; font-weight:700; font-size:64px; letter-spacing:.02em; line-height:1;
+        color:transparent; -webkit-text-stroke:1.5px rgba(152,116,160,.28); white-space:nowrap; pointer-events:none; }
+      .evb-card::after{ content:""; position:absolute; left:-90px; bottom:-150px; width:300px; height:300px; border-radius:50%;
+        border:1.5px solid rgba(184,58,104,.20); pointer-events:none; }
+      .evb-main,.evb-rows{ position:relative; z-index:1; }
+      .evb-eyebrow{ margin:0 0 6px; font-size:11px; font-weight:700; letter-spacing:.30em; color:#6d4c78; }
+      .evb-title{ margin:0 0 8px; font-size:clamp(22px,3.4vw,30px); font-weight:700; line-height:1.4; letter-spacing:-.01em; color:#2b2135; }
+      .evb-desc{ margin:0 0 16px; font-size:13.5px; line-height:1.8; color:#5d5170; }
+      .evb-cta{ display:inline-flex; align-items:center; gap:8px; min-height:2.75rem; padding:8px 20px;
+        background:#6f557d; color:#fff; border-radius:999px; font-weight:700; font-size:14px; text-decoration:none;
+        transition:background .18s ease,transform .18s ease; }
+      .evb-cta:hover{ background:#5d4670; }
+      .evb-cta:active{ transform:scale(.97); }
+      .evb-rows{ display:flex; flex-direction:column; gap:10px; }
+      .evb-row{ display:flex; align-items:center; gap:16px; background:rgba(255,255,255,.82);
+        border:1px solid rgba(191,176,210,.55); border-radius:14px; padding:12px 18px; text-decoration:none; color:#2b2135;
+        transition:border-color .18s ease,background .18s ease,transform .18s ease; }
+      .evb-row:hover{ border-color:#9874a0; background:#fff; }
+      .evb-row:active{ transform:scale(.99); }
+      .evb-date{ flex:none; text-align:center; min-width:64px; }
+      .evb-date b{ display:block; font-family:"Figtree",sans-serif; font-size:26px; font-weight:700; line-height:1.15; color:#6d4c78; white-space:nowrap; }
+      .evb-date b .md-m::after{ content:"."; }
+      .evb-date>span{ display:block; font-size:11px; font-weight:700; letter-spacing:.08em; color:#6a617a; white-space:nowrap; }
+      .evb-date>span .sun{ color:#c0272d; }
+      .evb-body{ min-width:0; flex:1; }
+      .evb-kind{ display:inline-block; font-size:11px; font-weight:700; letter-spacing:.10em; color:#6d4c78; margin-bottom:2px; }
+      .evb-badge{ display:inline-block; font-size:11px; font-weight:700; border-radius:999px; padding:1px 10px; margin-left:6px; vertical-align:1px; }
+      .evb-badge.sale{ background:#fdeef3; color:#b83a68; }
+      .evb-badge.deadline,.evb-badge.pay{ background:#fbecec; color:#c0272d; }
+      .evb-badge.result{ background:#fdf3e0; color:#8a5a00; }
+      .evb-name{ display:block; font-size:15px; font-weight:700; line-height:1.55; }
+      .evb-sub{ display:block; font-size:12.5px; line-height:1.6; color:#5d5170; }
+      .evb-left{ flex:none; text-align:right; font-size:12px; font-weight:700; color:#6a617a; white-space:nowrap; }
+      .evb-left b{ display:block; font-family:"Figtree",sans-serif; font-size:20px; line-height:1.2; color:#6d4c78; }
+      .evb-left.urgent b{ color:#c0272d; }
+      .evb-left.sale b{ color:#b83a68; }
+      @media (max-width:860px){
+        .evb-band{ padding-top:28px; }
+        .evb-card{ grid-template-columns:1fr; padding:22px 20px; gap:16px; }
+        .evb-card::before{ font-size:44px; top:-16px; }
+        .evb-desc{ margin-bottom:14px; }
+      }
+      @media (max-width:420px){
+        .evb-row{ gap:12px; padding:12px 14px; }
+        .evb-date{ min-width:54px; }
+        .evb-date b{ font-size:22px; }
+        .evb-name{ font-size:14px; }
+      }
+      @media (prefers-reduced-motion:reduce){
+        .evb-cta,.evb-row{ transition:none; }
+        .evb-cta:active,.evb-row:active{ transform:none; }
+      }
+    </style>
+    <div class="evb-band">
+      <div class="wrap">
+        <div class="evb-card">
+          <div class="evb-main">
+            <p class="evb-eyebrow">EVENTS &amp; LIVE</p>
+            <h2 class="evb-title">イベント・ライブ情報</h2>
+            <p class="evb-desc">出演イベント・ライブの内容、出演者、チケット、配信、物販、会場アクセスと、販売開始・当落発表・入金などの期日をまとめています。</p>
+            <a class="evb-cta" href="events.html">イベント・ライブを見る<span aria-hidden="true">→</span></a>
+          </div>
+          <div class="evb-rows" id="evbRows"></div>
+        </div>
+      </div>
+    </div>
+    <script>
+    /*EVB-DATA-START*/
+    var EVB={"events": [{"id": "iseleve-2026", "title": "『いせれべ』2nd Season 先行上映会＆トークショー", "date": "2026-12-25", "endDate": null, "venue": "TOHOシネマズ六本木ヒルズ"}, {"id": "radio-2027", "title": "長谷川育美 公式ラジオ（イベント'27）in 有楽町朝日ホール", "date": "2027-01-17", "endDate": null, "venue": "有楽町朝日ホール（有楽町マリオン11F）"}, {"id": "tanpri-bd1-2027", "title": "『名探偵プリキュア！』Blu-ray vol.1 購入者限定イベント", "date": "2027-01-23", "endDate": null, "venue": "セシオン杉並 ホール"}, {"id": "tanpri-sofmap-2027", "title": "『映画名探偵プリキュア！』Blu-ray＆DVD発売記念イベント", "date": "2027-01-30", "endDate": null, "venue": "ソフマップAKIBAアミューズメント館8Fイベントスペース"}, {"id": "tanpri-kanshasai-2027", "title": "名探偵プリキュア！感謝祭", "date": "2027-02-20", "endDate": "2027-02-21", "venue": "パシフィコ横浜 国立大ホール"}, {"id": "kessoku-osaka-2027", "title": "結束バンド ASIA TOUR 2027 “To Asia.” 大阪公演", "date": "2027-03-13", "endDate": "2027-03-14", "venue": "インテックス大阪5号館"}, {"id": "kessoku-seoul-2027", "title": "結束バンド ASIA TOUR 2027 “To Asia.” ソウル公演", "date": "2027-05-08", "endDate": null, "venue": "KINTEX 第1展示場 Hall 1, 2（京畿道高陽市）"}, {"id": "kessoku-hongkong-2027", "title": "結束バンド ASIA TOUR 2027 “To Asia.” 香港公演", "date": "2027-05-22", "endDate": null, "venue": "AsiaWorld-Expo（ホール未発表）"}], "points": [{"ev": "iseleve-2026", "date": "2026-12-24", "type": "deadline", "title": "いせれべ 一般販売 終了", "sub": "12/24（木）16:00まで（チケットぴあ）", "approx": false, "inTimeline": false, "seq": 1}, {"ev": "tanpri-bd1-2027", "date": "2026-12-23", "type": "result", "title": "たんプリBD vol.1 当落確認開始", "sub": "12/23（水）15:00〜（要公式確認）", "approx": false, "inTimeline": true, "seq": 4}, {"ev": "tanpri-bd1-2027", "date": "2027-01-21", "type": "pay", "title": "たんプリBD vol.1 当選者入金〆", "sub": "1/21（木）23:59まで（要公式確認）", "approx": false, "inTimeline": false, "seq": 5}, {"ev": "tanpri-sofmap-2027", "date": "2027-01-04", "type": "deadline", "title": "ソフマップ 抽選対象期間 終了", "sub": "1/4（月）まで LivePocketで対象Blu-ray購入者が自動抽選対象", "approx": false, "inTimeline": false, "seq": 7}, {"ev": "tanpri-sofmap-2027", "date": "2027-01-12", "type": "result", "title": "ソフマップ 当選発表", "sub": "1/12（火）頃 登録メール宛", "approx": true, "inTimeline": true, "seq": 8}, {"ev": "tanpri-kanshasai-2027", "date": "2026-12-20", "type": "sale", "title": "感謝祭 一般発売・先着 開始", "sub": "12/20（日）9:00〜 なくなり次第終了", "approx": false, "inTimeline": false, "seq": 10}, {"ev": "kessoku-osaka-2027", "date": "2026-12-22", "type": "result", "title": "結束バンド大阪 2次先行 当落発表・入金開始", "sub": "12/22（火）15:00〜 入金は12/25まで", "approx": false, "inTimeline": false, "seq": 12}, {"ev": "kessoku-osaka-2027", "date": "2026-12-25", "type": "pay", "title": "結束バンド大阪 2次先行 入金〆", "sub": "12/25（金）まで（当落・入金期間 12/22 15:00〜12/25）", "approx": false, "inTimeline": false, "seq": 13}]};
+    /*EVB-DATA-END*/
+    (function(){
+     var WD=['日','月','火','水','木','金','土'];
+     var BADGE={sale:'発売開始',deadline:'〆切',pay:'入金〆',result:'当落'};
+     function todayStr(){return new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Tokyo',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date())}
+     var TODAY=todayStr();
+     function D(s){return new Date(s+'T00:00:00Z').getTime()}
+     function daysLeft(s){return Math.round((D(s)-D(TODAY))/86400000)}
+     function esc(s){return String(s).replace(/[&<>\"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',"'":'&#39;'}[c]})}
+     function dateHtml(s,end){
+      var p=s.split('-'),dow=new Date(D(s)).getUTCDay();
+      var sub=p[0]+' '+WD[dow]+'曜'+(end?'〜'+Number(end.slice(5,7))+'/'+Number(end.slice(8,10)):'');
+      return '<span class="evb-date"><b><span class="md-m">'+Number(p[1])+'</span><span>'+Number(p[2])+'</span></b>'
+       +'<span>'+esc(sub).replace(WD[dow]+'曜',dow===0?'<span class="sun">'+WD[dow]+'曜</span>':WD[dow]+'曜')+'</span></span>';
+     }
+     function leftHtml(left,cls){
+      var txt=left===0?'<b>今日</b>':left===1?'<b>明日</b>':'あと<b>'+left+'日</b>';
+      return '<span class="evb-left'+(cls?' '+cls:'')+'">'+txt+'</span>';
+     }
+     var html='';
+     var nextEv=EVB.events.filter(function(e){return daysLeft(e.endDate||e.date)>=0})
+       .sort(function(a,b){return D(a.date)-D(b.date)})[0];
+     if(nextEv){
+      var l1=daysLeft(nextEv.date);
+      html+='<a class="evb-row" href="event-'+nextEv.id+'.html">'+dateHtml(nextEv.date,nextEv.endDate)
+       +'<span class="evb-body"><span class="evb-kind">次回イベント</span>'
+       +'<span class="evb-name">'+esc(nextEv.title)+'</span>'
+       +'<span class="evb-sub">'+esc(nextEv.venue)+'</span></span>'
+       +leftHtml(Math.max(l1,0),l1>=0&&l1<=7?'urgent':'')+'</a>';
+     }
+     var nextPt=EVB.points.filter(function(p){return daysLeft(p.date)>=0})
+       .sort(function(a,b){return D(a.date)-D(b.date)||a.seq-b.seq})[0];
+     if(nextPt){
+      var l2=daysLeft(nextPt.date);
+      html+='<a class="evb-row" href="event-'+nextPt.ev+'.html">'+dateHtml(nextPt.date)
+       +'<span class="evb-body"><span class="evb-kind">次のチケット日程</span>'
+       +'<span class="evb-badge '+nextPt.type+'">'+(BADGE[nextPt.type]||'')+'</span>'
+       +'<span class="evb-name">'+esc(nextPt.title)+(nextPt.approx?'（頃）':'')+'</span>'
+       +'<span class="evb-sub">'+esc(nextPt.sub)+'</span></span>'
+       +leftHtml(l2,nextPt.type==='sale'?'sale':(l2<=7?'urgent':''))+'</a>';
+     }
+     document.getElementById('evbRows').innerHTML=html;
+    })();
+    </script>
 <main id="main">
       <section id="news">
         <div class="wrap">
