@@ -308,6 +308,20 @@
         padding:13px 10px; border-radius:12px; font-weight:700; font-size:14px; min-height:48px;
         border:1.5px solid var(--purple); color:var(--purple-text); text-decoration:none; background:transparent; }
       .sheet .btn-sub:hover{ background:var(--surface-section); }
+      /* Event detail link from news (2026-12-18): pill in the list title
+         (same look as the 今期欄 .ev-pill) + internal button in the sheet,
+         before the external source buttons. Items opt in via data-ev. */
+      .news-ev-pill{ display:inline-flex; align-items:center; gap:4px; margin-left:10px; padding:2px 12px; min-height:1.75rem;
+        border:1px solid #c9a8d4; border-radius:999px; background:#f7effa; color:#6d4c78;
+        font-size:12px; font-weight:700; vertical-align:2px; white-space:nowrap; cursor:pointer;
+        transition:background .18s ease,border-color .18s ease,transform .18s ease; }
+      .news-ev-pill:hover{ background:#efe0f5; border-color:#9874a0; }
+      .news-ev-pill:active{ transform:scale(.97); }
+      .sheet .news-sheet-links .btn-ev{ flex:1 1 100%; display:flex; align-items:center; justify-content:center; gap:6px;
+        padding:14px; border-radius:12px; font-weight:700; font-size:15px; text-decoration:none; color:#fff;
+        background:linear-gradient(115deg,#8a6396,#b83a68); }
+      .sheet .news-sheet-links .btn-ev:hover{ filter:brightness(1.07); }
+      @media (prefers-reduced-motion:reduce){ .news-ev-pill{ transition:none; } .news-ev-pill:active{ transform:none; } }
       @media (max-width:420px){ .news-keys{ grid-template-columns:1fr 1fr; gap:8px; } .news-key{ padding:10px 12px; } .news-key-v{ font-size:14.5px; } }
       @media (max-width:640px){
         .news-item{ grid-template-columns:1fr 64px; column-gap:12px; row-gap:4px; padding:16px 4px 16px 24px; }

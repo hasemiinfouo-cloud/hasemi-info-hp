@@ -16,6 +16,18 @@
     var t = item.querySelector('.news-tag');
     return t ? t.textContent.trim() : '';
   }
+
+  /* Event detail link (2026-12-18): items about an event that has a
+     detail page (event-<slug>.html) carry data-ev="<slug>". The list
+     shows an 「イベント詳細 →」 pill (same look as the 今期欄 pill) and
+     the sheet gets an internal-link button before the external source
+     buttons. The item itself is an <a> to the source, so the pill is a
+     span whose click navigates internally instead of opening the sheet. */
+  function evSlugOf(item) {
+    var slug = item.getAttribute('data-ev');
+    return slug && /^[a-z0-9][a-z0-9-]*$/.test(slug) ? slug : '';
+  }
+  var EV_ARROW = '<svg class="ui-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg>';
   function fillPlaceholder(el, item) {
     var g = genreOf(item);
     var col = C[g] || '#9874a0';
@@ -43,6 +55,21 @@
       item.appendChild(thumb);
     }
     if (thumb.classList.contains('news-thumb-none')) fillPlaceholder(thumb, item);
+    var slug = evSlugOf(item);
+    var titleEl = item.querySelector('.news-title');
+    if (slug && titleEl) {
+      var pill = document.createElement('span');
+      pill.className = 'news-ev-pill';
+      pill.innerHTML = 'イベント詳細 ' + EV_ARROW;
+      pill.addEventListener('click', function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        window.location.href = 'event-' + slug + '.html';
+      });
+      var extIcon = titleEl.querySelector('svg.ui-ic');
+      if (extIcon) titleEl.insertBefore(pill, extIcon);
+      else titleEl.appendChild(pill);
+    }
     if (item.tagName !== 'A') {
       item.setAttribute('tabindex', '0');
       item.setAttribute('role', 'button');
@@ -219,6 +246,8 @@
   function linksHtml(item, href) {
     var links = parseJsonAttr(item, 'data-links') || [];
     var btns = [];
+    var slug = evSlugOf(item);
+    if (slug) btns.push('<a class="btn-ev" href="event-' + slug + '.html">イベント詳細ページを見る ' + EV_ARROW + '</a>');
     if (href) btns.push('<a class="btn-main" href="' + esc(href) + '" target="_blank" rel="noopener">' + esc(sourceLabelOf(href)) + ' <svg class="ui-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9 7h8v8"/></svg></a>');
     links.forEach(function (l) {
       if (l && l[0] && l[1] && l[1] !== href) {
@@ -236,7 +265,9 @@
     var titleEl = item.querySelector('.news-title');
     var img = item.querySelector('img.news-thumb');
     var href = item.tagName === 'A' ? item.getAttribute('href') : null;
-    var titleHtml = titleEl ? titleEl.innerHTML.replace(/\s*<svg class="ui-ic"[\s\S]*?<\/svg>\s*$/, '') : '';
+    var titleHtml = titleEl ? titleEl.innerHTML
+      .replace(/<span class="news-ev-pill">[\s\S]*?<\/span>/, '')
+      .replace(/\s*<svg class="ui-ic"[\s\S]*?<\/svg>\s*$/, '') : '';
     var html = '<div class="sheet-head">';
     if (tagEl) html += '<span class="' + esc(tagEl.className) + ' news-sheet-tag">' + tagEl.innerHTML + '</span>';
     else html += '<span></span>';
