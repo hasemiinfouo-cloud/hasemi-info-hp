@@ -74,13 +74,13 @@
 .sl-year.sl-current{color:#6f4f78;border-left-color:#cf4f7e}
 .sl-poster{display:flex;gap:16px;width:100%;text-align:left;background:none;border:0;border-top:1.5px solid var(--line);
  color:inherit;padding:16px 4px;align-items:flex-start}
-.sl-poster .sl-md{flex:0 0 86px;font-size:30px;font-weight:900;letter-spacing:-.03em;line-height:1;color:var(--deep)}
+.sl-poster .sl-md{flex:0 0 108px;white-space:nowrap;font-size:30px;font-weight:900;letter-spacing:-.03em;line-height:1;color:var(--deep)}
 .sl-poster .sl-md small{display:block;font-size:11px;letter-spacing:.18em;color:var(--pink);margin-top:4px}
 .sl-poster h2{font-size:17px;margin:0 0 3px;line-height:1.45}
 .sl-meta{font-size:12.5px;color:var(--muted)}
 .sl-pill{display:inline-block;padding:0 9px;border-radius:999px;border:1.5px solid var(--purple);color:var(--deep);font-size:11.5px;font-weight:800}
 .sl-detail{padding:2px 4px 22px 102px}
-@media(max-width:560px){.sl-detail{padding-left:4px}.sl-poster .sl-md{flex-basis:70px;font-size:25px}}
+@media(max-width:560px){.sl-detail{padding-left:4px}.sl-poster .sl-md{flex-basis:88px;font-size:24px}}
 .sl-meta-grid div{background:#f3edf5}
 .sl-track.sl-h{background:#f3edf5;box-shadow:inset 3px 0 0 var(--pink)}
 .sl-badge.sl-h{background:var(--pink);color:#fff}.sl-badge.sl-est{border:1px solid #c0392b;color:#c0392b}
@@ -212,7 +212,7 @@ body.sl-open .bottom-nav{display:none}
 body[data-theme] .sl-seg-ind,body[data-theme] .sl-year-ind{transition:transform .38s cubic-bezier(.32,.72,0,1),width .38s cubic-bezier(.32,.72,0,1),background .25s ease}
 body[data-theme=kessoku] .sl-seg-ind{background:#111}body[data-theme=kessoku] .sl-year-ind{background:#e5487c}
 body[data-theme=kessoku] .sl-ghost{-webkit-text-stroke-color:rgba(229,72,124,.55)}
-body[data-theme=kessoku] .sl-poster{border-top:2px solid #111}
+body[data-theme=kessoku] .sl-poster{border-top:2px solid #111;padding-left:18px;background:linear-gradient(to bottom,#ff8fb2 0 25%,#ffd23e 25% 50%,#3e7bfa 50% 75%,#e33b3b 75% 100%) no-repeat left top/7px 100%}
 body[data-theme=kessoku] .sl-poster .sl-md{color:#111;font-style:italic;transform:scaleX(.82);transform-origin:left center}
 body[data-theme=kessoku] .sl-poster h2,body[data-theme=kessoku] .sl-sheet-head h2,body[data-theme=kessoku] .sl-track .sl-t{font-weight:900;letter-spacing:-.02em}
 body[data-theme=kessoku] .sl-pill{background:#111;border-color:#111;color:#fff;transform:rotate(-1.5deg)}
@@ -386,7 +386,7 @@ body[data-theme=uma] .sl-poster h2,body[data-theme=uma] .sl-sheet-head h2,body[d
 
 <script>
       /* ---------- Last updated stamp (定期更新のたびに、この日時を更新日時に打ち替える) ---------- */
-      var LAST_UPDATED = "2026年12月19日 22:57";
+      var LAST_UPDATED = "2026年12月19日 22:59";
       document.querySelectorAll(".last-updated").forEach(function(el){ el.textContent = LAST_UPDATED; });
 
 </script>
