@@ -197,8 +197,13 @@ mark.sl-hl{background:linear-gradient(transparent 55%,rgba(207,79,126,.35) 55%);
 .sl-evbtn .sl-evchev{margin-left:auto;flex:0 0 auto}
 .sl-credits{max-width:920px;margin:0 auto;padding:0 16px 40px;font-size:12.5px;color:#756a7c;line-height:1.8}
 .sl-credits h2{font-size:14px;color:#6f4f78}
-.sl-yearbar{margin-top:6px;padding:2px}
-.sl-yearbar .sl-chip{padding:5px 12px;font-size:12.5px}
+.sl-yearbar{position:relative;margin-top:8px;padding:0 4px;gap:2px;border-bottom:1.5px solid rgba(152,116,160,.22)}
+.sl-yearbar .sl-chip{border:0;background:transparent;color:#8a7a93;padding:6px 10px 8px;font-size:13px;border-radius:8px 8px 0 0}
+.sl-yearbar .sl-chip small{opacity:.6;font-size:10.5px;margin-left:3px;font-weight:700}
+.sl-yearbar .sl-chip[aria-pressed=true]{background:transparent;color:#6f4f78}
+.sl-yearbar .sl-chip:active{transform:scale(.94)}
+.sl-year-ind{position:absolute;pointer-events:none;left:0;bottom:-1.5px;height:3px;border-radius:3px;background:#cf4f7e;
+ transition:transform .38s cubic-bezier(.32,.72,0,1),width .38s cubic-bezier(.32,.72,0,1)}
 body.sl-open .bottom-nav{display:none}
 
 </style>
@@ -233,7 +238,7 @@ body.sl-open .bottom-nav{display:none}
 <div class="sl-searchwrap"><input class="sl-search" id="q" type="search" placeholder="公演名・曲名・会場・歌唱者で検索">
 <button class="sl-clearq" id="clearq" aria-label="検索をクリア">×</button></div>
 <div class="sl-chips sl-segbar" id="cats"><span class="sl-seg-ind" id="segInd"></span></div>
-<div class="sl-chips sl-yearbar" id="years"></div></div>
+<div class="sl-chips sl-yearbar" id="years"><span class="sl-year-ind" id="yearInd"></span></div></div>
 <div class="sl-count" id="count"></div><div id="list"></div></main>
 <div class="sl-scrim" id="scrim"></div>
 <section class="sl-sheet" id="sheet" aria-hidden="true">
@@ -298,7 +303,7 @@ body.sl-open .bottom-nav{display:none}
 
 <script>
       /* ---------- Last updated stamp (定期更新のたびに、この日時を更新日時に打ち替える) ---------- */
-      var LAST_UPDATED = "2026年12月19日 21:27";
+      var LAST_UPDATED = "2026年12月19日 21:30";
       document.querySelectorAll(".last-updated").forEach(function(el){ el.textContent = LAST_UPDATED; });
 
 </script>
@@ -428,10 +433,15 @@ $("#cats").onclick=e=>{const b=e.target.closest("[data-cat]");if(!b)return;cat=b
  document.querySelectorAll("#cats .sl-chip").forEach(x=>x.setAttribute("aria-pressed",x===b));
  if(VARIANT==="F")moveSeg(b);render();};
 const YEARS=[...new Set(DATA.perfs.map(p=>p.date.slice(0,4)))].sort().reverse();
-$("#years").innerHTML=["",...YEARS].map(y=>
- `<button class="sl-chip" data-year="${y}" aria-pressed="${y===""}">${y?y+"年":"全期間"}<small>${y?DATA.perfs.filter(p=>p.date.startsWith(y)).length:DATA.perfs.length}</small></button>`).join("");
+$("#years").insertAdjacentHTML("beforeend",["",...YEARS].map(y=>
+ `<button class="sl-chip" data-year="${y}" aria-pressed="${y===""}">${y?y+"年":"全期間"}<small>${y?DATA.perfs.filter(p=>p.date.startsWith(y)).length:DATA.perfs.length}</small></button>`).join(""));
+function moveYear(b){const ind=$("#yearInd");if(!ind||!b)return;
+ ind.style.width=b.offsetWidth+"px";ind.style.transform=`translateX(${b.offsetLeft}px)`;
+ b.scrollIntoView({block:"nearest",inline:"nearest",behavior:"smooth"});}
 $("#years").onclick=e=>{const b=e.target.closest("[data-year]");if(!b)return;year=b.dataset.year;
- document.querySelectorAll("#years .sl-chip").forEach(x=>x.setAttribute("aria-pressed",x===b));render();};
+ document.querySelectorAll("#years .sl-chip").forEach(x=>x.setAttribute("aria-pressed",x===b));moveYear(b);render();};
+requestAnimationFrame(()=>moveYear(document.querySelector('[data-year=""]')));
+addEventListener("resize",()=>moveYear(document.querySelector('#years .sl-chip[aria-pressed="true"]')));
 if(VARIANT==="F"){requestAnimationFrame(()=>moveSeg(document.querySelector('[data-cat=""]')));
  addEventListener("resize",()=>moveSeg(document.querySelector('.chip[aria-pressed="true"]')));}
 $("#q").addEventListener("input",()=>{const cq=$("#clearq");
