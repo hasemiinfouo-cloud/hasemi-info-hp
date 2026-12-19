@@ -294,7 +294,7 @@ mark.sl-hl{background:linear-gradient(transparent 55%,rgba(207,79,126,.35) 55%);
 
 <script>
       /* ---------- Last updated stamp (定期更新のたびに、この日時を更新日時に打ち替える) ---------- */
-      var LAST_UPDATED = "2026年12月19日 20:26";
+      var LAST_UPDATED = "2026年12月19日 20:27";
       document.querySelectorAll(".last-updated").forEach(function(el){ el.textContent = LAST_UPDATED; });
 
 </script>
@@ -406,6 +406,7 @@ const VENUE_JP={
  "The Pier-2 Art Center in Kaohsiung, Southern Overlord（台湾・高雄）":"The Pier-2 Art Center（台湾・高雄）"};
 const venueJP=v=>v?(VENUE_JP[v]||v):"会場未確認";
 const isMC=t=>t.sec==="MC"||/^MC\d/.test(t.title);
+const normQ=s=>(s||"").normalize("NFKC").toLowerCase();
 const hc=p=>p.tracks.filter(t=>t.h&&!isMC(t)).length;
 const songCount=p=>p.tracks.filter(t=>!isMC(t)).length;
 function distParts(p){const d=p.dist,parts=[];if(!d)return parts;
@@ -487,7 +488,7 @@ function tracksHTML(p){
  let last=null,i=0;
  return p.tracks.filter(t=>!honly||t.h).map(t=>{
   const sec=t.sec!==last?`<div class="sl-sec">${esc(t.sec)}</div>`:"";last=t.sec;
-  const isHit=curQ&&(t.title.includes(curQ)||t.perf.some(n=>n.includes(curQ)));
+  const isHit=curQ&&(normQ(t.title).includes(normQ(curQ))||t.perf.some(n=>normQ(n).includes(normQ(curQ))));
   return sec+`<div class="sl-track${t.h?" sl-h":""}${isHit?" sl-hit":""}" style="--i:${i++}"><div class="sl-no">${esc(t.label)}</div><div>
    <span class="sl-t">${hl(t.title,curQ)}</span>${marksHTML(p,t)}${t.h?'<span class="sl-badge sl-h">長谷川歌唱</span>':""}
    ${t.conf!=="確定"?`<span class="sl-badge sl-est">${esc(t.conf)}</span>`:""}
@@ -538,7 +539,7 @@ function hl(text,q){
  return t.replace(re,'<mark class="sl-hl">$1</mark>');}
 function hitsHTML(p,q){
  if(!q||VARIANT!=="F")return"";
- const matched=p.tracks.filter(t=>!isMC(t)&&(t.title.includes(q)||t.perf.some(n=>n.includes(q))));
+ const matched=p.tracks.filter(t=>!isMC(t)&&(normQ(t.title).includes(normQ(q))||t.perf.some(n=>normQ(n).includes(normQ(q)))));
  if(!matched.length)return"";
  const rows=matched.slice(0,4).map((t,i)=>
   `<span class="sl-hd-row" style="animation-delay:${80+i*50}ms">
@@ -572,7 +573,7 @@ function itemHTML(p,idx){
 function render(){
  const q=$("#q").value.trim();curQ=VARIANT==="F"?q:"";
  let list=DATA.perfs.filter(p=>!cat||p.category===cat);
- if(q)list=list.filter(p=>[p.name,p.venue||"",venueJP(p.venue),p.category,...p.tracks.flatMap(t=>[t.title,...t.perf])].join(" ").includes(q));
+ if(q)list=list.filter(p=>normQ([p.name,p.venue||"",venueJP(p.venue),p.category,...p.tracks.flatMap(t=>[t.title,...t.perf])].join(" ")).includes(normQ(q)));
  $("#count").innerHTML=VARIANT==="F"&&q
   ?`「<b>${esc(q)}</b>」に一致する公演 ${list.length}件`
   :list.length+"公演";
