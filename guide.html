@@ -24,7 +24,7 @@
 .guide{margin:0;font-family:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN",sans-serif;color:#2b2135;background:#faf8fc;line-height:1.8}
 .guide .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
 .guide .hero{background:linear-gradient(160deg,#8a6a94,#826892 55%,#6f557d);color:#fff;padding:56px 0 48px}
-.guide .en{letter-spacing:.35em;font-size:12px;font-weight:700;color:#f7f2fa}
+.guide .en{display:inline-block;letter-spacing:.35em;font-size:12px;font-weight:700;color:#f7f2fa}
 .guide .hero h1{font-size:clamp(28px,5vw,42px);margin:8px 0;letter-spacing:-.01em}
 .guide .hero p{margin:0;color:#f7f2fa;max-width:640px}
 .guide .dash{height:6px;background:repeating-linear-gradient(90deg,#c0272d 0 42px,transparent 42px 64px)}
@@ -40,7 +40,7 @@
 .guide .shot img{width:100%;height:100%;object-fit:cover;object-position:top}
 .guide .body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
 .guide .chead{display:flex;align-items:center;gap:10px}
-.guide .chip{width:32px;height:32px;border-radius:50%;color:#fff;display:grid;place-items:center;flex:none}
+.guide .chip{width:32px;height:32px;border-radius:50%;color:#fff;display:grid;place-items:center;flex:none;padding:0;min-height:0;border:0}
 .guide .ic{width:18px;height:18px}
 .guide .ic.sm{width:14px;height:14px;vertical-align:-2px}
 .guide h3{margin:0;font-size:17px}
@@ -84,7 +84,8 @@
 .guide .sheet.open{transform:translateY(0)}}
 .guide .sheet-grab{position:sticky;top:0;background:#fff;padding:10px 20px 4px;z-index:2;cursor:grab;touch-action:none}
 .guide .sheet-grab::before{content:"";display:block;width:44px;height:5px;border-radius:99px;background:#d9cfe2;margin:0 auto}
-.guide .sheet-close{position:absolute;top:12px;right:14px;width:38px;height:38px;border-radius:50%;border:1px solid #e3dee9;background:#fff;display:grid;place-items:center;cursor:pointer;color:#5d4769}
+.guide .sheet-close{position:absolute;top:12px;right:14px;width:38px;height:38px;padding:0;min-height:0;border-radius:50%;border:1px solid #e3dee9;background:#fff;display:grid;place-items:center;cursor:pointer;color:#5d4769}
+.guide .sheet-close .ic{width:18px;height:18px;display:block}
 .guide .sheet-body{padding:6px 24px 28px}
 .guide .sheet-body h3{font-size:22px;margin:2px 0 4px;padding-right:44px}
 .guide .sheet-body .sub{color:#5d5170;margin:0 0 14px;font-size:14px}
@@ -109,7 +110,7 @@ body.sheet-open{overflow:hidden}
 .guide .note li{display:flex;gap:10px;align-items:flex-start;margin:8px 0}
 .guide .note .nicon{flex:none;width:26px;height:26px;border-radius:50%;background:#9874a0;color:#fff;display:grid;place-items:center;margin-top:2px}
 .guide .note .nicon .ic{width:15px;height:15px}
-.guide .sheet-head{display:flex;align-items:center;gap:12px;padding-right:44px}
+.guide .sheet-head{display:flex;align-items:center;justify-content:flex-start;gap:12px;padding-right:44px;margin-bottom:0}
 .guide .sheet-head h3{padding-right:0}
 .guide .sheet-body ul.can{list-style:none;padding-left:0}
 .guide .sheet-body ul.can li{display:flex;gap:10px;align-items:flex-start;margin:7px 0}
@@ -145,6 +146,14 @@ body.sheet-open{overflow:hidden}
 .guide main{padding-bottom:40px}
 .guide a.link{text-decoration:none}
 .guide .goto{text-decoration:none}
+.guide .chip{padding:0;min-height:0;border:0}
+.guide .mystery .chip{border:1px dashed #b9a6c7}
+.guide .sheet-close{padding:0;min-height:0}
+.guide .hero .en{display:inline-block}
+.guide .sheet{padding:0}
+.guide .sheet::before{content:none}
+.guide .sheet-head{justify-content:flex-start;margin-bottom:0}
+.guide .sheet-close .ic{width:18px;height:18px;display:block}
 
 </style>
 </head>
@@ -172,7 +181,7 @@ body.sheet-open{overflow:hidden}
 <div class="guide">
 
 <header class="hero"><div class="wrap">
-<div class="en rise" aria-label="HOW TO USE"><span style="animation-delay:0ms">H</span><span style="animation-delay:40ms">O</span><span style="animation-delay:80ms">W</span><span style="animation-delay:120ms">&nbsp;</span><span style="animation-delay:160ms">T</span><span style="animation-delay:200ms">O</span><span style="animation-delay:240ms">&nbsp;</span><span style="animation-delay:280ms">U</span><span style="animation-delay:320ms">S</span><span style="animation-delay:360ms">E</span></div>
+<div class="en">HOW TO USE</div>
 <h1>使い方ガイド</h1>
 <p>長谷川育美さんの出演・イベント・チケット日程をまとめた非公式ファンサイトです。できることが多いので、まずここからどうぞ。</p>
 </div></header><div class="dash"></div>
