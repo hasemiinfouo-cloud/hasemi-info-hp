@@ -89,8 +89,8 @@
 
 .sl-scrim{position:fixed;inset:0;background:rgba(43,36,48,.42);opacity:0;pointer-events:none;transition:opacity .3s;z-index:90}
 .sl-scrim.sl-on{opacity:1;pointer-events:auto}
-.sl-sheet{position:fixed;left:0;right:0;bottom:0;z-index:91;background:#fff;border-radius:26px 26px 0 0;
- max-height:94dvh;display:flex;flex-direction:column;transform:translateY(105%);
+.sl-sheet{padding:0;position:fixed;left:0;right:0;bottom:0;z-index:91;background:#fff;border-radius:26px 26px 0 0;
+ max-height:97dvh;display:flex;flex-direction:column;transform:translateY(105%);
  transition:transform .38s cubic-bezier(.32,.72,0,1),visibility 0s .38s;visibility:hidden;box-shadow:0 -12px 44px rgba(60,40,70,.28)}
 .sl-sheet.sl-on{transform:none;visibility:visible;transition:transform .38s cubic-bezier(.32,.72,0,1),visibility 0s}
 .sl-sheet-body{overflow-y:auto;min-height:0;flex:1;padding:10px 14px calc(16px + env(safe-area-inset-bottom));-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y}
@@ -294,7 +294,7 @@ mark.sl-hl{background:linear-gradient(transparent 55%,rgba(207,79,126,.35) 55%);
 
 <script>
       /* ---------- Last updated stamp (定期更新のたびに、この日時を更新日時に打ち替える) ---------- */
-      var LAST_UPDATED = "2026年12月19日 20:09";
+      var LAST_UPDATED = "2026年12月19日 20:26";
       document.querySelectorAll(".last-updated").forEach(function(el){ el.textContent = LAST_UPDATED; });
 
 </script>
