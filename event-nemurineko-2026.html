@@ -425,7 +425,18 @@ dl.ev-spec{font-size:15px;line-height:1.8}
 
 /* ===== 作品テーマ（2026-12-19 セットリストから展開。一覧は作品で絞った時だけ、詳細はヒーロー帯＋見出し・ボタン） ===== */
 .ev-work-controls{margin-top:2px}
-body[data-theme=kessoku] .ev-tab[aria-pressed="true"]{background:#111;border-color:#111}
+/* 上部タブ・フィルタ群のスライディングピル（2026-12-19 Motion系指示。セットリストのカテゴリピルと同じ方式） */
+.ev-segbar{position:relative;display:inline-flex;gap:2px;padding:4px;border-radius:999px;background:rgba(152,116,160,.13);flex:none}
+.ev-seg-ind{position:absolute;pointer-events:none;top:4px;left:0;height:calc(100% - 8px);border-radius:999px;background:#4a3352;box-shadow:0 4px 14px rgba(74,51,82,.3);transition:transform .38s cubic-bezier(.32,.72,0,1),width .38s cubic-bezier(.32,.72,0,1),background .25s ease}
+.ev-segbar .ev-tab{position:relative;z-index:1;border:0;background:transparent}
+.ev-segbar .ev-tab[aria-pressed="true"]{background:transparent;color:#fff}
+.ev-tab small{opacity:.65;font-size:11px;margin-left:5px;font-weight:700;font-variant-numeric:tabular-nums}
+body[data-theme=kessoku] .ev-seg-ind{background:#111}
+body[data-theme=uma] .ev-seg-ind{background:#0a7a42}
+body[data-theme=precure] .ev-segbar{background:rgba(255,255,255,.1)}
+body[data-theme=precure] .ev-seg-ind{background:linear-gradient(90deg,#4aa8dd,#9fd9f2)}
+body[data-theme=precure] .ev-segbar .ev-tab[aria-pressed="true"]{color:#0e2a3d}
+body[data-theme=wds] .ev-seg-ind{background:#8c1d2f}
 body[data-theme=kessoku] .ev-mega .out{-webkit-text-stroke-color:#111}
 body[data-theme=kessoku] .ev-mega .it{color:#e5487c}
 body[data-theme=kessoku] .ev-marquee{color:#111;border-color:#111}
@@ -435,7 +446,6 @@ body[data-theme=kessoku] .ev-row h2{display:inline-block;transform:scaleX(.82);t
 body[data-theme=kessoku] .ev-row .bigdate b{font-style:italic}
 body[data-theme=kessoku] .ev-badge{background:#111;color:#fff}
 body[data-theme=kessoku] .ev-badge.live{background:#ffe45e;color:#111}
-body[data-theme=uma] .ev-tab[aria-pressed="true"]{background:#0a7a42;border-color:#0a7a42}
 body[data-theme=uma] .ev-mega .out{-webkit-text-stroke-color:#0a7a42}
 body[data-theme=uma] .ev-mega .it{color:#0a7a42}
 body[data-theme=uma] .ev-row{border-bottom:1.5px dashed #7dbb96;box-shadow:inset 5px 0 0 #0a7a42;padding-left:16px}
@@ -448,15 +458,13 @@ body[data-theme=precure] .ev-mega .out{-webkit-text-stroke-color:#c9a227}
 body[data-theme=precure] .ev-mega .it{color:#9fd9f2}
 body[data-theme=precure] .ev-subline .jp{color:#fff;font-family:"Zen Maru Gothic",sans-serif;font-weight:900}
 body[data-theme=precure] .ev-marquee{color:#ffd76a;border-color:rgba(201,162,39,.55)}
-body[data-theme=precure] .ev-tab{color:#d8dcf6;border-color:rgba(201,162,39,.5)}
-body[data-theme=precure] .ev-tab[aria-pressed="true"]{background:linear-gradient(90deg,#4aa8dd,#9fd9f2);border-color:transparent;color:#0e2a3d}
+body[data-theme=precure] .ev-tab{color:#d8dcf6}
 body[data-theme=precure] .ev-row{border-bottom:1px solid rgba(201,162,39,.55);box-shadow:inset 4px 0 0 #7cc4ea;padding-left:16px;color:#fff}
 body[data-theme=precure] .ev-row h2{font-family:"Zen Maru Gothic",sans-serif;font-weight:900}
 body[data-theme=precure] .ev-row .bigdate b{color:#ffd76a;font-family:"Zen Maru Gothic",sans-serif;font-weight:900}
 body[data-theme=precure] .ev-row .meta,body[data-theme=precure] .ev-row .no,body[data-theme=precure] .ev-note{color:#d8dcf6}
 body[data-theme=precure] .ev-badge{background:linear-gradient(90deg,#4aa8dd,#9fd9f2);color:#0e2a3d}
 body[data-theme=precure] .evcal-head h2,body[data-theme=precure] .evcal-note,body[data-theme=precure] .evcal-legend{color:#e6eaff}
-body[data-theme=wds] .ev-tab[aria-pressed="true"]{background:#8c1d2f;border-color:#8c1d2f}
 body[data-theme=wds] .ev-mega .out{-webkit-text-stroke-color:#8c1d2f}
 body[data-theme=wds] .ev-mega .it{color:#8c1d2f}
 body[data-theme=wds] .ev-row{border-bottom:3px double #c9a227;background:#fffaf0;padding-left:14px;padding-right:10px}
@@ -719,7 +727,7 @@ body[data-theme=wds] .ev-btn{background:#8c1d2f}
 
 <script>
       /* ---------- Last updated stamp (定期更新のたびに、この日時を更新日時に打ち替える) ---------- */
-      var LAST_UPDATED = "2026年12月19日 23:08";
+      var LAST_UPDATED = "2026年12月19日 23:14";
       document.querySelectorAll(".last-updated").forEach(function(el){ el.textContent = LAST_UPDATED; });
 
 </script>

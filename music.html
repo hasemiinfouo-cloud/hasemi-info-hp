@@ -15,7 +15,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=M+PLUS+1:wght@900&family=Zen+Maru+Gothic:wght@900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <style>
 .page-head{padding:26px 0 24px}
@@ -53,39 +53,6 @@
 .mu-work-name{font-size:19px;font-weight:700;margin:0;line-height:1.4}
 .mu-work-meta{font-size:12.5px;color:var(--ink-meta);font-weight:700}
 
-/* 作品別テーマ（2026-12-19 セットリストページから展開。セクション単位） */
-.mu-work[data-theme]{border-radius:18px;padding:18px 20px 10px}
-.mu-work[data-theme=kessoku]{background:#fff;background-image:radial-gradient(#ffd7e6 1.2px,transparent 1.3px),linear-gradient(to bottom,#ff8fb2 0 25%,#ffd23e 25% 50%,#3e7bfa 50% 75%,#e33b3b 75% 100%);background-size:14px 14px,7px 100%;background-repeat:repeat,no-repeat;border:2px solid #111;padding-left:28px}
-.mu-work[data-theme=kessoku] .mu-work-head{border-bottom:2px solid #111}
-.mu-work[data-theme=kessoku] .mu-work-name,.mu-work[data-theme=kessoku] .mu-title{font-family:"M PLUS 1",sans-serif;font-weight:900}
-.mu-work[data-theme=kessoku] .mu-title{display:inline-block;transform:scaleX(.82);transform-origin:left center}
-.mu-work[data-theme=kessoku] .mu-cat{background:#111;color:#fff}
-.mu-work[data-theme=kessoku] .mu-btn.apple{background:#111;box-shadow:3px 3px 0 #e5487c}
-.mu-work[data-theme=uma]{background:#f2faf5;border:1.5px dashed #7dbb96;box-shadow:inset 5px 0 0 #0a7a42}
-.mu-work[data-theme=uma] .mu-work-head{border-bottom:2px solid #0a7a42}
-.mu-work[data-theme=uma] .mu-work-name{color:#0a7a42}
-.mu-work[data-theme=uma] .mu-work-name,.mu-work[data-theme=uma] .mu-title{font-family:"M PLUS 1",sans-serif;font-weight:900}
-.mu-work[data-theme=uma] .mu-cat{background:#0a7a42;color:#fff}
-.mu-work[data-theme=uma] .mu-btn.apple{background:#0a7a42;border-color:#0a7a42}
-.mu-work[data-theme=precure]{background:radial-gradient(500px 240px at 88% 0,rgba(90,180,230,.45),transparent 60%),linear-gradient(165deg,#11173a,#1d2658 55%,#141b3d);border:2px solid #c9a227;color:#fff}
-.mu-work[data-theme=precure] .mu-work-head{border-bottom:1.5px solid #c9a227}
-.mu-work[data-theme=precure] .mu-work-name,.mu-work[data-theme=precure] .mu-title{font-family:"Zen Maru Gothic",sans-serif;font-weight:900;color:#fff}
-.mu-work[data-theme=precure] .mu-work-meta{color:#ffd76a}
-.mu-work[data-theme=precure] .mu-song{border-bottom-color:rgba(201,162,39,.35)}
-.mu-work[data-theme=precure] .mu-artist,.mu-work[data-theme=precure] .mu-meta,.mu-work[data-theme=precure] .mu-credit{color:#d8dcf6}
-.mu-work[data-theme=precure] .mu-cat{background:linear-gradient(90deg,#4aa8dd,#9fd9f2);color:#0e2a3d}
-.mu-work[data-theme=precure] .mu-singer{background:rgba(255,255,255,.14);color:#e6eaff}
-.mu-work[data-theme=precure] .mu-singer.me{color:#9fd9f2;box-shadow:inset 0 0 0 1.5px #9fd9f2}
-.mu-work[data-theme=precure] .mu-singers-btn{color:#9fd9f2}
-.mu-work[data-theme=precure] .mu-btn{border-color:#9fd9f2;color:#9fd9f2}
-.mu-work[data-theme=precure] .mu-btn.apple{background:linear-gradient(90deg,#4aa8dd,#9fd9f2);color:#0e2a3d;border-color:transparent}
-.mu-work[data-theme=wds]{background:#fffaf0;border:1.5px solid #c9a227}
-.mu-work[data-theme=wds] .mu-work-head{border-bottom:3px double #c9a227}
-.mu-work[data-theme=wds] .mu-work-name{color:#8c1d2f}
-.mu-work[data-theme=wds] .mu-work-name,.mu-work[data-theme=wds] .mu-title{font-family:"Hiragino Mincho ProN","Yu Mincho",serif;letter-spacing:.04em}
-.mu-work[data-theme=wds] .mu-cat{background:#8c1d2f;color:#fff}
-.mu-work[data-theme=wds] .mu-btn.apple{background:#8c1d2f;border-color:#8c1d2f}
-@media(max-width:640px){.mu-work[data-theme]{padding:14px 14px 6px}.mu-work[data-theme=kessoku]{padding-left:22px}}
 /* 年表 */
 .mu-tl{position:relative;margin-left:8px;padding-left:30px}
 .mu-tl:before{content:"";position:absolute;left:7px;top:10px;bottom:10px;width:3px;border-radius:2px;background:var(--purple-soft)}
@@ -354,7 +321,7 @@ body.mu-playing{padding-bottom:124px}
 
 <script>
       /* ---------- Last updated stamp (定期更新のたびに、この日時を更新日時に打ち替える) ---------- */
-      var LAST_UPDATED = "2026年12月19日 23:08";
+      var LAST_UPDATED = "2026年12月19日 23:14";
       document.querySelectorAll(".last-updated").forEach(function(el){ el.textContent = LAST_UPDATED; });
 
 </script>
@@ -596,8 +563,7 @@ function renderWorks(list){
       var mx = years.reduce(function(a, b){ return a > b ? a : b; });
       period = (mn === mx ? mn + "年" : mn + "–" + mx + "年");
     }
-    var THEME={'ぼっち・ざ・ろっく！':'kessoku','ウマ娘 プリティーダービー':'uma','名探偵プリキュア！':'precure','ワールドダイスター':'wds'};
-    return '<section class="mu-work"'+(THEME[w]?' data-theme="'+THEME[w]+'"':'')+'><div class="mu-work-head"><h3 class="mu-work-name">' + esc(w) + '</h3>' +
+    return '<section class="mu-work"><div class="mu-work-head"><h3 class="mu-work-name">' + esc(w) + '</h3>' +
       '<span class="mu-work-meta">' + songs.length + "曲" + (period ? "　" + period : "") + '</span></div>' +
       songs.map(function(s){ return songRow(s, false); }).join("") + '</section>';
   }).join("");
