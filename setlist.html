@@ -91,16 +91,16 @@
 .sl-scrim.sl-on{opacity:1;pointer-events:auto}
 .sl-sheet{position:fixed;left:0;right:0;bottom:0;z-index:91;background:#fff;border-radius:26px 26px 0 0;
  max-height:90dvh;display:flex;flex-direction:column;transform:translateY(105%);
- transition:transform .38s cubic-bezier(.32,.72,0,1);box-shadow:0 -12px 44px rgba(60,40,70,.28)}
-.sl-sheet.sl-on{transform:none}
+ transition:transform .38s cubic-bezier(.32,.72,0,1),visibility 0s .38s;visibility:hidden;box-shadow:0 -12px 44px rgba(60,40,70,.28)}
+.sl-sheet.sl-on{transform:none;visibility:visible;transition:transform .38s cubic-bezier(.32,.72,0,1),visibility 0s}
 .sl-sheet-body{overflow-y:auto;min-height:0;flex:1;padding:4px 22px 30px;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y}
 .sl-close{position:absolute;top:12px;right:12px;width:36px;height:36px;border:0;border-radius:50%;
  background:#f3edf5;color:#6f4f78;font-size:18px;line-height:1;z-index:2;transition:transform .12s ease-out,background .15s ease}
 .sl-close:hover{background:#e9def0}.sl-close:active{transform:scale(.9)}
 @media(min-width:760px){.sl-sheet{left:50%;right:auto;bottom:auto;top:50%;width:min(880px,94vw);
  border-radius:26px;max-height:92dvh;opacity:0;transform:translate(-50%,-46%) scale(.98);
- transition:transform .34s cubic-bezier(.32,.72,0,1),opacity .24s ease}
- .sl-sheet.sl-on{opacity:1;transform:translate(-50%,-50%)}
+ transition:transform .34s cubic-bezier(.32,.72,0,1),opacity .24s ease,visibility 0s .34s}
+ .sl-sheet.sl-on{opacity:1;transform:translate(-50%,-50%);transition:transform .34s cubic-bezier(.32,.72,0,1),opacity .24s ease,visibility 0s}
  .sl-grab{display:none}
  .sl-sheet-head{padding:22px 30px 0}.sl-sheet-body{padding:4px 30px 34px}}
 .sl-grab{padding:10px 0 2px;cursor:grab;touch-action:none}
@@ -116,7 +116,7 @@
  background:#fff;border-radius:999px;padding:5px 12px;font-size:12.5px;font-weight:800;text-decoration:none}
 .sl-act.sl-playing{background:var(--pink);border-color:var(--pink);color:#fff}
 
-.sl-mark{position:relative;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;
+.sl-mark{position:relative;display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;
  margin-left:4px;border:0;background:transparent;border-radius:999px;vertical-align:-9px;padding:0;
  transition:background .15s ease,transform .12s ease-out}
 .sl-mark:hover{background:#f3edf5}.sl-mark:active{transform:scale(.9)}
@@ -152,7 +152,7 @@
 .sl-segbar{position:relative;display:flex;gap:2px;overflow-x:auto;padding:4px;margin-top:10px;
  background:rgba(152,116,160,.13);border-radius:999px;scrollbar-width:none}
 .sl-segbar::-webkit-scrollbar{display:none}
-.sl-seg-ind{position:absolute;top:4px;left:0;height:calc(100% - 8px);border-radius:999px;background:#9874a0;
+.sl-seg-ind{position:absolute;pointer-events:none;top:4px;left:0;height:calc(100% - 8px);border-radius:999px;background:#9874a0;
  box-shadow:0 4px 14px rgba(111,79,120,.35);
  transition:transform .38s cubic-bezier(.32,.72,0,1),width .38s cubic-bezier(.32,.72,0,1)}
 .sl-segbar .sl-chip{position:relative;z-index:1;flex:0 0 auto;border:0;background:transparent;color:#5d4a66;
@@ -291,7 +291,7 @@ mark.sl-hl{background:linear-gradient(transparent 55%,rgba(207,79,126,.35) 55%);
 
 <script>
       /* ---------- Last updated stamp (定期更新のたびに、この日時を更新日時に打ち替える) ---------- */
-      var LAST_UPDATED = "2026年12月19日 19:21";
+      var LAST_UPDATED = "2026年12月19日 19:25";
       document.querySelectorAll(".last-updated").forEach(function(el){ el.textContent = LAST_UPDATED; });
 
 </script>
@@ -398,17 +398,9 @@ $("#q").addEventListener("input",()=>{const cq=$("#clearq");
  if(cq)cq.classList.toggle("sl-on",!!$("#q").value);render();});
 const _cq=$("#clearq");if(_cq)_cq.onclick=()=>{$("#q").value="";_cq.classList.remove("sl-on");render();$("#q").focus();};
 const VENUE_JP={
- "Liveレストラン青山":"ライブレストラン青山","Zepp Haneda (TOKYO)":"Zepp羽田","豊洲PIT":"豊洲ピット",
- "Zepp Osaka Bayside":"Zepp大阪ベイサイド","Zepp Sapporo":"Zepp札幌","Zepp Nagoya":"Zepp名古屋",
- "Zepp Fukuoka":"Zepp福岡","Musashino Forest Sport Plaza（武蔵野の森総合スポーツプラザ）":"武蔵野の森総合スポーツプラザ",
- "NAGOYA JAMMIN'":"名古屋ジャミン","K-Arena Yokohama":"Kアリーナ横浜",
- "蘇我スポーツ公園 SUNSET STAGE":"蘇我スポーツ公園 サンセットステージ",
- "蘇我スポーツ公園 LOTUS STAGE":"蘇我スポーツ公園 ロータスステージ",
- "KINTEX Hall 9":"KINTEXホール9（韓国・高陽）",
- "NISSIN FOODS POWER STATION [REBOOT]":"ニッシンフーズ・パワーステーション［REBOOT］",
- "The Pier-2 Art Center in Kaohsiung, Southern Overlord（台湾・高雄）":"駁二芸術特区（台湾・高雄／The Pier-2 Art Center）",
- "K-Arena Yokohama CENTRAL STAGE":"Kアリーナ横浜 セントラルステージ",
- "Zepp DiverCity (TOKYO)":"Zeppダイバーシティ","SHINJUKU LOFT":"新宿ロフト"};
+ "Musashino Forest Sport Plaza（武蔵野の森総合スポーツプラザ）":"武蔵野の森総合スポーツプラザ",
+ "KINTEX Hall 9":"KINTEX Hall 9（韓国・高陽）",
+ "The Pier-2 Art Center in Kaohsiung, Southern Overlord（台湾・高雄）":"The Pier-2 Art Center（台湾・高雄）"};
 const venueJP=v=>v?(VENUE_JP[v]||v):"会場未確認";
 const hc=p=>p.tracks.filter(t=>t.h).length;
 function distParts(p){const d=p.dist,parts=[];if(!d)return parts;
@@ -455,14 +447,14 @@ function marksHTML(p,t){
   const opts=vs.map(v=>({label:v.label,sub:"Apple Music",url:v.url,same:v.perf===p.id}));
   out.push(opts.length===1
    ?`<a class="sl-mark" href="${esc(opts[0].url)}" target="_blank" rel="noopener" aria-label="Apple Musicで聴く" title="Apple Music">${ICON_APPLE}</a>`
-   :`<button class="sl-mark" data-pop='${esc(JSON.stringify({head:"Apple Music",opts}))}' aria-label="Apple Musicの版を選ぶ" title="Apple Music（ライブ版あり）">${ICON_APPLE}<span class="sl-dot"></span></button>`);}
+   :`<button class="sl-mark" data-pop="${encodeURIComponent(JSON.stringify({head:'Apple Music',opts}))}" aria-label="Apple Musicの版を選ぶ" title="Apple Music（ライブ版あり）">${ICON_APPLE}<span class="sl-dot"></span></button>`);}
  const ytList=VARIANT==="F"?(t.ytall||[]):(t.yt||[]);
  if(ytList.length){
   const opts=ytList.map(y=>({label:y.label,sub:"YouTube",url:y.url,same:y.perf===p.id,group:y.kind}));
   const same=opts.some(o=>o.same);
   out.push(opts.length===1
    ?`<a class="sl-mark" href="${esc(opts[0].url)}" target="_blank" rel="noopener" aria-label="YouTubeで見る" title="YouTube ${esc(opts[0].label)}">${same?ICON_YT_SAME:ICON_YT}</a>`
-   :`<button class="sl-mark" data-pop='${esc(JSON.stringify({head:"YouTube",opts}))}' aria-label="YouTubeの映像を選ぶ" title="YouTube">${same?ICON_YT_SAME:ICON_YT}</button>`);}
+   :`<button class="sl-mark" data-pop="${encodeURIComponent(JSON.stringify({head:'YouTube',opts}))}" aria-label="YouTubeの映像を選ぶ" title="YouTube">${same?ICON_YT_SAME:ICON_YT}</button>`);}
  return out.join("");}
 let _popBtn=null;
 function closePop(){const pop=$("#pop");if(!pop)return;
@@ -472,7 +464,7 @@ function bindMarks(scope){
  scope.querySelectorAll("[data-pop]").forEach(b=>b.onclick=e=>{
   e.stopPropagation();
   if(_popBtn===b){closePop();return;}
-  const data=JSON.parse(b.dataset.pop),pop=$("#pop");
+  const data=JSON.parse(decodeURIComponent(b.dataset.pop)),pop=$("#pop");
   let lastG=null;
   pop.innerHTML=`<div class="sl-ph">${esc(data.head)}</div>`+data.opts.map(o=>{
    const gh=o.group&&o.group!==lastG?`<div class="sl-pg">${esc(o.group)}</div>`:"";lastG=o.group;
@@ -611,7 +603,7 @@ function openSheet(p,fromUrl){
  $("#sheetBody").innerHTML=detailHTML(p);
  $("#sheetBody").scrollTop=0;
  bindDetail($("#sheetBody"),p);
- if(curQ){const hit=$("#sheetBody .track.hit");
+ if(curQ){const hit=$("#sheetBody .sl-track.sl-hit");
   if(hit)setTimeout(()=>hit.scrollIntoView({block:"center",behavior:"smooth"}),420);}
  $("#scrim").classList.add("sl-on");$("#sheet").classList.add("sl-on");
  $("#sheet").setAttribute("aria-hidden","false");document.body.style.overflow="hidden";document.documentElement.style.overflow="hidden";}
