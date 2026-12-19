@@ -456,7 +456,7 @@ function marksHTML(p,t){
   const same=opts.some(o=>o.same);
   out.push(opts.length===1
    ?`<a class="sl-mark" href="${esc(opts[0].url)}" target="_blank" rel="noopener" aria-label="YouTubeで見る" title="YouTube ${esc(opts[0].label)}">${same?ICON_YT_SAME:ICON_YT}</a>`
-   :`<button class="sl-mark" data-pop="${encodeURIComponent(JSON.stringify({head:'YouTube',opts}))}" aria-label="YouTubeの映像を選ぶ" title="YouTube">${same?ICON_YT_SAME:ICON_YT}</button>`);}
+   :`<button class="sl-mark" data-pop="${encodeURIComponent(JSON.stringify({head:'YouTube',opts}))}" aria-label="YouTubeの映像を選ぶ" title="YouTube（映像が複数あります）">${same?ICON_YT_SAME:ICON_YT}<span class="sl-dot"></span></button>`);}
  return out.join("");}
 let _popBtn=null;
 function closePop(){const pop=$("#pop");if(!pop)return;
