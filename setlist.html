@@ -291,7 +291,7 @@ mark.sl-hl{background:linear-gradient(transparent 55%,rgba(207,79,126,.35) 55%);
 
 <script>
       /* ---------- Last updated stamp (定期更新のたびに、この日時を更新日時に打ち替える) ---------- */
-      var LAST_UPDATED = "2026年12月19日 19:29";
+      var LAST_UPDATED = "2026年12月19日 19:36";
       document.querySelectorAll(".last-updated").forEach(function(el){ el.textContent = LAST_UPDATED; });
 
 </script>
@@ -402,7 +402,9 @@ const VENUE_JP={
  "KINTEX Hall 9":"KINTEX Hall 9（韓国・高陽）",
  "The Pier-2 Art Center in Kaohsiung, Southern Overlord（台湾・高雄）":"The Pier-2 Art Center（台湾・高雄）"};
 const venueJP=v=>v?(VENUE_JP[v]||v):"会場未確認";
-const hc=p=>p.tracks.filter(t=>t.h).length;
+const isMC=t=>t.sec==="MC"||/^MC\d/.test(t.title);
+const hc=p=>p.tracks.filter(t=>t.h&&!isMC(t)).length;
+const songCount=p=>p.tracks.filter(t=>!isMC(t)).length;
 function distParts(p){const d=p.dist,parts=[];if(!d)return parts;
  const add=(lab,x)=>{if(x&&x.status&&x.status!=="未確認")
   parts.push(`${lab}：${esc(x.status)}${x.title?"「"+esc(x.title)+"」":""}${x.platform?"（"+esc(x.platform)+"）":""}`);};
@@ -501,7 +503,7 @@ function detailHTML(p){
   <div><b>日程</b>${p.date}${p.session?"（"+esc(p.session)+"）":""}</div>
   <div><b>会場</b>${esc(venueJP(p.venue))}</div>
   <div><b>カテゴリ</b>${esc(p.category)}</div>
-  <div><b>曲数</b>全${p.tracks.length}曲中 長谷川歌唱${hc(p)}曲</div></div>
+  <div><b>曲数</b>全${songCount(p)}曲中 長谷川歌唱${hc(p)}曲</div></div>
   ${dist.length?`<div style="font-size:13px">${dist.join("／")}</div>`:""}
   ${p.eventPage?`<a class="sl-evbtn" href="${p.eventPage}"><span>イベント詳細ページを見る<small>出演者・チケット・配信・物販・アクセスなど</small></span><svg class="sl-evchev" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>`:""}
   <label class="sl-toggle"><input type="checkbox" data-honly ${honly?"checked":""}>長谷川歌唱曲のみ</label>
@@ -533,7 +535,7 @@ function hl(text,q){
  return t.replace(re,'<mark class="sl-hl">$1</mark>');}
 function hitsHTML(p,q){
  if(!q||VARIANT!=="F")return"";
- const matched=p.tracks.filter(t=>t.title.includes(q)||t.perf.some(n=>n.includes(q)));
+ const matched=p.tracks.filter(t=>!isMC(t)&&(t.title.includes(q)||t.perf.some(n=>n.includes(q))));
  if(!matched.length)return"";
  const rows=matched.slice(0,4).map((t,i)=>
   `<span class="sl-hd-row" style="animation-delay:${80+i*50}ms">
@@ -550,7 +552,7 @@ function itemHTML(p,idx){
  const open=openId===p.id,md=p.date.slice(5).replace("-","/"),y=p.date.slice(0,4);
  const title=`<span class="sl-pill">${esc(p.category)}</span>
   <h2>${hl(p.name,curQ)}${p.session?"（"+esc(p.session)+"）":""}</h2>
-  <div class="sl-meta">${hl(venueJP(p.venue),curQ)}｜全${p.tracks.length}曲中 長谷川歌唱${hc(p)}曲</div>${hitsHTML(p,curQ)}`;
+  <div class="sl-meta">${hl(venueJP(p.venue),curQ)}｜全${songCount(p)}曲中 長谷川歌唱${hc(p)}曲</div>${hitsHTML(p,curQ)}`;
  if(VARIANT==="A")return `<button class="sl-row" data-open="${p.id}">
    <span class="sl-date"><span class="sl-y">${y}</span><br><span class="sl-md">${md}</span></span>
    <span style="flex:1">${title}</span>${chev}</button>`;
@@ -598,7 +600,7 @@ function openSheet(p,fromUrl){
  $("#sheetHead").innerHTML=`<span class="sl-pill">${esc(p.category)}</span>
   <h2>${hl(p.name,curQ)}${p.session?"（"+esc(p.session)+"）":""}</h2>
   <div class="sl-hero-band"><div><b>${p.date.slice(5).replace("-","/")}</b><span>${p.date.slice(0,4)}年</span></div>
-  <div><b>${hc(p)}曲</b><span>長谷川歌唱（全${p.tracks.length}曲中）</span></div>
+  <div><b>${hc(p)}曲</b><span>長谷川歌唱（全${songCount(p)}曲中）</span></div>
   <div><b style="font-size:15px;padding-top:5px">${hl(venueJP(p.venue),curQ)}</b><span>会場</span></div></div>`;
  $("#sheetBody").innerHTML=detailHTML(p);
  $("#sheetBody").scrollTop=0;
