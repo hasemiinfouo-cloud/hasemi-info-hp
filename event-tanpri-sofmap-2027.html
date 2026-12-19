@@ -16,7 +16,7 @@
 <meta name="twitter:image" content="https://hasemiinfouo-cloud.github.io/hasemi-info-hp/ogp-event-tanpri-sofmap-2027.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600;700;800;900&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600;700;800;900&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=M+PLUS+1:wght@900&family=Zen+Maru+Gothic:wght@900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <style>
 body.ev-body{background:linear-gradient(180deg,#f3eaf7 0%,#fbf9fc 38%,#fdf8fa 68%,#f7f0f5 100%)}
@@ -422,9 +422,77 @@ dl.ev-spec{font-size:15px;line-height:1.8}
 .evcal-planner-scroll.can-scroll{-webkit-mask-image:linear-gradient(90deg,#000 94%,transparent);
  mask-image:linear-gradient(90deg,#000 94%,transparent)}
 
+
+/* ===== 作品テーマ（2026-12-19 セットリストから展開。一覧は作品で絞った時だけ、詳細はヒーロー帯＋見出し・ボタン） ===== */
+.ev-work-controls{margin-top:2px}
+body[data-theme=kessoku] .ev-tab[aria-pressed="true"]{background:#111;border-color:#111}
+body[data-theme=kessoku] .ev-mega .out{-webkit-text-stroke-color:#111}
+body[data-theme=kessoku] .ev-mega .it{color:#e5487c}
+body[data-theme=kessoku] .ev-marquee{color:#111;border-color:#111}
+body[data-theme=kessoku] .ev-row{border-bottom:2px solid #111;padding-left:18px;background:linear-gradient(to bottom,#ff8fb2 0 25%,#ffd23e 25% 50%,#3e7bfa 50% 75%,#e33b3b 75% 100%) no-repeat left top/7px 100%}
+body[data-theme=kessoku] .ev-row h2,body[data-theme=kessoku] .ev-row .bigdate b{font-family:"M PLUS 1",sans-serif;font-weight:900}
+body[data-theme=kessoku] .ev-row h2{display:inline-block;transform:scaleX(.82);transform-origin:left center}
+body[data-theme=kessoku] .ev-row .bigdate b{font-style:italic}
+body[data-theme=kessoku] .ev-badge{background:#111;color:#fff}
+body[data-theme=kessoku] .ev-badge.live{background:#ffe45e;color:#111}
+body[data-theme=uma] .ev-tab[aria-pressed="true"]{background:#0a7a42;border-color:#0a7a42}
+body[data-theme=uma] .ev-mega .out{-webkit-text-stroke-color:#0a7a42}
+body[data-theme=uma] .ev-mega .it{color:#0a7a42}
+body[data-theme=uma] .ev-row{border-bottom:1.5px dashed #7dbb96;box-shadow:inset 5px 0 0 #0a7a42;padding-left:16px}
+body[data-theme=uma] .ev-row h2,body[data-theme=uma] .ev-row .bigdate b{font-family:"M PLUS 1",sans-serif;font-weight:900}
+body[data-theme=uma] .ev-row .bigdate b{color:#0a7a42;font-style:italic}
+body[data-theme=uma] .ev-badge{background:#0a7a42;color:#fff}
+body[data-theme=precure]:has(#ev-app){background:linear-gradient(180deg,#11173a,#1d2658 40%,#141b3d)}
+body[data-theme=precure]:has(#ev-app) .ev-main{color:#fff}
+body[data-theme=precure] .ev-mega .out{-webkit-text-stroke-color:#c9a227}
+body[data-theme=precure] .ev-mega .it{color:#9fd9f2}
+body[data-theme=precure] .ev-subline .jp{color:#fff;font-family:"Zen Maru Gothic",sans-serif;font-weight:900}
+body[data-theme=precure] .ev-marquee{color:#ffd76a;border-color:rgba(201,162,39,.55)}
+body[data-theme=precure] .ev-tab{color:#d8dcf6;border-color:rgba(201,162,39,.5)}
+body[data-theme=precure] .ev-tab[aria-pressed="true"]{background:linear-gradient(90deg,#4aa8dd,#9fd9f2);border-color:transparent;color:#0e2a3d}
+body[data-theme=precure] .ev-row{border-bottom:1px solid rgba(201,162,39,.55);box-shadow:inset 4px 0 0 #7cc4ea;padding-left:16px;color:#fff}
+body[data-theme=precure] .ev-row h2{font-family:"Zen Maru Gothic",sans-serif;font-weight:900}
+body[data-theme=precure] .ev-row .bigdate b{color:#ffd76a;font-family:"Zen Maru Gothic",sans-serif;font-weight:900}
+body[data-theme=precure] .ev-row .meta,body[data-theme=precure] .ev-row .no,body[data-theme=precure] .ev-note{color:#d8dcf6}
+body[data-theme=precure] .ev-badge{background:linear-gradient(90deg,#4aa8dd,#9fd9f2);color:#0e2a3d}
+body[data-theme=precure] .evcal-head h2,body[data-theme=precure] .evcal-note,body[data-theme=precure] .evcal-legend{color:#e6eaff}
+body[data-theme=wds] .ev-tab[aria-pressed="true"]{background:#8c1d2f;border-color:#8c1d2f}
+body[data-theme=wds] .ev-mega .out{-webkit-text-stroke-color:#8c1d2f}
+body[data-theme=wds] .ev-mega .it{color:#8c1d2f}
+body[data-theme=wds] .ev-row{border-bottom:3px double #c9a227;background:#fffaf0;padding-left:14px;padding-right:10px}
+body[data-theme=wds] .ev-row h2,body[data-theme=wds] .ev-row .bigdate b{font-family:"Hiragino Mincho ProN","Yu Mincho",serif;letter-spacing:.04em}
+body[data-theme=wds] .ev-row .bigdate b{color:#8c1d2f}
+body[data-theme=wds] .ev-badge{background:#fffaf0;border:1px solid #c9a227;color:#8c1d2f}
+/* 詳細ヒーロー帯 */
+body[data-theme=kessoku] .ev-dhero{border:3px solid #111;box-shadow:8px 8px 0 #e5487c}
+body[data-theme=kessoku] .ev-dhero::before{content:"";position:absolute;left:0;top:0;bottom:0;width:8px;z-index:2;background:linear-gradient(to bottom,#ff8fb2 0 25%,#ffd23e 25% 50%,#3e7bfa 50% 75%,#e33b3b 75% 100%)}
+body[data-theme=kessoku] .ev-dhero h1{font-family:"M PLUS 1",sans-serif;font-weight:900;transform:scaleX(.82);transform-origin:left bottom}
+body[data-theme=kessoku] .ev-dhero .genre{color:#ffd7e6}
+body[data-theme=kessoku] section.ev-box h2 .en{color:#e5487c}
+body[data-theme=kessoku] .ev-btn{background:#111;box-shadow:4px 4px 0 #e5487c}
+body[data-theme=kessoku] .ev-cast span.me{background:#111;border-color:#111}
+body[data-theme=uma] .ev-dhero{border:3px solid #0a7a42}
+body[data-theme=uma] .ev-dhero h1{font-family:"M PLUS 1",sans-serif;font-weight:900}
+body[data-theme=uma] .ev-dhero .genre{color:#bff0d2}
+body[data-theme=uma] section.ev-box h2 .en{color:#0a7a42}
+body[data-theme=uma] .ev-btn{background:#0a7a42}
+body[data-theme=uma] .ev-cast span.me{background:#0a7a42;border-color:#0a7a42}
+body[data-theme=precure] .ev-dhero{border:2px solid #c9a227}
+body[data-theme=precure] .ev-dhero::after{background:radial-gradient(560px 300px at 88% 0,rgba(90,180,230,.5),transparent 60%),linear-gradient(180deg,rgba(17,23,58,.25) 30%,rgba(17,23,58,.94) 88%)}
+body[data-theme=precure] .ev-dhero h1{font-family:"Zen Maru Gothic",sans-serif;font-weight:900}
+body[data-theme=precure] .ev-dhero .genre{color:#ffd76a}
+body[data-theme=precure] .ev-dhero .meta{color:#d8dcf6}
+body[data-theme=precure] section.ev-box{color:#2b2430}
+body[data-theme=precure] section.ev-box h2 .en{color:#b8860b}
+body[data-theme=precure] .ev-btn{background:linear-gradient(90deg,#4aa8dd,#9fd9f2);color:#0e2a3d}
+body[data-theme=wds] .ev-dhero{border:3px double #c9a227;outline:1.5px solid #8c1d2f}
+body[data-theme=wds] .ev-dhero h1{font-family:"Hiragino Mincho ProN","Yu Mincho",serif;letter-spacing:.04em}
+body[data-theme=wds] .ev-dhero .genre{color:#ffe9a8}
+body[data-theme=wds] section.ev-box h2 .en{color:#8c1d2f}
+body[data-theme=wds] .ev-btn{background:#8c1d2f}
 </style>
 </head>
-<body class="ev-body">
+<body class="ev-body" data-theme="precure">
 <div class="ev-progress" aria-hidden="true"></div>
     <nav class="nav" aria-label="ページ内メニュー">
       <div class="nav-in">
@@ -651,7 +719,7 @@ dl.ev-spec{font-size:15px;line-height:1.8}
 
 <script>
       /* ---------- Last updated stamp (定期更新のたびに、この日時を更新日時に打ち替える) ---------- */
-      var LAST_UPDATED = "2026年12月18日 22:35";
+      var LAST_UPDATED = "2026年12月19日 23:08";
       document.querySelectorAll(".last-updated").forEach(function(el){ el.textContent = LAST_UPDATED; });
 
 </script>
