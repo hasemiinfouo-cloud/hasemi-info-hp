@@ -541,12 +541,12 @@ function haystack(e){
   return [e.full_title, e.corners.join(" "), e.special||"", e.photo_theme||"",
     (e.photo_posts||[]).map(p=>p.label).join(" "),
     e.dokokara||"", e.guest||"", (e.topics||[]).join(" "), e.desc||"",
-    e.num!=null ? "第"+e.num+"回 #"+e.num : ""].join(" ").toLowerCase();
+    e.num!=null ? "第"+e.num+"回 #"+e.num : ""].join(" ").normalize("NFKC").toLowerCase();
 }
 EPS.forEach(e => e._hay = haystack(e));
 
 function filtered(){
-  const q = state.q.trim().toLowerCase();
+  const q = state.q.trim().normalize("NFKC").toLowerCase();
   const terms = q ? queryTerms(q) : [];
   const r = EPS.filter(e => {
     if(state.kind !== "all" && e.kind !== state.kind) return false;

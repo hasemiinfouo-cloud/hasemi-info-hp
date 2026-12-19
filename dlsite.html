@@ -414,7 +414,7 @@ function esc(s){ return String(s == null ? "" : s).replace(/[&<>\"']/g, function
 function fmtDate(d){ if(!d) return ""; var p = d.split("-"); return p[0] + "年" + (+p[1]) + "月" + (+p[2]) + "日"; }
 function todayStr(){ var n = new Date(); return n.getFullYear() + "-" + ("0"+(n.getMonth()+1)).slice(-2) + "-" + ("0"+n.getDate()).slice(-2); }
 function filtered(){
-  var q = state.q.trim().toLowerCase();
+  var q = state.q.trim().normalize("NFKC").toLowerCase();
   return WORKS.filter(function(w){
     if (state.age !== "all" && w.age !== state.age) return false;
     if (state.circle && w.circle !== state.circle) return false;

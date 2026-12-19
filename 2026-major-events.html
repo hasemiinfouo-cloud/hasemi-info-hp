@@ -562,11 +562,11 @@ document.querySelectorAll(".last-updated").forEach(function(el){ el.textContent 
         var precureOnly = false;
 
         function apply(){
-          var q = searchInput.value.trim().toLowerCase();
+          var q = searchInput.value.trim().normalize("NFKC").toLowerCase();
           var shown = 0;
           rows.forEach(function(r){
             var okTag = activeTag==='all' || r.getAttribute('data-tag')===activeTag;
-            var okQ = !q || r.getAttribute('data-title').toLowerCase().indexOf(q)>-1;
+            var okQ = !q || r.getAttribute('data-title').normalize('NFKC').toLowerCase().indexOf(q)>-1;
             var okP = !precureOnly || r.classList.contains('is-precure');
             var ok = okTag && okQ && okP;
             r.hidden = !ok; if(ok) shown++;

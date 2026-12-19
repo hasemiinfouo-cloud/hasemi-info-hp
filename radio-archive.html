@@ -426,8 +426,8 @@ function matches(r){
     if(state.year === '不明' ? /^\d{4}$/.test(y) : y !== state.year) return false;
   }
   if(state.q){
-    const hay = [PROGS[r.p].name, r.t, r.g, r.n, epLabel(r)].join(' ').toLowerCase();
-    if(!hay.includes(state.q.toLowerCase())) return false;
+    const hay = [PROGS[r.p].name, r.t, r.g, r.n, epLabel(r)].join(' ').normalize('NFKC').toLowerCase();
+    if(!hay.includes(state.q.normalize("NFKC").toLowerCase())) return false;
   }
   return true;
 }

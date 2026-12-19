@@ -197,13 +197,13 @@
       var curYear = "2026";
       var curRank = "main";
       function renderWorks(){
-        var q = document.getElementById("worksSearch").value.trim();
+        var q = document.getElementById("worksSearch").value.trim().normalize("NFKC").toLowerCase();
         var list = WORKS.filter(function(w){
           if (curCat !== "all" && w.c !== curCat) return false;
           if (curYear !== "all" && String(w.y) !== curYear) return false;
           if (curRank === "main" && !w.m) return false;
           if (curRank === "sub" && w.m) return false;
-          if (q && (w.t + " " + w.r + " " + (w.y || "")).indexOf(q) === -1) return false;
+          if (q && (w.t + " " + w.r + " " + (w.y || "")).normalize("NFKC").toLowerCase().indexOf(q) === -1) return false;
           return true;
         });
         if (curSort === "curated"){

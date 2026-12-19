@@ -439,7 +439,7 @@ function sortByDate(list){
   return dated.concat(undated);
 }
 function filtered(){
-  var q = state.q.trim().toLowerCase();
+  var q = state.q.trim().normalize("NFKC").toLowerCase();
   return SONGS.filter(function(s){
     if (state.cat !== "all" && CAT_OF[s.category] !== state.cat) return false;
     if (state.work && groupOf(s) !== state.work) return false;
