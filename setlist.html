@@ -68,8 +68,10 @@
 .sl-search{padding:12px 16px;border:1.5px solid var(--line);border-radius:14px;background:rgba(255,255,255,.85)}
 .sl-chip{border-color:var(--purple);background:#fff;color:var(--deep)}
 .sl-chip[aria-pressed=true]{background:var(--deep);border-color:var(--deep);color:#fff}
-.sl-year{position:sticky;top:150px;z-index:5;background:rgba(255,255,255,.82);backdrop-filter:blur(12px);
- font-size:13px;font-weight:900;letter-spacing:.24em;color:var(--purple);padding:12px 2px 6px;margin-top:18px}
+.sl-year{position:sticky;top:var(--sl-sticky-top,196px);z-index:5;background:rgba(255,255,255,.85);backdrop-filter:blur(12px);
+ font-size:13px;font-weight:900;letter-spacing:.24em;color:#8a7a93;padding:12px 2px 6px 14px;margin-top:18px;
+ border-left:3px solid transparent;transition:color .25s ease,border-color .25s ease}
+.sl-year.sl-current{color:#6f4f78;border-left-color:#cf4f7e}
 .sl-poster{display:flex;gap:16px;width:100%;text-align:left;background:none;border:0;border-top:1.5px solid var(--line);
  color:inherit;padding:16px 4px;align-items:flex-start}
 .sl-poster .sl-md{flex:0 0 86px;font-size:30px;font-weight:900;letter-spacing:-.03em;line-height:1;color:var(--deep)}
@@ -303,7 +305,7 @@ body.sl-open .bottom-nav{display:none}
 
 <script>
       /* ---------- Last updated stamp (定期更新のたびに、この日時を更新日時に打ち替える) ---------- */
-      var LAST_UPDATED = "2026年12月19日 22:13";
+      var LAST_UPDATED = "2026年12月19日 22:14";
       document.querySelectorAll(".last-updated").forEach(function(el){ el.textContent = LAST_UPDATED; });
 
 </script>
@@ -447,6 +449,18 @@ if(VARIANT==="F"){requestAnimationFrame(()=>moveSeg(document.querySelector('[dat
 $("#q").addEventListener("input",()=>{const cq=$("#clearq");
  if(cq)cq.classList.toggle("sl-on",!!$("#q").value);render();});
 const _cq=$("#clearq");if(_cq)_cq.onclick=()=>{$("#q").value="";_cq.classList.remove("sl-on");render();$("#q").focus();};
+
+function syncSticky(){const tb=document.querySelector(".sl-toolbar");
+ if(tb)document.documentElement.style.setProperty("--sl-sticky-top",(56+tb.offsetHeight)+"px");}
+syncSticky();addEventListener("resize",syncSticky);
+let spyTick=false;
+addEventListener("scroll",()=>{if(spyTick)return;spyTick=true;requestAnimationFrame(()=>{spyTick=false;
+ const line=56+(document.querySelector(".sl-toolbar")?.offsetHeight||140)+30;
+ let cur=null;document.querySelectorAll(".sl-year").forEach(h=>{
+  const on=h.getBoundingClientRect().top<=line;h.classList.toggle("sl-current",on);if(on)cur=h.dataset.y;});
+ if(!year&&cur){const b=document.querySelector(`[data-year="${cur}"]`);
+  document.querySelectorAll("#years .sl-chip").forEach(x=>x.setAttribute("aria-pressed",x===b));moveYear(b);}
+});},{passive:true});
 const VENUE_JP={
  "Musashino Forest Sport Plaza（武蔵野の森総合スポーツプラザ）":"武蔵野の森総合スポーツプラザ",
  "KINTEX Hall 9":"KINTEX Hall 9（韓国・高陽）",
@@ -627,7 +641,7 @@ function render(){
  if(VARIANT==="C"||VARIANT==="D"||(VARIANT==="E"||VARIANT==="F")){
   let lastY=null;
   $("#list").innerHTML=list.map((p,i)=>{
-   const y=p.date.slice(0,4),head=y!==lastY?`<div class="sl-year">${y}</div>`:"";lastY=y;
+   const y=p.date.slice(0,4),head=y!==lastY?`<div class="sl-year" data-y="${y}">${y}</div>`:"";lastY=y;
    return head+itemHTML(p,i);}).join("")||(VARIANT==="F"?'<p style="opacity:.65;padding:36px 20px;text-align:center">一致する公演がありません。<br>曲名・会場・歌唱者でも検索できます。</p>':'<p style="opacity:.6;padding:30px;text-align:center">該当なし</p>');
  }else{
   $("#list").innerHTML=list.map(itemHTML).join("")||(VARIANT==="F"?'<p style="opacity:.65;padding:36px 20px;text-align:center">一致する公演がありません。<br>曲名・会場・歌唱者でも検索できます。</p>':'<p style="opacity:.6;padding:30px;text-align:center">該当なし</p>');
