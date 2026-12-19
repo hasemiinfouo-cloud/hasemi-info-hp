@@ -93,7 +93,16 @@
  max-height:90dvh;display:flex;flex-direction:column;transform:translateY(105%);
  transition:transform .38s cubic-bezier(.32,.72,0,1);box-shadow:0 -12px 44px rgba(60,40,70,.28)}
 .sl-sheet.sl-on{transform:none}
-@media(min-width:760px){.sl-sheet{left:auto;right:22px;bottom:22px;width:min(580px,92vw);border-radius:26px}}
+.sl-sheet-body{overflow-y:auto;min-height:0;flex:1;padding:4px 22px 30px;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y}
+.sl-close{position:absolute;top:12px;right:12px;width:36px;height:36px;border:0;border-radius:50%;
+ background:#f3edf5;color:#6f4f78;font-size:18px;line-height:1;z-index:2;transition:transform .12s ease-out,background .15s ease}
+.sl-close:hover{background:#e9def0}.sl-close:active{transform:scale(.9)}
+@media(min-width:760px){.sl-sheet{left:50%;right:auto;bottom:auto;top:50%;width:min(880px,94vw);
+ border-radius:26px;max-height:92dvh;opacity:0;transform:translate(-50%,-46%) scale(.98);
+ transition:transform .34s cubic-bezier(.32,.72,0,1),opacity .24s ease}
+ .sl-sheet.sl-on{opacity:1;transform:translate(-50%,-50%)}
+ .sl-grab{display:none}
+ .sl-sheet-head{padding:22px 30px 0}.sl-sheet-body{padding:4px 30px 34px}}
 .sl-grab{padding:10px 0 2px;cursor:grab;touch-action:none}
 .sl-grab i{display:block;width:44px;height:5px;border-radius:3px;background:#d8c9e0;margin:0 auto}
 .sl-sheet-head{padding:8px 22px 0;touch-action:none}
@@ -222,6 +231,7 @@ mark.sl-hl{background:linear-gradient(transparent 55%,rgba(207,79,126,.35) 55%);
 <div class="sl-scrim" id="scrim"></div>
 <section class="sl-sheet" id="sheet" aria-hidden="true">
 <div class="sl-grab" id="grab"><i></i></div>
+<button class="sl-close" id="sheetClose" aria-label="閉じる">×</button>
 <div class="sl-sheet-head" id="sheetHead"></div>
 <div class="sl-sheet-body" id="sheetBody"></div></section>
 <div class="sl-pop" id="pop" role="menu" aria-hidden="true"></div>
@@ -281,7 +291,7 @@ mark.sl-hl{background:linear-gradient(transparent 55%,rgba(207,79,126,.35) 55%);
 
 <script>
       /* ---------- Last updated stamp (定期更新のたびに、この日時を更新日時に打ち替える) ---------- */
-      var LAST_UPDATED = "2026年12月19日 19:16";
+      var LAST_UPDATED = "2026年12月19日 19:21";
       document.querySelectorAll(".last-updated").forEach(function(el){ el.textContent = LAST_UPDATED; });
 
 </script>
@@ -587,8 +597,12 @@ function toggle(id,btn){
  if(openId&&btn){const el=document.querySelector(`[data-open="${id}"]`);
   if(el&&el.getBoundingClientRect().top<0)el.scrollIntoView({block:"start",behavior:"smooth"});}}
 /* --- 案A sheet --- */
-function openSheet(p){
+let _pushed=false;
+function requestClose(){if(_pushed){_pushed=false;history.back();}else closeSheet();}
+addEventListener("popstate",()=>{if(openId){_pushed=false;closeSheet();}});
+function openSheet(p,fromUrl){
  openId=p.id;
+ if(!fromUrl){history.pushState({perf:p.id},"","?perf="+encodeURIComponent(p.id));_pushed=true;}
  $("#sheetHead").innerHTML=`<span class="sl-pill">${esc(p.category)}</span>
   <h2>${hl(p.name,curQ)}${p.session?"（"+esc(p.session)+"）":""}</h2>
   <div class="sl-hero-band"><div><b>${p.date.slice(5).replace("-","/")}</b><span>${p.date.slice(0,4)}年</span></div>
@@ -600,20 +614,21 @@ function openSheet(p){
  if(curQ){const hit=$("#sheetBody .track.hit");
   if(hit)setTimeout(()=>hit.scrollIntoView({block:"center",behavior:"smooth"}),420);}
  $("#scrim").classList.add("sl-on");$("#sheet").classList.add("sl-on");
- $("#sheet").setAttribute("aria-hidden","false");document.body.style.overflow="hidden";}
+ $("#sheet").setAttribute("aria-hidden","false");document.body.style.overflow="hidden";document.documentElement.style.overflow="hidden";}
 function closeSheet(){stopPreview();closePop();
  $("#scrim").classList.remove("sl-on");$("#sheet").classList.remove("sl-on");
  $("#sheet").style.transform="";$("#sheet").setAttribute("aria-hidden","true");
- document.body.style.overflow="";openId=null;}
+ document.body.style.overflow="";document.documentElement.style.overflow="";openId=null;}
 if(VARIANT==="A"||VARIANT==="D"||(VARIANT==="E"||VARIANT==="F")){
- $("#scrim").onclick=closeSheet;
- document.addEventListener("keydown",e=>{if(e.key==="Escape"){closePop();closeSheet();}});
+ $("#scrim").onclick=()=>requestClose();
+ const _cl=$("#sheetClose");if(_cl)_cl.onclick=()=>requestClose();
+ document.addEventListener("keydown",e=>{if(e.key==="Escape"){closePop();requestClose();}});
  document.addEventListener("pointerdown",e=>{const pop=$("#pop");
   if(pop&&pop.classList.contains("sl-on")&&!pop.contains(e.target)&&e.target!==_popBtn&&!(_popBtn&&_popBtn.contains(e.target)))closePop();},true);
  const sb=$("#sheetBody");if(sb)sb.addEventListener("scroll",closePop,{passive:true});
  let startY=0,dy=0,lastT=0,vel=0,dragging=false;
  const sheet=$("#sheet");
- const down=e=>{dragging=true;startY=e.clientY;dy=0;vel=0;lastT=performance.now();
+ const down=e=>{if(innerWidth>=760)return;dragging=true;startY=e.clientY;dy=0;vel=0;lastT=performance.now();
   sheet.style.transition="none";e.currentTarget.setPointerCapture(e.pointerId);};
  const move=e=>{if(!dragging)return;const now=performance.now();
   const nd=Math.max(0,e.clientY-startY);
@@ -630,7 +645,7 @@ if(qs.get("q")){$("#q").value=qs.get("q");const cq=$("#clearq");if(cq)cq.classLi
 render();
 if(qs.get("open")||qs.get("perf")){const sh=$("#sheet");if(sh)sh.style.transition="none";
  const p=DATA.perfs.find(x=>x.id===(qs.get("open")||qs.get("perf")));
- if(p){if(VARIANT==="A"||VARIANT==="D"||(VARIANT==="E"||VARIANT==="F"))openSheet(p);else{openId=p.id;render();}}}
+ if(p){if(VARIANT==="A"||VARIANT==="D"||(VARIANT==="E"||VARIANT==="F"))openSheet(p,true);else{openId=p.id;render();}}}
 
 </script>
 </body>
