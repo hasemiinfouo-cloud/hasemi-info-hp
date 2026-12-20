@@ -47,6 +47,19 @@
   }
 
   items.forEach(function (item) {
+    /* Wrap the genre tags in one flex row (2026-12-20, 案C) so items
+       with multiple genres show every tag side by side instead of the
+       tags overlapping in the same grid cell (PC) or stacking into
+       extra rows (mobile). Single-tag items look unchanged. */
+    var tags = Array.prototype.filter.call(item.children, function (el) {
+      return el.classList && el.classList.contains('news-tag');
+    });
+    if (tags.length) {
+      var tagRow = document.createElement('span');
+      tagRow.className = 'news-tags';
+      item.insertBefore(tagRow, tags[0]);
+      tags.forEach(function (t) { tagRow.appendChild(t); });
+    }
     var thumb = item.querySelector('.news-thumb');
     if (!thumb) {
       thumb = document.createElement('span');
@@ -261,7 +274,7 @@
 
   function openSheet(item) {
     var dateEl = item.querySelector('.news-date');
-    var tagEl = item.querySelector('.news-tag');
+    var tagEls = item.querySelectorAll('.news-tag');
     var titleEl = item.querySelector('.news-title');
     var img = item.querySelector('img.news-thumb');
     var href = item.tagName === 'A' ? item.getAttribute('href') : null;
@@ -269,8 +282,11 @@
       .replace(/<span class="news-ev-pill">[\s\S]*?<\/span>/, '')
       .replace(/\s*<svg class="ui-ic"[\s\S]*?<\/svg>\s*$/, '') : '';
     var html = '<div class="sheet-head">';
-    if (tagEl) html += '<span class="' + esc(tagEl.className) + ' news-sheet-tag">' + tagEl.innerHTML + '</span>';
-    else html += '<span></span>';
+    if (tagEls.length) {
+      html += '<span class="news-sheet-tags">' + Array.prototype.map.call(tagEls, function (t) {
+        return '<span class="' + esc(t.className) + ' news-sheet-tag">' + t.innerHTML + '</span>';
+      }).join('') + '</span>';
+    } else html += '<span></span>';
     html += '<button type="button" class="sheet-close" id="newsSheetClose" aria-label="閉じる"><svg class="ui-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>';
     if (img && img.getAttribute('src')) {
       html += '<img class="news-sheet-img" src="' + esc(img.getAttribute('src')) + '" alt="" referrerpolicy="no-referrer">';

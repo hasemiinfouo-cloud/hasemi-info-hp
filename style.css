@@ -260,6 +260,14 @@
         grid-column:1; grid-row:1 / span 2; padding-top:2px;
         font-weight:500; font-size:12.5px; line-height:1.6; white-space:nowrap; color:var(--ink-meta); font-variant-numeric:tabular-nums;
       }
+      /* Multiple genres (2026-12-20, 案C): news-detail.js wraps the
+         item's .news-tag spans in .news-tags so they sit side by side
+         (icon + label each) instead of overlapping in one grid cell. */
+      .news-tags{
+        grid-column:2; grid-row:1; justify-self:start; min-width:0;
+        display:inline-flex; flex-wrap:wrap; gap:6px;
+      }
+      .news-tags .news-tag{ grid-column:auto; grid-row:auto; }
       .news-tag{
         grid-column:2; grid-row:1; justify-self:start;
         font-size:11px; font-weight:700; letter-spacing:.08em; border-radius:var(--radius-xs);
@@ -294,6 +302,7 @@
       div.news-sheet-img .news-thumb-ic svg{ width:32px; height:32px; }
       .news-sheet-date{ color:var(--ink-meta); font-size:13px; font-weight:700; margin:0 0 6px; }
       .news-sheet-source{ color:var(--ink-meta); font-size:12px; margin:-8px 0 12px; }
+      .news-sheet-tags{ display:inline-flex; flex-wrap:wrap; gap:6px; align-items:center; }
       .news-sheet-tag{ display:inline-flex; align-items:center; }
       /* News sheet key points / summary / links (2026-12-12) */
       .news-keys{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:4px 0 16px; }
@@ -327,6 +336,7 @@
         .news-item{ grid-template-columns:1fr 64px; column-gap:12px; row-gap:4px; padding:16px 4px 16px 24px; }
         .news-item::before{ top:22px; }
         .news-date{ grid-column:1; grid-row:auto; padding-top:0; }
+        .news-tags{ grid-column:1; grid-row:auto; }
         .news-tag{ grid-column:1; grid-row:auto; }
         .news-title{ grid-column:1; grid-row:auto; }
         .news-thumb{ grid-column:2; grid-row:1 / span 3; width:64px; height:48px; }
