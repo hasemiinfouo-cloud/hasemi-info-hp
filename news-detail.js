@@ -283,6 +283,12 @@
     html += keysHtml(item);
     var summary = item.getAttribute('data-summary');
     if (summary && summary.trim()) html += '<p class="news-sheet-summary">' + esc(summary.trim()).replace(/\n/g,'<br>') + '</p>';
+    var extraImgs = parseJsonAttr(item, 'data-imgs') || [];
+    extraImgs.forEach(function (im) {
+      if (!im || !im[0]) return;
+      html += '<img class="news-sheet-img" src="' + esc(String(im[0])) + '" alt="" loading="lazy" referrerpolicy="no-referrer">';
+      html += '<p class="news-sheet-source">' + esc(String(im[1] || '')) + (im[2] ? '／画像出典：' + esc(String(im[2])) : '') + '</p>';
+    });
     html += linksHtml(item, href);
     box.innerHTML = html;
     var ph = box.querySelector('.news-sheet-img.news-thumb-none');
