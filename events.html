@@ -124,6 +124,14 @@ dl.ev-spec dd{margin:0}
 .ev-good img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
 .ev-good .noimg{width:100%;aspect-ratio:1;display:grid;place-items:center;background:linear-gradient(135deg,#f1eaf4,#fbe9f0);color:var(--ev-purple);font-weight:900;letter-spacing:.14em;font-size:12px}
 .ev-good div{padding:10px 12px;font-size:13px}
+.ev-good .ev-imgbtn{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;position:relative}
+.ev-good .ev-imgbtn::after{content:"タップで拡大";position:absolute;right:8px;bottom:8px;background:rgba(40,25,50,.72);color:#fff;font-size:11px;font-weight:800;border-radius:999px;padding:3px 10px}
+.ev-good .ev-srclink{display:inline-block;margin-top:8px;font-size:12px;font-weight:800;color:var(--ev-purple);text-decoration:none;border:1.5px solid var(--ev-line);border-radius:999px;padding:5px 12px}
+.ev-lightbox{position:fixed;inset:0;z-index:200;background:rgba(20,12,28,.92);display:none;align-items:center;justify-content:center;padding:16px}
+.ev-lightbox.open{display:flex}
+.ev-lightbox img{max-width:100%;max-height:88vh;object-fit:contain;border-radius:10px}
+.ev-lightbox .ev-lb-close{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.16);color:#fff;font-size:20px;cursor:pointer}
+.ev-lightbox .ev-lb-cap{position:absolute;left:0;right:0;bottom:14px;text-align:center;color:#fff;font-size:13px;font-weight:700;padding:0 16px}
 .ev-good b{display:block}
 .ev-btns{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}
 .ev-btn{display:inline-block;background:var(--ev-pink);color:#fff;text-decoration:none;font-weight:800;border-radius:999px;padding:10px 20px;font-size:14px;transition:transform .15s var(--ev-spring)}
@@ -1143,7 +1151,7 @@ var CAL={"events": [{"id": "futariba-2026-01", "short": "ふたりば 第2回イ
 
 <script>
       /* ---------- Last updated stamp (定期更新のたびに、この日時を更新日時に打ち替える) ---------- */
-      var LAST_UPDATED = "2026年12月20日 09:27";
+      var LAST_UPDATED = "2026年12月20日 09:38";
       document.querySelectorAll(".last-updated").forEach(function(el){ el.textContent = LAST_UPDATED; });
 
 </script>

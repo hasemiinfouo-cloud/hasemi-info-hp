@@ -124,6 +124,14 @@ dl.ev-spec dd{margin:0}
 .ev-good img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
 .ev-good .noimg{width:100%;aspect-ratio:1;display:grid;place-items:center;background:linear-gradient(135deg,#f1eaf4,#fbe9f0);color:var(--ev-purple);font-weight:900;letter-spacing:.14em;font-size:12px}
 .ev-good div{padding:10px 12px;font-size:13px}
+.ev-good .ev-imgbtn{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;position:relative}
+.ev-good .ev-imgbtn::after{content:"タップで拡大";position:absolute;right:8px;bottom:8px;background:rgba(40,25,50,.72);color:#fff;font-size:11px;font-weight:800;border-radius:999px;padding:3px 10px}
+.ev-good .ev-srclink{display:inline-block;margin-top:8px;font-size:12px;font-weight:800;color:var(--ev-purple);text-decoration:none;border:1.5px solid var(--ev-line);border-radius:999px;padding:5px 12px}
+.ev-lightbox{position:fixed;inset:0;z-index:200;background:rgba(20,12,28,.92);display:none;align-items:center;justify-content:center;padding:16px}
+.ev-lightbox.open{display:flex}
+.ev-lightbox img{max-width:100%;max-height:88vh;object-fit:contain;border-radius:10px}
+.ev-lightbox .ev-lb-close{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.16);color:#fff;font-size:20px;cursor:pointer}
+.ev-lightbox .ev-lb-cap{position:absolute;left:0;right:0;bottom:14px;text-align:center;color:#fff;font-size:13px;font-weight:700;padding:0 16px}
 .ev-good b{display:block}
 .ev-btns{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}
 .ev-btn{display:inline-block;background:var(--ev-pink);color:#fff;text-decoration:none;font-weight:800;border-radius:999px;padding:10px 20px;font-size:14px;transition:transform .15s var(--ev-spring)}
@@ -542,7 +550,7 @@ body[data-theme=wds] .ev-btn{background:#8c1d2f}
  <section class="ev-box" id="sec-ticket"><h2>チケット<span class="en">TICKET</span></h2><p style="margin:0">指定席9,800円／スペシャルCD付指定席13,000円／親子ペア指定席15,000円（CD付18,200円）／親子トリプル指定席23,500円（CD付26,700円）／2公演通しプレミアム指定席29,700円（オリジナルグッズ＆スペシャルCD2種付き）。いずれも税込</p>
   <ul class="ev-timeline"><li class="done"><span class="when">2026-05-03 12:00〜05-10 23:59</span>アンケート回答者 最速先行抽選（終了。当落確認／入金 5/14 15:00〜5/18 23:59）</li><li class="done"><span class="when">2026-06-24 12:00〜07-15 23:59</span>DVD vol.1先行抽選（終了。当落確認／入金 7/18 15:00〜7/21 23:59）</li><li class="done"><span class="when">2026-07-29 12:00〜08-12 23:59</span>ボーカルアルバムCD先行抽選（終了。当落確認／入金 8/15 15:00〜8/19 23:59）</li><li class="done"><span class="when">2026-08-01 12:00〜08-26 23:59</span>ローソンチケット プレリクエスト先行抽選（終了。当落確認／入金 8/29 15:00〜9/2 23:59）</li><li class="done"><span class="when">2026-09-05 12:00〜</span>一般発売（ローソンチケット。2公演通しプレミアム指定席は完売のため一般発売なし）</li></ul></section>
  <section class="ev-box" id="sec-stream"><h2>配信<span class="en">STREAMING</span></h2><p style="margin:0"><b>配信あり</b></p><div class="ev-ref">U-NEXTで昼夜両公演を独占ライブ配信（見逃し配信つき）。視聴チケットは1公演3,800円／はなまる満点！BIGタオル付き2公演通し13,300円、販売は2026年8月19日12:00〜10月18日19:00で終了しています。</div></section>
- <section class="ev-box" id="sec-goods"><h2>物販<span class="en">GOODS</span></h2><p style="margin:0 0 14px">公演オリジナルグッズの事前通販・当日販売（当日9:00〜21:00）が行われました。個別商品の価格は公式ページのグッズパネル参照（本台帳では記録なし）。配信チケット購入者限定グッズの受注もありました（受注期間2026年9月9日〜10月25日、終了）。</p><div class="ev-goods"><div class="ev-good"><img src="https://www.marv.jp/special/precure_live/assets/img/tnp_goodspanel.jpg" alt="" loading="lazy" referrerpolicy="no-referrer"><div><b>公演グッズ一覧パネル</b>価格は記録なし<div class="ev-src">画像出典：公式サイト</div></div></div></div></section>
+ <section class="ev-box" id="sec-goods"><h2>物販<span class="en">GOODS</span></h2><p style="margin:0 0 14px">公演オリジナルグッズの事前通販・当日販売（当日9:00〜21:00）が行われました。個別商品の価格は公式ページのグッズパネル参照（本台帳では記録なし）。配信チケット購入者限定グッズの受注もありました（受注期間2026年9月9日〜10月25日、終了）。</p><div class="ev-goods"><div class="ev-good"><button type="button" class="ev-imgbtn" data-full="https://www.marv.jp/special/precure_live/assets/img/tnp_goodspanel.jpg" data-cap="公演グッズ一覧パネル" aria-label="公演グッズ一覧パネルを拡大表示"><img src="https://www.marv.jp/special/precure_live/assets/img/tnp_goodspanel.jpg" alt="" loading="lazy" referrerpolicy="no-referrer"></button><div><b>公演グッズ一覧パネル</b>価格は記録なし<div class="ev-src">画像出典：公式サイト</div></div></div></div></section>
  <section class="ev-box" id="sec-access"><h2>会場・アクセス<span class="en">ACCESS</span></h2>
   <dl class="ev-spec"><dt>会場</dt><dd>パシフィコ横浜 国立大ホール</dd><dt>キャパ</dt><dd>5,002席（固定席。実際の販売席数は構成次第）</dd><dt>アクセス</dt><dd>みなとみらい線「みなとみらい駅」から徒歩5分（クイーンズスクエア連絡口）／JR・市営地下鉄「桜木町駅」から徒歩12分</dd></dl>
   <div class="ev-btns"><a class="ev-btn sub" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%83%91%E3%82%B7%E3%83%95%E3%82%A3%E3%82%B3%E6%A8%AA%E6%B5%9C%20%E5%9B%BD%E7%AB%8B%E5%A4%A7%E3%83%9B%E3%83%BC%E3%83%AB">地図で開く <svg class="ui-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9 7h8v8"/></svg></a></div></section>
@@ -601,6 +609,17 @@ body[data-theme=wds] .ev-btn{background:#8c1d2f}
  var today=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Tokyo',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
  var days=Math.round((new Date(el.dataset.count+'T00:00:00Z')-new Date(today+'T00:00:00Z'))/86400000);
  if(days>=0){el.querySelector('b').textContent=days;el.hidden=false;}
+})();
+(function(){
+ var lb=document.createElement('div');lb.className='ev-lightbox';lb.setAttribute('role','dialog');lb.setAttribute('aria-label','画像プレビュー');
+ lb.innerHTML='<button type="button" class="ev-lb-close" aria-label="閉じる">×</button><img alt="" referrerpolicy="no-referrer"><div class="ev-lb-cap"></div>';
+ document.body.appendChild(lb);
+ var img=lb.querySelector('img'),cap=lb.querySelector('.ev-lb-cap');
+ function close(){lb.classList.remove('open');document.body.style.overflow='';}
+ document.querySelectorAll('.ev-imgbtn').forEach(function(b){b.addEventListener('click',function(){
+   img.src=b.dataset.full;cap.textContent=b.dataset.cap||'';lb.classList.add('open');document.body.style.overflow='hidden';});});
+ lb.addEventListener('click',function(ev){if(ev.target!==img)close();});
+ document.addEventListener('keydown',function(ev){if(ev.key==='Escape')close();});
 })();
 </script>
 <script>
@@ -728,7 +747,7 @@ body[data-theme=wds] .ev-btn{background:#8c1d2f}
 
 <script>
       /* ---------- Last updated stamp (定期更新のたびに、この日時を更新日時に打ち替える) ---------- */
-      var LAST_UPDATED = "2026年12月20日 09:27";
+      var LAST_UPDATED = "2026年12月20日 09:38";
       document.querySelectorAll(".last-updated").forEach(function(el){ el.textContent = LAST_UPDATED; });
 
 </script>
