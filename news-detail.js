@@ -282,7 +282,7 @@
     html += '<h3>' + titleHtml + '</h3>';
     html += keysHtml(item);
     var summary = item.getAttribute('data-summary');
-    if (summary && summary.trim()) html += '<p class="news-sheet-summary">' + esc(summary.trim()) + '</p>';
+    if (summary && summary.trim()) html += '<p class="news-sheet-summary">' + esc(summary.trim()).replace(/\n/g,'<br>') + '</p>';
     html += linksHtml(item, href);
     box.innerHTML = html;
     var ph = box.querySelector('.news-sheet-img.news-thumb-none');
