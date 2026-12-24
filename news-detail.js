@@ -6,7 +6,13 @@
    sheet (modifier/middle click still follows the link directly).
    The sheet also shows the image credit (画像出典) under the image:
    an explicit data-img-source attribute on the img wins, otherwise
-   it is derived from the image/link hosts (see imageSourceOf). */
+   it is derived from the image/link hosts (see imageSourceOf).
+   本人／作品 classification (2026-12-25): items carry
+   data-scope="person|work"; the list row and the sheet show a
+   本人 (filled purple) / 作品 (white outline) badge. On the top
+   page a segmented switch （すべて／本人／作品） filters the latest
+   10, fetching news.html for the full pool (embedded 10 as
+   fallback). The 運営より pinned item has no data-scope. */
 (function () {
   var C = { 'アニメ': '#4f7ec2', 'チケット': '#d98a00', 'ゲーム': '#7c5cbf', 'ライブ': '#cf4f7e', 'キャンペーン': '#3f9e63', 'イベント': '#9874a0', '配信': '#d1603d', '音楽配信': '#d1603d', '発売': '#71808f', 'グッズ': '#b0528c', '円盤': '#5b7a99', '誕生日': '#e58bb1', '舞台': '#a83e6e', '朗読劇': '#a83e6e', 'TV': '#4f7ec2', '書籍・雑誌': '#a67c3d', '映画': '#44579e', '音声作品': '#8e6cc8', 'ラジオ': '#2e8f86' };
   var items = Array.prototype.slice.call(document.querySelectorAll('.news-list .news-item'));
@@ -46,19 +52,72 @@
     }
   }
 
-  items.forEach(function (item) {
+  /* Genre icons for items that arrive without them (the top page
+     fetches news.html and imports items; the inline icon scripts in
+     index/news only cover the static markup). Keep in sync with the
+     P/C maps in those inline scripts. */
+  var GENRE_ICONS = {
+    '映画':'<rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M8 4.5v15M16 4.5v15M3.5 9h4.5M3.5 15h4.5M16 9h4.5M16 15h4.5"/>','円盤':'<circle cx="12" cy="12" r="8.2"/><circle cx="12" cy="12" r="2.6"/><path d="M12 3.8a8.2 8.2 0 0 1 5.8 2.4"/>','ラジオ':'<path d="M6.5 9.5 17.5 3.5"/><rect x="3" y="9.5" width="18" height="10" rx="2"/><circle cx="8.2" cy="14.5" r="2.1"/><path d="M13.5 12.3h5M13.5 15.8h5"/>',
+    'アニメ':'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8.5 3.5 12 7l3.5-3.5"/>',
+    'チケット':'<path d="M2.5 9a3 3 0 0 1 0 6v1.5a2 2 0 0 0 2 2h15a2 2 0 0 0 2-2V15a3 3 0 0 1 0-6V7.5a2 2 0 0 0-2-2h-15a2 2 0 0 0-2 2Z"/><path d="M13.5 6.5v1.6M13.5 11.2v1.6M13.5 15.9v1.6"/>',
+    'ゲーム':'<path d="M6.8 7.5h10.4a4.8 4.8 0 0 1 4.7 5.9l-.8 2.9a2.9 2.9 0 0 1-4.9 1.4L14.6 16h-5.2l-1.6 1.7a2.9 2.9 0 0 1-4.9-1.4l-.8-2.9A4.8 4.8 0 0 1 6.8 7.5Z"/><path d="M7.6 10.9v3.4M5.9 12.6h3.4"/><circle cx="16.3" cy="10.9" r="1" fill="currentColor" stroke="none"/><circle cx="18.2" cy="13.3" r="1" fill="currentColor" stroke="none"/>',
+    'ライブ':'<rect x="9" y="2.8" width="6" height="11" rx="3"/><path d="M5.8 11.2a6.2 6.2 0 0 0 12.4 0"/><path d="M12 17.6V21M8.6 21h6.8"/>',
+    'キャンペーン':'<rect x="4" y="10" width="16" height="10"/><path d="M3 6.5h18V10H3z"/><path d="M12 6.5V20"/><path d="M12 6.5c-4.6 0-5-3.2-2.9-3.6C11 2.5 12 4 12 6.5Zm0 0c4.6 0 5-3.2 2.9-3.6C13 2.5 12 4 12 6.5Z"/>',
+    'イベント':'<path d="M12 2.8v2.4"/><path d="M12 2.8l3.8 1.2-3.8 1.2"/><path d="M12 5.2 21 14.2H3Z"/><path d="M3 14.2c1.5 1.7 3 1.7 4.5 0 1.5 1.7 3 1.7 4.5 0 1.5 1.7 3 1.7 4.5 0 1.5 1.7 3 1.7 4.5 0 1.5 1.7 3 1.7 4.5 0"/><path d="M5.4 15.6V20h13.2v-4.4"/><path d="M12 20v-4.4L9.9 20M12 15.6l2.1 4.4"/>', '配信':'<rect x="3" y="5.8" width="18" height="12.4" rx="3"/><path d="M10.3 9.6v4.8l4.2-2.4Z" fill="currentColor" stroke="none"/>', '音楽':'<path d="M9 18V6l10-2v14"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/>', '雑誌':'<rect x="5" y="3" width="14" height="18" rx="1.5"/><path d="M9 3v18M12 8h4M12 12h4"/>','発売':'<path d="M4 8.5 12 4l8 4.5v7L12 20l-8-4.5Z"/><path d="M4 8.5 12 13l8-4.5M12 13v7"/>','グッズ':'<path d="M5 8h14l-1.2 12H6.2Z"/><path d="M8.5 10V6.5a3.5 3.5 0 0 1 7 0V10"/>', '運営より':'<circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 7.8h.01" stroke-width="2.6"/>', '音声作品':'<path d="M4 15v-2.5a8 8 0 0 1 16 0V15"/><rect x="3" y="14.5" width="4.5" height="6" rx="1.8"/><rect x="16.5" y="14.5" width="4.5" height="6" rx="1.8"/>'
+  };
+  var GENRE_COLORS = {'アニメ':'#4f7ec2','チケット':'#d98a00','ゲーム':'#7c5cbf','ライブ':'#cf4f7e','キャンペーン':'#3f9e63','イベント':'#9874a0','配信':'#d1603d','音楽':'#d1603d','雑誌':'#a67c3d','発売':'#71808f','グッズ':'#b0528c','映画':'#44579e','円盤':'#5b7a99','ラジオ':'#2e8f86','運営より':'#9874a0','音声作品':'#8e6cc8'};
+  function genreIcon(g) {
+    if (!GENRE_ICONS[g]) return null;
+    var s = document.createElement('span');
+    s.className = 'n-ic';
+    s.setAttribute('aria-hidden', 'true');
+    if (GENRE_COLORS[g]) { s.style.color = GENRE_COLORS[g]; s.style.borderColor = GENRE_COLORS[g]; }
+    s.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + GENRE_ICONS[g] + '</svg>';
+    return s;
+  }
+
+  function scopeOf(item) {
+    var s = item.getAttribute('data-scope');
+    return s === 'person' || s === 'work' ? s : '';
+  }
+  function scopeBadge(item) {
+    var s = scopeOf(item);
+    if (!s) return null;
+    var b = document.createElement('span');
+    b.className = 'scope-badge ' + s;
+    b.textContent = s === 'person' ? '本人' : '作品';
+    return b;
+  }
+
+  /* Idempotent per-item setup: genre icons, tag row + scope badge,
+     thumbnail placeholder, event pill, sheet click binding. Runs on
+     the static items and on items imported by the top-page fetch. */
+  function enhance(item) {
+    if (item.dataset.newsEnhanced) return;
+    item.dataset.newsEnhanced = '1';
+    Array.prototype.forEach.call(item.querySelectorAll('.news-tag'), function (tag) {
+      if (!tag.querySelector('.n-ic')) {
+        var ic = genreIcon(tag.textContent.trim());
+        if (ic) tag.insertBefore(ic, tag.firstChild);
+      }
+    });
     /* Wrap the genre tags in one flex row (2026-12-20, 案C) so items
        with multiple genres show every tag side by side instead of the
        tags overlapping in the same grid cell (PC) or stacking into
-       extra rows (mobile). Single-tag items look unchanged. */
+       extra rows (mobile). Single-tag items look unchanged. The
+       本人／作品 badge sits at the right end of the same row. */
     var tags = Array.prototype.filter.call(item.children, function (el) {
       return el.classList && el.classList.contains('news-tag');
     });
+    var badge = scopeBadge(item);
     if (tags.length) {
       var tagRow = document.createElement('span');
       tagRow.className = 'news-tags';
       item.insertBefore(tagRow, tags[0]);
-      tags.forEach(function (t) { tagRow.appendChild(t); });
+      tags.forEach(function (tag) { tagRow.appendChild(tag); });
+      if (badge) tagRow.appendChild(badge);
+    } else if (badge) {
+      item.appendChild(badge);
     }
     var thumb = item.querySelector('.news-thumb');
     if (!thumb) {
@@ -67,10 +126,10 @@
       thumb.setAttribute('aria-hidden', 'true');
       item.appendChild(thumb);
     }
-    if (thumb.classList.contains('news-thumb-none')) fillPlaceholder(thumb, item);
+    if (thumb.classList.contains('news-thumb-none') && !thumb.firstChild) fillPlaceholder(thumb, item);
     var slug = evSlugOf(item);
     var titleEl = item.querySelector('.news-title');
-    if (slug && titleEl) {
+    if (slug && titleEl && !titleEl.querySelector('.news-ev-pill')) {
       var pill = document.createElement('span');
       pill.className = 'news-ev-pill';
       pill.innerHTML = 'イベント詳細 ' + EV_ARROW;
@@ -88,7 +147,19 @@
       item.setAttribute('role', 'button');
       item.setAttribute('aria-haspopup', 'dialog');
     }
-  });
+    item.addEventListener('click', function (e) {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button === 1) return;
+      e.preventDefault();
+      openSheet(item);
+    });
+    item.addEventListener('keydown', function (e) {
+      if (item.tagName !== 'A' && (e.key === 'Enter' || e.key === ' ')) {
+        e.preventDefault();
+        openSheet(item);
+      }
+    });
+  }
+  items.forEach(enhance);
 
   var overlay = document.createElement('div');
   overlay.className = 'sheet-overlay';
@@ -282,10 +353,13 @@
       .replace(/<span class="news-ev-pill">[\s\S]*?<\/span>/, '')
       .replace(/\s*<svg class="ui-ic"[\s\S]*?<\/svg>\s*$/, '') : '';
     var html = '<div class="sheet-head">';
-    if (tagEls.length) {
+    var sheetScope = scopeOf(item);
+    if (tagEls.length || sheetScope) {
       html += '<span class="news-sheet-tags">' + Array.prototype.map.call(tagEls, function (t) {
         return '<span class="' + esc(t.className) + ' news-sheet-tag">' + t.innerHTML + '</span>';
-      }).join('') + '</span>';
+      }).join('')
+        + (sheetScope ? '<span class="scope-badge ' + sheetScope + '">' + (sheetScope === 'person' ? '本人' : '作品') + '</span>' : '')
+        + '</span>';
     } else html += '<span></span>';
     html += '<button type="button" class="sheet-close" id="newsSheetClose" aria-label="閉じる"><svg class="ui-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>';
     if (img && img.getAttribute('src')) {
@@ -334,17 +408,64 @@
     document.getElementById('newsSheetClose').focus();
   }
 
-  items.forEach(function (item) {
-    item.addEventListener('click', function (e) {
-      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button === 1) return;
-      e.preventDefault();
-      openSheet(item);
+  /* Top page only: 本人／作品 segmented switch over the latest news.
+     The embedded 10 items are the fallback pool; news.html is fetched
+     so 本人／作品 can each show their own latest 10 (the embedded 10
+     alone do not reach 10 of either). Default is すべて. */
+  var onIndex = /(^|\/)index\.html$/.test(window.location.pathname) || /\/$/.test(window.location.pathname);
+  var list = document.querySelector('#news .news-list');
+  if (onIndex && list) {
+    var pool = items.slice();
+    var curScope = '';
+    var seg = document.createElement('div');
+    seg.className = 'news-scope-seg';
+    seg.setAttribute('role', 'group');
+    seg.setAttribute('aria-label', 'ニュース分類');
+    [['', 'すべて'], ['person', '本人'], ['work', '作品']].forEach(function (pair) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = pair[1];
+      b.dataset.scope = pair[0];
+      if (!pair[0]) b.classList.add('on');
+      b.setAttribute('aria-pressed', pair[0] ? 'false' : 'true');
+      seg.appendChild(b);
     });
-    item.addEventListener('keydown', function (e) {
-      if (item.tagName !== 'A' && (e.key === 'Enter' || e.key === ' ')) {
-        e.preventDefault();
-        openSheet(item);
-      }
+    list.parentNode.insertBefore(seg, list);
+    function renderTop() {
+      var shown = pool.filter(function (el) {
+        return !curScope || scopeOf(el) === curScope;
+      }).slice(0, 10);
+      list.innerHTML = '';
+      shown.forEach(function (el) { list.appendChild(el); });
+    }
+    seg.addEventListener('click', function (e) {
+      var b = e.target.closest('button');
+      if (!b) return;
+      curScope = b.dataset.scope;
+      Array.prototype.forEach.call(seg.querySelectorAll('button'), function (x) {
+        x.classList.toggle('on', x === b);
+        x.setAttribute('aria-pressed', x === b ? 'true' : 'false');
+      });
+      renderTop();
     });
-  });
+    if (window.fetch && window.DOMParser) {
+      fetch('news.html').then(function (r) {
+        if (!r.ok) throw new Error('news.html ' + r.status);
+        return r.text();
+      }).then(function (htmlText) {
+        var doc = new DOMParser().parseFromString(htmlText, 'text/html');
+        var fetched = Array.prototype.slice.call(
+          doc.querySelectorAll('.news-list .news-item[data-scope]')
+        ).map(function (el) {
+          var node = document.importNode(el, true);
+          enhance(node);
+          return node;
+        });
+        if (fetched.length) {
+          pool = fetched;
+          renderTop();
+        }
+      }).catch(function () { /* keep the embedded 10 as the pool */ });
+    }
+  }
 })();
