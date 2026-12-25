@@ -435,7 +435,10 @@
       var shown = pool.filter(function (el) {
         return !curScope || scopeOf(el) === curScope;
       }).slice(0, 10);
-      list.innerHTML = '';
+      /* Remove only news items, never other children (e.g. a
+         "ニュース一覧を見る" link must survive scope switches). */
+      Array.prototype.slice.call(list.querySelectorAll('.news-item'))
+        .forEach(function (el) { el.remove(); });
       shown.forEach(function (el) { list.appendChild(el); });
     }
     seg.addEventListener('click', function (e) {
