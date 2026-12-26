@@ -176,6 +176,10 @@
       }
       .hero .en{ font-size:clamp(11px,2vw,14px); letter-spacing:.42em; font-weight:700; color:var(--on-purple-soft); margin:0 0 24px; }
       .hero .lead{ max-width:640px; font-size:15.5px; color:var(--on-purple); margin:0 0 24px; }
+      .hero-guide{ margin:0 0 14px; }
+      .hero-guide a{ display:inline-flex; align-items:center; gap:8px; color:var(--white); text-decoration:none; font-weight:700; font-size:13.5px; border:1.5px solid rgba(255,255,255,.75); border-radius:999px; padding:7px 16px; min-height:2.75rem; }
+      .hero-guide a:hover{ background:rgba(255,255,255,.14); }
+      .hero-guide a .ui-ic{ width:16px; height:16px; }
       .hero-focus{ display:flex; flex-wrap:wrap; gap:8px; margin-bottom:28px; }
       .hero-focus a{
         display:inline-flex; align-items:center; gap:8px; background:var(--white); color:var(--purple-900);
