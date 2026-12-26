@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=20261226e">
 </head>
 <body>
     <nav class="nav" aria-label="ページ内メニュー">
@@ -45,12 +45,12 @@
         </div>
       </div>
     </nav>
-<header class="page-head page-head-works"><div class="wrap works-head-in"><div><h1>出演作アーカイブ</h1><p>これまでの出演作と、担当キャラの誕生日・記念日。</p></div><p class="works-head-num"><span id="worksHeroTotal" data-countup>467</span><small>件</small></p></div></header>
+<header class="page-head page-head-works"><div class="wrap works-head-in"><div><h1>出演作アーカイブ</h1><p>これまでの出演作と、担当キャラの誕生日・記念日。</p></div><p class="works-head-num"><span id="worksHeroTotal" data-countup>469</span><small>件</small></p></div></header>
 <main>
       <section id="works">
         <div class="wrap">
           <div class="sec-head"><span class="en">WORKS</span></div>
-          <p class="sec-sub">全<span id="worksTotal">467</span>件を対象に、年・ジャンル・メイン／サブ・検索と、「おすすめ順／年ごと」の並び替えを組み合わせて探せます。</p>
+          <p class="sec-sub">全<span id="worksTotal">469</span>件を対象に、年・ジャンル・メイン／サブ・検索と、「おすすめ順／年ごと」の並び替えを組み合わせて探せます。</p>
           <div class="works-tools">
             <label class="works-search">
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg>
@@ -103,6 +103,15 @@
           <p class="works-count" id="worksCount" aria-live="polite"></p>
           <div class="works-grid" id="worksGrid"></div>
           <p class="works-none" id="worksNone">条件に合う作品が見つかりませんでした。</p>
+          <div class="sheet-overlay" id="workSheetOverlay">
+            <div class="sheet" id="workSheet" role="dialog" aria-modal="true" aria-labelledby="workSheetTitle">
+              <div class="sheet-head"><span class="g-pill" id="workSheetCat"></span><button type="button" class="sheet-close" id="workSheetClose" aria-label="閉じる"><svg class="ui-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+              <h3 id="workSheetTitle"></h3>
+              <p class="work-sheet-meta" id="workSheetMeta"></p>
+              <p class="work-sheet-role" id="workSheetRole"></p>
+              <div class="work-sheet-links" id="workSheetLinks"></div>
+            </div>
+          </div>
         </div>
       </section>
       <section id="birthday" class="band-lav">
@@ -199,6 +208,36 @@
       var CATC = {anime:"#4f7ec2", movie:"#44579e", game:"#7c5cbf", audio:"#8e6cc8", other:"#71808f"};
       var LEAD_TITLES = ["ループ7回目の悪役令嬢は、元敵国で自由気ままな花嫁生活を満喫する","真夜中ぱんチ","転校先の清楚可憐な美少女が、昔男子と思って一緒に遊んだ幼馴染だった件","対ありでした。 〜お嬢さまは格闘ゲームなんてしない〜","ソアラと魔物の家","Destiny Unchain Online","99回断罪されたループ令嬢ですが今世は『超絶愛されモード』ですって!? 〜真の力に目覚めて始まる100回目の人生〜","悪役令嬢の追放後！ 教会改革ごはんで悠々シスター暮らし"];
       function isLead(w){ return LEAD_TITLES.indexOf(w.t) !== -1; }
+
+      /* ---------- Work links (2026-12-26) ----------
+         Single source for PC link row + mobile sheet. Key is
+         "year|category|title" so same-title works (e.g. 弱キャラ友崎くん
+         anime 2021 / audio 2020) never collide.
+         o=official site, w=Wikipedia (main works only, where they exist),
+         n=news search query (only works with a news hit),
+         m=music search query (only works in songs.json),
+         e=event page. External URLs verified 2026-12-26; re-check
+         quarterly (see hp-plan.md). */
+      var WORK_LINKS = {"2021|anime|弱キャラ友崎くん":{"o":"https://tomozaki-koushiki.com/","w":"https://ja.wikipedia.org/wiki/%E5%BC%B1%E3%82%AD%E3%83%A3%E3%83%A9%E5%8F%8B%E5%B4%8E%E3%81%8F%E3%82%93","m":"弱キャラ友崎くん"},"2021|anime|ウマ娘 プリティーダービー":{"o":"https://anime-umamusume.jp/archive/2nd/","w":"https://ja.wikipedia.org/wiki/%E3%82%A6%E3%83%9E%E5%A8%98_%E3%83%97%E3%83%AA%E3%83%86%E3%82%A3%E3%83%BC%E3%83%80%E3%83%BC%E3%83%93%E3%83%BC_Season_2","n":"ウマ娘 プリティーダービー","m":"ウマ娘 プリティーダービー"},"2021|anime|86-エイティシックス-":{"o":"https://anime-86.com/","w":"https://ja.wikipedia.org/wiki/86-%E3%82%A8%E3%82%A4%E3%83%86%E3%82%A3%E3%82%B7%E3%83%83%E3%82%AF%E3%82%B9-"},"2021|anime|現実主義勇者の王国再建記":{"o":"https://genkoku-anime.com/","w":"https://ja.wikipedia.org/wiki/%E7%8F%BE%E5%AE%9F%E4%B8%BB%E7%BE%A9%E5%8B%87%E8%80%85%E3%81%AE%E7%8E%8B%E5%9B%BD%E5%86%8D%E5%BB%BA%E8%A8%98"},"2022|anime|恋は世界征服のあとで":{"o":"https://koiseka-anime.com/","w":"https://ja.wikipedia.org/wiki/%E6%81%8B%E3%81%AF%E4%B8%96%E7%95%8C%E5%BE%81%E6%9C%8D%E3%81%AE%E3%81%82%E3%81%A8%E3%81%A7"},"2022|anime|継母の連れ子が元カノだった":{"o":"https://tsurekano-anime.com/","w":"https://ja.wikipedia.org/wiki/%E7%B6%99%E6%AF%8D%E3%81%AE%E9%80%A3%E3%82%8C%E5%AD%90%E3%81%8C%E5%85%83%E3%82%AB%E3%83%8E%E3%81%A0%E3%81%A3%E3%81%9F"},"2022|anime|ぼっち・ざ・ろっく！":{"o":"https://bocchi.rocks/","w":"https://ja.wikipedia.org/wiki/%E3%81%BC%E3%81%A3%E3%81%A1%E3%83%BB%E3%81%96%E3%83%BB%E3%82%8D%E3%81%A3%E3%81%8F!_(%E3%82%A2%E3%83%8B%E3%83%A1)","n":"ぼっち・ざ・ろっく！","m":"ぼっち・ざ・ろっく！","e":"events.html"},"2022|anime|うちの師匠はしっぽがない":{"o":"https://shippona-anime.com/","w":"https://ja.wikipedia.org/wiki/%E3%81%86%E3%81%A1%E3%81%AE%E5%B8%AB%E5%8C%A0%E3%81%AF%E3%81%97%E3%81%A3%E3%81%BD%E3%81%8C%E3%81%AA%E3%81%84"},"2023|anime|ワールドダイスター":{"o":"https://world-dai-star.com/anime","w":"https://ja.wikipedia.org/wiki/%E3%83%AF%E3%83%BC%E3%83%AB%E3%83%89%E3%83%80%E3%82%A4%E3%82%B9%E3%82%BF%E3%83%BC","n":"ワールドダイスター","m":"ワールドダイスター"},"2023|anime|私の推しは悪役令嬢。":{"o":"https://wataoshi-anime.com/","w":"https://ja.wikipedia.org/wiki/%E7%A7%81%E3%81%AE%E6%8E%A8%E3%81%97%E3%81%AF%E6%82%AA%E5%BD%B9%E4%BB%A4%E5%AC%A2%E3%80%82"},"2024|anime|ループ7回目の悪役令嬢は、元敵国で自由気ままな花嫁生活を満喫する":{"o":"https://7th-timeloop.com/","w":"https://ja.wikipedia.org/wiki/%E3%83%AB%E3%83%BC%E3%83%977%E5%9B%9E%E7%9B%AE%E3%81%AE%E6%82%AA%E5%BD%B9%E4%BB%A4%E5%AC%A2%E3%81%AF%E3%80%81%E5%85%83%E6%95%B5%E5%9B%BD%E3%81%A7%E8%87%AA%E7%94%B1%E6%B0%97%E3%81%BE%E3%81%BE%E3%81%AA%E8%8A%B1%E5%AB%81%E7%94%9F%E6%B4%BB%E3%82%92%E6%BA%80%E5%96%AB%E3%81%99%E3%82%8B","n":"ループ7回目の悪役令嬢は、元敵国で自由気ままな花嫁生活を満喫する"},"2024|anime|望まぬ不死の冒険者":{"o":"https://nozomanufushi-anime.jp/","w":"https://ja.wikipedia.org/wiki/%E6%9C%9B%E3%81%BE%E3%81%AC%E4%B8%8D%E6%AD%BB%E3%81%AE%E5%86%92%E9%99%BA%E8%80%85","n":"望まぬ不死の冒険者"},"2024|anime|声優ラジオのウラオモテ":{"o":"https://seiyuradio-anime.com/","w":"https://ja.wikipedia.org/wiki/%E5%A3%B0%E5%84%AA%E3%83%A9%E3%82%B8%E3%82%AA%E3%81%AE%E3%82%A6%E3%83%A9%E3%82%AA%E3%83%A2%E3%83%86","m":"声優ラジオのウラオモテ"},"2024|anime|真夜中ぱんチ":{"o":"https://mayopan.jp/","w":"https://ja.wikipedia.org/wiki/%E7%9C%9F%E5%A4%9C%E4%B8%AD%E3%81%B1%E3%82%93%E3%83%81","m":"真夜中ぱんチ"},"2025|anime|ボールパークでつかまえて!":{"o":"https://anime-ballpark.com/","w":"https://ja.wikipedia.org/wiki/%E3%83%9C%E3%83%BC%E3%83%AB%E3%83%91%E3%83%BC%E3%82%AF%E3%81%A7%E3%81%A4%E3%81%8B%E3%81%BE%E3%81%88%E3%81%A6!","m":"ボールパークでつかまえて！"},"2025|anime|ヴィジランテ-僕のヒーローアカデミア ILLEGALS-":{"o":"https://www.vigilante-anime.com/","w":"https://ja.wikipedia.org/wiki/%E5%83%95%E3%81%AE%E3%83%92%E3%83%BC%E3%83%AD%E3%83%BC%E3%82%A2%E3%82%AB%E3%83%87%E3%83%9F%E3%82%A2_(%E3%82%A2%E3%83%8B%E3%83%A1)","m":"ヴィジランテ -僕のヒーローアカデミア ILLEGALS-","e":"events.html"},"2025|anime|公女殿下の家庭教師":{"o":"https://koujodenka-anime.com/","w":"https://ja.wikipedia.org/wiki/%E5%85%AC%E5%A5%B3%E6%AE%BF%E4%B8%8B%E3%81%AE%E5%AE%B6%E5%BA%AD%E6%95%99%E5%B8%AB"},"2025|anime|信じていた仲間達にダンジョン奥地で殺されかけたがギフト『無限ガチャ』でレベル9999の仲間達を手に入れて元パーティーメンバーと世界に復讐&『ざまぁ!』します!":{"o":"https://mugengacha.com","w":"https://ja.wikipedia.org/wiki/%E4%BF%A1%E3%81%98%E3%81%A6%E3%81%84%E3%81%9F%E4%BB%B2%E9%96%93%E9%81%94%E3%81%AB%E3%83%80%E3%83%B3%E3%82%B8%E3%83%A7%E3%83%B3%E5%A5%A5%E5%9C%B0%E3%81%A7%E6%AE%BA%E3%81%95%E3%82%8C%E3%81%8B%E3%81%91%E3%81%9F%E3%81%8C%E3%82%AE%E3%83%95%E3%83%88%E3%80%8E%E7%84%A1%E9%99%90%E3%82%AC%E3%83%81%E3%83%A3%E3%80%8F%E3%81%A7%E3%83%AC%E3%83%99%E3%83%AB9999%E3%81%AE%E4%BB%B2%E9%96%93%E9%81%94%E3%82%92%E6%89%8B%E3%81%AB%E5%85%A5%E3%82%8C%E3%81%A6%E5%85%83%E3%83%91%E3%83%BC%E3%83%86%E3%82%A3%E3%83%BC%E3%83%A1%E3%83%B3%E3%83%90%E3%83%BC%E3%81%A8%E4%B8%96%E7%95%8C%E3%81%AB%E5%BE%A9%E8%AE%90%26%E3%80%8E%E3%81%96%E3%81%BE%E3%81%81!%E3%80%8F%E3%81%97%E3%81%BE%E3%81%99!"},"2025|anime|千歳くんはラムネ瓶のなか":{"o":"https://chiramune.com/","w":"https://ja.wikipedia.org/wiki/%E5%8D%83%E6%AD%B3%E3%81%8F%E3%82%93%E3%81%AF%E3%83%A9%E3%83%A0%E3%83%8D%E7%93%B6%E3%81%AE%E3%81%AA%E3%81%8B","n":"千歳くんはラムネ瓶のなか","m":"千歳くんはラムネ瓶のなか","e":"event-chiramune-fes-2026.html"},"2025|anime|グノーシア":{"o":"https://gnosia-anime.com/","w":"https://ja.wikipedia.org/wiki/%E3%82%B0%E3%83%8E%E3%83%BC%E3%82%B7%E3%82%A2","m":"グノーシア"},"2025|anime|ちゃんと吸えない吸血鬼ちゃん":{"o":"https://www.kyuketsuki-chan.com/","w":"https://ja.wikipedia.org/wiki/%E3%81%A1%E3%82%83%E3%82%93%E3%81%A8%E5%90%B8%E3%81%88%E3%81%AA%E3%81%84%E5%90%B8%E8%A1%80%E9%AC%BC%E3%81%A1%E3%82%83%E3%82%93"},"2026|anime|ハイスクール!奇面組 (2026)":{"o":"https://kimengumi.com/","w":"https://ja.wikipedia.org/wiki/%E3%83%8F%E3%82%A4%E3%82%B9%E3%82%AF%E3%83%BC%E3%83%AB!%E5%A5%87%E9%9D%A2%E7%B5%84","m":"ハイスクール！奇面組"},"2026|anime|カードファイト!! ヴァンガード Divinez 幻真星戦編":{"o":"https://anime.cf-vanguard.com/vgd/","w":"https://ja.wikipedia.org/wiki/%E3%82%AB%E3%83%BC%E3%83%89%E3%83%95%E3%82%A1%E3%82%A4%E3%83%88!!_%E3%83%B4%E3%82%A1%E3%83%B3%E3%82%AC%E3%83%BC%E3%83%89_overDress","n":"ヴァンガード DivineZ"},"2026|anime|名探偵プリキュア!":{"o":"https://www.toei-anim.co.jp/tv/star-detective_precure/","w":"https://ja.wikipedia.org/wiki/%E5%90%8D%E6%8E%A2%E5%81%B5%E3%83%97%E3%83%AA%E3%82%AD%E3%83%A5%E3%82%A2!","n":"名探偵プリキュア!","m":"名探偵プリキュア！","e":"events.html"},"2026|anime|クラスで2番目に可愛い女の子と友だちになった":{"o":"https://kuranika.asmik-ace.co.jp/","w":"https://ja.wikipedia.org/wiki/%E3%82%AF%E3%83%A9%E3%82%B9%E3%81%A72%E7%95%AA%E7%9B%AE%E3%81%AB%E5%8F%AF%E6%84%9B%E3%81%84%E5%A5%B3%E3%81%AE%E5%AD%90%E3%81%A8%E5%8F%8B%E3%81%A0%E3%81%A1%E3%81%AB%E3%81%AA%E3%81%A3%E3%81%9F","e":"event-kuranika-2026-03.html"},"2026|anime|百鬼夜行抄":{"o":"https://publications.asahi.com/feature/hyakki-anime/"},"2026|anime|鉄鍋のジャン!":{"o":"https://tetsujan.com/","w":"https://ja.wikipedia.org/wiki/%E9%89%84%E9%8D%8B%E3%81%AE%E3%82%B8%E3%83%A3%E3%83%B3!"},"2026|anime|ブチ切れ令嬢は報復を誓いました。 〜魔導書の力で祖国を叩き潰します〜":{"o":"https://buchigire-anime.com/","w":"https://ja.wikipedia.org/wiki/%E3%83%96%E3%83%81%E5%88%87%E3%82%8C%E4%BB%A4%E5%AC%A2%E3%81%AF%E5%A0%B1%E5%BE%A9%E3%82%92%E8%AA%93%E3%81%84%E3%81%BE%E3%81%97%E3%81%9F%E3%80%82_%E3%80%9C%E9%AD%94%E5%B0%8E%E6%9B%B8%E3%81%AE%E5%8A%9B%E3%81%A7%E7%A5%96%E5%9B%BD%E3%82%92%E5%8F%A9%E3%81%8D%E6%BD%B0%E3%81%97%E3%81%BE%E3%81%99%E3%80%9C"},"2026|anime|転校先の清楚可憐な美少女が、昔男子と思って一緒に遊んだ幼馴染だった件":{"o":"https://tenbin-anime.asmik-ace.co.jp/","w":"https://ja.wikipedia.org/wiki/%E8%BB%A2%E6%A0%A1%E5%85%88%E3%81%AE%E6%B8%85%E6%A5%9A%E5%8F%AF%E6%86%90%E3%81%AA%E7%BE%8E%E5%B0%91%E5%A5%B3%E3%81%8C%E3%80%81%E6%98%94%E7%94%B7%E5%AD%90%E3%81%A8%E6%80%9D%E3%81%A3%E3%81%A6%E4%B8%80%E7%B7%92%E3%81%AB%E9%81%8A%E3%82%93%E3%81%A0%E5%B9%BC%E9%A6%B4%E6%9F%93%E3%81%A0%E3%81%A3%E3%81%9F%E4%BB%B6","e":"event-animejapan-2026.html"},"2026|anime|対ありでした。 〜お嬢さまは格闘ゲームなんてしない〜":{"o":"https://taiari-anime.com/","w":"https://ja.wikipedia.org/wiki/%E5%AF%BE%E3%81%82%E3%82%8A%E3%81%A7%E3%81%97%E3%81%9F%E3%80%82_%E3%80%9C%E3%81%8A%E5%AC%A2%E3%81%95%E3%81%BE%E3%81%AF%E6%A0%BC%E9%97%98%E3%82%B2%E3%83%BC%E3%83%A0%E3%81%AA%E3%82%93%E3%81%A6%E3%81%97%E3%81%AA%E3%81%84%E3%80%9C","e":"event-animejapan-2026.html"},"2026|anime|信者ゼロの女神サマと始める異世界攻略":{"o":"https://zero-believers-anime.com/","w":"https://ja.wikipedia.org/wiki/%E4%BF%A1%E8%80%85%E3%82%BC%E3%83%AD%E3%81%AE%E5%A5%B3%E7%A5%9E%E3%82%B5%E3%83%9E%E3%81%A8%E5%A7%8B%E3%82%81%E3%82%8B%E7%95%B0%E4%B8%96%E7%95%8C%E6%94%BB%E7%95%A5","n":"信者ゼロ","e":"event-iseleve-2026.html"},"2027|anime|ソアラと魔物の家":{"o":"https://soara-anime.com/","n":"ソアラと魔物の家"},"2027|anime|Destiny Unchain Online":{"o":"https://duo-anime.com/","w":"https://ja.wikipedia.org/wiki/Destiny_Unchain_Online_%E3%80%9C%E5%90%B8%E8%A1%80%E9%AC%BC%E5%B0%91%E5%A5%B3%E3%81%A8%E3%81%AA%E3%81%A3%E3%81%A6%E3%80%81%E3%82%84%E3%81%8C%E3%81%A6%E3%80%8E%E8%B5%A4%E3%81%AE%E9%AD%94%E7%8E%8B%E3%80%8F%E3%81%A8%E5%91%BC%E3%81%B0%E3%82%8C%E3%82%8B%E3%82%88%E3%81%86%E3%81%AB%E3%81%AA%E3%82%8A%E3%81%BE%E3%81%97%E3%81%9F%E3%80%9C"},"2027|anime|99回断罪されたループ令嬢ですが今世は『超絶愛されモード』ですって!? 〜真の力に目覚めて始まる100回目の人生〜":{"o":"https://99times-loop.com/","n":"99回断罪されたループ令嬢"},"2027|anime|悪役令嬢の追放後！ 教会改革ごはんで悠々シスター暮らし":{"o":"https://tsuihou-sister.com/","n":"悪役令嬢の追放後！ 教会改革ごはんで悠々シスター暮らし"},"2018|movie|詩季織々 「上海恋」":{"o":"https://shikioriori.jp/","w":"http://ja.wikipedia.org/wiki/詩季織々"},"2024|movie|劇場総集編ぼっち・ざ・ろっく！ Re:":{"o":"https://www.aniplex.co.jp/lineup/bocchi_re","w":"https://ja.wikipedia.org/wiki/%E3%81%BC%E3%81%A3%E3%81%A1%E3%83%BB%E3%81%96%E3%83%BB%E3%82%8D%E3%81%A3%E3%81%8F!_(%E3%82%A2%E3%83%8B%E3%83%A1)","n":"ぼっち・ざ・ろっく","m":"劇場総集編ぼっち・ざ・ろっく！ Re:","e":"events.html"},"2024|movie|劇場総集編ぼっち・ざ・ろっく！ Re:Re:":{"o":"https://www.aniplex.co.jp/lineup/bocchi_rere","w":"https://ja.wikipedia.org/wiki/%E3%81%BC%E3%81%A3%E3%81%A1%E3%83%BB%E3%81%96%E3%83%BB%E3%82%8D%E3%81%A3%E3%81%8F!_(%E3%82%A2%E3%83%8B%E3%83%A1)","n":"ぼっち・ざ・ろっく","m":"劇場総集編ぼっち・ざ・ろっく！ Re:Re:","e":"events.html"},"2024|movie|がんばっていきまっしょい":{"o":"https://sh-anime.shochiku.co.jp/ganbatte-anime/","w":"https://ja.wikipedia.org/wiki/%E3%81%8C%E3%82%93%E3%81%B0%E3%81%A3%E3%81%A6%E3%81%84%E3%81%8D%E3%81%BE%E3%81%A3%E3%81%97%E3%82%87%E3%81%84"},"2026|movie|映画 名探偵プリキュア! 不思議な庭と2人の秘密":{"o":"https://2026.precure-movie.com/","w":"https://ja.wikipedia.org/wiki/%E6%98%A0%E7%94%BB_%E5%90%8D%E6%8E%A2%E5%81%B5%E3%83%97%E3%83%AA%E3%82%AD%E3%83%A5%E3%82%A2!_%E4%B8%8D%E6%80%9D%E8%AD%B0%E3%81%AA%E5%BA%AD%E3%81%A82%E4%BA%BA%E3%81%AE%E7%A7%98%E5%AF%86","n":"名探偵プリキュア","e":"events.html"},"2020|anime|ハレルヤ -運命の選択-":{"o":"https://www.monster-strike.com/promotion/hareruya/","w":"https://ja.wikipedia.org/wiki/%E3%83%8F%E3%83%AC%E3%83%AB%E3%83%A4_-%E9%81%8B%E5%91%BD%E3%81%AE%E9%81%B8%E6%8A%9E-"},"2021|game|月姫 -A piece of blue glass moon-":{"o":"http://www.typemoon.com/products/tsukihime/","w":"http://ja.wikipedia.org/wiki/月姫_(ゲーム)"},"2021|game|MELTY BLOOD シリーズ":{"o":"https://meltyblood.typelumina.com/","w":"https://ja.wikipedia.org/wiki/MELTY_BLOOD"},"2022|game|OPUS 星歌の響き -Full Bloom Edition-":{"o":"https://www.sigono.com/opus-echo-of-starsong"},"2022|game|LACKGIRL I - “Astra inclinant, sed non obligant.”":{"o":"https://adv.lack-girl.com/","n":"LACKGIRL"},"2023|game|ワールドダイスター 夢のステラリウム":{"o":"https://world-dai-star.com/game","w":"https://ja.wikipedia.org/wiki/%E3%83%AF%E3%83%BC%E3%83%AB%E3%83%89%E3%83%80%E3%82%A4%E3%82%B9%E3%82%BF%E3%83%BC_%E5%A4%A2%E3%81%AE%E3%82%B9%E3%83%86%E3%83%A9%E3%83%AA%E3%82%A6%E3%83%A0","n":"ワールドダイスター 夢のステラリウム","m":"ワールドダイスター 夢のステラリウム"},"2023|game|GINKA":{"o":"http://ginka.frontwing.jp/","w":"http://ja.wikipedia.org/wiki/GINKA","m":"GINKA"},"2024|game|Library of Ruina":{"o":"https://www.arcsystemworks.jp/lor/","w":"https://ja.wikipedia.org/wiki/Library_of_Ruina"},"2024|game|フェスティバトル / フェスバ+":{"o":"https://festibattle.jp/"},"2024|game|八剱伝 Switch版":{"o":"https://ares.suki.jp/8kenden/"},"2024|game|電気街の喫茶店":{"o":"https://playism.com/game/maid-cafe-on-electric-street/","n":"電気街の喫茶店"},"2024|game|FANTASIAN Neo Dimension":{"o":"https://www.jp.square-enix.com/fantasian_nd/","w":"https://ja.wikipedia.org/wiki/FANTASIAN"},"2024|game|ホーリーアンデッド 〜非モテでぼっちの死霊術士が、聖女に転生してお友達を増やします〜":{"o":"https://kineticnovel.jp/holy_undead/","m":"ホーリーアンデッド"},"2025|game|食魂徒 〜百花妖乱〜":{"o":"https://www.cfk.kr/shikhondo/","n":"食魂徒"},"2026|game|神貌のクリファ":{"o":"https://www.arcsystemworks.jp/qliphah/"},"2026|game|白銀の城":{"o":"https://silverpalace.elementagames.com/ja-jp","w":"https://ja.wikipedia.org/wiki/%E7%99%BD%E9%8A%80%E3%81%AE%E5%9F%8E","n":"白銀の城"},"2026|game|グリザイア 集結の百果":{"o":"https://grisaia-s100.com/","n":"グリザイア 集結の百果"},"2026|game|Sugar Lies":{"o":"https://sugarlies.kogado.com/","n":"Sugar Lies","m":"Sugar Lies"},"2026|audio|距離感がおかしいお姉さんに甘やかされる!? ～年上幼馴染と過ごす癒しの休日～":{"o":"https://ci-en.net/creator/39082/article/2060024","n":"距離感がおかしいお姉さんに甘やかされる!? ～年上幼馴染と過ごす癒しの休日～"},"2027|game|ロマンシング サガ3 デスティニーユナイテッド":{"o":"https://www.jp.square-enix.com/rs3r/","w":"https://ja.wikipedia.org/wiki/%E3%83%AD%E3%83%9E%E3%83%B3%E3%82%B7%E3%83%B3%E3%82%B0_%E3%82%B5%E3%83%BB%E3%82%AC3"},"2020|audio|弱キャラ友崎くん":{"w":"https://ja.wikipedia.org/wiki/%E5%BC%B1%E3%82%AD%E3%83%A3%E3%83%A9%E5%8F%8B%E5%B4%8E%E3%81%8F%E3%82%93","m":"弱キャラ友崎くん"},"2023|audio|想い、冬空メルト。":{"o":"https://pazle.click/contents/fuyuzora-melt/detail"},"2024|audio|汝、星のごとく":{"w":"https://ja.wikipedia.org/wiki/%E6%B1%9D%E3%80%81%E6%98%9F%E3%81%AE%E3%81%94%E3%81%A8%E3%81%8F"},"2025|audio|あなたを慕う二重人格の少女 『やがて散りゆく鏡の花へ』ASMR水月さとり編":{"o":"https://dear-mirror-flower.kogado.com/"},"2022|other|リリィ・リリィ・ラ・ラ・ランド":{"o":"https://www.kadokawa.co.jp/topics/7664/"},"2022|other|世界のおわりのペンフレンド":{"o":"https://shonenjumpplus.com/episode/3269754496608480325"},"2023|other|婚約破棄のその先に 〜捨てられ令嬢、王子様に溺愛":{"o":"https://drecom-media.jp/drenovels/product/23"},"2024|other|タイニー・トゥーンズのハチャメチャ学園":{"w":"https://ja.wikipedia.org/wiki/%E3%82%BF%E3%82%A4%E3%83%8B%E3%83%BC%E3%83%BB%E3%83%88%E3%82%A5%E3%83%BC%E3%83%B3%E3%82%BA%E3%81%AE%E3%83%8F%E3%83%81%E3%83%A3%E3%83%A1%E3%83%81%E3%83%A3%E5%AD%A6%E5%9C%92"},"2022|other|また殺されてしまったのですね、探偵様":{"o":"https://www.kadokawa.co.jp/product/322104000807/","w":"https://ja.wikipedia.org/wiki/%E3%81%BE%E3%81%9F%E6%AE%BA%E3%81%95%E3%82%8C%E3%81%A6%E3%81%97%E3%81%BE%E3%81%A3%E3%81%9F%E3%81%AE%E3%81%A7%E3%81%99%E3%81%AD%E3%80%81%E6%8E%A2%E5%81%B5%E6%A7%98"},"2022|other|『また殺されてしまったのですね、探偵様 2』ダイイング・メッセージの謎":{"w":"https://ja.wikipedia.org/wiki/%E3%81%BE%E3%81%9F%E6%AE%BA%E3%81%95%E3%82%8C%E3%81%A6%E3%81%97%E3%81%BE%E3%81%A3%E3%81%9F%E3%81%AE%E3%81%A7%E3%81%99%E3%81%AD%E3%80%81%E6%8E%A2%E5%81%B5%E6%A7%98"},"2022|other|電撃G'sマガジン×電撃文庫共同プロデュース作品「こどものままでもママになりたい！」":{"o":"https://www.kadokawa.co.jp/product/322308000770/"},"2023|other|『婚約破棄のその先に 〜捨てられ令嬢、王子様に溺愛":{"o":"https://drecom-media.jp/drenovels/product/23"},"2023|other|魔女のふろーらいふプロジェクト":{"o":"https://www.majyofuro.life"},"2024|other|『 汝、星のごとく 』オーディオブック":{"w":"https://ja.wikipedia.org/wiki/%E6%B1%9D%E3%80%81%E6%98%9F%E3%81%AE%E3%81%94%E3%81%A8%E3%81%8F"},"2026|other|名探偵プリキュア! ドリームステージ♪":{"o":"https://hikosen.co.jp/precure_mt/","w":"https://ja.wikipedia.org/wiki/%E5%90%8D%E6%8E%A2%E5%81%B5%E3%83%97%E3%83%AA%E3%82%AD%E3%83%A5%E3%82%A2!","n":"名探偵プリキュア","e":"events.html"},"2023|anime|アンデッドアンラック":{"n":"アンデッドアンラック"},"2026|anime|転生したらスライムだった件":{"n":"転生したらスライムだった件"},"2027|anime|異世界でチート能力を手にした俺は、現実世界をも無双する〜レベルアップは人生を変えた〜":{"n":"異世界でチート能力を手にした俺は、現実世界をも無双する"},"2026|movie|GROTESQQQUE-グロテスク-":{"n":"GROTESQQQUE-グロテスク-","e":"events.html"},"2020|anime|転生したらスライムだった件":{"n":"転生したらスライムだった件"},"2020|game|モンスターストライク":{"n":"モンスターストライク"},"2021|game|ウマ娘 プリティーダービー":{"n":"ウマ娘 プリティーダービー","m":"ウマ娘 プリティーダービー"},"2023|game|勝利の女神:NIKKE":{"n":"勝利の女神:NIKKE"},"2023|game|ストリートファイター6":{"n":"ストリートファイター6"},"2026|game|やがて散りゆく鏡の花へ":{"n":"やがて散りゆく鏡の花へ"},"2026|game|食魂徒：Blue Pieta":{"n":"食魂徒：Blue Pieta"},"2026|game|星の翼":{"n":"星の翼"},"2027|game|続ポートピア連続殺人事件:忘却の埋葬":{"n":"続ポートピア連続殺人事件:忘却の埋葬"},"2022|other|ぼっち・ざ・らじお！":{"n":"ぼっち・ざ・らじお！","e":"event-bocchi-radio-osaka-2026.html"},"2024|other|長谷川育美 公式ラジオ":{"n":"長谷川育美 公式ラジオ","e":"events.html"},"2025|other|石見舞菜香・長谷川育美のふたりば":{"n":"石見舞菜香・長谷川育美のふたりば","e":"event-futariba-2026-01.html"},"2021|game|ブルーアーカイブ -Blue Archive-":{"n":"ブルーアーカイブ","m":"ブルーアーカイブ -Blue Archive-"},"2026|audio|Sugar Lies ASMRボイスドラマ『メイドのバニーのご奉仕企画』":{"n":"Sugar Lies","m":"Sugar Lies"},"2023|other|結束バンドLIVE-恒星-":{"n":"結束バンド","e":"events.html"},"2025|other|結束バンド TOUR “We will B”":{"n":"結束バンド","e":"events.html"},"2028|anime|アンデッドアンラック（第2期）":{"n":"アンデッドアンラック"},"2020|anime|推しが武道館いってくれたら死ぬ":{"m":"推しが武道館いってくれたら死ぬ"},"2020|anime|うまよん":{"m":"うまよん"},"2022|anime|くノ一ツバキの胸の内":{"m":"くノ一ツバキの胸の内"},"2023|anime|幼女社長R":{"m":"幼女社長R"},"2023|game|メメントモリ":{"m":"メメントモリ"},"2023|game|プリンセスコネクト！Re:Dive":{"m":"プリンセスコネクト！Re:Dive"},"2023|game|デュエル・マスターズ プレイス":{"m":"デュエル・マスターズ プレイス"},"2024|game|カルドアンシェル":{"m":"カルドアンシェル"},"2025|game|妖怪ウォッチ ぷにぷに":{"m":"妖怪ウォッチ ぷにぷに"},"2025|game|ゼンレスゾーンゼロ":{"m":"ゼンレスゾーンゼロ"},"2026|game|NTE: Neverness to Everness":{"m":"NTE: Neverness to Everness"},"2023|audio|ホーリーアンデッド1 〜非モテでぼっちの死霊術士が、聖女に転生してお友達を増やします〜":{"m":"ホーリーアンデッド"},"2023|anime|陰の実力者になりたくて!":{"m":"陰の実力者になりたくて！ 2nd season"},"2026|other|朗読劇 READING WORLD 世界文化遺産 日光東照宮『眠り猫は眠っているか』":{"e":"event-nemurineko-2026.html"},"2021|other|長谷川育美・川井田夏海のなんにもしたくありません":{"e":"events.html"}};
+      function workKey(w){ return w.y + "|" + w.c + "|" + w.t; }
+      function escHtml(t){ return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+      var LINK_ICONS = {
+        official:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.9 5.7 3.9 9S14.5 18.4 12 21c-2.5-2.6-3.9-5.7-3.9-9S9.5 5.6 12 3z"/></svg>',
+        wiki:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5v13z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>',
+        news:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 22h14a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-4 0V9"/><path d="M18 14h-8M15 18h-5M10 6h8v4h-8z"/></svg>',
+        music:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>',
+        event:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3 2 21h20L12 3z"/><path d="M12 12l-4.5 9h9L12 12z"/></svg>'
+      };
+      function linksOf(w){
+        var L = WORK_LINKS[workKey(w)]; if (!L) return [];
+        var out = [];
+        if (L.o) out.push({icon:"official", label:"公式サイト", href:L.o, ext:true});
+        if (L.w) out.push({icon:"wiki", label:"Wikipedia", href:L.w, ext:true});
+        if (L.n) out.push({icon:"news", label:"関連ニュース", href:"news.html?q=" + encodeURIComponent(L.n)});
+        if (L.m) out.push({icon:"music", label:"音楽", href:"music.html?q=" + encodeURIComponent(L.m)});
+        if (L.e) out.push({icon:"event", label:"イベント", href:L.e});
+        return out;
+      }
       var curCat = "all";
       var curSort = "curated";
       var curYear = "2026";
@@ -224,11 +263,16 @@
           list = list.slice().sort(function(a,b){ return (b.y || 0) - (a.y || 0); });
         }
         worksGrid.innerHTML = list.map(function(w){
-          var role = w.r ? '<span class="role"><b>' + w.r + '</b>' + ((w.c === "anime" || w.c === "movie" || w.c === "game") ? "役" : "") + '</span>' : '';
-          return '<article class="work-tile"><div class="strip" style="background:' + CATC[w.c] + '"></div>'
+          var role = w.r ? '<span class="role"><b>' + escHtml(w.r) + '</b>' + ((w.c === "anime" || w.c === "movie" || w.c === "game") ? "役" : "") + '</span>' : '';
+          var links = linksOf(w);
+          var linkRow = links.length ? '<div class="work-links">' + links.map(function(l){
+            return '<a class="work-link" href="' + escHtml(l.href) + '"' + (l.ext ? ' target="_blank" rel="noopener"' : '') + '>' + LINK_ICONS[l.icon] + l.label + '</a>';
+          }).join("") + '</div>' : '';
+          var linkBtn = links.length ? '<button type="button" class="work-link-btn" data-work-key="' + escHtml(workKey(w)) + '" aria-haspopup="dialog">リンク' + LINK_ICONS.official + '</button>' : '';
+          return '<article class="work-tile' + (links.length ? ' has-links' : '') + '"' + (links.length ? ' data-work-key="' + escHtml(workKey(w)) + '"' : '') + '><div class="strip" style="background:' + CATC[w.c] + '"></div>'
             + '<div class="body"><div class="trow"><span class="cat">' + CATL[w.c] + (w.y ? " ／ " + w.y : " ／ 年不明") + '</span>'
             + (isLead(w) ? '<span class="mtag lead">主演</span></div>' : '<span class="mtag' + (w.m ? '' : ' sub') + '">' + (w.m ? "メイン" : "サブ") + '</span></div>')
-            + '<span class="ttl">' + w.t + '</span>' + role + '</div></article>';
+            + '<span class="ttl">' + escHtml(w.t) + '</span>' + role + linkRow + linkBtn + '</div></article>';
         }).join("");
         worksNone.style.display = list.length ? "none" : "block";
         worksCount.textContent = list.length + "件を表示中（全" + WORKS.length + "件）";
@@ -317,6 +361,55 @@
       worksOverlay.addEventListener("click", function(e){ if (e.target === worksOverlay) closeWorksPanel(); });
       if (window.attachSheetDrag) attachSheetDrag(worksOverlay.querySelector(".works-panel"), { overlay: worksOverlay, close: closeWorksPanel });
       document.addEventListener("keydown", function(e){ if (e.key === "Escape" && !worksOverlay.hidden) closeWorksPanel(); });
+
+      /* ---------- Work link sheet (mobile) ---------- */
+      var workSheetOverlay = document.getElementById("workSheetOverlay");
+      document.body.appendChild(workSheetOverlay); /* escape section stacking context so sheet sits above bottom nav */
+      var workSheetClose = document.getElementById("workSheetClose");
+      var workSheetReturnFocus = null;
+      var workByKey = {};
+      WORKS.forEach(function(w){ workByKey[workKey(w)] = w; });
+      function openWorkSheet(w, opener){
+        workSheetReturnFocus = opener || null;
+        document.getElementById("workSheetCat").textContent = CATL[w.c] + (w.y ? " ／ " + w.y : " ／ 年不明") + (isLead(w) ? " ／ 主演" : (w.m ? " ／ メイン" : " ／ サブ"));
+        document.getElementById("workSheetTitle").textContent = w.t;
+        document.getElementById("workSheetMeta").textContent = "";
+        document.getElementById("workSheetRole").textContent = w.r ? (w.r + ((w.c === "anime" || w.c === "movie" || w.c === "game") ? "役" : "")) : "";
+        document.getElementById("workSheetLinks").innerHTML = linksOf(w).map(function(l){
+          return '<a class="work-sheet-link" href="' + escHtml(l.href) + '"' + (l.ext ? ' target="_blank" rel="noopener"' : '') + '>' + LINK_ICONS[l.icon] + l.label + '<span class="arr" aria-hidden="true">›</span></a>';
+        }).join("");
+        workSheetOverlay.classList.add("open");
+        requestAnimationFrame(function(){ requestAnimationFrame(function(){ workSheetOverlay.classList.add("shown"); }); });
+        workSheetClose.focus();
+      }
+      function closeWorkSheet(){
+        workSheetOverlay.classList.remove("shown");
+        var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        setTimeout(function(){ workSheetOverlay.classList.remove("open"); }, reduced ? 0 : 320);
+        if (workSheetReturnFocus) workSheetReturnFocus.focus();
+      }
+      function isMobileWorks(){ return window.matchMedia("(max-width:640px)").matches; }
+      worksGrid.addEventListener("click", function(e){
+        if (!isMobileWorks()) return;
+        if (e.target.closest("a")) return;
+        var tile = e.target.closest(".work-tile.has-links"); if (!tile) return;
+        var w = workByKey[tile.getAttribute("data-work-key")]; if (!w) return;
+        openWorkSheet(w, tile.querySelector(".work-link-btn"));
+      });
+      workSheetClose.addEventListener("click", closeWorkSheet);
+      workSheetOverlay.addEventListener("click", function(e){ if (e.target === workSheetOverlay) closeWorkSheet(); });
+      document.addEventListener("keydown", function(e){
+        if (!workSheetOverlay.classList.contains("open")) return;
+        if (e.key === "Escape") closeWorkSheet();
+        if (e.key === "Tab"){
+          var f = workSheetOverlay.querySelectorAll("button, a[href]");
+          if (!f.length) return;
+          var first = f[0], last = f[f.length - 1];
+          if (e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
+          else if (!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
+        }
+      });
+      if (window.attachSheetDrag) attachSheetDrag(document.getElementById("workSheet"), { overlay: workSheetOverlay, close: closeWorkSheet });
       renderWorks();
       var worksTotalEl = document.getElementById("worksTotal");
       if (worksTotalEl) worksTotalEl.textContent = WORKS.length;

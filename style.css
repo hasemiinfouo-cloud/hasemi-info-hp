@@ -1305,3 +1305,42 @@ a{ color:var(--purple-ink); }
   .nf-filter-btn:active, .nf-apply:active, .nf-sheet-close:active,
   .nf-applied-chip button:active{ transform:none; }
 }
+
+/* ---------- works archive links (2026-12-26): PC link row / mobile sheet ---------- */
+.work-links{ display:flex; flex-wrap:wrap; gap:6px; margin-top:10px; padding-top:10px; border-top:1px solid var(--line); }
+.work-link{ display:inline-flex; align-items:center; gap:5px; min-height:32px; padding:5px 11px;
+  border:1.5px solid var(--purple); border-radius:999px; background:transparent;
+  color:var(--purple-text); font-size:12.5px; font-weight:700; text-decoration:none;
+  transition:transform .1s ease-out, background-color .15s ease; -webkit-tap-highlight-color:transparent; }
+.work-link:hover{ background:var(--purple-pale); }
+.work-link:active{ transform:scale(.97); }
+.work-link svg{ width:14px; height:14px; flex:none; }
+.work-link-btn{ display:none; }
+.work-sheet-meta{ color:var(--ink-meta); font-size:13px; font-weight:700; margin:-4px 0 4px; }
+.work-sheet-role{ color:var(--ink-soft); font-size:14.5px; margin:0 0 16px; }
+.work-sheet-links{ display:flex; flex-direction:column; gap:8px; }
+.work-sheet-link{ display:flex; align-items:center; gap:12px; min-height:52px; padding:12px 16px;
+  border:1.5px solid var(--line-strong); border-radius:14px; background:var(--card,var(--white));
+  color:var(--ink); font-size:15px; font-weight:700; text-decoration:none;
+  transition:transform .1s ease-out, background-color .15s ease; -webkit-tap-highlight-color:transparent; }
+.work-sheet-link:active{ transform:scale(.985); background:var(--purple-pale); }
+.work-sheet-link svg{ width:19px; height:19px; flex:none; color:var(--purple-text); }
+.work-sheet-link .arr{ margin-left:auto; color:var(--ink-meta); }
+@media (max-width:640px){
+  .work-links{ display:none; }
+  .work-tile.has-links{ cursor:pointer; }
+  .work-link-btn{ display:inline-flex; align-items:center; gap:4px; align-self:flex-start;
+    margin-top:10px; padding:6px 12px; min-height:36px; border:1.5px solid var(--purple);
+    border-radius:999px; background:transparent; color:var(--purple-text);
+    font:inherit; font-size:12.5px; font-weight:700; cursor:pointer;
+    transition:transform .1s ease-out, background-color .15s ease; -webkit-tap-highlight-color:transparent; }
+  .work-link-btn:active{ transform:scale(.97); background:var(--purple-pale); }
+  .work-link-btn svg{ width:14px; height:14px; }
+}
+@media (prefers-reduced-motion: reduce){
+  .work-link:active, .work-link-btn:active, .work-sheet-link:active{ transform:none; }
+}
+#workSheetOverlay{ z-index:90; }
+@media (max-width:640px){
+  #workSheet{ padding-bottom:calc(28px + env(safe-area-inset-bottom)); }
+}
