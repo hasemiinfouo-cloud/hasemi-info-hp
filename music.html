@@ -329,7 +329,7 @@ body.mu-playing{padding-bottom:124px}
 
 <script>
       /* ---------- Last updated stamp (定期更新のたびに、この日時を更新日時に打ち替える) ---------- */
-      var LAST_UPDATED = "2026年12月22日 18:31";
+      var LAST_UPDATED = "2026年12月26日 16:41";
       document.querySelectorAll(".last-updated").forEach(function(el){ el.textContent = LAST_UPDATED; });
 
 </script>
@@ -504,7 +504,7 @@ function songRow(s, showWork){
   });
   if (s.apple && s.apple.preview_url) btns += '<button type="button" class="mu-btn mu-preview" data-preview="' + esc(s.apple.preview_url) + '" aria-pressed="false">' + MU_ICON_PLAY_SM + '30秒試聴</button>';
   return '<article class="mu-song">' +
-    (jacket ? '<img class="mu-jacket" src="' + esc(jacket) + '" alt="" loading="lazy" referrerpolicy="no-referrer">'
+    (jacket ? '<img class="mu-jacket" src="' + esc(jacket) + '" alt="" width="300" height="300" loading="lazy" referrerpolicy="no-referrer">'
             : '<div class="mu-jacket-none" aria-hidden="true">' + MU_ICON_NOTE + '</div>') +
     '<div class="mu-body"><div class="mu-title-row"><h4 class="mu-title">' + esc(s.title) + '</h4>' +
     tagsHtml(s, showWork) + '</div>' +
@@ -528,7 +528,7 @@ function renderList(list){
     });
     if (s.apple && s.apple.preview_url) btns += '<button type="button" class="mu-btn mu-preview" data-preview="' + esc(s.apple.preview_url) + '" aria-pressed="false">' + MU_ICON_PLAY_SM + '30秒試聴</button>';
     return '<article class="mu-card">' +
-      (jacket ? '<img class="mu-jacket" src="' + esc(jacket) + '" alt="" loading="lazy" referrerpolicy="no-referrer">'
+      (jacket ? '<img class="mu-jacket" src="' + esc(jacket) + '" alt="" width="300" height="300" loading="lazy" referrerpolicy="no-referrer">'
               : '<div class="mu-jacket-none" aria-hidden="true">' + MU_ICON_NOTE + '</div>') +
       '<div class="mu-card-body">' + tagsHtml(s, true) +
       '<h3 class="mu-title">' + esc(s.title) + '</h3>' +
@@ -690,7 +690,7 @@ window.addEventListener("resize", function(){
 function showPlayer(s){
   var jacket = jacketOf(s);
   document.getElementById("muCd").innerHTML = jacket
-    ? '<img src="' + esc(jacket) + '" alt="" referrerpolicy="no-referrer">'
+    ? '<img src="' + esc(jacket) + '" alt="" width="300" height="300" referrerpolicy="no-referrer">'
     : '<div class="mu-cd-none" aria-hidden="true">' + MU_ICON_NOTE + '</div>';
   document.getElementById("muPlayer").hidden = false;
   muSetMarquee(document.getElementById("muPlTitle"), s.title);

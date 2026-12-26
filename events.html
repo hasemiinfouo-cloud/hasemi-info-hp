@@ -635,7 +635,7 @@ body[data-theme=wds] .ev-btn{background:#8c1d2f}
     var multi=e.endDate&&e.endDate!==e.date;
     var when=p.y+' '+MON[p.m-1]+(multi?'':' '+p.w);
     var left=tab==='past'?'終了':(days===0?'本日':'あと'+days+'日');
-    var thumb=e.img?'<img src="'+esc(e.img)+'" alt="" loading="lazy" referrerpolicy="no-referrer"'+(e.imgPos?' style="object-position:'+esc(e.imgPos)+'"':'')+' onerror="this.remove()">'
+    var thumb=e.img?'<img src="'+esc(e.img)+'" alt="" width="340" height="236" loading="lazy" referrerpolicy="no-referrer"'+(e.imgPos?' style="object-position:'+esc(e.imgPos)+'"':'')+' onerror="this.remove()">'
       :'<span class="ev-poster"><b>'+(e.genre==='live'?'LIVE':'EVENT')+'</b><small>'+esc(e.venue)+'</small></span>';
     return '<a class="ev-row '+e.genre+(i===0&&tab==='upcoming'?' next':'')+'" style="animation-delay:'+(Math.min(i,10)*70)+'ms" href="event-'+esc(e.id)+'.html">'
       +'<span class="no">'+String(i+1).padStart(2,'0')+' / '+String(pool.length).padStart(2,'0')+'</span>'
@@ -1165,7 +1165,7 @@ var CAL={"events": [{"id": "futariba-2026-01", "short": "ふたりば 第2回イ
 
 <script>
       /* ---------- Last updated stamp (定期更新のたびに、この日時を更新日時に打ち替える) ---------- */
-      var LAST_UPDATED = "2026年12月26日 16:38";
+      var LAST_UPDATED = "2026年12月26日 16:42";
       document.querySelectorAll(".last-updated").forEach(function(el){ el.textContent = LAST_UPDATED; });
 
 </script>
