@@ -343,7 +343,7 @@
       .news-sheet-summary{ color:var(--ink-soft); font-size:14.5px; line-height:1.9; margin:0 0 18px; }
       .news-sheet-links{ display:flex; flex-wrap:wrap; gap:10px; }
       .sheet .news-sheet-links .btn-main{ flex:1 1 100%; width:auto; }
-      .sheet .btn-sub{ flex:1 1 40%; display:flex; align-items:center; justify-content:center; text-align:center;
+      .sheet .btn-sub{ font:inherit; cursor:pointer; flex:1 1 40%; display:flex; align-items:center; justify-content:center; text-align:center;
         padding:13px 10px; border-radius:12px; font-weight:700; font-size:14px; min-height:48px;
         border:1.5px solid var(--purple); color:var(--purple-text); text-decoration:none; background:transparent; }
       .sheet .btn-sub:hover{ background:var(--surface-section); }

@@ -12,7 +12,11 @@
    本人 (filled purple) / 作品 (white outline) badge. On the top
    page a segmented switch （すべて／本人／作品） filters the latest
    10, fetching news.html for the full pool (embedded 10 as
-   fallback). The 運営より pinned item has no data-scope. */
+   fallback). The 運営より pinned item has no data-scope.
+   Individual URLs (2026-12-26): items carry a stable id
+   (nYYYYMMDD-<hash6>, never renamed once assigned);
+   news.html#<id> opens that item's sheet, and the sheet has
+   share / copy-link buttons pointing at the individual URL. */
 (function () {
   var C = { 'アニメ': '#4f7ec2', 'チケット': '#d98a00', 'ゲーム': '#7c5cbf', 'ライブ': '#cf4f7e', 'キャンペーン': '#3f9e63', 'イベント': '#9874a0', '配信': '#d1603d', '音楽配信': '#d1603d', '発売': '#71808f', 'グッズ': '#b0528c', '円盤': '#5b7a99', '誕生日': '#e58bb1', '舞台': '#a83e6e', '朗読劇': '#a83e6e', 'TV': '#4f7ec2', '書籍・雑誌': '#a67c3d', '映画': '#44579e', '音声作品': '#8e6cc8', 'ラジオ': '#2e8f86' };
   var items = Array.prototype.slice.call(document.querySelectorAll('.news-list .news-item'));
@@ -174,6 +178,9 @@
 
   var closeTimer = null;
   function closeSheet() {
+    if (/^#n\d{8}-[0-9a-f]{6}$/.test(window.location.hash)) {
+      try { history.replaceState(null, '', window.location.pathname + window.location.search); } catch (e) {}
+    }
     overlay.classList.remove('shown');
     clearTimeout(closeTimer);
     closeTimer = setTimeout(function () {
@@ -340,6 +347,10 @@
     });
     var onIndex = /(^|\/)index\.html$/.test(window.location.pathname) || /\/$/.test(window.location.pathname);
     btns.push('<a class="btn-sub" href="' + (onIndex ? '#schedule' : 'index.html#schedule') + '">月間スケジュールへ</a>');
+    if (item.id) {
+      btns.push('<button type="button" class="btn-sub news-share" data-news-id="' + esc(item.id) + '">このニュースを共有</button>');
+      btns.push('<button type="button" class="btn-sub news-copy" data-news-id="' + esc(item.id) + '">リンクをコピー</button>');
+    }
     return '<div class="news-sheet-links">' + btns.join('') + '</div>';
   }
 
@@ -405,8 +416,44 @@
     document.getElementById('newsSheetClose').addEventListener('click', closeSheet);
     var schedLink = box.querySelector('.news-sheet-links a[href="#schedule"]');
     if (schedLink) schedLink.addEventListener('click', closeSheet);
+    function individualUrl(id) {
+      return window.location.origin + window.location.pathname.replace(/[^/]*$/, '') + 'news.html#' + id;
+    }
+    var shareBtn = box.querySelector('.news-share');
+    if (shareBtn) shareBtn.addEventListener('click', function () {
+      var url = individualUrl(shareBtn.dataset.newsId);
+      var title = titleEl ? titleEl.textContent.replace(/\s+/g, ' ').trim() : document.title;
+      if (navigator.share) {
+        navigator.share({ title: title, url: url }).catch(function () {});
+      } else if (navigator.clipboard) {
+        navigator.clipboard.writeText(url).then(function () { shareBtn.textContent = 'リンクをコピーしました'; });
+      }
+    });
+    var copyBtn = box.querySelector('.news-copy');
+    if (copyBtn) copyBtn.addEventListener('click', function () {
+      var url = individualUrl(copyBtn.dataset.newsId);
+      function done() { copyBtn.textContent = 'コピーしました'; }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(done).catch(function () { window.prompt('このリンクをコピーしてください', url); });
+      } else window.prompt('このリンクをコピーしてください', url);
+    });
+    if (item.id) {
+      try { history.replaceState(null, '', '#' + item.id); } catch (e) {}
+    }
     document.getElementById('newsSheetClose').focus();
   }
+
+  /* Individual URL: #nYYYYMMDD-<hash6> opens that item's sheet. */
+  function openFromHash(poolItems) {
+    var m = /^#(n\d{8}-[0-9a-f]{6})$/.exec(window.location.hash || '');
+    if (!m) return false;
+    var target = (poolItems || items).filter(function (el) { return el.id === m[1]; })[0]
+      || document.getElementById(m[1]);
+    if (target && target.classList.contains('news-item')) { openSheet(target); return true; }
+    return false;
+  }
+  openFromHash(items);
+  window.addEventListener('hashchange', function () { openFromHash(items); });
 
   /* Top page only: 本人／作品 segmented switch over the latest news.
      The embedded 10 items are the fallback pool; news.html is fetched
@@ -467,6 +514,7 @@
         if (fetched.length) {
           pool = fetched;
           renderTop();
+          openFromHash(pool);
         }
       }).catch(function () { /* keep the embedded 10 as the pool */ });
     }
