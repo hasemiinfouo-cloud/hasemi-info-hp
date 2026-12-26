@@ -66,3 +66,55 @@
   labels.forEach(function (el) { if (el.dataset.ha) io.observe(el); });
   document.querySelectorAll("[data-countup]").forEach(function (el) { io.observe(el); });
 })();
+
+/* Header nav current-page marking (B1, 2026-12-26): page-level pages
+   mark their nav item; index uses scrollspy over its sections so the
+   underline/background follows the section in view. Done in JS so
+   generated pages inheriting the news.html shell never carry a stale
+   hard-coded current state. */
+(function () {
+  "use strict";
+  var links = Array.prototype.slice.call(
+    document.querySelectorAll(".nav-links a.nl"));
+  if (!links.length) return;
+  function keyOf(a) {
+    var href = a.getAttribute("href") || "";
+    if (/events\.html$/.test(href)) return "events";
+    if (/music\.html$/.test(href)) return "music";
+    if (/guide\.html$/.test(href)) return "guide";
+    var i = href.indexOf("#");
+    return i >= 0 ? href.slice(i + 1) : "";
+  }
+  function mark(key, current) {
+    links.forEach(function (a) {
+      var on = keyOf(a) === key;
+      a.classList.toggle("on", on);
+      if (on) a.setAttribute("aria-current", current);
+      else a.removeAttribute("aria-current");
+    });
+  }
+  var page = (location.pathname.split("/").pop() || "index.html");
+  if (page === "news.html") { mark("news", "page"); return; }
+  if (page === "events.html" || /^event-.*\.html$/.test(page)) {
+    mark("events", "page"); return;
+  }
+  if (page === "music.html") { mark("music", "page"); return; }
+  if (page === "guide.html") { mark("guide", "page"); return; }
+  if (page !== "index.html" && page !== "") return;
+  /* index scrollspy */
+  var ids = ["news", "week", "term", "schedule", "upcoming",
+             "youtube", "links", "contact", "about"];
+  var sections = ids.map(function (id) {
+    return document.getElementById(id);
+  }).filter(Boolean);
+  if (!sections.length || !("IntersectionObserver" in window)) return;
+  var visible = {};
+  var spy = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { visible[e.target.id] = e.isIntersecting; });
+    for (var i = 0; i < sections.length; i++) {
+      if (visible[sections[i].id]) { mark(sections[i].id, "location"); break; }
+    }
+  }, { rootMargin: "-30% 0px -55% 0px" });
+  sections.forEach(function (s) { spy.observe(s); });
+  if (location.hash) mark(location.hash.slice(1), "location");
+})();

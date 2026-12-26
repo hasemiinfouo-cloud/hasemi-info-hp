@@ -1190,3 +1190,118 @@ a{ color:var(--purple-ink); }
   .nav-icon{ width:28px; height:28px; }
   .nav-brand{ font-size:12.5px; }
 }
+
+/* ---------- B1 header nav icons + current page (2026-12-26) ----------
+   案2: 12項目維持、各項目の上に既存ジャンル/ボトムナビ系SVGアイコン。
+   現在地は背景＋下線（site-anim.js が pathname / index scrollspy で付与）。
+   非現在地は白82%に落として現在地を立てる。pressはApple Designの
+   pointer-down即時フィードバック（scale .97 / 100ms）。 */
+.nav a.nl{ position:relative; color:rgba(255,255,255,.82);
+  transition:transform .1s ease-out, background-color .15s ease, color .15s ease;
+  -webkit-tap-highlight-color:transparent; }
+.nav a.nl:hover{ color:var(--white); }
+.nav a.nl:active{ transform:scale(.97); }
+.nav a.nl .nl-ic{ width:17px; height:17px; flex:none; display:block; }
+.nav a.nl.on{ color:var(--white); background:rgba(255,255,255,.18); }
+.nav a.nl.on::after{ content:""; position:absolute; left:22%; right:22%; bottom:3px;
+  height:2px; border-radius:2px; background:var(--white); }
+@media (min-width:1101px){
+  .nav a.nl{ display:flex; flex-direction:column; align-items:center; gap:2px;
+    padding:7px 6px 8px; border-radius:10px; font-size:12.5px; line-height:1.35; }
+  .nav-links{ gap:1px; }
+}
+@media (max-width:1100px){
+  .nav a.nl{ gap:10px; }
+  .nav a.nl .nl-ic{ width:18px; height:18px; }
+  .nav a.nl.on::after{ left:12px; right:auto; width:18px; bottom:6px; }
+}
+@media (prefers-reduced-motion: reduce){
+  .nav a.nl{ transition:none; }
+  .nav a.nl:active{ transform:none; }
+}
+
+/* ---------- A3 news filter bottom sheet (2026-12-26, mobile) ----------
+   閉じた状態は絞り込みボタン＋適用中チップのみ。シートは既存.detail
+   シートと同じ critically damped --spring-sheet で下から入り、
+   sheet-drag.js でドラッグ破棄（下書きは破棄）。reduced-motionでは
+   スライドなしの短いフェードに置き換える。 */
+.nf-mobile-bar, .nf-applied{ display:none; }
+.nf-sheet-overlay{ position:fixed; inset:0; z-index:85; display:none;
+  align-items:flex-end; justify-content:center;
+  background:rgba(43,33,53,.45); opacity:0; transition:opacity .3s ease; }
+.nf-sheet-overlay.open{ display:flex; }
+.nf-sheet-overlay.open.shown{ opacity:1; }
+.nf-sheet{ position:relative; width:100%; max-width:640px; max-height:92dvh;
+  overflow:auto; overscroll-behavior:contain;
+  background:var(--surface-raised,#fff); color:var(--ink);
+  border-radius:20px 20px 0 0; padding:26px 20px calc(18px + env(safe-area-inset-bottom));
+  transform:translateY(48px); transition:transform .6s var(--spring-sheet);
+  box-shadow:0 -18px 50px rgba(43,33,53,.28); }
+.nf-sheet-overlay.open.shown .nf-sheet{ transform:translateY(0); }
+.nf-sheet::before{ content:""; position:absolute; top:8px; left:50%;
+  transform:translateX(-50%); width:40px; height:5px; border-radius:3px;
+  background:rgba(152,116,160,.45); pointer-events:none; }
+.nf-sheet-head{ display:flex; align-items:center; justify-content:space-between;
+  margin-bottom:14px; touch-action:none; cursor:grab; }
+.nf-sheet-head:active{ cursor:grabbing; }
+.nf-sheet-head h3{ margin:0; font-size:17px; }
+.nf-sheet-close{ border:0; background:transparent; color:var(--ink-soft);
+  width:44px; height:44px; margin:-8px -10px -8px 0; border-radius:12px;
+  display:inline-flex; align-items:center; justify-content:center; cursor:pointer; }
+.nf-sheet-close svg{ width:20px; height:20px; }
+.nf-sheet .nf-search{ max-width:none; margin-bottom:14px; }
+.nf-sheet .news-scope-seg{ display:flex; width:100%; margin-bottom:18px; }
+.nf-sheet .news-scope-seg button{ flex:1; }
+.nf-sheet-label{ font-size:13px; font-weight:700; color:var(--ink-meta,#6a617a);
+  margin:16px 0 8px; }
+.nf-sheet .nf-all-pre{ display:none; }
+.nf-sheet .nf-row{ margin-bottom:4px; }
+.nf-sheet .nf-genre{ display:flex; width:100%; border-radius:24px; }
+.nf-sheet-foot{ display:flex; align-items:center; gap:14px; margin-top:22px; }
+.nf-sheet-clear{ border:0; background:transparent; color:var(--ink-meta,#6a617a);
+  font:inherit; font-size:13.5px; font-weight:700; text-decoration:underline;
+  cursor:pointer; min-height:44px; padding:8px 4px; }
+.nf-apply{ flex:1; border:0; background:var(--purple); color:#fff; font:inherit;
+  font-size:15px; font-weight:700; border-radius:999px; min-height:52px;
+  padding:13px 20px; cursor:pointer; }
+.nf-filter-btn, .nf-apply, .nf-sheet-close, .nf-applied-chip button{
+  transition:transform .1s ease-out, background-color .15s ease;
+  -webkit-tap-highlight-color:transparent; }
+.nf-filter-btn:active, .nf-apply:active, .nf-sheet-close:active,
+.nf-applied-chip button:active{ transform:scale(.97); }
+@media (max-width:640px){
+  .nf-bar > .nf-search, .nf-bar > .news-scope-seg,
+  .nf-bar > .nf-count, .nf-bar > .nf-row{ display:none; }
+  .nf-mobile-bar{ display:flex; align-items:center; gap:12px; }
+  .nf-filter-btn{ display:inline-flex; align-items:center; gap:8px;
+    border:1.5px solid var(--purple); background:transparent;
+    color:var(--purple-text,#6f557d); border-radius:999px;
+    min-height:48px; padding:10px 18px; font:inherit; font-size:14.5px;
+    font-weight:700; cursor:pointer; }
+  .nf-filter-btn svg{ width:17px; height:17px; }
+  .nf-filter-badge{ display:inline-flex; align-items:center; justify-content:center;
+    min-width:22px; height:22px; padding:0 6px; border-radius:999px;
+    background:var(--purple); color:#fff; font-size:12px; font-weight:700; }
+  .nf-filter-badge[hidden]{ display:none; }
+  .nf-mobile-count{ margin-left:auto; font-size:13px; color:var(--muted,#8a7d96);
+    white-space:nowrap; }
+  .nf-applied{ display:flex; flex-wrap:wrap; gap:6px; align-items:center;
+    margin-top:10px; }
+  .nf-applied[hidden]{ display:none; }
+  .nf-applied-chip{ display:inline-flex; align-items:center; gap:2px;
+    background:#efe6f3; color:var(--purple-text,#6f557d); border-radius:999px;
+    padding:4px 6px 4px 13px; font-size:13px; font-weight:700; }
+  .nf-applied-chip button{ border:0; background:transparent; color:inherit;
+    width:28px; height:28px; border-radius:50%; cursor:pointer;
+    display:inline-flex; align-items:center; justify-content:center; padding:0; }
+  .nf-applied-chip button svg{ width:13px; height:13px; }
+  .nf-applied-clear{ border:0; background:transparent;
+    color:var(--ink-meta,#6a617a); font:inherit; font-size:13px; font-weight:700;
+    text-decoration:underline; cursor:pointer; min-height:36px; padding:6px 4px; }
+}
+@media (prefers-reduced-motion: reduce){
+  .nf-sheet{ transform:none; transition:opacity .15s ease; opacity:0; }
+  .nf-sheet-overlay.open.shown .nf-sheet{ opacity:1; }
+  .nf-filter-btn:active, .nf-apply:active, .nf-sheet-close:active,
+  .nf-applied-chip button:active{ transform:none; }
+}
