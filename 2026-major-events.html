@@ -20,7 +20,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600;700;800&family=Kaisei+Decol:wght@700&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="style.css">
 
 <style>.me-space button, .me-space [role="button"], .me-space select, .me-space summary, .me-space input:not([type="checkbox"], [type="radio"]){ min-height: 2.75rem; }.me-space{
@@ -62,23 +62,24 @@
         content:""; position:absolute; left:0; right:0; bottom:0; height:10px;
         background:repeating-linear-gradient(90deg, var(--red) 0 64px, #fff 64px 72px, transparent 72px 136px);
         opacity:.9;
-      }.me-space .hero-in{ padding:48px 20px 60px; }.me-space .hero .unofficial{
+      }.me-space .hero .hero-in{ display:block; padding:48px 20px 60px; }.me-space .hero .unofficial{
         display:inline-block; border:1.5px solid #fff; border-radius:var(--radius-sm);
         font-size:12px; font-weight:700; letter-spacing:.18em; padding:4px 16px; margin-bottom:18px;
       }.me-space .hero .year{
         font-family:"Figtree",sans-serif; font-weight:800; font-size:clamp(15px,2.4vw,19px);
         letter-spacing:.5em; color:var(--on-purple-soft); margin:0 0 6px;
       }.me-space .hero h1{
-        font-family:"Figtree","Zen Kaku Gothic New",sans-serif; font-weight:800;
-        font-size:clamp(30px, 6vw, 52px); line-height:1.25; margin:0 0 10px; letter-spacing:.01em; text-wrap:balance;
-      }.me-space .hero .jp{
-        font-size:clamp(17px,3vw,22px); font-weight:900; margin:0 0 14px; letter-spacing:.08em;
+        font-family:"Kaisei Decol","Zen Kaku Gothic New",serif; font-weight:700;
+        font-size:clamp(34px, 6vw, 56px); line-height:1.3; margin:0 0 12px; letter-spacing:.02em; text-wrap:balance;
+      }.me-space .hero .en-sub{
+        font-family:"Figtree","Zen Kaku Gothic New",sans-serif; font-size:clamp(12px,2vw,14px); font-weight:700;
+        letter-spacing:.22em; color:var(--on-purple-soft); margin:0 0 18px;
       }.me-space .hero .lead{ max-width:620px; font-size:15px; margin:0 0 22px; color:#fff; }.me-space .hero-stats{ display:flex; flex-wrap:wrap; gap:10px; }.me-space .hero-stats .stat{
         background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.4);
         border-radius:var(--radius-md); padding:8px 18px; font-size:13px; font-weight:500;
       }.me-space .hero-stats .stat b{ font-family:"Figtree",sans-serif; font-size:21px; font-weight:800; margin-right:6px; font-variant-numeric:tabular-nums; }.me-space .hero .byline{ margin:20px 0 0; font-size:12.5px; color:var(--on-purple-soft); }/* ---------- toolbar ---------- */
       .me-space .toolbar{
-        position:sticky; top:0; z-index:50; background:var(--purple-950); color:#fff;
+        position:sticky; top:var(--me-sticky-top,70px); z-index:50; background:var(--purple-950); color:#fff;
         border-bottom:3px solid var(--red);
       }.me-space .toolbar-in{ max-width:920px; margin:0 auto; padding:10px 20px 12px; }.me-space .month-nav{ display:flex; gap:4px; overflow-x:auto; scrollbar-width:none; padding-bottom:2px; }.me-space .month-nav::-webkit-scrollbar{ display:none; }.me-space .month-nav a{
         flex:none; color:#fff; text-decoration:none; font-family:"Figtree",sans-serif; font-weight:700;
@@ -161,8 +162,8 @@
       }
     
       /* HP common nav offset (Space toolbar sticks below HP nav) */
-      .me-space .toolbar{ top:52px; }
-      .me-space .month{ scroll-margin-top:202px; }
+      .me-space .toolbar{ top:var(--me-sticky-top,70px); }
+      .me-space .month{ scroll-margin-top:var(--me-scroll-margin,202px); }
 
 </style>
 </head>
@@ -212,9 +213,8 @@
     <header class="hero">
       <div class="wrap hero-in">
         <span class="unofficial">長谷川育美情報局（非公式）</span>
-        <p class="year">2026</p>
-        <h1>Ikumi Hasegawa<br />Major Events in 2026</h1>
-        <p class="jp">長谷川育美 2026年 主な出来事</p>
+        <p class="en-sub">Ikumi Hasegawa — Major Events in 2026</p>
+        <h1>長谷川育美<br />2026年 主な出来事</h1>
         <p class="lead">声優・長谷川育美さんの2026年の主な出来事を、1月から12月まで時系列で並べた年表です。アニメ出演は『名探偵プリキュア！』のみに絞り、ライブ・イベント・ラジオ・配信・ゲームなどをカテゴリのチップで絞り込みや検索もできます。</p>
         <div class="hero-stats">
           <span class="stat"><b id="statTotal">106</b>主な出来事</span>
@@ -612,8 +612,32 @@ document.querySelectorAll(".last-updated").forEach(function(el){ el.textContent 
 
         (function(){var b=document.getElementById('toTop');function sync(){b.classList.toggle('show',window.scrollY>400);}window.addEventListener('scroll',sync,{passive:true});sync();b.addEventListener('click',function(){var r=window.matchMedia('(prefers-reduced-motion: reduce)').matches;window.scrollTo({top:0,behavior:r?'auto':'smooth'});});})();
 
+        // Keep the sticky month toolbar directly below the site nav at
+        // every width (the nav is 46-70px tall depending on breakpoint),
+        // and give anchored months enough scroll margin to clear both bars.
+        (function(){
+          var nav = document.querySelector('.nav');
+          var toolbar = document.querySelector('.me-space .toolbar');
+          if(!nav || !toolbar) return;
+          function syncSticky(){
+            var navH = nav.getBoundingClientRect().height;
+            document.documentElement.style.setProperty('--me-sticky-top', navH + 'px');
+            document.documentElement.style.setProperty('--me-scroll-margin', (navH + toolbar.getBoundingClientRect().height + 14) + 'px');
+          }
+          window.addEventListener('resize', syncSticky);
+          syncSticky();
+        })();
+
         // Active month in the jump nav
+        var monthNav = document.getElementById('monthNav');
         var navLinks = Array.prototype.slice.call(document.querySelectorAll('#monthNav a'));
+        function revealMonthTab(a){
+          if(!monthNav || !a) return;
+          var left = a.getBoundingClientRect().left - monthNav.getBoundingClientRect().left + monthNav.scrollLeft, right = left + a.offsetWidth;
+          if(left < monthNav.scrollLeft) monthNav.scrollLeft = left - 8;
+          else if(right > monthNav.scrollLeft + monthNav.clientWidth) monthNav.scrollLeft = right - monthNav.clientWidth + 8;
+        }
+        navLinks.forEach(function(a){ a.addEventListener('click', function(){ revealMonthTab(a); }); });
         if('IntersectionObserver' in window){
           var seen = {};
           var io = new IntersectionObserver(function(entries){
@@ -621,9 +645,13 @@ document.querySelectorAll(".last-updated").forEach(function(el){ el.textContent 
             var current = null;
             months.forEach(function(mo){ if(seen[mo.id]) current = mo.id; });
             if(current){
-              navLinks.forEach(function(a){ a.classList.toggle('on', a.getAttribute('href')==='#'+current); });
+              navLinks.forEach(function(a){
+                var on = a.getAttribute('href')==='#'+current;
+                a.classList.toggle('on', on);
+                if(on) revealMonthTab(a);
+              });
             }
-          }, {rootMargin:'-20% 0px -70% 0px'});
+          }, {rootMargin:'-' + Math.round((document.querySelector('.nav')?.getBoundingClientRect().height || 0) + (document.querySelector('.me-space .toolbar')?.getBoundingClientRect().height || 0) + 8) + 'px 0px -55% 0px'});
           months.forEach(function(mo){ io.observe(mo); });
         }
         apply();
