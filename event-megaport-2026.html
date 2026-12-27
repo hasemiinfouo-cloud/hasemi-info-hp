@@ -487,6 +487,13 @@ body[data-theme=precure] .ev-row .bigdate b{color:#ffd76a;font-family:"Zen Maru 
 body[data-theme=precure] .ev-row .meta,body[data-theme=precure] .ev-row .no,body[data-theme=precure] .ev-note{color:#d8dcf6}
 body[data-theme=precure] .ev-badge{background:linear-gradient(90deg,#4aa8dd,#9fd9f2);color:#0e2a3d}
 body[data-theme=precure] .evcal-head h2,body[data-theme=precure] .evcal-note,body[data-theme=precure] .evcal-legend{color:#e6eaff}
+/* プリキュア絞り込みB案フォント (2026-12-27): 一覧のみ。詳細ヒーロー・通常表示は不変 */
+body[data-theme=precure]:has(#ev-app) .ev-subline .jp{font-family:"Kaisei Decol",serif;font-weight:700;letter-spacing:.08em}
+body[data-theme=precure]:has(#ev-app) .ev-row h2{font-family:"Kaisei Decol",serif;font-weight:700}
+body[data-theme=precure]:has(#ev-app) .ev-row .bigdate b{font-family:"Kaisei Decol",serif;font-weight:700}
+body[data-theme=precure]:has(#ev-app) .evcal-head h2{font-family:"Kaisei Decol",serif;font-weight:700}
+body[data-theme=precure]:has(#ev-app) .ev-tab,body[data-theme=precure]:has(#ev-app) .ev-badge,body[data-theme=precure]:has(#ev-app) .evcal-badge,body[data-theme=precure]:has(#ev-app) .ev-marquee,body[data-theme=precure]:has(#ev-app) .ev-note,body[data-theme=precure]:has(#ev-app) .evcal-note,body[data-theme=precure]:has(#ev-app) .evcal-legend{font-family:"Kiwi Maru","Zen Kaku Gothic New",sans-serif;font-weight:500}
+body[data-theme=precure]:has(#ev-app) .ev-note,body[data-theme=precure]:has(#ev-app) .evcal-note{font-weight:400}
 body[data-theme=wds] .ev-mega .out{-webkit-text-stroke-color:#8c1d2f}
 body[data-theme=wds] .ev-mega .it{color:#8c1d2f}
 body[data-theme=wds] .ev-row{border-bottom:3px double #c9a227;background:#fffaf0;padding-left:14px;padding-right:10px}
@@ -763,7 +770,7 @@ body[data-theme=wds] .ev-btn{background:#8c1d2f}
 
 <script>
       /* ---------- Last updated stamp (定期更新のたびに、この日時を更新日時に打ち替える) ---------- */
-      var LAST_UPDATED = "2026年12月27日 09:37";
+      var LAST_UPDATED = "2026年12月27日 13:25";
       document.querySelectorAll(".last-updated").forEach(function(el){ el.textContent = LAST_UPDATED; });
 
 </script>

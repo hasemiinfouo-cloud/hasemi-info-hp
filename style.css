@@ -1351,3 +1351,23 @@ a{ color:var(--purple-ink); }
 @media (max-width:640px){
   #workSheet{ padding-bottom:calc(28px + env(safe-area-inset-bottom)); }
 }
+
+/* ---------- fonts E2改 + D案節目 (2026-12-27) ----------
+   Kaisei Decol is limited to top-page section headings and date/season/
+   year-month markers. Logo, pill titles, red badges, times, notes and
+   English labels keep the current fonts. */
+#news .sec-head h2, #week .sec-head h2, #term .sec-head h2,
+#upcoming .sec-head h2, #schedule .sec-head h2, #youtube .sec-head h2,
+#links .sec-head h2, #contact .sec-head h2, #about .sec-head h2,
+.week-range, .day-badge .dow, .day-badge .dnum, .day-badge .djp,
+.term-label, .tl-group-head .season, .evb-title, .cal-title .ym{
+  font-family:"Kaisei Decol","Zen Kaku Gothic New",serif; font-weight:700;
+}
+.week-range{ letter-spacing:.08em; }
+.week-range .no{ font-family:"Figtree","Zen Kaku Gothic New",sans-serif; }
+.day-badge .dnum{ line-height:1.2; }
+.tl-group-head .season small{ font-family:"Zen Kaku Gothic New",sans-serif; }
+.cal-tab{ font-family:"Kaisei Decol","Zen Kaku Gothic New",serif; font-weight:500; }
+@media (max-width:640px){
+  .week-range{ letter-spacing:.04em; }
+}
