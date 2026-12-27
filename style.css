@@ -365,11 +365,18 @@
       @media (max-width:640px){
         .news-item{ grid-template-columns:1fr 64px; column-gap:12px; row-gap:4px; padding:16px 4px 16px 24px; }
         .news-item::before{ top:22px; }
-        .news-date{ grid-column:1; grid-row:auto; padding-top:0; }
-        .news-tags{ grid-column:1; grid-row:auto; }
+        .news-date{ grid-column:1; grid-row:1; align-self:center; padding-top:0; }
+        /* Tag row spans the full width (2026-12-27): confined to column 1
+           (215px at 375px), two genre tags + the 本人／作品 badge did not
+           fit and the badge wrapped alone onto the next line. The thumb
+           stays in the date row so the badge's right end clears it, and
+           the title runs full width below. */
+        .news-tags{ grid-column:1 / -1; grid-row:2; gap:5px; }
+        .news-tags .news-tag{ padding:2px 7px; letter-spacing:.04em; }
+        .news-tags .scope-badge{ padding:2px 8px; letter-spacing:.04em; }
         .news-tag{ grid-column:1; grid-row:auto; }
-        .news-title{ grid-column:1; grid-row:auto; }
-        .news-thumb{ grid-column:2; grid-row:1 / span 3; width:64px; height:48px; }
+        .news-title{ grid-column:1 / -1; grid-row:3; }
+        .news-thumb{ grid-column:2; grid-row:1; align-self:start; width:64px; height:48px; }
       }
 
       /* ---------- this week ---------- */
