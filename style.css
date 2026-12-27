@@ -1356,6 +1356,7 @@ a{ color:var(--purple-ink); }
    Kaisei Decol is limited to top-page section headings and date/season/
    year-month markers. Logo, pill titles, red badges, times, notes and
    English labels keep the current fonts. */
+#year-end-2026 .sec-head h2,
 #news .sec-head h2, #week .sec-head h2, #term .sec-head h2,
 #upcoming .sec-head h2, #schedule .sec-head h2, #youtube .sec-head h2,
 #links .sec-head h2, #contact .sec-head h2, #about .sec-head h2,
@@ -1370,4 +1371,77 @@ a{ color:var(--purple-ink); }
 .cal-tab{ font-family:"Kaisei Decol","Zen Kaku Gothic New",serif; font-weight:500; }
 @media (max-width:640px){
   .week-range{ letter-spacing:.04em; }
+}
+
+/* ---------- year-end 2026 entry: A案 節目バナー型 (2026-12-27) ----------
+   Until each item's publication date it stays a dashed, link-free
+   "近日公開" row. On publication, swap that row to a white link card. */
+.ye-panel{
+  position:relative; overflow:hidden; border-radius:20px;
+  padding:30px 30px 40px; color:var(--white);
+  background:linear-gradient(135deg, var(--purple) 0%, var(--purple-800) 58%, var(--purple-900, #6f557d) 100%);
+}
+.ye-panel::after{
+  content:""; position:absolute; left:0; right:0; bottom:0; height:10px;
+  background:repeating-linear-gradient(90deg, var(--red) 0 64px, var(--white) 64px 72px, transparent 72px 136px);
+}
+.ye-panel-head{ display:flex; align-items:center; gap:22px; margin-bottom:24px; }
+.ye-year{
+  flex:none; white-space:nowrap;
+  font-family:"Kaisei Decol","Zen Kaku Gothic New",serif; font-weight:700;
+  font-size:64px; line-height:1; letter-spacing:.01em;
+}
+.ye-kicker{ margin:0 0 6px; font-size:12px; font-weight:700; letter-spacing:.28em; color:var(--purple-soft, #e6dcee); }
+.ye-lead{ margin:0; font-size:17px; font-weight:700; line-height:1.6; }
+.ye-grid{ display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+.ye-item{
+  display:grid; grid-template-columns:64px minmax(0,1fr) auto; align-items:center; gap:14px;
+  padding:18px 20px; border-radius:14px;
+}
+.ye-item.is-soon{
+  border:1.5px dashed rgba(255,255,255,.55);
+  background:rgba(255,255,255,.08);
+}
+.ye-when{ display:flex; flex-direction:column; align-items:center; gap:2px; }
+.ye-date{
+  font-family:"Kaisei Decol","Zen Kaku Gothic New",serif; font-weight:700;
+  font-size:22px; line-height:1.15; white-space:nowrap;
+}
+.ye-state{ font-size:11px; font-weight:700; letter-spacing:.18em; color:#f0c9cd; }
+.ye-body h3{
+  margin:0; font-family:"Kaisei Decol","Zen Kaku Gothic New",serif;
+  font-weight:700; font-size:20px; line-height:1.4;
+}
+.ye-badge{
+  flex:none; padding:5px 13px; border:1px solid rgba(255,255,255,.65);
+  border-radius:999px; font-size:12px; font-weight:700; white-space:nowrap;
+}
+@media (max-width:640px){
+  .ye-panel{ padding:22px 16px 34px; border-radius:18px; }
+  .ye-panel-head{ gap:16px; margin-bottom:18px; }
+  .ye-year{ font-size:44px; }
+  .ye-lead{ font-size:15px; }
+  .ye-grid{ grid-template-columns:1fr; gap:10px; }
+  .ye-item{ grid-template-columns:50px minmax(0,1fr) auto; gap:8px; padding:14px 12px; }
+  .ye-date{ font-size:19px; }
+  .ye-body h3{ font-size:16px; white-space:nowrap; }
+  .ye-badge{ padding:4px 8px; font-size:11px; }
+}
+.ye-item.is-published{
+  border:1px solid transparent; background:var(--white); color:var(--ink);
+  text-decoration:none; transition:transform .12s ease-out, box-shadow .15s ease;
+}
+.ye-item.is-published:hover{ box-shadow:var(--shadow-pop); }
+.ye-item.is-published:active{ transform:scale(.99); }
+.ye-item.is-published .ye-date{ color:var(--purple-text); }
+.ye-item.is-published .ye-state{ color:var(--red); }
+.ye-count{
+  font-family:"Kaisei Decol","Zen Kaku Gothic New",serif; font-weight:700;
+  font-size:26px; line-height:1; color:var(--purple-text); white-space:nowrap;
+}
+.ye-count small{ font-size:13px; margin-left:2px; }
+.ye-arrow{ color:var(--red); font-weight:700; }
+@media (prefers-reduced-motion: reduce){
+  .ye-item.is-published{ transition:none; }
+  .ye-item.is-published:active{ transform:none; }
 }
