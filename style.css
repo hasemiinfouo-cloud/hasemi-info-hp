@@ -1344,32 +1344,3 @@ a{ color:var(--purple-ink); }
 @media (max-width:640px){
   #workSheet{ padding-bottom:calc(28px + env(safe-area-inset-bottom)); }
 }
-
-/* ---------- font usage (2026-12-27): Kaisei Decol titles/headings, Kiwi Maru points ----------
-   Base stays Zen Kaku Gothic New + Figtree. Logo/site name (.nav-brand, .hero h1 on
-   index, .foot-grid .fname, kiseki .hero .name) and role names stay as-is.
-   Work-theme hero fonts (body[data-theme] .ev-dhero h1) keep winning by specificity. */
-:root{ --font-kaisei:"Kaisei Decol","Zen Kaku Gothic New",serif;
-       --font-kiwi:"Kiwi Maru","Zen Kaku Gothic New",sans-serif; }
-/* Kaisei 700: page headings / event names / feature titles */
-html body .page-head h1,
-html body .guide .hero h1,
-html body .sl-page h1,
-html body .rp-hero h1,
-html body .ev-dhero h1,
-html body .nf404 h1,
-html body #recapTitle{ font-family:var(--font-kaisei); font-weight:700; }
-/* Kaisei 500: section headings / work titles / music work headings */
-html body .sec-head h2,
-html body .guide h2,
-html body section.ev-box h2,
-html body .work-tile .ttl,
-html body .mu-work-name{ font-family:var(--font-kaisei); font-weight:500; }
-/* Kiwi 400: points only (index hero lead, guide last Q&A answer) */
-html body .hero .lead,
-html body .guide .faq-item:last-child .faq-answer p{ font-family:var(--font-kiwi); font-weight:400; }
-html body .hero:not(#top) h1,
-html body .masthead-inner h1{ font-family:var(--font-kaisei); font-weight:700; }
-html body .chapter h2,
-html body .chart h2,
-html body .chapter .year h3{ font-family:var(--font-kaisei); font-weight:500; }
