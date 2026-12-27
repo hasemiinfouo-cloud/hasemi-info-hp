@@ -16,7 +16,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Zen+Maru+Gothic:wght@700;900&family=M+PLUS+1:wght@900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Zen+Maru+Gothic:wght@700;900&family=M+PLUS+1:wght@900&family=Kaisei+Decol:wght@500;700&family=Kiwi+Maru:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <style>
 
@@ -314,6 +314,13 @@ body[data-theme=wds] .sl-track .sl-t,body[data-theme=wds] .sl-hero-band b{font-f
 body[data-theme=kessoku] .sl-poster h2,body[data-theme=kessoku] .sl-sheet-head h2,body[data-theme=kessoku] .sl-track .sl-t,body[data-theme=kessoku] .sl-hero-band b,body[data-theme=kessoku] .sl-poster .sl-md{font-family:"M PLUS 1","Hiragino Kaku Gothic ProN",sans-serif;font-weight:900}
 body[data-theme=uma] .sl-poster h2,body[data-theme=uma] .sl-sheet-head h2,body[data-theme=uma] .sl-track .sl-t,body[data-theme=uma] .sl-hero-band b,body[data-theme=uma] .sl-poster .sl-md{font-family:"M PLUS 1","Hiragino Kaku Gothic ProN",sans-serif;font-weight:900}
 
+/* プリキュア絞り込みB案フォント (2026-12-27): イベント一覧と同仕様。通常表示・他テーマは不変 */
+body[data-theme=precure] .sl-main h1,body[data-theme=precure] .sl-poster h2,body[data-theme=precure] .sl-sheet-head h2,body[data-theme=precure] .sl-poster .sl-md,body[data-theme=precure] .sl-head-date,body[data-theme=precure] .sl-year,body[data-theme=precure] .sl-sec,body[data-theme=precure] .sl-hero-band b{font-family:"Kaisei Decol",serif;font-weight:700}
+body[data-theme=precure] .sl-main h1{letter-spacing:.02em}
+body[data-theme=precure] .sl-track .sl-t,body[data-theme=precure] .sl-hitdetail .sl-hd-t{font-family:"Kaisei Decol",serif;font-weight:500}
+body[data-theme=precure] .sl-segbar .sl-chip,body[data-theme=precure] .sl-yearbar .sl-chip,body[data-theme=precure] .sl-pill,body[data-theme=precure] .sl-badge,body[data-theme=precure] .sl-sub,body[data-theme=precure] .sl-count,body[data-theme=precure] .sl-foot,body[data-theme=precure] .sl-toggle{font-family:"Kiwi Maru","Zen Kaku Gothic New",sans-serif;font-weight:500}
+body[data-theme=precure] .sl-sub,body[data-theme=precure] .sl-foot{font-weight:400}
+
 </style>
 </head>
 <body>
@@ -414,7 +421,7 @@ body[data-theme=uma] .sl-poster h2,body[data-theme=uma] .sl-sheet-head h2,body[d
 
 <script>
       /* ---------- Last updated stamp (定期更新のたびに、この日時を更新日時に打ち替える) ---------- */
-      var LAST_UPDATED = "2026年12月20日 06:40";
+      var LAST_UPDATED = "2026年12月27日 13:33";
       document.querySelectorAll(".last-updated").forEach(function(el){ el.textContent = LAST_UPDATED; });
 
 </script>
