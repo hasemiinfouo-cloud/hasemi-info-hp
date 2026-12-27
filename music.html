@@ -329,7 +329,7 @@ body.mu-playing{padding-bottom:124px}
 
 <script>
       /* ---------- Last updated stamp (定期更新のたびに、この日時を更新日時に打ち替える) ---------- */
-      var LAST_UPDATED = "2026年12月26日 17:02";
+      var LAST_UPDATED = "2026年12月27日 09:37";
       document.querySelectorAll(".last-updated").forEach(function(el){ el.textContent = LAST_UPDATED; });
 
 </script>
@@ -422,7 +422,19 @@ function groupOf(s){ return WORK_GROUP[s.work] || s.work || "その他"; }
 var CATS = [["all","すべて"],["character","キャラクターソング"],["unit","ユニット・その他"],["solo","長谷川育美名義・カバー"]];
 var CAT_OF = { kessoku: "unit", character: "character", unit: "unit", solo: "solo" };
 var CAT_LABEL = {}; CATS.forEach(function(c){ CAT_LABEL[c[0]] = c[1]; });
-var state = { view: (location.hash === "#timeline" ? "timeline" : (location.hash === "#works" ? "works" : "list")), cat: "all", work: "", q: (new URLSearchParams(location.search).get("q") || ""), sort: "new" };
+var _params = new URLSearchParams(location.search);
+var state = { view: (location.hash === "#timeline" ? "timeline" : (location.hash === "#works" ? "works" : "list")), cat: "all", work: (_params.get("work") || ""), q: (_params.get("q") || ""), sort: "new" };
+/* ?work= は作品別ソートのグループ名（groupOf）で指定する。表記ゆれ（全角!等）は
+   正規化して実在グループ名に寄せ、実在しない指定は無効化して全件表示に戻す */
+if (state.work){
+  var _norm = function(t){ return String(t).normalize("NFKC").toLowerCase(); };
+  var _groups = {};
+  SONGS.forEach(function(s){ _groups[groupOf(s)] = true; });
+  if (!_groups[state.work]){
+    var _hit = Object.keys(_groups).filter(function(g){ return _norm(g) === _norm(state.work); })[0];
+    state.work = _hit || "";
+  }
+}
 var audio = new Audio(); var currentPreview = "";
 var MU_ICON_PLAY = '<svg class="mu-ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 5v14l11-7z"/></svg>';
 var MU_ICON_PAUSE = '<svg class="mu-ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><rect x="6.5" y="5" width="4" height="14" rx="1"/><rect x="13.5" y="5" width="4" height="14" rx="1"/></svg>';
@@ -454,7 +466,7 @@ function filtered(){
     if (state.work && groupOf(s) !== state.work) return false;
     if (!q) return true;
     var singers = (s.singers || []).map(function(x){ return x.character + " " + x.cv; }).join(" ");
-    return (s.title + " " + s.artist + " " + s.work + " " + groupOf(s) + " " + singers).toLowerCase().indexOf(q) !== -1;
+    return (s.title + " " + s.artist + " " + s.work + " " + groupOf(s) + " " + singers).normalize("NFKC").toLowerCase().indexOf(q) !== -1;
   });
 }
 function tagsHtml(s, includeWork){
@@ -813,6 +825,7 @@ audio.addEventListener("timeupdate", function(){
   var d = audio.duration;
   if (d && isFinite(d)) document.getElementById("muPlProg").style.width = Math.min(100, audio.currentTime / d * 100) + "%";
 });
+document.getElementById("muSearch").value = state.q;
 renderTabs(); moveMuPill(); requestAnimationFrame(moveMuPill); renderCats(); renderWorkOptions(); renderSorts(); render();
 </script>
     <div class="bottom-sheet" id="bottomSheet" hidden>
