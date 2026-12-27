@@ -45,9 +45,19 @@
 .num-space .card h2{font-family:"Kaisei Decol","Zen Kaku Gothic New",serif;font-weight:700;font-size:20px;margin:8px 0 6px}
 .num-space .card p{margin:0;font-size:13.5px;color:var(--ink-soft)}
 .num-space .bar{display:flex;height:14px;border-radius:999px;overflow:hidden;margin:14px 0 8px;background:var(--purple-pale)}
-.num-space .bar i{display:block;height:100%}
-.num-space .bar .a{background:var(--purple)}
-.num-space .bar .g{background:var(--red)}
+.num-space .bar i{display:flex;align-items:center;justify-content:center;height:100%;font-style:normal;font-size:11px;font-weight:700;color:#fff;min-width:0;overflow:hidden}
+.num-space .role-bars{margin:14px 0 10px;display:grid;gap:10px}
+.num-space .rb-row{display:flex;align-items:center;gap:12px}
+.num-space .rb-label{flex:0 0 92px;font-size:13px;font-weight:700;color:var(--ink)}
+.num-space .rb-label b{color:var(--purple-900)}
+.num-space .rb-row .bar{margin:0;height:20px;flex:1;background:transparent}
+.num-space .bar .a-lead{background:#6f557d}
+.num-space .bar .a-main{background:#9874a0}
+.num-space .bar .a-sub{background:#d9cdef;color:#6f557d}
+.num-space .bar .g-lead{background:#c0272d}
+.num-space .bar .g-main{background:#d96a6e}
+.num-space .bar .g-sub{background:#f3cdd0;color:#9c1f24}
+@media (max-width:560px){.num-space .rb-label{flex-basis:78px;font-size:12px}.num-space .rb-row{gap:8px}.num-space .bar .a-lead,.num-space .bar .g-lead{font-size:0}}
 html.js-motion .num-space .bar i{width:0!important;transition:width 1.1s cubic-bezier(.22,1,.36,1) .25s}
 html.js-motion .num-space .card.in .bar i{width:var(--w)!important}
 .num-space .legend{font-size:12.5px;color:var(--ink-soft);display:flex;gap:18px;flex-wrap:wrap}
@@ -114,8 +124,11 @@ html.js-motion .num-space .reveal.in{opacity:1;transform:none}
 <div class="num"><span data-count="55">55</span><small>役</small></div>
 <h2>アニメ＋ゲーム出演</h2>
 <p>主演5・メイン16・サブ34。同一役の重複を除いたユニーク数です。</p>
-<div class="bar" role="img" aria-label="アニメ29役、ゲーム26役"><i class="a" style="--w:53%;width:53%"></i><i class="g" style="--w:47%;width:47%"></i></div>
-<div class="legend"><span><span class="sw" style="background:#9874a0"></span>アニメ 29役</span><span><span class="sw" style="background:#c0272d"></span>ゲーム 26役</span></div>
+<div class="role-bars" role="img" aria-label="アニメ29役（主演2、メイン12、サブ以下15）、ゲーム26役（主演3、メイン4、サブ以下19）">
+<div class="rb-row"><span class="rb-label">アニメ <b>29役</b></span><div class="bar"><i class="a-lead" style="--w:6.9%;width:6.9%">2</i><i class="a-main" style="--w:41.4%;width:41.4%">12</i><i class="a-sub" style="--w:51.7%;width:51.7%">15</i></div></div>
+<div class="rb-row"><span class="rb-label">ゲーム <b>26役</b></span><div class="bar"><i class="g-lead" style="--w:10.3%;width:10.3%">3</i><i class="g-main" style="--w:13.8%;width:13.8%">4</i><i class="g-sub" style="--w:65.5%;width:65.5%">19</i></div></div>
+</div>
+<div class="legend"><span><span class="sw" style="background:#6f557d"></span>主演</span><span><span class="sw" style="background:#9874a0"></span>メイン</span><span><span class="sw" style="background:#d9cdef"></span>サブ以下</span><span>アニメ：主演2・メイン12・サブ以下15／ゲーム：主演3・メイン4・サブ以下19</span></div>
 <ul class="rows">
 <li><span>テレビアニメ（新規）／うちメイン10役</span><b>18作品</b></li>
 <li><span>継続・続編アニメ（セツ、ポップ☆ステップ、七瀬悠月 ほか）</span><b>7作品</b></li>
