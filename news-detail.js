@@ -481,6 +481,12 @@
   var onIndex = /(^|\/)index\.html$/.test(window.location.pathname) || /\/$/.test(window.location.pathname);
   var list = document.querySelector('#news .news-list');
   if (onIndex && list) {
+    /* The "ニュース一覧を見る" link belongs below the list, never
+       inside it: renderTop() re-appends items, so a link left inside
+       .news-list would end up above the items. Move it out if a
+       scheduled update ever puts it back inside. */
+    var moreBox = list.querySelector(':scope > .more-box');
+    if (moreBox) list.parentNode.insertBefore(moreBox, list.nextSibling);
     var pool = items.slice();
     var curScope = '';
     var seg = document.createElement('div');
