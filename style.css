@@ -1428,6 +1428,7 @@ a{ color:var(--purple-ink); }
   .ye-badge{ padding:4px 8px; font-size:11px; }
 }
 .ye-item.is-published{
+  grid-template-columns:64px minmax(0,1fr) auto auto;
   border:1px solid transparent; background:var(--white); color:var(--ink);
   text-decoration:none; transition:transform .12s ease-out, box-shadow .15s ease;
 }
@@ -1435,6 +1436,10 @@ a{ color:var(--purple-ink); }
 .ye-item.is-published:active{ transform:scale(.99); }
 .ye-item.is-published .ye-date{ color:var(--purple-text); }
 .ye-item.is-published .ye-state{ color:var(--red); }
+.ye-item.is-published .ye-badge{ border-color:var(--purple-soft, #e6dcee); color:var(--purple-text); }
+@media (max-width:640px){
+  .ye-item.is-published{ grid-template-columns:50px minmax(0,1fr) auto auto; }
+}
 .ye-count{
   font-family:"Kaisei Decol","Zen Kaku Gothic New",serif; font-weight:700;
   font-size:26px; line-height:1; color:var(--purple-text); white-space:nowrap;
