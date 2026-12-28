@@ -85,6 +85,26 @@ html.js-motion .num-space .card.in .bar i{width:var(--w)!important}
 html.js-motion .num-space .reveal{opacity:0;transform:translateY(26px) scale(.985);transition:opacity .7s ease,transform .85s cubic-bezier(.22,1.36,.36,1)}
 html.js-motion .num-space .reveal.in{opacity:1;transform:none}
 @media(max-width:640px){.num-space .grid{grid-template-columns:1fr}.num-space .card.wide{grid-column:span 1}.num-space .next .items{grid-template-columns:1fr}.num-space .num{font-size:46px}}
+
+.num-space .more{margin-top:14px;border-top:1px solid #efe9f4;padding-top:6px}
+.num-space .more-btn{display:flex;align-items:center;justify-content:space-between;width:100%;background:none;border:0;padding:10px 2px;font:inherit;font-weight:700;font-size:13.5px;color:var(--purple-900);cursor:pointer;border-radius:10px;transition:transform .18s ease,background .18s ease}
+.num-space .more-btn:hover{background:#f6f1f9}
+.num-space .more-btn:active{transform:scale(.985)}
+.num-space .more-btn .chev{flex:0 0 auto;width:22px;height:22px;border-radius:50%;background:var(--purple-pale);display:grid;place-items:center;transition:transform .45s cubic-bezier(.34,1.56,.64,1)}
+.num-space .more-btn .chev svg{width:12px;height:12px}
+.num-space .more.open .more-btn .chev{transform:rotate(180deg)}
+.num-space .more-panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .55s cubic-bezier(.22,1.2,.36,1)}
+.num-space .more.open .more-panel{grid-template-rows:1fr}
+.num-space .more-panel>div{overflow:hidden;min-height:0}
+.num-space .hl{margin:4px 0 6px;padding:0;list-style:none}
+.num-space .hl li{display:flex;gap:10px;align-items:baseline;padding:7px 2px;border-top:1px dashed #efe9f4;font-size:13.5px}
+.num-space .hl li:first-child{border-top:0}
+.num-space .hl .tag{flex:0 0 auto;font-size:11px;font-weight:700;color:#fff;background:var(--purple);border-radius:999px;padding:1px 9px;line-height:1.7}
+.num-space .hl .tag.red{background:var(--red)}
+.num-space .hl .tag.lav{background:var(--purple-pale);color:var(--purple-900)}
+.num-space .hl b{color:var(--ink)}
+.num-space .hl .sub{color:var(--ink-soft);font-size:12.5px}
+@media (prefers-reduced-motion: reduce){.num-space .more-panel,.num-space .more-btn .chev{transition:none}}
 @media (prefers-reduced-motion: reduce){.num-space *, .num-space *::before, .num-space *::after{transition-duration:.01ms!important;animation-duration:.01ms!important}}
 </style>
 </head>
@@ -134,31 +154,31 @@ html.js-motion .num-space .reveal.in{opacity:1;transform:none}
 <li><span>劇場・Webアニメ（映画『名探偵プリキュア！』『GROTESQQQUE』ほか）</span><b>5作品</b></li>
 <li><span>ゲーム（桜美夜夢衣、明音凛 ほか）</span><b>23タイトル・26役</b></li>
 </ul>
-<div class="links"><span class="soon"><span class="d">12.30</span>全出演まとめ 近日公開</span><a class="btn" href="works.html">作品アーカイブを見る →</a></div>
+<div class="more"><button type="button" class="more-btn" aria-expanded="false"><span>主な出演作を見る</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 9 7 7 7-7"/></svg></span></button><div class="more-panel"><div><ul class="hl"><li><span class="tag red">主演</span><span><b>対ありでした。～お嬢さまは格闘ゲームなんてしない～</b> <span class="sub">深月綾</span></span></li><li><span class="tag red">主演</span><span><b>転校先の清楚可憐な美少女が、昔男子と思って一緒に遊んだ幼馴染だった件</b> <span class="sub">二階堂春希</span></span></li><li><span class="tag red">主演</span><span><b>白銀の城／魔女の庭／食魂徒：Blue Pieta</b> <span class="sub">探偵（女性）／シル／チェ・ウリ</span></span></li><li><span class="tag">メイン</span><span><b>名探偵プリキュア！</b> <span class="sub">帆羽くれあ／キュアエクレール</span></span></li><li><span class="tag">メイン</span><span><b>ヴィジランテ 第2期</b> <span class="sub">ポップ☆ステップ／羽根山和歩</span></span></li><li><span class="tag">メイン</span><span><b>グノーシア</b> <span class="sub">セツ</span></span></li><li><span class="tag">メイン</span><span><b>Sugar Lies</b> <span class="sub">桜美夜夢衣</span></span></li><li><span class="tag lav">ほか</span><span><b>鉄鍋のジャン！、千歳くんはラムネ瓶のなか、GROTESQQQUE ほか</b> <span class="sub">メイン16役・サブ34役</span></span></li></ul></div></div></div><div class="links"><span class="soon"><span class="d">12.30</span>全出演まとめ 近日公開</span><a class="btn" href="works.html">作品アーカイブを見る →</a></div>
 </section>
 <section class="card reveal">
 <div class="num"><span data-count="152">152</span><small>回</small></div>
 <h2>ラジオ出演</h2>
 <p>12番組。公式ラジオ52回、ふたりば34回、なんあり26回 ほか。</p>
-<div class="links"><a class="btn" href="news.html?q=%E3%83%A9%E3%82%B8%E3%82%AA">ニュースでラジオを見る →</a></div>
+<div class="more"><button type="button" class="more-btn" aria-expanded="false"><span>番組別の内訳を見る</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 9 7 7 7-7"/></svg></span></button><div class="more-panel"><div><ul class="hl"><li><span class="tag">公式ラジオ</span><span><b>長谷川育美の公式ラジオ</b> <span class="sub">52回</span></span></li><li><span class="tag">ふたりば</span><span><b>石見舞菜香・長谷川育美のふたりば</b> <span class="sub">34回</span></span></li><li><span class="tag">なんあり</span><span><b>なんあり</b> <span class="sub">26回</span></span></li><li><span class="tag lav">ほか</span><span><b>その他9番組</b> <span class="sub">40回</span></span></li></ul></div></div></div><div class="links"><a class="btn" href="news.html?q=%E3%83%A9%E3%82%B8%E3%82%AA">ニュースでラジオを見る →</a></div>
 </section>
 <section class="card reveal">
 <div class="num"><span data-count="31">31</span><small>件</small></div>
 <h2>イベント・ライブ</h2>
 <p>登壇イベント25件＋ライブ6件（主な出来事ベース）。</p>
-<div class="links"><a class="btn" href="events.html">イベント・ライブ一覧 →</a><span class="soon"><span class="d">12.31</span>主な出来事 近日公開</span></div>
+<div class="more"><button type="button" class="more-btn" aria-expanded="false"><span>ハイライトを見る</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 9 7 7 7-7"/></svg></span></button><div class="more-panel"><div><ul class="hl"><li><span class="tag red">ライブ</span><span><b>結束バンド</b> <span class="sub">MEGAPORT Festival／CENTRAL 2026／ZeppがSHELTERになります／DREAM MATCH 2026 ほか</span></span></li><li><span class="tag red">ライブ</span><span><b>名探偵プリキュア！LIVE2026</b> <span class="sub"></span></span></li><li><span class="tag">登壇</span><span><b>たんプリ映画 舞台挨拶</b> <span class="sub">公開記念・大ヒット御礼</span></span></li><li><span class="tag">登壇</span><span><b>GROTESQQQUE 上映会・舞台挨拶</b> <span class="sub">完成披露・公開記念・公開御礼</span></span></li><li><span class="tag lav">ほか</span><span><b>AnimeJapan 2026、チラムネFES、朗読劇『眠り猫は眠っているか』 ほか</b> <span class="sub">登壇25件</span></span></li></ul></div></div></div><div class="links"><a class="btn" href="events.html">イベント・ライブ一覧 →</a><span class="soon"><span class="d">12.31</span>主な出来事 近日公開</span></div>
 </section>
 <section class="card reveal">
 <div class="num"><span data-count="13">13</span><small>曲</small></div>
 <h2>新規歌唱曲</h2>
 <p>『私は謎』『答えは光のなかに』『True or Lies』ほか。</p>
-<div class="links"><a class="btn" href="music.html">曲一覧を見る →</a></div>
+<div class="more"><button type="button" class="more-btn" aria-expanded="false"><span>代表曲を見る</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 9 7 7 7-7"/></svg></span></button><div class="more-panel"><div><ul class="hl"><li><span class="tag red">プリキュア</span><span><b>私は謎</b> <span class="sub">キュアエクレール</span></span></li><li><span class="tag red">プリキュア</span><span><b>答えは光のなかに</b> <span class="sub">キュアエクレール ほか</span></span></li><li><span class="tag">Sugar Lies</span><span><b>True or Lies</b> <span class="sub">桜美夜夢衣</span></span></li><li><span class="tag">グノーシア</span><span><b>blue sky, blue star (Anime Ver.)</b> <span class="sub">セツ</span></span></li><li><span class="tag lav">ほか</span><span><b>ワールドダイスター楽曲 ほか</b> <span class="sub">全13曲</span></span></li></ul></div></div></div><div class="links"><a class="btn" href="music.html">曲一覧を見る →</a></div>
 </section>
 <section class="card reveal">
 <div class="num"><span data-count="7">7</span><small>作品</small></div>
 <h2>ASMR・音声作品</h2>
 <p>『Sugar Lies』ASMR ほか。生配信出演は10件でした。</p>
-<div class="links"><a class="btn" href="news.html?q=ASMR">ニュースで見る →</a></div>
+<div class="more"><button type="button" class="more-btn" aria-expanded="false"><span>作品を見る</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 9 7 7 7-7"/></svg></span></button><div class="more-panel"><div><ul class="hl"><li><span class="tag">ASMR</span><span><b>Sugar Lies ASMR</b> <span class="sub">桜美夜夢衣</span></span></li><li><span class="tag">ASMR</span><span><b>距離感がおかしいお姉さんに甘やかされる!?</b> <span class="sub">織本千弦</span></span></li><li><span class="tag">ASMR</span><span><b>精霊介護～Spirit“s” lullaby～</b> <span class="sub">シルフィー</span></span></li><li><span class="tag lav">ほか</span><span><b>クイーンズブレイド ネンネとクンネASMR ほか</b> <span class="sub">全7作品</span></span></li></ul></div></div></div><div class="links"><a class="btn" href="news.html?q=ASMR">ニュースで見る →</a></div>
 </section>
 <section class="card wide reveal">
 <div class="num"><span data-count="106">106</span><small>件</small></div>
@@ -213,6 +233,18 @@ html.js-motion .num-space .reveal.in{opacity:1;transform:none}
     });
   },{threshold:.18,rootMargin:"0px 0px -6% 0px"});
   cards.forEach(function(c){io.observe(c);});
+})();
+</script>
+
+<script>
+(function(){
+  document.querySelectorAll(".num-space .more-btn").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      var box=btn.closest(".more");
+      var open=box.classList.toggle("open");
+      btn.setAttribute("aria-expanded",open?"true":"false");
+    });
+  });
 })();
 </script>
 <footer>
