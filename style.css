@@ -1359,7 +1359,7 @@ a{ color:var(--purple-ink); }
 #year-end-2026 .sec-head h2,
 #news .sec-head h2, #week .sec-head h2, #term .sec-head h2,
 #upcoming .sec-head h2, #schedule .sec-head h2, #youtube .sec-head h2,
-#links .sec-head h2, #contact .sec-head h2, #about .sec-head h2,
+#links .sec-head h2, #contact .sec-head h2, #changelog .sec-head h2, #about .sec-head h2,
 .week-range, .day-badge .dow, .day-badge .dnum, .day-badge .djp,
 .term-label, .tl-group-head .season, .evb-title, .cal-title .ym{
   font-family:"Kaisei Decol","Zen Kaku Gothic New",serif; font-weight:700;
