@@ -92,7 +92,44 @@
         border:1.5px solid rgba(255,255,255,.8); background:transparent; color:#fff; border-radius:var(--radius-sm);
         font:inherit; font-weight:700; font-size:13.5px; padding:8px 16px; cursor:pointer; min-height:2.75rem;
         display:inline-flex; align-items:center; gap:8px;
-      }.me-space .toggle-btn .dot{ width:9px; height:9px; border-radius:50%; background:rgba(255,255,255,.45); flex:none; }.me-space .toggle-btn[aria-pressed="true"]{ background:#fff; color:var(--purple-950); }.me-space .toggle-btn[aria-pressed="true"] .dot{ background:var(--red); }.me-space .result-count{ font-size:13px; color:var(--on-purple-soft); font-variant-numeric:tabular-nums; margin-left:auto; pointer-events:none; }/* ---------- tag filters ---------- */
+      }.me-space .toggle-btn .dot{ width:9px; height:9px; border-radius:50%; background:rgba(255,255,255,.45); flex:none; }.me-space .toggle-btn[aria-pressed="true"]{ background:#fff; color:var(--purple-950); }.me-space .toggle-btn[aria-pressed="true"] .dot{ background:var(--red); }.me-space .result-count{ font-size:13px; color:var(--on-purple-soft); font-variant-numeric:tabular-nums; margin-left:auto; pointer-events:none; }
+      /* スマホ: 検索・プリキュア強調を畳めるように（2026-12-31、デフォルト畳み。PCは現行維持） */
+      .me-space .toolbar-top{ display:flex; gap:8px; align-items:center; }
+      .me-space .toolbar-top .month-nav{ flex:1; min-width:0; }
+      .me-space .tools-toggle{ display:none; }
+      @media (max-width:640px){
+        .me-space .tools-toggle{
+          position:relative; flex:none; display:inline-flex; align-items:center; gap:6px;
+          border:1.5px solid rgba(255,255,255,.8); background:transparent; color:#fff;
+          border-radius:var(--radius-pill); font:inherit; font-weight:700; font-size:13px;
+          padding:6px 13px; min-height:2.25rem; cursor:pointer;
+          transition:transform .35s var(--spring-seg), background .25s ease, color .25s ease;
+        }
+        .me-space .tools-toggle:active{ transform:scale(.94); }
+        .me-space .tools-toggle[aria-expanded="true"]{ background:#fff; color:var(--purple-950); }
+        .me-space .tools-toggle .chev{ transition:transform .45s var(--spring-chev); }
+        .me-space .tools-toggle[aria-expanded="true"] .chev{ transform:rotate(180deg); }
+        .me-space .tools-toggle .tools-dot{
+          position:absolute; top:-3px; right:-3px; width:10px; height:10px; border-radius:50%;
+          background:var(--red); border:2px solid var(--purple-950);
+          transform:scale(0); transition:transform .4s var(--spring-seg);
+        }
+        .me-space .tools-toggle.has-active .tools-dot{ transform:scale(1); }
+        .me-space .tools-collapse{
+          display:grid; grid-template-rows:1fr;
+          transition:grid-template-rows .55s var(--spring-acc);
+        }
+        .me-space .tools-collapse-in{ overflow:hidden; min-height:0; }
+        .me-space .tools-collapse .tools-row{
+          opacity:1; transform:none; visibility:visible;
+          transition:opacity .35s ease .08s, transform .55s var(--spring-acc), visibility 0s;
+        }
+        .me-space .toolbar.tools-collapsed .tools-collapse{ grid-template-rows:0fr; }
+        .me-space .toolbar.tools-collapsed .tools-collapse .tools-row{
+          opacity:0; transform:translateY(-10px); visibility:hidden;
+          transition:opacity .2s ease, transform .45s var(--spring-acc), visibility 0s .45s;
+        }
+      }/* ---------- tag filters ---------- */
       .me-space .filters{ padding:22px 0 4px; }.me-space .filters h2{ font-size:12px; letter-spacing:.28em; font-weight:700; color:var(--purple-text); margin:0 0 10px; }.me-space .filter-row{ display:flex; flex-wrap:wrap; gap:8px; }.me-space .fbtn{
         border:1.5px solid var(--line-strong); background:var(--card); color:var(--ink-soft);
         border-radius:var(--radius-pill); font:inherit; font-weight:700; font-size:13px;
@@ -226,12 +263,16 @@
 </header>
     <div class="wrap share-margin" style="padding-bottom:12px"><span data-share></span></div>
 
-    <div class="toolbar">
+    <div class="toolbar tools-collapsed" id="meToolbar">
       <div class="toolbar-in">
+        <div class="toolbar-top">
         <nav class="month-nav" aria-label="月へジャンプ" id="monthNav">
           <a href="#m1">JAN</a><a href="#m2">FEB</a><a href="#m3">MAR</a><a href="#m4">APR</a><a href="#m5">MAY</a><a href="#m6">JUN</a><a href="#m7">JUL</a><a href="#m8">AUG</a><a href="#m9">SEP</a><a href="#m10">OCT</a><a href="#m11">NOV</a><a href="#m12">DEC</a>
         </nav>
-        <div class="tools-row">
+        <button type="button" class="tools-toggle" id="toolsToggle" aria-expanded="false" aria-controls="toolsRow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2.6"/><path d="M20 20l-3.8-3.8" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>絞り込み<svg class="chev" width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 9 7 7 7-7" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="tools-dot" aria-hidden="true"></span></button>
+        </div>
+        <div class="tools-collapse"><div class="tools-collapse-in">
+        <div class="tools-row" id="toolsRow">
           <label class="search-box">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="#6f557d" stroke-width="2.4"/><path d="M20 20l-3.8-3.8" stroke="#6f557d" stroke-width="2.4" stroke-linecap="round"/></svg>
             <input type="search" id="searchInput" placeholder="タイトル・役名で検索" aria-label="タイトル・役名で検索" />
@@ -239,8 +280,10 @@
           <button type="button" class="toggle-btn" id="precureToggle" aria-pressed="false"><span class="dot" aria-hidden="true"></span>プリキュア関連を強調</button>
           <span class="result-count" id="resultCount" role="status"></span>
         </div>
+        </div></div>
       </div>
     </div>
+    <noscript><style>.me-space .tools-toggle{display:none!important}.me-space .tools-collapse{grid-template-rows:1fr!important}.me-space .tools-collapse .tools-row{opacity:1!important;transform:none!important;visibility:visible!important}</style></noscript>
 
     <main class="wrap">
       <div class="filters">
@@ -597,6 +640,8 @@ document.querySelectorAll(".last-updated").forEach(function(el){ el.textContent 
             h.hidden = !any;
           });
           resultCount.textContent = shown + ' 件を表示中（全' + rows.length + '件）';
+          var tt = document.getElementById('toolsToggle');
+          if(tt) tt.classList.toggle('has-active', !!q || (typeof pMode!=='undefined' && pMode>0));
           noResult.classList.toggle('show', shown===0);
         }
         searchInput.addEventListener('input', apply);
@@ -611,6 +656,19 @@ document.querySelectorAll(".last-updated").forEach(function(el){ el.textContent 
           pToggle.lastChild.textContent = pMode===2 ? 'プリキュア関連のみ表示中' : 'プリキュア関連を強調';
           apply();
         });
+
+        // スマホ: 検索・プリキュア強調の開閉（デフォルト畳み）
+        (function(){
+          var toolbar = document.getElementById('meToolbar');
+          var btn = document.getElementById('toolsToggle');
+          if(!toolbar || !btn) return;
+          btn.addEventListener('click', function(){
+            var collapsed = toolbar.classList.toggle('tools-collapsed');
+            btn.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+            // 開閉後の高さで sticky / scroll-margin を再計算させる
+            setTimeout(function(){ window.dispatchEvent(new Event('resize')); }, 580);
+          });
+        })();
 
         (function(){var b=document.getElementById('toTop');function sync(){b.classList.toggle('show',window.scrollY>400);}window.addEventListener('scroll',sync,{passive:true});sync();b.addEventListener('click',function(){var r=window.matchMedia('(prefers-reduced-motion: reduce)').matches;window.scrollTo({top:0,behavior:r?'auto':'smooth'});});})();
 
