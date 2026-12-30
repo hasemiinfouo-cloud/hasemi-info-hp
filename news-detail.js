@@ -340,6 +340,7 @@
   }
   var SHARE_IC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.6 6.8-4.2M8.6 13.4l6.8 4.2"/></svg>';
   var LINK_IC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 14a5 5 0 0 0 7.1 0l2.4-2.4a5 5 0 0 0-7.1-7.1L11 5.9"/><path d="M14 10a5 5 0 0 0-7.1 0L4.5 12.4a5 5 0 0 0 7.1 7.1L13 18.1"/></svg>';
+  var X_IC = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231 5.451-6.231Zm-1.161 17.52h1.833L7.084 4.126H5.117l11.966 15.644Z"/></svg>';
   var CHECK_IC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m4.5 12.5 5 5 10-11"/></svg>';
   function copiedFeedback(btn, label) {
     var orig = btn.innerHTML;
@@ -374,7 +375,8 @@
     if (item.id) {
       btns.push('<span class="share-row news-share-row">'
         + '<button type="button" class="share-ic-btn news-share" data-news-id="' + esc(item.id) + '" aria-label="このニュースを共有" title="共有">' + SHARE_IC + '</button>'
-        + '<button type="button" class="share-ic-btn news-copy" data-news-id="' + esc(item.id) + '" aria-label="リンクをコピー" title="リンクをコピー">' + LINK_IC + '</button></span>');
+        + '<button type="button" class="share-ic-btn news-copy" data-news-id="' + esc(item.id) + '" aria-label="リンクをコピー" title="リンクをコピー">' + LINK_IC + '</button>'
+        + '<a class="share-ic-btn news-x" data-news-id="' + esc(item.id) + '" target="_blank" rel="noopener" aria-label="Xで共有" title="Xで共有">' + X_IC + '</a></span>');
     }
     return '<div class="news-sheet-links">' + btns.join('') + '</div>';
   }
@@ -467,6 +469,15 @@
         navigator.clipboard.writeText(url).then(done).catch(function () { window.prompt('このリンクをコピーしてください', url); });
       } else window.prompt('このリンクをコピーしてください', url);
     });
+    var xBtn = box.querySelector('.news-x');
+    if (xBtn) {
+      var setX = function () {
+        var xt = titleEl ? titleEl.textContent.replace(/\s+/g, ' ').trim() : document.title;
+        xBtn.href = 'https://x.com/intent/tweet?text=' + encodeURIComponent(xt + ' - 長谷川育美情報局(非公式)ファンサイト')
+          + '&url=' + encodeURIComponent(individualUrl(xBtn.dataset.newsId));
+      };
+      setX(); xBtn.addEventListener('click', setX);
+    }
     if (item.id) {
       try { history.replaceState(null, '', '#' + item.id); } catch (e) {}
     }
