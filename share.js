@@ -7,6 +7,10 @@
   var LINK_IC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 14a5 5 0 0 0 7.1 0l2.4-2.4a5 5 0 0 0-7.1-7.1L11 5.9"/><path d="M14 10a5 5 0 0 0-7.1 0L4.5 12.4a5 5 0 0 0 7.1 7.1L13 18.1"/></svg>';
   var CHECK_IC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m4.5 12.5 5 5 10-11"/></svg>';
 
+  var SITE_NAME = '長谷川育美情報局(非公式)ファンサイト';
+  function cleanTitle(t){return String(t||'').replace(/\s*\|\s*長谷川育美情報（非公式）ホームページ\s*$/,'').trim();}
+  function shareText(t){var c=cleanTitle(t);return c?c+' - '+SITE_NAME:SITE_NAME;}
+  function copyText(title,url){return shareText(title)+'\n'+url;}
   function copyUrl(url, btn) {
     function done() {
       var orig = btn.innerHTML;
@@ -45,9 +49,9 @@
     shareBtn.innerHTML = SHARE_IC;
     shareBtn.addEventListener('click', function () {
       if (navigator.share) {
-        navigator.share({ title: title, url: url() }).catch(function () {});
+        navigator.share({ title: cleanTitle(title), text: shareText(title), url: url() }).catch(function () {});
       } else {
-        copyUrl(url(), shareBtn);
+        copyUrl(copyText(title,url()), shareBtn);
       }
     });
     var copyBtn = document.createElement('button');
@@ -57,7 +61,7 @@
     copyBtn.setAttribute('aria-label', 'リンクをコピー');
     copyBtn.title = 'リンクをコピー';
     copyBtn.innerHTML = LINK_IC;
-    copyBtn.addEventListener('click', function () { copyUrl(url(), copyBtn); });
+    copyBtn.addEventListener('click', function () { copyUrl(copyText(title,url()), copyBtn); });
     slot.appendChild(shareBtn);
     slot.appendChild(copyBtn);
   });

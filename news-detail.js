@@ -452,14 +452,16 @@
       var url = individualUrl(shareBtn.dataset.newsId);
       var title = titleEl ? titleEl.textContent.replace(/\s+/g, ' ').trim() : document.title;
       if (navigator.share) {
-        navigator.share({ title: title, url: url }).catch(function () {});
+        navigator.share({ title: title, text: title + ' - 長谷川育美情報局(非公式)ファンサイト', url: url }).catch(function () {});
       } else if (navigator.clipboard) {
-        navigator.clipboard.writeText(url).then(function () { copiedFeedback(shareBtn, 'このニュースを共有'); });
+        navigator.clipboard.writeText(title + ' - 長谷川育美情報局(非公式)ファンサイト\n' + url).then(function () { copiedFeedback(shareBtn, 'このニュースを共有'); });
       }
     });
     var copyBtn = box.querySelector('.news-copy');
     if (copyBtn) copyBtn.addEventListener('click', function () {
       var url = individualUrl(copyBtn.dataset.newsId);
+      var ctitle = titleEl ? titleEl.textContent.replace(/\s+/g, ' ').trim() : document.title;
+      url = ctitle + ' - 長谷川育美情報局(非公式)ファンサイト\n' + url;
       function done() { copiedFeedback(copyBtn, 'リンクをコピー'); }
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(url).then(done).catch(function () { window.prompt('このリンクをコピーしてください', url); });
