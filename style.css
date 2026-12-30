@@ -1454,7 +1454,7 @@ a{ color:var(--purple-ink); }
 /* 更新履歴（2026-12-29）トップ最新件＋changelog.html共通部品 */
 .cl-top-list{display:grid;gap:10px}
 .cl-top-item{display:grid;grid-template-columns:52px 1fr;align-items:center;gap:10px}
-.cl-top-date{font-family:"Kaisei Decol",serif;font-weight:700;color:var(--purple-text,#5d4769);font-size:15px;text-align:right}
+.cl-top-date{font-family:"Kaisei Decol",serif;font-weight:700;color:var(--purple-text,#5d4769);font-size:15px;text-align:right;white-space:nowrap}
 .cl-top-more{margin:16px 0 0;text-align:right}
 .cl-top-more a{font-weight:700;color:var(--purple-text,#5d4769);text-decoration:none;display:inline-flex;align-items:center;gap:6px}
 .cl-top-more a:active{transform:scale(.97)}
@@ -1467,7 +1467,7 @@ a.cl-row:active{transform:scale(.985)}
 .cl-title{font-weight:700;font-size:15px;line-height:1.55}
 .cl-note{font-size:13px;color:#6b5d7d;line-height:1.65}
 .cl-arrow{width:18px;height:18px;flex:none;color:#b39ec4}
-@media(max-width:560px){.cl-top-item{grid-template-columns:44px 1fr;gap:8px}.cl-row{flex-wrap:wrap;align-items:flex-start;gap:8px 10px;padding:13px 14px;position:relative}.cl-badge{padding:4px 9px;font-size:11.5px}.cl-body{flex:1 1 100%}.cl-arrow{position:absolute;top:14px;right:12px}.cl-title{font-size:14.5px;padding-right:18px}}
+@media(max-width:560px){.cl-top-item{grid-template-columns:48px 1fr;gap:8px}.cl-row{flex-wrap:wrap;align-items:flex-start;gap:8px 10px;padding:13px 14px;position:relative}.cl-badge{padding:4px 9px;font-size:11.5px}.cl-body{flex:1 1 100%}.cl-arrow{position:absolute;top:14px;right:12px}.cl-title{font-size:14.5px;padding-right:18px}}
 @media(prefers-reduced-motion:reduce){.cl-row{transition:none}}
 
 /* Share / copy-link icon buttons (2026-12-30): subtle glass, spring press */
