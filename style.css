@@ -1469,3 +1469,17 @@ a.cl-row:active{transform:scale(.985)}
 .cl-arrow{width:18px;height:18px;flex:none;color:#b39ec4}
 @media(max-width:560px){.cl-top-item{grid-template-columns:44px 1fr;gap:8px}.cl-row{flex-wrap:wrap;align-items:flex-start;gap:8px 10px;padding:13px 14px;position:relative}.cl-badge{padding:4px 9px;font-size:11.5px}.cl-body{flex:1 1 100%}.cl-arrow{position:absolute;top:14px;right:12px}.cl-title{font-size:14.5px;padding-right:18px}}
 @media(prefers-reduced-motion:reduce){.cl-row{transition:none}}
+
+/* Share / copy-link icon buttons (2026-12-30) */
+.share-row{display:inline-flex;gap:8px;align-items:center;vertical-align:middle}
+.share-ic-btn{width:44px;height:44px;flex:none;display:inline-flex;align-items:center;justify-content:center;
+  border-radius:999px;border:1.5px solid var(--purple,#9874a0);background:rgba(255,255,255,.92);
+  color:var(--purple-text,#6d4c78);cursor:pointer;padding:0;
+  transition:transform .1s ease-out,background-color .15s ease-out,color .15s ease-out;
+  -webkit-tap-highlight-color:transparent}
+.share-ic-btn svg{width:20px;height:20px}
+.share-ic-btn:hover{background:var(--surface-section,#f7effa)}
+.share-ic-btn:active{transform:scale(.94)}
+.share-ic-btn.is-done{background:var(--purple,#9874a0);color:#fff}
+.sheet .news-share-row{flex:none}
+@media (prefers-reduced-motion:reduce){.share-ic-btn{transition:none}.share-ic-btn:active{transform:none}}

@@ -338,6 +338,15 @@
     var n = Math.round((day - today) / 86400000);
     return n === 0 ? '本日' : 'あと' + n + '日';
   }
+  var SHARE_IC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.6 6.8-4.2M8.6 13.4l6.8 4.2"/></svg>';
+  var LINK_IC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 14a5 5 0 0 0 7.1 0l2.4-2.4a5 5 0 0 0-7.1-7.1L11 5.9"/><path d="M14 10a5 5 0 0 0-7.1 0L4.5 12.4a5 5 0 0 0 7.1 7.1L13 18.1"/></svg>';
+  var CHECK_IC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m4.5 12.5 5 5 10-11"/></svg>';
+  function copiedFeedback(btn, label) {
+    var orig = btn.innerHTML;
+    btn.innerHTML = CHECK_IC; btn.classList.add('is-done');
+    btn.setAttribute('aria-label', 'リンクをコピーしました');
+    setTimeout(function () { btn.innerHTML = orig; btn.classList.remove('is-done'); btn.setAttribute('aria-label', label); }, 1800);
+  }
   function keysHtml(item) {
     var keys = parseJsonAttr(item, 'data-keys');
     if (!keys || !keys.length) return '';
@@ -363,8 +372,9 @@
     var onIndex = /(^|\/)index\.html$/.test(window.location.pathname) || /\/$/.test(window.location.pathname);
     btns.push('<a class="btn-sub" href="' + (onIndex ? '#schedule' : 'index.html#schedule') + '">月間スケジュールへ</a>');
     if (item.id) {
-      btns.push('<button type="button" class="btn-sub news-share" data-news-id="' + esc(item.id) + '">このニュースを共有</button>');
-      btns.push('<button type="button" class="btn-sub news-copy" data-news-id="' + esc(item.id) + '">リンクをコピー</button>');
+      btns.push('<span class="share-row news-share-row">'
+        + '<button type="button" class="share-ic-btn news-share" data-news-id="' + esc(item.id) + '" aria-label="このニュースを共有" title="共有">' + SHARE_IC + '</button>'
+        + '<button type="button" class="share-ic-btn news-copy" data-news-id="' + esc(item.id) + '" aria-label="リンクをコピー" title="リンクをコピー">' + LINK_IC + '</button></span>');
     }
     return '<div class="news-sheet-links">' + btns.join('') + '</div>';
   }
@@ -444,13 +454,13 @@
       if (navigator.share) {
         navigator.share({ title: title, url: url }).catch(function () {});
       } else if (navigator.clipboard) {
-        navigator.clipboard.writeText(url).then(function () { shareBtn.textContent = 'リンクをコピーしました'; });
+        navigator.clipboard.writeText(url).then(function () { copiedFeedback(shareBtn, 'このニュースを共有'); });
       }
     });
     var copyBtn = box.querySelector('.news-copy');
     if (copyBtn) copyBtn.addEventListener('click', function () {
       var url = individualUrl(copyBtn.dataset.newsId);
-      function done() { copyBtn.textContent = 'コピーしました'; }
+      function done() { copiedFeedback(copyBtn, 'リンクをコピー'); }
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(url).then(done).catch(function () { window.prompt('このリンクをコピーしてください', url); });
       } else window.prompt('このリンクをコピーしてください', url);
