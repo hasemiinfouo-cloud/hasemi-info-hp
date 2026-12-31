@@ -6,61 +6,129 @@
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;700&family=Kaisei+Decol:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:'Zen Kaku Gothic New',sans-serif;background:#f4f1f6;color:#2b2430}
-.wrap{max-width:1080px;margin:0 auto;padding:0 18px 80px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 18px 80px}
 .mock-head{padding:28px 0 6px}.mock-head h1{font-family:'Kaisei Decol',serif;font-size:27px;margin:0 0 6px;color:#5d4769}
 .mock-head p{font-size:13.5px;color:#6b6072;line-height:1.7;margin:0}
 .warn{display:inline-block;margin-top:10px;background:#fff;border:1px dashed #9874a0;color:#5d4769;border-radius:999px;padding:3px 14px;font-size:12px;font-weight:700}
-.switcher{position:sticky;top:0;z-index:50;background:rgba(244,241,246,.92);backdrop-filter:blur(10px);padding:12px 0;border-bottom:1px solid #ddd2e2;display:flex;gap:8px;flex-wrap:wrap}
-.sw{border:1.5px solid #9874a0;background:#fff;color:#5d4769;border-radius:999px;font:inherit;font-weight:700;font-size:13px;padding:7px 15px;cursor:pointer;min-height:40px}
-.sw.on{background:#6f557d;color:#fff;border-color:transparent}
-.note{background:#fff;border:1px solid #e2d9e8;border-radius:14px;padding:13px 17px;margin:16px 0;font-size:13.5px;line-height:1.75;color:#5a5062}
+.switcher{position:sticky;top:0;z-index:50;background:rgba(244,241,246,.94);backdrop-filter:blur(10px);padding:12px 0;border-bottom:1px solid #ddd2e2;display:flex;gap:8px;flex-wrap:wrap}
+.sw,.pg{border:1.5px solid #9874a0;background:#fff;color:#5d4769;border-radius:999px;font:inherit;font-weight:700;font-size:13px;padding:7px 15px;cursor:pointer;min-height:40px}
+.sw.on,.pg.on{background:#6f557d;color:#fff;border-color:transparent}
+.pager{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 0}
+.pg{border-color:#cbbbd6;font-size:12.5px;padding:6px 13px;min-height:36px}
+.note{background:#fff;border:1px solid #e2d9e8;border-radius:14px;padding:13px 17px;margin:14px 0;font-size:13.5px;line-height:1.75;color:#5a5062}
 .stage{background:#fff;border:1px solid #e2d9e8;border-radius:18px;overflow:hidden}
+.page{display:none}.page.on{display:block}
 .hero{padding:38px 34px 30px;color:#fff;background:linear-gradient(160deg,#8a6a94,#826892 55%,#6f557d);border-bottom:4px dashed #c0392b}
+.hero-grid{display:grid;grid-template-columns:1fr 340px;gap:30px;align-items:start}
 .hero .en{letter-spacing:.3em;font-size:11px;font-weight:700;opacity:.85}
 .hero h2{margin:8px 0 6px;font-size:30px;line-height:1.35}
 .hero p{margin:0;font-size:13.5px;opacity:.92;line-height:1.8}
+.next{background:rgba(255,255,255,.96);color:#2b2430;border-radius:16px;padding:16px 18px;box-shadow:0 10px 28px rgba(40,25,55,.28)}
+.next-head{display:flex;align-items:baseline;gap:10px;border-bottom:1px solid #e2d9e8;padding-bottom:8px;margin-bottom:6px}
+.next-head h3{margin:0;font-size:16px}.next-head .en{letter-spacing:.3em;font-size:10px;color:#9874a0;font-weight:700}
+ul.next-list{list-style:none;margin:0;padding:0}
+.next-row{display:flex;gap:10px;align-items:baseline;padding:8px 0;border-bottom:1px solid #f0eaf4;font-size:13px;line-height:1.55}
+.next-row:last-child{border-bottom:none}
+.nd{font-weight:700;color:#6f557d;white-space:nowrap;min-width:52px}.nd small{font-size:10.5px;margin-left:2px}
+.nb{background:#efe7f3;color:#5d4769;border-radius:999px;padding:1px 9px;font-size:10.5px;font-weight:700;white-space:nowrap}
+.nb.red{background:#fbecec;color:#c0272d}
 .sec{padding:26px 34px 30px}
 .sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:14px}
 .sec-head h3{margin:0;font-size:21px}
 .sec-head .en{letter-spacing:.3em;font-size:10.5px;color:#9874a0;font-weight:700}
 ul.rows{list-style:none;margin:0;padding:0;display:grid;gap:10px}
-.row{display:flex;gap:12px;align-items:center;background:#faf8fb;border:1px solid #e8e0ee;border-radius:14px;padding:13px 16px;box-shadow:0 3px 10px rgba(90,70,110,.08)}
+.row{display:flex;gap:12px;align-items:center;background:#faf8fb;border:1px solid #e8e0ee;border-radius:14px;padding:13px 16px;box-shadow:0 3px 10px rgba(90,70,110,.08);font-size:14px;line-height:1.6}
+.row .c0{font-weight:700;color:#6f557d;white-space:nowrap}
+.row .c1{color:#9874a0;font-weight:700;font-size:12px;white-space:nowrap}
+.row .c3{color:#6b6072;font-size:12.5px}
+.news-row{cursor:pointer}
+.news-row:hover{border-color:#9874a0}
 .date{font-weight:700;color:#6f557d;white-space:nowrap}
 .tags i{font-style:normal;background:#efe7f3;color:#5d4769;border-radius:999px;padding:2px 10px;font-size:11px;font-weight:700;margin-right:4px;white-space:nowrap}
-.ttl{font-size:14.5px;line-height:1.6}
+.tags i.scope{background:#fff;border:1px solid #cbbbd6}
+.ttl{flex:1}.ttl small{color:#6b6072}
+.thumb{width:88px;height:56px;object-fit:cover;border-radius:8px;background:#e8e0ee;flex:none}
+.vert{display:none}
+/* sheet */
+.overlay{position:fixed;inset:0;background:rgba(35,25,45,.45);z-index:90;display:none}
+.overlay.on{display:block}
+.sheet{position:fixed;z-index:91;left:50%;bottom:0;transform:translate(-50%,105%);width:min(680px,100%);max-height:88vh;overflow:auto;background:#fff;border-radius:22px 22px 0 0;padding:14px 26px 34px;transition:transform .45s cubic-bezier(.32,1.25,.45,1);box-shadow:0 -12px 40px rgba(40,25,55,.3)}
+.sheet.on{transform:translate(-50%,0)}
+.grab{width:44px;height:5px;border-radius:99px;background:#d8cbdf;margin:2px auto 14px}
+.sheet .close{position:absolute;top:14px;right:16px;width:36px;height:36px;border-radius:50%;border:1px solid #e2d9e8;background:#fff;font-size:16px;cursor:pointer}
+.sheet h3{font-size:19px;line-height:1.55;margin:10px 40px 12px 0}
+.sheet .smeta{font-size:12.5px;color:#6b6072}
+.sheet img.simg{width:100%;max-height:300px;object-fit:cover;border-radius:14px;margin:12px 0;background:#e8e0ee}
+.sheet table{width:100%;border-collapse:collapse;font-size:13.5px;margin:10px 0}
+.sheet th{text-align:left;color:#5d4769;background:#faf8fb;border:1px solid #e8e0ee;padding:8px 11px;width:32%}
+.sheet td{border:1px solid #e8e0ee;padding:8px 11px;line-height:1.65}
+.sheet .sum{font-size:14px;line-height:1.85;white-space:pre-line}
+.sheet .links{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.sheet .links a{border:1.5px solid #9874a0;color:#5d4769;border-radius:999px;padding:7px 15px;font-size:13px;font-weight:700;text-decoration:none}
+.sheet .share{display:flex;gap:8px;margin-top:18px}
+.sheet .share button{width:44px;height:44px;border-radius:50%;border:1px solid #e2d9e8;background:#fff;cursor:pointer;font-size:11px;font-weight:700;color:#5d4769}
 /* A-full */
 body[data-v="afull"] .hero{background:#5d4769}
-body[data-v="afull"] .hero h2,body[data-v="afull"] .sec-head h3{font-family:'Kaisei Decol',serif}
-body[data-v="afull"] .hero .en,body[data-v="afull"] .sec-head .en{letter-spacing:.14em}
+body[data-v="afull"] .hero h2,body[data-v="afull"] .sec-head h3,body[data-v="afull"] .next-head h3,body[data-v="afull"] .sheet h3{font-family:'Kaisei Decol',serif}
+body[data-v="afull"] .en{letter-spacing:.14em!important}
+body[data-v="afull"] .next{background:none;box-shadow:none;border-left:1px solid rgba(255,255,255,.35);border-radius:0;color:#fff;padding:2px 0 2px 22px}
+body[data-v="afull"] .next-head{border-bottom-color:rgba(255,255,255,.35)}
+body[data-v="afull"] .next-row{border-bottom-color:rgba(255,255,255,.18)}
+body[data-v="afull"] .nd{font-family:'Kaisei Decol',serif;font-size:21px;color:#fff;min-width:66px}
+body[data-v="afull"] .nb{background:none;padding:0;color:#e6d9ee}
+body[data-v="afull"] .nb.red{color:#ffb3ab}
 body[data-v="afull"] ul.rows{gap:0}
 body[data-v="afull"] .row{background:none;border:none;border-bottom:1px solid #ddd2e2;border-radius:0;box-shadow:none;padding:15px 2px;align-items:baseline}
-body[data-v="afull"] .date{font-family:'Kaisei Decol',serif;font-size:24px;color:#2b2430;min-width:64px}
-body[data-v="afull"] .tags i{background:none;padding:0;color:#9874a0}
+body[data-v="afull"] .date,body[data-v="afull"] .row .c0{font-family:'Kaisei Decol',serif;font-size:24px;color:#2b2430;min-width:64px}
+body[data-v="afull"] .tags i{background:none;padding:0;color:#9874a0;border:none}
+body[data-v="afull"] .thumb{width:132px;height:84px;border-radius:2px}
 body[data-v="afull"] .sec{padding-top:44px}
-/* A-partial: hero/pills keep, headings/date/rules A */
-body[data-v="apart"] .sec-head h3{font-family:'Kaisei Decol',serif;font-size:24px}
-body[data-v="apart"] .sec-head .en,body[data-v="apart"] .hero .en{letter-spacing:.14em}
+body[data-v="afull"] .sheet{border-radius:6px 6px 0 0}
+body[data-v="afull"] .sheet img.simg{border-radius:2px;max-height:360px}
+body[data-v="afull"] .sheet th{background:none;border:none;border-bottom:1px solid #ddd2e2}
+body[data-v="afull"] .sheet td{border:none;border-bottom:1px solid #ddd2e2}
+body[data-v="afull"] .sheet .links a{border-radius:2px}
+body[data-v="afull"] .sheet .share button{border-radius:2px}
+/* A-partial */
+body[data-v="apart"] .sec-head h3,body[data-v="apart"] .next-head h3,body[data-v="apart"] .sheet h3{font-family:'Kaisei Decol',serif}
+body[data-v="apart"] .sec-head h3{font-size:24px}
+body[data-v="apart"] .en{letter-spacing:.14em!important}
+body[data-v="apart"] .next{box-shadow:none;border:1px solid #e2d9e8}
+body[data-v="apart"] .nd{font-family:'Kaisei Decol',serif;font-size:18px;min-width:60px}
 body[data-v="apart"] ul.rows{gap:0}
 body[data-v="apart"] .row{background:none;border:none;border-bottom:1px solid #e2d9e8;border-radius:0;box-shadow:none;padding:14px 2px;align-items:baseline}
-body[data-v="apart"] .date{font-family:'Kaisei Decol',serif;font-size:21px;min-width:58px}
+body[data-v="apart"] .date,body[data-v="apart"] .row .c0{font-family:'Kaisei Decol',serif;font-size:21px;min-width:58px}
+body[data-v="apart"] .thumb{width:110px;height:70px;border-radius:6px}
 /* brushup */
 body[data-v="brush"] .hero{background:linear-gradient(160deg,#8a6a94,#6f557d)}
 body[data-v="brush"] .row{box-shadow:none}
-body[data-v="brush"] .sec-head .en,body[data-v="brush"] .hero .en{letter-spacing:.18em}
+body[data-v="brush"] .en{letter-spacing:.18em!important}
 body[data-v="brush"] .sec{padding-top:36px}
-/* B signature top */
+body[data-v="brush"] .next{box-shadow:0 4px 16px rgba(40,25,55,.18)}
+/* B signature */
 body[data-v="bsig"] .hero{background:#5d4769;position:relative}
-body[data-v="bsig"] .hero h2{font-family:'Kaisei Decol',serif;font-size:44px}
-body[data-v="bsig"] .hero .vert{position:absolute;right:26px;top:30px;writing-mode:vertical-rl;font-family:'Kaisei Decol',serif;letter-spacing:.35em;font-size:14px;opacity:.9}
-.vert{display:none}body[data-v="bsig"] .vert{display:block}
+body[data-v="bsig"] .hero h2{font-family:'Kaisei Decol',serif;font-size:42px}
+body[data-v="bsig"] .vert{display:block;position:absolute;right:26px;top:26px;writing-mode:vertical-rl;font-family:'Kaisei Decol',serif;letter-spacing:.35em;font-size:13px;opacity:.9}
+body[data-v="bsig"] .next{background:none;box-shadow:none;border-top:2px solid #c0392b;border-radius:0;color:#fff;padding:12px 0 0}
+body[data-v="bsig"] .next-head{border-bottom-color:rgba(255,255,255,.3)}
+body[data-v="bsig"] .next-head h3{font-family:'Kaisei Decol',serif}
+body[data-v="bsig"] .next-row{border-bottom-color:rgba(255,255,255,.16)}
+body[data-v="bsig"] .nd{font-family:'Kaisei Decol',serif;font-size:22px;color:#ffb3ab;min-width:68px}
+body[data-v="bsig"] .nb{background:none;padding:0;color:#e6d9ee}body[data-v="bsig"] .nb.red{color:#ffb3ab}
 body[data-v="bsig"] ul.rows{gap:0}
 body[data-v="bsig"] .row{background:none;border:none;border-bottom:1px solid #ddd2e2;border-radius:0;box-shadow:none;padding:15px 2px;align-items:baseline}
-body[data-v="bsig"] .date{font-family:'Kaisei Decol',serif;font-size:26px;color:#c0392b;min-width:66px}
-body[data-v="bsig"] .sec-head h3{font-family:'Kaisei Decol',serif}
-@media(max-width:640px){.hero,.sec{padding-left:18px;padding-right:18px}.row{flex-wrap:wrap}body[data-v="bsig"] .hero h2{font-size:32px}}
+body[data-v="bsig"] .date,body[data-v="bsig"] .row .c0{font-family:'Kaisei Decol',serif;font-size:26px;color:#c0392b;min-width:66px}
+body[data-v="bsig"] .sec-head h3,body[data-v="bsig"] .sheet h3{font-family:'Kaisei Decol',serif}
+body[data-v="bsig"] .thumb{width:132px;height:84px;border-radius:2px}
+@media(max-width:820px){.hero-grid{grid-template-columns:1fr}.next{margin-top:6px}
+body[data-v="afull"] .next{border-left:none;border-top:1px solid rgba(255,255,255,.35);padding:16px 0 0}}
+@media(max-width:640px){.hero,.sec{padding-left:18px;padding-right:18px}.row{flex-wrap:wrap}.thumb{width:72px;height:46px}
+body[data-v="afull"] .thumb,body[data-v="bsig"] .thumb{width:96px;height:62px}
+body[data-v="bsig"] .hero h2{font-size:31px}.sheet{padding-left:18px;padding-right:18px}}
+@media(prefers-reduced-motion:reduce){.sheet{transition:none}}
 </style></head><body data-v="afull"><div class="wrap">
 <div class="mock-head"><h1>A案系デザイン複数案モック</h1>
-<p>実データ（最新ニュース6件）で、現行／A-全面／A-部分（折衷）／現行ブラッシュアップ／B案シグネチャーを比較できます。提案書 design-2027-proposal / detail / multi 対応。</p>
+<p>実データで比較できます。トップ（ヒーロー＋右の直近の予定NEXT＋最新ニュース、ニュースを押すと詳細シートが開きます）と、イベント一覧／作品アーカイブ／曲一覧／使い方ガイドの各ページが同じパターンだとどうなるか。</p>
 <span class="warn">運営確認用・未リンク・noindex（2026-12-31作成）</span></div>
 <div class="switcher">
 <button class="sw" data-v="current">現行</button>
@@ -69,26 +137,115 @@ body[data-v="bsig"] .sec-head h3{font-family:'Kaisei Decol',serif}
 <button class="sw" data-v="brush">現行ブラッシュアップ</button>
 <button class="sw" data-v="bsig">B案シグネチャー</button>
 </div>
+<div class="pager">
+<button class="pg on" data-p="top">トップ</button>
+<button class="pg" data-p="events">イベント一覧</button>
+<button class="pg" data-p="works">作品アーカイブ</button>
+<button class="pg" data-p="music">曲一覧</button>
+<button class="pg" data-p="guide">使い方ガイド</button>
+</div>
 <div class="note" id="note"></div>
 <div class="stage">
-<div class="hero"><div class="en">IKUMI HASEGAWA UNOFFICIAL</div><h2>長谷川育美情報局（非公式）</h2><p>出演作・イベント・チケット情報をまとめるファンサイトです。</p><div class="vert">彼女の今を、ここに。</div></div>
-<div class="sec"><div class="sec-head"><h3>最新ニュース</h3><span class="en">NEWS</span></div>
-<ul class="rows"><li class="row"><span class="date">12/30</span><span class="tags"><i>グッズ</i><i>イベント</i></span><span class="ttl">とちてれ☆アニメフェスタ！2027「新まろに法被」BOOTH販売開始（出演未発表） ↗</span></li>
-<li class="row"><span class="date">12/30</span><span class="tags"><i>ゲーム</i></span><span class="ttl">『百花ランブル』「星彩 · ミシェル」（CV：長谷川育美）登場、特別召喚イベントまもなく開催 ↗</span></li>
-<li class="row"><span class="date">12/30</span><span class="tags"><i>円盤</i><i>ラジオ</i></span><span class="ttl">『名探偵プリキュア！』Blu-ray全巻購入特典ラジオ「キュアット解決ラジオ！」「調査依頼」募集開始、1月7日まで ↗</span></li>
-<li class="row"><span class="date">12/29</span><span class="tags"><i>アニメ</i><i>イベント</i></span><span class="ttl">『いせれべ』2nd Season 原作＆TVアニメポスターが国際展示場駅に掲出中（イリス役） ↗</span></li>
-<li class="row"><span class="date">12/29</span><span class="tags"><i>アニメ</i><i>イベント</i></span><span class="ttl">『ソアラと魔物の家』大型ポスターがりんかい線・国際展示場駅に登場（12月31日まで、ソアラ役） ↗</span></li>
-<li class="row"><span class="date">12/28</span><span class="tags"><i>チケット</i><i>ライブ</i></span><span class="ttl">結束バンド ASIA TOUR 2027 ソウル公演 チケット2次（追加）販売決定、1月4日20:00からMelon Ticketで発売 ↗</span></li>
-</ul></div>
+
+<div class="page on" id="page-top">
+<div class="hero"><div class="hero-grid"><div>
+<div class="en">IKUMI HASEGAWA UNOFFICIAL</div><h2>長谷川育美情報局（非公式）</h2>
+<p>出演作・イベント・チケット情報をまとめるファンサイトです。<br>今週の予定を見る（12/28（月）〜1/3（日））</p>
+<div class="vert">彼女の今を、ここに。</div></div>
+<aside class="next"><div class="next-head"><h3>直近の予定</h3><span class="en">NEXT UP</span></div>
+<ul class="next-list"><li class="next-row"><span class="nd">1/1<small>金</small></span><span class="nb ">開始</span><span class="nt">公式ラジオ デジタル年賀状カード プレゼント開始</span></li>
+<li class="next-row"><span class="nd">1/1<small>金</small></span><span class="nb red">〆切</span><span class="nt">『名探偵プリキュア！』アクリルアートボード 二次受付終了 23:59</span></li>
+<li class="next-row"><span class="nd">1/4<small>月</small></span><span class="nb red">〆切</span><span class="nt">ソフマップ 抽選対象期間 終了</span></li>
+<li class="next-row"><span class="nd">1/7<small>木</small></span><span class="nb ">発売</span><span class="nt">『Fenestra』Steam版 発売</span></li>
+<li class="next-row"><span class="nd">1/11<small>月・祝</small></span><span class="nb red">〆切</span><span class="nt">結束バンド大阪 3次先行 申込終了 23:59</span></li>
+<li class="next-row"><span class="nd">1/17<small>日</small></span><span class="nb ">イベント</span><span class="nt">長谷川育美 公式ラジオ（イベント&#x27;27）有楽町朝日ホール</span></li></ul></aside>
 </div></div>
+<div class="sec"><div class="sec-head"><h3>最新ニュース</h3><span class="en">NEWS</span></div>
+<p style="font-size:12.5px;color:#6b6072;margin:0 0 12px">項目を押すと詳細シートが開きます（各案で見た目が変わります）。</p>
+<ul class="rows"><li class="row news-row" tabindex="0" data-i="0"><span class="date">12/30</span><span class="tags"><i>グッズ</i><i>イベント</i><i class="scope">作品</i></span><span class="ttl">とちてれ☆アニメフェスタ！2027「新まろに法被」BOOTH販売開始（出演未発表） ↗</span><img class="thumb" src="https://pbs.twimg.com/media/HauHP9nbcAcN229.jpg?name=orig" alt="" loading="lazy" referrerpolicy="no-referrer"></li>
+<li class="row news-row" tabindex="0" data-i="1"><span class="date">12/30</span><span class="tags"><i>ゲーム</i><i class="scope">本人</i></span><span class="ttl">『百花ランブル』「星彩 · ミシェル」（CV：長谷川育美）登場、特別召喚イベントまもなく開催 ↗</span><img class="thumb" src="https://pbs.twimg.com/media/HasbAyVb0AAd1tT.jpg?name=orig" alt="" loading="lazy" referrerpolicy="no-referrer"></li>
+<li class="row news-row" tabindex="0" data-i="2"><span class="date">12/30</span><span class="tags"><i>円盤</i><i>ラジオ</i><i class="scope">作品</i></span><span class="ttl">『名探偵プリキュア！』Blu-ray全巻購入特典ラジオ「キュアット解決ラジオ！」「調査依頼」募集開始、1月7日まで ↗</span><img class="thumb" src="https://pbs.twimg.com/media/HawqVOqa4AIy9jj.jpg?name=orig" alt="" loading="lazy" referrerpolicy="no-referrer"></li>
+<li class="row news-row" tabindex="0" data-i="3"><span class="date">12/29</span><span class="tags"><i>アニメ</i><i>イベント</i><i class="scope">作品</i></span><span class="ttl">『いせれべ』2nd Season 原作＆TVアニメポスターが国際展示場駅に掲出中（イリス役） ↗</span><img class="thumb" src="https://pbs.twimg.com/media/Haruj8XbMAA7pi6.jpg?name=orig" alt="" loading="lazy" referrerpolicy="no-referrer"></li>
+<li class="row news-row" tabindex="0" data-i="4"><span class="date">12/29</span><span class="tags"><i>アニメ</i><i>イベント</i><i class="scope">作品</i></span><span class="ttl">『ソアラと魔物の家』大型ポスターがりんかい線・国際展示場駅に登場（12月31日まで、ソアラ役） ↗</span><img class="thumb" src="https://pbs.twimg.com/media/HarFCUIa0AAD23g.jpg?name=orig" alt="" loading="lazy" referrerpolicy="no-referrer"></li>
+<li class="row news-row" tabindex="0" data-i="5"><span class="date">12/28</span><span class="tags"><i>チケット</i><i>ライブ</i><i class="scope">本人</i></span><span class="ttl">結束バンド ASIA TOUR 2027 ソウル公演 チケット2次（追加）販売決定、1月4日20:00からMelon Ticketで発売 ↗</span><img class="thumb" src="https://pbs.twimg.com/media/Ham3EcObsAAzs3O.jpg?name=orig" alt="" loading="lazy" referrerpolicy="no-referrer"></li></ul></div>
+</div>
+
+<div class="page" id="page-events">
+<div class="hero"><div class="en">EVENTS &amp; LIVE</div><h2>イベント・ライブ詳細</h2><p>今後のイベントと、チケット締切・日程の一覧です。</p></div>
+<div class="sec"><div class="sec-head"><h3>今後のイベント</h3><span class="en">UPCOMING</span></div>
+<ul class="rows"><li class="row"><span class="c0">1/17</span><span class="c1">イベント</span><span class="c2">長谷川育美 公式ラジオ（イベント&#x27;27）</span><span class="c3">有楽町朝日ホール</span></li>
+<li class="row"><span class="c0">1/23</span><span class="c1">イベント</span><span class="c2">『名探偵プリキュア！』Blu-ray vol.1 購入者限定イベント</span><span class="c3">セシオン杉並 ホール</span></li>
+<li class="row"><span class="c0">1/30</span><span class="c1">イベント</span><span class="c2">『映画名探偵プリキュア！』Blu-ray＆DVD発売記念イベント</span><span class="c3">ソフマップAKIBA</span></li>
+<li class="row"><span class="c0">2/20-21</span><span class="c1">ライブ</span><span class="c2">名探偵プリキュア！感謝祭</span><span class="c3">パシフィコ横浜 国立大ホール</span></li>
+<li class="row"><span class="c0">3/13-14</span><span class="c1">ライブ</span><span class="c2">結束バンド ASIA TOUR 2027 大阪公演</span><span class="c3">インテックス大阪5号館</span></li></ul></div></div>
+
+<div class="page" id="page-works">
+<div class="hero"><div class="en">WORKS ARCHIVE</div><h2>出演作アーカイブ</h2><p>これまでの出演作と、担当キャラの誕生日・記念日。472件。</p></div>
+<div class="sec"><div class="sec-head"><h3>主演・メイン作</h3><span class="en">LEAD &amp; MAIN</span></div>
+<ul class="rows"><li class="row"><span class="c0">2026</span><span class="c1">アニメ</span><span class="c2">名探偵プリキュア！</span><span class="c3">帆羽くれあ／キュアエクレール</span></li>
+<li class="row"><span class="c0">2026</span><span class="c1">アニメ</span><span class="c2">ソアラと魔物の家</span><span class="c3">ソアラ</span></li>
+<li class="row"><span class="c0">2025</span><span class="c1">アニメ</span><span class="c2">真夜中ぱんチ</span><span class="c3">譜風</span></li>
+<li class="row"><span class="c0">2024</span><span class="c1">アニメ</span><span class="c2">ループ7回目の悪役令嬢は、元敵国で自由気ままな花嫁生活を満喫する</span><span class="c3">リーシェ</span></li>
+<li class="row"><span class="c0">2027</span><span class="c1">アニメ</span><span class="c2">悪役令嬢の追放後！</span><span class="c3">エリザベス・フォンティーニ</span></li>
+<li class="row"><span class="c0">2027</span><span class="c1">アニメ</span><span class="c2">望まぬ不死の冒険者Ⅱ</span><span class="c3">シェイラ・イバルス</span></li></ul></div></div>
+
+<div class="page" id="page-music">
+<div class="hero"><div class="en">DISCOGRAPHY</div><h2>音楽ディスコグラフィー</h2><p>歌唱曲114曲。作品・年で絞り込み、Apple Music試聴つき。</p></div>
+<div class="sec"><div class="sec-head"><h3>新しい曲</h3><span class="en">RECENT</span></div>
+<ul class="rows"><li class="row"><span class="date">2026</span><span class="tags"><i>Sugar Lies</i></span><span class="ttl">True or Lies<small> 桜美夜夢衣（CV.長谷川育美）＆雪平明星</small></span></li>
+<li class="row"><span class="date">2026</span><span class="tags"><i>Sugar Lies</i></span><span class="ttl">True or Lies（桜美夜夢衣ソロVer.）<small> 桜美夜夢衣（CV.長谷川育美）</small></span></li>
+<li class="row"><span class="date">2026</span><span class="tags"><i>名探偵プリキュア！</i></span><span class="ttl">答えは光のなかに<small> キュアアンサー・キュアミスティック・キュアエクレール（CV.長谷川育美）・キュアアルカナ</small></span></li>
+<li class="row"><span class="date">2026</span><span class="tags"><i>ワールドダイスター</i></span><span class="ttl">LIVE OUR STAR<small> 鳳ここな＆静香（CV.長谷川育美）</small></span></li>
+<li class="row"><span class="date">2026</span><span class="tags"><i>ワールドダイスター</i></span><span class="ttl">ワールドダイスター！<small> 鳳ここな＆静香（CV.長谷川育美）</small></span></li>
+<li class="row"><span class="date">2026</span><span class="tags"><i>名探偵プリキュア！</i></span><span class="ttl">バイバイライアー<small> キュアエクレール（CV.長谷川育美）＆キュアアルカナ</small></span></li></ul></div></div>
+
+<div class="page" id="page-guide">
+<div class="hero"><div class="en">GUIDE</div><h2>使い方ガイド</h2><p>このサイトでできることと、よくある質問。</p></div>
+<div class="sec"><div class="sec-head"><h3>機能一覧</h3><span class="en">FEATURES</span></div>
+<ul class="rows"><li class="row"><span class="c0">まずここ</span><span class="c1">今週の予定と直近の予定（NEXT）の見方</span></li>
+<li class="row"><span class="c0">ニュース</span><span class="c1">ジャンル・本人／作品で絞り込み、押すと詳細シート</span></li>
+<li class="row"><span class="c0">月間スケジュール</span><span class="c1">日付を押すと右に詳細、ジャンル凡例つき</span></li>
+<li class="row"><span class="c0">イベント詳細</span><span class="c1">チケット・グッズ・配信・アクセスを1ページに</span></li>
+<li class="row"><span class="c0">曲一覧</span><span class="c1">作品・年で絞り込み、Apple Music試聴つき</span></li>
+<li class="row"><span class="c0">更新履歴</span><span class="c1">変更点のスクリーンショットと関連リンク</span></li></ul></div></div>
+
+</div></div>
+<div class="overlay" id="ov"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true">
+<div class="grab"></div><button class="close" id="close" aria-label="閉じる">×</button>
+<div id="sheetBody"></div></div>
 <script>
-const notes={current:'<b>現行</b>：紫グラデーション＋角丸カード＋影＋ピル。比較用。',
-afull:'<b>A-全面「静かな編集誌」</b>：単色面、影全廃・罫線リスト、日付Kaisei特大、ピルは色文字へ、英字字間.14em。AI感が一番抜けるが作業最大。',
-apart:'<b>A-部分（折衷・推奨の入口）</b>：ヒーローとピルは現行維持、見出し・日付特大・罫リスト・英字字間だけA案化。効く所だけ低リスク。',
+const DATA={"news": [{"id": "n20261230-e7f171", "scope": "work", "date": "2026年12月30日（水）", "tags": ["グッズ", "イベント"], "title": "とちてれ☆アニメフェスタ！2027「新まろに法被」<b>BOOTH販売開始</b>（出演未発表） ↗", "href": "https://x.com/TT_AniFes/status/2138198418329833612", "keys": [["商品", "新まろに法被"], ["販売先", "まろに☆ぱてぃし オンラインストア（BOOTH）"], ["開催日", "2027年5月1日（土）・2日（日）", "2027-05-01"], ["出演", "長谷川育美さんの出演は未発表（要公式確認）"]], "links": [["BOOTH商品ページ", "https://marronni-patishi.booth.pm/items/9340906"], ["公式HP", "https://www.tochigi-tv-anime.com/festa2027/"]], "summary": "「とちてれ☆アニメフェスタ！2027」向けグッズ「新まろに法被」のBOOTHページがオープンしました。販売は「まろに☆ぱてぃし オンラインストア」で行われます。\n\n価格・販売期間は公式投稿では未記載です。\n\n長谷川育美さんは「ぱてぃし☆え〜る」で穂高つむぎ役を担当し、2026年も出演しましたが、2027年版への出演は現時点で未発表です。作品関連グッズとして掲載しています。", "thumb": "https://pbs.twimg.com/media/HauHP9nbcAcN229.jpg?name=orig", "title_plain": "とちてれ☆アニメフェスタ！2027「新まろに法被」BOOTH販売開始（出演未発表） ↗", "date_short": "12/30"}, {"id": "n20261230-48df24", "scope": "person", "date": "2026年12月30日（水）", "tags": ["ゲーム"], "title": "『百花ランブル』「星彩 · ミシェル」（CV：長谷川育美）登場、<b>特別召喚イベントまもなく開催</b> ↗", "href": "https://x.com/hyakkarabu/status/2138107820071592085", "keys": [["役名", "星彩 · ミシェル"], ["特別召喚イベント", "まもなく開催（開始日は公式投稿に未掲載）"]], "summary": "『百花ランブル』に「星彩 · ミシェル」（CV：長谷川育美）が登場し、特別召喚イベントがまもなく開催されることが公式Xで発表されました。\n\n開始日は公式投稿では未掲載です。", "thumb": "https://pbs.twimg.com/media/HasbAyVb0AAd1tT.jpg?name=orig", "title_plain": "『百花ランブル』「星彩 · ミシェル」（CV：長谷川育美）登場、特別召喚イベントまもなく開催 ↗", "date_short": "12/30"}, {"id": "n20261230-d747b6", "scope": "work", "date": "2026年12月30日（水）", "tags": ["円盤", "ラジオ"], "title": "『名探偵プリキュア！』Blu-ray全巻購入特典ラジオ「キュアット解決ラジオ！」<b>「調査依頼」募集開始</b>、1月7日まで ↗", "href": "https://x.com/precure_marv/status/2138130473457193430", "keys": [["応募締切", "2027年1月7日（木）まで（時刻未記載）", "2027-01-07"], ["特典", "Amazon.co.jp全巻購入特典 ラジオDJ風オーディオコンテンツ（エムカード）"], ["番組", "キュアット解決ラジオ！"]], "links": [["応募フォーム", "https://forms.gle/zrABw4u5ioDku3dx6"], ["Amazon 全巻購入セット（アクスタ5個セットつき）", "https://www.amazon.co.jp/dp/B0GSFJKF9K"], ["Amazon 全巻購入セット（全巻購入特典つき）", "https://www.amazon.co.jp/dp/B0GSFGZDHS"]], "summary": "『名探偵プリキュア！』Blu-ray Amazon.co.jp全巻購入特典のラジオDJ風オーディオコンテンツ（エムカード）に収録されるラジオ番組「キュアット解決ラジオ！」への「調査依頼」募集が開始しました。\n\n応募は専用フォームから、締切は2027年1月7日（木）までです（時刻は未記載）。\n\n出演者は公式投稿では未掲載です。", "thumb": "https://pbs.twimg.com/media/HawqVOqa4AIy9jj.jpg?name=orig", "title_plain": "『名探偵プリキュア！』Blu-ray全巻購入特典ラジオ「キュアット解決ラジオ！」「調査依頼」募集開始、1月7日まで ↗", "date_short": "12/30"}, {"id": "n20261229-21868e", "scope": "work", "date": "2026年12月29日（火）", "tags": ["アニメ", "イベント"], "title": "『いせれべ』2nd Season <b>原作＆TVアニメポスター</b>が国際展示場駅に掲出中（イリス役） ↗", "href": "https://x.com/iseleve_anime/status/2137783294674808990", "keys": [["掲出場所", "国際展示場駅 エスカレーター壁面"], ["放送開始", "2027年1月12日（火）", "2027-01-12"], ["役名", "イリス・ノウブレード"]], "summary": "2027年1月12日（火）より放送のTVアニメ『異世界でチート能力を手にした俺は、現実世界をも無双する ～レベルアップは人生を変えた～』2nd Season（イリス・ノウブレード役・長谷川育美）の原作＆TVアニメポスターが、国際展示場駅エスカレーター壁面に掲出中です。\n\n掲出期間は公式投稿では未掲載です。", "thumb": "https://pbs.twimg.com/media/Haruj8XbMAA7pi6.jpg?name=orig", "title_plain": "『いせれべ』2nd Season 原作＆TVアニメポスターが国際展示場駅に掲出中（イリス役） ↗", "date_short": "12/29"}, {"id": "n20261229-c3c46d", "scope": "work", "date": "2026年12月29日（火）", "tags": ["アニメ", "イベント"], "title": "『ソアラと魔物の家』<b>大型ポスター</b>がりんかい線・国際展示場駅に登場（12月31日まで、ソアラ役） ↗", "href": "https://x.com/soara_anime/status/2137737623171203385", "keys": [["掲出期間", "2026年12月31日（木）まで", "2026-12-31"], ["掲出場所", "りんかい線 国際展示場駅 エスカレーター面・駅構内"], ["役名", "ソアラ（2027年TVアニメ化）"]], "links": [["公式サイト", "https://soara-anime.com/"]], "summary": "2027年TVアニメ化が決定している『ソアラと魔物の家』（ソアラ役・長谷川育美）の大型ポスターが、りんかい線・国際展示場駅に登場しました。\n\n掲出場所はエスカレーター面と駅構内で、掲出期間は12月31日（木）までです。駅および駅員への問い合わせはご遠慮くださいとのことです。", "thumb": "https://pbs.twimg.com/media/HarFCUIa0AAD23g.jpg?name=orig", "title_plain": "『ソアラと魔物の家』大型ポスターがりんかい線・国際展示場駅に登場（12月31日まで、ソアラ役） ↗", "date_short": "12/29"}, {"id": "n20261228-48b7d5", "scope": "person", "date": "2026年12月28日（月）", "tags": ["チケット", "ライブ"], "title": "結束バンド ASIA TOUR 2027 ソウル公演 <b>チケット2次（追加）販売決定</b>、1月4日20:00からMelon Ticketで発売 ↗", "href": "https://x.com/BTR_anime/status/2137503840740249685", "ev": "kessoku-seoul-2027", "keys": [["追加販売開始", "2027年1月4日 20:00（公式投稿は「（木）」と記載・要公式確認）", "2027-01-04T20:00"], ["公演", "2027年5月8日（土）19:00 KINTEX Hall 1, 2"], ["販売先", "Melon Ticket"]], "links": [["Melon Ticket Global", "http://to.livet.one/KESSOKU2027G"]], "summary": "結束バンド ASIA TOUR 2027「To Asia.」ソウル公演のチケット2次（追加）販売が決定しました。反響を受けての座席追加オープンです。\n\n追加チケットの発売開始は2027年1月4日20:00、Melon Ticketにて。なお公式投稿は「2027.1.4(木)」と記載していますが、1月4日は月曜のため、曜日表記は要公式確認です。\n\n公演は2027年5月8日（土）19:00、会場はKINTEX Hall 1, 2です。", "thumb": "https://pbs.twimg.com/media/Ham3EcObsAAzs3O.jpg?name=orig", "title_plain": "結束バンド ASIA TOUR 2027 ソウル公演 チケット2次（追加）販売決定、1月4日20:00からMelon Ticketで発売 ↗", "date_short": "12/28"}]};
+const notes={current:'<b>現行</b>：紫グラデーション＋白いNEXTカード＋角丸カード＋影＋ピル。ニュース詳細は角丸シート。比較用。',
+afull:'<b>A-全面「静かな編集誌」</b>：単色面、NEXTは白カードを廃して罫と日付特大の時刻表に、影全廃・罫線リスト、サムネ拡大、シートも罫表＋角2px。AI感が一番抜けるが作業最大。',
+apart:'<b>A-部分（折衷・推奨の入口）</b>：ヒーローとピルとNEXTカードは現行維持（影だけ外す）、見出し・日付特大・罫リスト・英字字間だけA案化。シートは見出しのみKaisei。',
 brush:'<b>現行ブラッシュアップ</b>：余白・字間・影整理のみ。安全だがAI感はあまり抜けない。',
-bsig:'<b>B案シグネチャー（トップのみ攻め）</b>：縦書き一文（文言は仮・要決定）、特大タイトル、日付を赤のKaisei特大に。A案土台＋トップだけ、が元の推奨。'};
-const q=new URLSearchParams(location.search).get('v');
+bsig:'<b>B案シグネチャー（トップのみ攻め）</b>：縦書き一文（仮文言）、特大タイトル、NEXTは赤罫の時刻表、日付は赤のKaisei特大。他ページはA-全面寄り。'};
+const q=new URLSearchParams(location.search);
 function set(v){document.body.dataset.v=v;document.querySelectorAll('.sw').forEach(b=>b.classList.toggle('on',b.dataset.v===v));document.getElementById('note').innerHTML=notes[v]||''}
 document.querySelectorAll('.sw').forEach(b=>b.onclick=()=>set(b.dataset.v));
-set(notes[q]?q:'afull');
+function page(p){document.querySelectorAll('.pg').forEach(b=>b.classList.toggle('on',b.dataset.p===p));
+document.querySelectorAll('.page').forEach(s=>s.classList.toggle('on',s.id==='page-'+p));window.scrollTo({top:0,behavior:'smooth'})}
+document.querySelectorAll('.pg').forEach(b=>b.onclick=()=>page(b.dataset.p));
+const sheet=document.getElementById('sheet'),ov=document.getElementById('ov');
+function esc(s){return String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function openSheet(i){const n=DATA.news[i];if(!n)return;
+const keys=(n.keys||[]).map(k=>'<tr><th>'+esc(k[0])+'</th><td>'+esc(k[1])+'</td></tr>').join('');
+const links=(n.links||[]).map(l=>'<a href="'+esc(l[1])+'" target="_blank" rel="noopener">'+esc(l[0])+'</a>').join('');
+document.getElementById('sheetBody').innerHTML=
+'<div class="smeta">'+esc(n.date)+'　'+n.tags.map(esc).join('・')+'　'+(n.scope==='person'?'本人':'作品')+'</div>'
++'<h3>'+esc(n.title_plain)+'</h3>'
++(n.thumb?'<img class="simg" src="'+esc(n.thumb)+'" alt="" referrerpolicy="no-referrer">':'')
++(keys?'<table>'+keys+'</table>':'')
++'<div class="sum">'+esc(n.summary)+'</div>'
++'<div class="links"><a href="'+esc(n.href)+'" target="_blank" rel="noopener">出典を見る</a>'+links+'</div>'
++'<div class="share"><button type="button">共有</button><button type="button">コピー</button><button type="button">X</button></div>';
+ov.classList.add('on');sheet.classList.add('on');}
+function closeSheet(){ov.classList.remove('on');sheet.classList.remove('on')}
+document.querySelectorAll('.news-row').forEach(r=>{r.onclick=()=>openSheet(+r.dataset.i);
+r.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openSheet(+r.dataset.i)}}});
+ov.onclick=closeSheet;document.getElementById('close').onclick=closeSheet;
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
+set(notes[q.get('v')]?q.get('v'):'afull');
+if(q.get('p'))page(q.get('p'));
 </script></body></html>
