@@ -7,5 +7,6 @@ Disallow: /hasemi-info-hp/dlsite.html
 Disallow: /hasemi-info-hp/2027.html
 Disallow: /hasemi-info-hp/design-mock-a-plan.html
 Disallow: /hasemi-info-hp/design-mock-motion-ui.html
+Disallow: /hasemi-info-hp/design-mock-404.html
 
 Sitemap: https://hasemiinfouo-cloud.github.io/hasemi-info-hp/sitemap.xml
