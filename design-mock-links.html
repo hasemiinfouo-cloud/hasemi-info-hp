@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>リンクまとめ モック | 長谷川育美情報局（非公式）</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;700;800&family=Kaisei+Decol:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --purple:#9874a0; --purple-dark:#6f557d; --purple-ink:#5d4769; --purple-deep:#46334f;
+  --lav:#f3eef5; --lav2:#e9dfef; --ink:#2b2430; --muted:#6f6478; --line:#e3d9ea;
+  --red:#d63a4e; --spring:cubic-bezier(.22,1.36,.36,1); --ease:cubic-bezier(.22,1,.36,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Zen Kaku Gothic New",sans-serif;color:var(--ink);background:#fff;line-height:1.65;-webkit-font-smoothing:antialiased}
+a{text-decoration:none;color:inherit}
+svg{display:block}
+.ic{width:22px;height:22px;flex:none}
+.en{font-family:Figtree,sans-serif;letter-spacing:.14em;font-weight:700}
+/* ---------- mock switcher ---------- */
+.mock-bar{position:sticky;top:0;z-index:50;background:rgba(38,28,46,.92);backdrop-filter:blur(12px);color:#fff;padding:10px 14px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.mock-bar .t{font-size:12px;font-weight:700;letter-spacing:.06em;margin-right:2px}
+.mock-bar button{font:inherit;font-size:13px;font-weight:700;color:#e9dfef;background:transparent;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:7px 14px;cursor:pointer;transition:transform .25s var(--spring),background .2s,color .2s}
+.mock-bar button:active{transform:scale(.94)}
+.mock-bar button[aria-pressed="true"]{background:#fff;color:var(--purple-deep);border-color:#fff}
+.mock-note{font-size:11.5px;color:#cbbcd8;margin-left:auto}
+@media(max-width:640px){.mock-note{display:none}}
+.variant{display:none}
+.variant.on{display:block;animation:vin .45s var(--ease)}
+@keyframes vin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.rise{animation:rise .6s var(--ease) both;animation-delay:calc(var(--i,0)*55ms)}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.variant.on,.rise{animation:none}html{scroll-behavior:auto}}
+.dash{height:5px;background:repeating-linear-gradient(90deg,var(--red) 0 16px,transparent 16px 26px)}
+.foot{text-align:center;color:var(--muted);font-size:12px;padding:28px 16px 44px}
+.foot .en{display:block;font-size:10.5px;color:var(--purple);margin-bottom:4px}
+
+/* ============ A: プロフィール型（lit.link直系） ============ */
+.va{background:linear-gradient(180deg,var(--lav) 0,#fff 420px)}
+.va-hero{background:linear-gradient(160deg,#8a6a94,#826892 55%,#6f557d);color:#fff;text-align:center;padding:44px 20px 0}
+.va-ava{width:104px;height:104px;border-radius:50%;margin:0 auto 16px;border:3px solid rgba(255,255,255,.85);box-shadow:0 14px 34px rgba(40,24,54,.35);overflow:hidden;background:#fff}
+.va-ava img{width:100%;height:100%;object-fit:cover}
+.va-hero .en{font-size:11px;color:#e4d5ee}
+.va-hero h1{font-family:"Kaisei Decol",serif;font-size:clamp(23px,6vw,36px);word-break:keep-all;overflow-wrap:anywhere;line-height:1.3;margin:6px 0 8px}
+.va-hero p{font-size:13.5px;color:#efe7f4;max-width:520px;margin:0 auto}
+.va-sns{display:flex;gap:10px;justify-content:center;padding:20px 0 26px}
+.va-sns a{width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.4);display:grid;place-items:center;color:#fff;transition:transform .3s var(--spring),background .2s}
+.va-sns a:hover{background:rgba(255,255,255,.28);transform:translateY(-3px)}
+.va-sns a:active{transform:scale(.92)}
+.va-list{max-width:560px;margin:0 auto;padding:26px 16px 8px;display:grid;gap:12px}
+.va-sec{font-family:"Kaisei Decol",serif;font-size:16px;color:var(--purple-ink);display:flex;align-items:center;gap:10px;margin:14px 2px 0}
+.va-sec::after{content:"";flex:1;height:1px;background:var(--line)}
+.va-sec .en{font-size:10px;color:var(--purple)}
+.va-card{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:15px 16px;box-shadow:0 2px 10px rgba(93,71,105,.06);transition:transform .3s var(--spring),box-shadow .25s,border-color .2s}
+.va-card:hover{transform:translateY(-2px);border-color:var(--purple);box-shadow:0 12px 26px rgba(93,71,105,.14)}
+.va-card:active{transform:scale(.985)}
+.va-card.primary{background:linear-gradient(135deg,var(--purple-dark),var(--purple-deep));color:#fff;border:none}
+.va-ic{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;color:#fff;flex:none}
+.va-card b{display:block;font-size:15.5px;line-height:1.4}
+.va-card small{display:block;font-size:12px;color:var(--muted);line-height:1.5}
+.va-card.primary small{color:#e2d4ec}
+.va-arrow{margin-left:auto;color:var(--purple);flex:none;transition:transform .3s var(--spring)}
+.va-card:hover .va-arrow{transform:translateX(3px)}
+.va-card.primary .va-arrow{color:#fff}
+
+/* ============ B: 編集誌型（A案系統） ============ */
+.vb{max-width:880px;margin:0 auto;padding:0 22px}
+.vb-head{padding:52px 0 30px;border-bottom:2px solid var(--ink)}
+.vb-head .en{font-size:11px;color:var(--purple)}
+.vb-head h1{font-family:"Kaisei Decol",serif;font-size:clamp(34px,8vw,58px);line-height:1.22;margin:10px 0 12px}
+.vb-head h1 .thin{color:var(--purple)}
+.vb-head p{font-size:14px;color:var(--muted);max-width:560px}
+.vb-meta{display:flex;gap:22px;flex-wrap:wrap;margin-top:22px;font-size:12.5px;color:var(--purple-ink);font-weight:700}
+.vb-meta span b{font-family:"Kaisei Decol",serif;font-size:22px;color:var(--ink);margin-right:4px}
+.vb-sec{display:grid;grid-template-columns:150px 1fr;gap:0 28px;padding:30px 0 6px}
+.vb-sec>h2{font-family:"Kaisei Decol",serif;font-size:19px;line-height:1.4}
+.vb-sec>h2 .en{display:block;font-size:10px;color:var(--purple);margin-top:4px}
+.vb-rows{border-top:1px solid var(--line)}
+.vb-row{display:flex;align-items:baseline;gap:14px;padding:15px 4px;border-bottom:1px solid var(--line);transition:background .2s,padding-left .3s var(--ease)}
+.vb-row:hover{background:var(--lav);padding-left:12px}
+.vb-row .no{font-family:"Kaisei Decol",serif;font-size:14px;color:var(--purple);width:26px;flex:none}
+.vb-row .ic{width:19px;height:19px;color:var(--purple-ink);align-self:center}
+.vb-row b{font-size:16px}
+.vb-row small{color:var(--muted);font-size:12.5px;margin-left:2px}
+.vb-row .go{margin-left:auto;font-family:Figtree,sans-serif;font-size:11px;font-weight:700;letter-spacing:.1em;color:var(--purple);flex:none}
+.vb-row:hover .go{color:var(--red)}
+@media(max-width:640px){.vb-sec{grid-template-columns:1fr;gap:8px}.vb-row small{display:block;margin:0}.vb-row{align-items:center}}
+
+/* ============ C: ハブ型（タイル） ============ */
+.vc{background:var(--lav);min-height:70vh}
+.vc-hero{background:linear-gradient(160deg,#8a6a94,#826892 55%,#6f557d);color:#fff;padding:38px 20px 0}
+.vc-hero-in{max-width:920px;margin:0 auto;display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.vc-ava{width:82px;height:82px;border-radius:24px;overflow:hidden;border:2px solid rgba(255,255,255,.8);flex:none;background:#fff}
+.vc-ava img{width:100%;height:100%;object-fit:cover}
+.vc-hero .en{font-size:10.5px;color:#e4d5ee}
+.vc-hero h1{font-family:"Kaisei Decol",serif;font-size:clamp(24px,5.4vw,34px);line-height:1.3}
+.vc-hero p{font-size:13px;color:#efe7f4}
+.vc-next{margin-left:auto;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.35);border-radius:16px;padding:13px 17px;backdrop-filter:blur(8px)}
+.vc-next .en{font-size:9.5px;color:#f0c9d2}
+.vc-next b{display:block;font-size:14.5px;margin-top:2px}
+.vc-next small{font-size:11.5px;color:#e9dfef}
+@media(max-width:720px){.vc-next{margin-left:0;width:100%}}
+.vc-body{max-width:920px;margin:0 auto;padding:26px 16px 10px}
+.vc-sec{font-family:"Kaisei Decol",serif;font-size:17px;color:var(--purple-ink);margin:18px 2px 12px;display:flex;align-items:center;gap:10px}
+.vc-sec .en{font-size:10px;color:var(--purple)}
+.vc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:720px){.vc-grid{grid-template-columns:repeat(2,1fr)}}
+.vc-tile{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 16px 15px;transition:transform .3s var(--spring),box-shadow .25s,border-color .2s}
+.vc-tile:hover{transform:translateY(-3px);border-color:var(--purple);box-shadow:0 14px 28px rgba(93,71,105,.15)}
+.vc-tile:active{transform:scale(.97)}
+.vc-tile .vc-ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;color:#fff;margin-bottom:11px}
+.vc-tile b{display:block;font-size:15px;line-height:1.4}
+.vc-tile small{display:block;font-size:11.5px;color:var(--muted);line-height:1.55;margin-top:3px}
+.vc-wide{grid-column:span 2;display:flex;align-items:center;gap:15px;background:linear-gradient(135deg,var(--purple-dark),var(--purple-deep));color:#fff;border:none}
+.vc-wide .vc-ic{margin:0;background:rgba(255,255,255,.16)}
+.vc-wide small{color:#e2d4ec}
+@media(max-width:720px){.vc-wide{grid-column:span 2}}
+.vc-strip{display:grid;gap:10px}
+.vc-strip a{display:flex;align-items:center;gap:13px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:13px 15px;font-weight:700;font-size:14.5px;transition:transform .3s var(--spring),border-color .2s}
+.vc-strip a:hover{border-color:var(--purple);transform:translateX(3px)}
+.vc-strip small{font-weight:400;color:var(--muted);font-size:12px}
+.vc-strip .va-arrow{margin-left:auto}
+</style>
+</head>
+<body>
+<nav class="mock-bar" aria-label="モック案切替">
+  <span class="t">リンクまとめ モック</span>
+  <button data-v="a" aria-pressed="true">A プロフィール型</button>
+  <button data-v="b" aria-pressed="false">B 編集誌型</button>
+  <button data-v="c" aria-pressed="false">C ハブ型</button>
+  <span class="mock-note">未リンク・noindex / XのURLに置く前提の比較用</span>
+</nav>
+<main id="app"></main>
+<script>
+const I = {
+  home:'<path d="M4 11.5 12 4l8 7.5"/><path d="M6.5 10v9h11v-9"/>',
+  news:'<path d="M5 5h12v14H5z"/><path d="M17 8h2v9a2 2 0 0 1-2 2"/><path d="M8 9h6M8 13h6M8 17h4"/>',
+  week:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/><path d="m9 15 2 2 4-4"/>',
+  cal:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/><circle cx="8.5" cy="14" r="1" fill="currentColor"/><circle cx="12" cy="14" r="1" fill="currentColor"/><circle cx="15.5" cy="14" r="1" fill="currentColor"/>',
+  tent:'<path d="M12 4 3 20h18z"/><path d="M12 12l-3.5 8h7z"/><path d="M12 4v3"/>',
+  book:'<path d="M5 4h13a1 1 0 0 1 1 1v15H6a1 1 0 0 1-1-1z"/><path d="M5 17a1 1 0 0 1 1-1h13"/>',
+  music:'<path d="M9 18V6l10-2v11"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="15" r="2.5"/>',
+  guide:'<circle cx="12" cy="12" r="8.5"/><path d="M15.5 8.5 13.5 13.5 8.5 15.5 10.5 10.5z"/>',
+  mail:'<rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="m4 7 8 6 8-6"/>',
+  q:'<circle cx="12" cy="12" r="8.5"/><path d="M9.5 9.5A2.6 2.6 0 1 1 12 13v1.5"/><circle cx="12" cy="17.2" r=".6" fill="currentColor"/>',
+  yt:'<rect x="3" y="6" width="18" height="12.5" rx="3.5"/><path d="m10.5 9.8 4.5 2.5-4.5 2.5z" fill="currentColor" stroke="none"/>',
+  x:'<path d="M5 4l14 16M19 4L5 20"/>',
+  rss:'<path d="M5 11a8 8 0 0 1 8 8M5 5a14 14 0 0 1 14 14"/><circle cx="6" cy="18" r="1.4" fill="currentColor" stroke="none"/>',
+  clock:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+  arrow:'<path d="M5 12h13M13 6l6 6-6 6"/>',
+  ext:'<path d="M7 17 17 7M9 7h8v8"/>'
+};
+const ic=(n,c='ic')=>`<svg class="${c}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[n]}</svg>`;
+
+/* lit.link現行5件を土台に、HP内導線を拡張した構成案 */
+const SECTIONS=[
+ {ja:'ホームページ',en:'WEBSITE',items:[
+  {i:'home',c:'#6f557d',t:'ホームページ トップ',d:'ニュース・カレンダー・今期、今後の出演予定など',u:'index.html',primary:true},
+  {i:'news',c:'#9874a0',t:'最新ニュース',d:'出演・発売・イベント情報の一覧',u:'news.html'},
+  {i:'week',c:'#b0526b',t:'今週の予定',d:'今週の放送・配信・締切をまとめて',u:'index.html#week'},
+  {i:'cal',c:'#5b7fa6',t:'月間スケジュール',d:'前月から3ヶ月後までのカレンダー',u:'index.html#schedule'},
+  {i:'tent',c:'#c46a3a',t:'イベント・ライブ',d:'開催予定とチケット情報',u:'events.html'},
+  {i:'book',c:'#5d8a6a',t:'出演作アーカイブ',d:'アニメ・ゲーム・ラジオ等の出演作一覧',u:'works.html'},
+  {i:'music',c:'#7c5cbf',t:'曲一覧',d:'歌唱曲と試聴リンク',u:'music.html'},
+  {i:'guide',c:'#8a6a94',t:'使い方ガイド',d:'このサイトでできること',u:'guide.html'},
+ ]},
+ {ja:'情報提供・お問い合わせ',en:'CONTACT',items:[
+  {i:'mail',c:'#4a7d8c',t:'お問い合わせフォーム',d:'情報提供などのフォームです',u:'https://docs.google.com/forms/d/e/1FAIpQLSdMUh-I8kRK1eKlBU5CbRZ9AQJxHbnxa3dSNG2nbnnBfoCNMw/viewform',ext:true},
+  {i:'q',c:'#9874a0',t:'Mond（匿名質問箱）',d:'気軽な情報提供・運営への質問・ご感想に',u:'https://mond.how/hasemi_info_uo',ext:true},
+ ]},
+ {ja:'動画・配信',en:'VIDEO',items:[
+  {i:'yt',c:'#c0272d',t:'YouTubeプレイリスト',d:'出演作品PVや歌唱楽曲をまとめています',u:'https://www.youtube.com/@hasemi_info_uo/playlists',ext:true},
+  {i:'rss',c:'#d97a2b',t:'ニュース RSS',d:'更新をRSSリーダーで受け取る',u:'feed.xml'},
+ ]},
+];
+const OLD={i:'ext',c:'#9a8fa3',t:'旧ホームページ',d:'移行前の旧ページ（アーカイブ）',u:'https://sites.google.com/view/hasemi-info-uo/%E3%83%9B%E3%83%BC%E3%83%A0',ext:true};
+const SNS=[
+ {i:'x',t:'X @hasemi_info_uo',u:'https://x.com/hasemi_info_uo'},
+ {i:'yt',t:'YouTube',u:'https://www.youtube.com/@hasemi_info_uo/playlists'},
+ {i:'q',t:'Mond',u:'https://mond.how/hasemi_info_uo'},
+ {i:'rss',t:'RSS',u:'feed.xml'},
+];
+const NAME='長谷川育美情報局（非公式）';
+const BIO='声優・長谷川育美さんの情報を集めています。最新ニュースやカレンダー、出演情報、各種リンクはこちらから。';
+let n=0; const rise=(cls='')=>`class="${cls} rise" style="--i:${n++}"`;
+
+function variantA(){ n=0; return `<section class="variant va" data-variant="a">
+ <div class="va-hero">
+  <div class="va-ava rise"><img src="apple-touch-icon.png" alt=""></div>
+  <div class="en rise" style="--i:1">HASEMI INFO UNOFFICIAL</div>
+  <h1 class="rise" style="--i:2">${NAME}</h1>
+  <p class="rise" style="--i:3">${BIO}</p>
+  <div class="va-sns rise" style="--i:4">${SNS.map(s=>`<a href="${s.u}" aria-label="${s.t}" ${s.u.startsWith('http')?'target="_blank" rel="noopener"':''}>${ic(s.i)}</a>`).join('')}</div>
+  <div class="dash"></div>
+ </div>
+ <div class="va-list">
+ ${SECTIONS.map(s=>`<h2 class="va-sec">${s.ja}<span class="en">${s.en}</span></h2>`+
+   s.items.map(it=>`<a ${rise('va-card'+(it.primary?' primary':''))} href="${it.u}" ${it.ext?'target="_blank" rel="noopener"':''}>
+     <span class="va-ic" style="background:${it.primary?'rgba(255,255,255,.16)':it.c}">${ic(it.i)}</span>
+     <span><b>${it.t}</b><small>${it.d}</small></span>
+     <span class="va-arrow">${ic(it.ext?'ext':'arrow')}</span></a>`).join('')).join('')}
+  <h2 class="va-sec">アーカイブ<span class="en">ARCHIVE</span></h2>
+  <a ${rise()} class="va-card" href="${OLD.u}" target="_blank" rel="noopener"><span class="va-ic" style="background:${OLD.c}">${ic(OLD.i)}</span><span><b>${OLD.t}</b><small>${OLD.d}</small></span><span class="va-arrow">${ic('ext')}</span></a>
+ </div>
+ <p class="foot"><span class="en">HASEMI INFO UNOFFICIAL</span>当サイトは非公式ファンサイトです</p>
+</section>`}
+
+function variantB(){ n=0; let no=0; return `<section class="variant vb" data-variant="b">
+ <header class="vb-head">
+  <div class="en rise">HASEMI INFO UNOFFICIAL — LINKS</div>
+  <h1 class="rise" style="--i:1">長谷川育美<br><span class="thin">情報局</span>（非公式）</h1>
+  <p class="rise" style="--i:2">${BIO}</p>
+  <div class="vb-meta rise" style="--i:3">
+    <span><b>13</b>リンク</span><span><b>2027年</b>冬クール対応</span><span><b>@hasemi_info_uo</b></span>
+  </div>
+ </header>
+ ${SECTIONS.map(s=>`<div class="vb-sec"><h2>${s.ja}<span class="en">${s.en}</span></h2><div class="vb-rows">`+
+   s.items.map(it=>`<a ${rise('vb-row')} href="${it.u}" ${it.ext?'target="_blank" rel="noopener"':''}>
+     <span class="no">${String(++no).padStart(2,'0')}</span>${ic(it.i)}
+     <span><b>${it.t}</b><small>${it.d}</small></span>
+     <span class="go">${it.ext?'OPEN ↗':'GO →'}</span></a>`).join('')+`</div></div>`).join('')}
+ <div class="vb-sec"><h2>アーカイブ<span class="en">ARCHIVE</span></h2><div class="vb-rows">
+  <a class="vb-row" href="${OLD.u}" target="_blank" rel="noopener"><span class="no">${String(++no).padStart(2,'0')}</span>${ic(OLD.i)}<span><b>${OLD.t}</b><small>${OLD.d}</small></span><span class="go">OPEN ↗</span></a>
+ </div></div>
+ <p class="foot"><span class="en">HASEMI INFO UNOFFICIAL</span>当サイトは非公式ファンサイトです</p>
+</section>`}
+
+function variantC(){ n=0; const hp=SECTIONS[0].items, rest=[...SECTIONS[1].items,...SECTIONS[2].items];
+ return `<section class="variant vc" data-variant="c">
+ <div class="vc-hero"><div class="vc-hero-in">
+  <div class="vc-ava rise"><img src="apple-touch-icon.png" alt=""></div>
+  <div class="rise" style="--i:1"><div class="en">HASEMI INFO UNOFFICIAL</div>
+   <h1>${NAME}</h1><p>${BIO}</p></div>
+  <a class="vc-next rise" style="--i:2" href="index.html#week">
+   <span class="en">NEXT UP — 直近の予定</span><b>今週の予定を見る</b><small>放送・配信・締切をまとめて確認</small></a>
+ </div><div class="dash" style="margin-top:26px"></div></div>
+ <div class="vc-body">
+  <h2 class="vc-sec">ホームページ<span class="en">WEBSITE</span></h2>
+  <div class="vc-grid">${hp.map(it=>`<a ${rise('vc-tile'+(it.primary?' vc-wide':''))} href="${it.u}">
+    <span class="vc-ic" style="background:${it.primary?'rgba(255,255,255,.16)':it.c}">${ic(it.i)}</span>
+    <span><b>${it.t}</b><small>${it.d}</small></span></a>`).join('')}</div>
+  <h2 class="vc-sec">情報提供・動画<span class="en">CONTACT / VIDEO</span></h2>
+  <div class="vc-strip">${rest.map(it=>`<a ${rise()} href="${it.u}" ${it.ext?'target="_blank" rel="noopener"':''}>
+    <span class="vc-ic" style="width:38px;height:38px;border-radius:10px;display:grid;place-items:center;color:#fff;background:${it.c}">${ic(it.i)}</span>
+    <span>${it.t} <small>${it.d}</small></span><span class="va-arrow">${ic(it.ext?'ext':'arrow')}</span></a>`).join('')}
+   <a ${rise()} href="${OLD.u}" target="_blank" rel="noopener">
+    <span class="vc-ic" style="width:38px;height:38px;border-radius:10px;display:grid;place-items:center;color:#fff;background:${OLD.c}">${ic(OLD.i)}</span>
+    <span>${OLD.t} <small>${OLD.d}</small></span><span class="va-arrow">${ic('ext')}</span></a>
+  </div>
+  <p class="foot"><span class="en">HASEMI INFO UNOFFICIAL</span>当サイトは非公式ファンサイトです</p>
+ </div>
+</section>`}
+
+document.getElementById('app').innerHTML = variantA()+variantB()+variantC();
+const btns=[...document.querySelectorAll('.mock-bar button')];
+function show(v){
+  document.querySelectorAll('.variant').forEach(el=>el.classList.toggle('on',el.dataset.variant===v));
+  btns.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===v)));
+  history.replaceState(null,'','?v='+v);
+}
+btns.forEach(b=>b.addEventListener('click',()=>show(b.dataset.v)));
+const q=new URLSearchParams(location.search).get('v');
+show(['a','b','c'].includes(q)?q:'a');
+</script>
+</body>
+</html>

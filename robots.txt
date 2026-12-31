@@ -5,5 +5,6 @@ Disallow: /hasemi-info-hp/koushiki-radio.html
 Disallow: /hasemi-info-hp/radio-archive.html
 Disallow: /hasemi-info-hp/dlsite.html
 Disallow: /hasemi-info-hp/design-mock-a-plan.html
+Disallow: /hasemi-info-hp/design-mock-links.html
 
 Sitemap: https://hasemiinfouo-cloud.github.io/hasemi-info-hp/sitemap.xml
