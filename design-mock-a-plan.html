@@ -1,0 +1,94 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>A案系デザイン複数案モック（運営確認用）</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;700&family=Kaisei+Decol:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:'Zen Kaku Gothic New',sans-serif;background:#f4f1f6;color:#2b2430}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px 80px}
+.mock-head{padding:28px 0 6px}.mock-head h1{font-family:'Kaisei Decol',serif;font-size:27px;margin:0 0 6px;color:#5d4769}
+.mock-head p{font-size:13.5px;color:#6b6072;line-height:1.7;margin:0}
+.warn{display:inline-block;margin-top:10px;background:#fff;border:1px dashed #9874a0;color:#5d4769;border-radius:999px;padding:3px 14px;font-size:12px;font-weight:700}
+.switcher{position:sticky;top:0;z-index:50;background:rgba(244,241,246,.92);backdrop-filter:blur(10px);padding:12px 0;border-bottom:1px solid #ddd2e2;display:flex;gap:8px;flex-wrap:wrap}
+.sw{border:1.5px solid #9874a0;background:#fff;color:#5d4769;border-radius:999px;font:inherit;font-weight:700;font-size:13px;padding:7px 15px;cursor:pointer;min-height:40px}
+.sw.on{background:#6f557d;color:#fff;border-color:transparent}
+.note{background:#fff;border:1px solid #e2d9e8;border-radius:14px;padding:13px 17px;margin:16px 0;font-size:13.5px;line-height:1.75;color:#5a5062}
+.stage{background:#fff;border:1px solid #e2d9e8;border-radius:18px;overflow:hidden}
+.hero{padding:38px 34px 30px;color:#fff;background:linear-gradient(160deg,#8a6a94,#826892 55%,#6f557d);border-bottom:4px dashed #c0392b}
+.hero .en{letter-spacing:.3em;font-size:11px;font-weight:700;opacity:.85}
+.hero h2{margin:8px 0 6px;font-size:30px;line-height:1.35}
+.hero p{margin:0;font-size:13.5px;opacity:.92;line-height:1.8}
+.sec{padding:26px 34px 30px}
+.sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:14px}
+.sec-head h3{margin:0;font-size:21px}
+.sec-head .en{letter-spacing:.3em;font-size:10.5px;color:#9874a0;font-weight:700}
+ul.rows{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.row{display:flex;gap:12px;align-items:center;background:#faf8fb;border:1px solid #e8e0ee;border-radius:14px;padding:13px 16px;box-shadow:0 3px 10px rgba(90,70,110,.08)}
+.date{font-weight:700;color:#6f557d;white-space:nowrap}
+.tags i{font-style:normal;background:#efe7f3;color:#5d4769;border-radius:999px;padding:2px 10px;font-size:11px;font-weight:700;margin-right:4px;white-space:nowrap}
+.ttl{font-size:14.5px;line-height:1.6}
+/* A-full */
+body[data-v="afull"] .hero{background:#5d4769}
+body[data-v="afull"] .hero h2,body[data-v="afull"] .sec-head h3{font-family:'Kaisei Decol',serif}
+body[data-v="afull"] .hero .en,body[data-v="afull"] .sec-head .en{letter-spacing:.14em}
+body[data-v="afull"] ul.rows{gap:0}
+body[data-v="afull"] .row{background:none;border:none;border-bottom:1px solid #ddd2e2;border-radius:0;box-shadow:none;padding:15px 2px;align-items:baseline}
+body[data-v="afull"] .date{font-family:'Kaisei Decol',serif;font-size:24px;color:#2b2430;min-width:64px}
+body[data-v="afull"] .tags i{background:none;padding:0;color:#9874a0}
+body[data-v="afull"] .sec{padding-top:44px}
+/* A-partial: hero/pills keep, headings/date/rules A */
+body[data-v="apart"] .sec-head h3{font-family:'Kaisei Decol',serif;font-size:24px}
+body[data-v="apart"] .sec-head .en,body[data-v="apart"] .hero .en{letter-spacing:.14em}
+body[data-v="apart"] ul.rows{gap:0}
+body[data-v="apart"] .row{background:none;border:none;border-bottom:1px solid #e2d9e8;border-radius:0;box-shadow:none;padding:14px 2px;align-items:baseline}
+body[data-v="apart"] .date{font-family:'Kaisei Decol',serif;font-size:21px;min-width:58px}
+/* brushup */
+body[data-v="brush"] .hero{background:linear-gradient(160deg,#8a6a94,#6f557d)}
+body[data-v="brush"] .row{box-shadow:none}
+body[data-v="brush"] .sec-head .en,body[data-v="brush"] .hero .en{letter-spacing:.18em}
+body[data-v="brush"] .sec{padding-top:36px}
+/* B signature top */
+body[data-v="bsig"] .hero{background:#5d4769;position:relative}
+body[data-v="bsig"] .hero h2{font-family:'Kaisei Decol',serif;font-size:44px}
+body[data-v="bsig"] .hero .vert{position:absolute;right:26px;top:30px;writing-mode:vertical-rl;font-family:'Kaisei Decol',serif;letter-spacing:.35em;font-size:14px;opacity:.9}
+.vert{display:none}body[data-v="bsig"] .vert{display:block}
+body[data-v="bsig"] ul.rows{gap:0}
+body[data-v="bsig"] .row{background:none;border:none;border-bottom:1px solid #ddd2e2;border-radius:0;box-shadow:none;padding:15px 2px;align-items:baseline}
+body[data-v="bsig"] .date{font-family:'Kaisei Decol',serif;font-size:26px;color:#c0392b;min-width:66px}
+body[data-v="bsig"] .sec-head h3{font-family:'Kaisei Decol',serif}
+@media(max-width:640px){.hero,.sec{padding-left:18px;padding-right:18px}.row{flex-wrap:wrap}body[data-v="bsig"] .hero h2{font-size:32px}}
+</style></head><body data-v="afull"><div class="wrap">
+<div class="mock-head"><h1>A案系デザイン複数案モック</h1>
+<p>実データ（最新ニュース6件）で、現行／A-全面／A-部分（折衷）／現行ブラッシュアップ／B案シグネチャーを比較できます。提案書 design-2027-proposal / detail / multi 対応。</p>
+<span class="warn">運営確認用・未リンク・noindex（2026-12-31作成）</span></div>
+<div class="switcher">
+<button class="sw" data-v="current">現行</button>
+<button class="sw on" data-v="afull">A-全面</button>
+<button class="sw" data-v="apart">A-部分（折衷）</button>
+<button class="sw" data-v="brush">現行ブラッシュアップ</button>
+<button class="sw" data-v="bsig">B案シグネチャー</button>
+</div>
+<div class="note" id="note"></div>
+<div class="stage">
+<div class="hero"><div class="en">IKUMI HASEGAWA UNOFFICIAL</div><h2>長谷川育美情報局（非公式）</h2><p>出演作・イベント・チケット情報をまとめるファンサイトです。</p><div class="vert">彼女の今を、ここに。</div></div>
+<div class="sec"><div class="sec-head"><h3>最新ニュース</h3><span class="en">NEWS</span></div>
+<ul class="rows"><li class="row"><span class="date">12/30</span><span class="tags"><i>グッズ</i><i>イベント</i></span><span class="ttl">とちてれ☆アニメフェスタ！2027「新まろに法被」BOOTH販売開始（出演未発表） ↗</span></li>
+<li class="row"><span class="date">12/30</span><span class="tags"><i>ゲーム</i></span><span class="ttl">『百花ランブル』「星彩 · ミシェル」（CV：長谷川育美）登場、特別召喚イベントまもなく開催 ↗</span></li>
+<li class="row"><span class="date">12/30</span><span class="tags"><i>円盤</i><i>ラジオ</i></span><span class="ttl">『名探偵プリキュア！』Blu-ray全巻購入特典ラジオ「キュアット解決ラジオ！」「調査依頼」募集開始、1月7日まで ↗</span></li>
+<li class="row"><span class="date">12/29</span><span class="tags"><i>アニメ</i><i>イベント</i></span><span class="ttl">『いせれべ』2nd Season 原作＆TVアニメポスターが国際展示場駅に掲出中（イリス役） ↗</span></li>
+<li class="row"><span class="date">12/29</span><span class="tags"><i>アニメ</i><i>イベント</i></span><span class="ttl">『ソアラと魔物の家』大型ポスターがりんかい線・国際展示場駅に登場（12月31日まで、ソアラ役） ↗</span></li>
+<li class="row"><span class="date">12/28</span><span class="tags"><i>チケット</i><i>ライブ</i></span><span class="ttl">結束バンド ASIA TOUR 2027 ソウル公演 チケット2次（追加）販売決定、1月4日20:00からMelon Ticketで発売 ↗</span></li>
+</ul></div>
+</div></div>
+<script>
+const notes={current:'<b>現行</b>：紫グラデーション＋角丸カード＋影＋ピル。比較用。',
+afull:'<b>A-全面「静かな編集誌」</b>：単色面、影全廃・罫線リスト、日付Kaisei特大、ピルは色文字へ、英字字間.14em。AI感が一番抜けるが作業最大。',
+apart:'<b>A-部分（折衷・推奨の入口）</b>：ヒーローとピルは現行維持、見出し・日付特大・罫リスト・英字字間だけA案化。効く所だけ低リスク。',
+brush:'<b>現行ブラッシュアップ</b>：余白・字間・影整理のみ。安全だがAI感はあまり抜けない。',
+bsig:'<b>B案シグネチャー（トップのみ攻め）</b>：縦書き一文（文言は仮・要決定）、特大タイトル、日付を赤のKaisei特大に。A案土台＋トップだけ、が元の推奨。'};
+const q=new URLSearchParams(location.search).get('v');
+function set(v){document.body.dataset.v=v;document.querySelectorAll('.sw').forEach(b=>b.classList.toggle('on',b.dataset.v===v));document.getElementById('note').innerHTML=notes[v]||''}
+document.querySelectorAll('.sw').forEach(b=>b.onclick=()=>set(b.dataset.v));
+set(notes[q]?q:'afull');
+</script></body></html>
