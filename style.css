@@ -1757,3 +1757,21 @@ body .cl-lb-close:active,body .sl-close:active,body .s-close:active{
   body .cl-lb-close:active,body .sl-close:active,body .s-close:active{ transform:none; }
   .chip::before,.nf-chip::before,.cl-chip::before,.mu-chip::before,.sl-chip::before,.f-chip::before{ transition:none; }
 }
+
+      /* ---------- term / upcoming archive (2027-01-01 winter switch) ---------- */
+      .term-switch{ display:flex; gap:8px; flex-wrap:wrap; margin:14px 0 4px; }
+      .term-switch-btn{ border:1.5px solid var(--purple); background:var(--card); color:var(--purple-text); border-radius:999px; font:inherit; font-weight:700; font-size:13.5px; padding:8px 20px; cursor:pointer; min-height:2.75rem; transition:background .25s,color .25s,transform .15s; }
+      .term-switch-btn:active{ transform:scale(.96); }
+      .term-switch-btn.on{ background:var(--purple); color:#fff; }
+      .term-switch-btn:focus-visible,.tl-archive-btn:focus-visible{ outline:3px solid var(--purple-900); outline-offset:2px; }
+      .term-label.archive{ background:var(--purple-pale); color:var(--purple-text); }
+      .term-archive-set{ margin-top:8px; }
+      .tl-archive{ margin-top:8px; }
+      .tl-archive-btn{ display:inline-flex; align-items:center; gap:8px; border:1.5px solid var(--purple); background:transparent; color:var(--purple-text); border-radius:999px; font:inherit; font-weight:700; font-size:13.5px; padding:8px 20px; cursor:pointer; min-height:2.75rem; transition:background .25s,transform .15s; }
+      .tl-archive-btn:active{ transform:scale(.97); }
+      .tl-archive-btn .ui-ic{ width:16px; height:16px; transition:transform .35s var(--spring-chev); }
+      .tl-archive-btn.open .ui-ic{ transform:rotate(180deg); }
+      #tlArchiveBody{ margin-top:24px; }
+      .tl-group-head .season.archive{ background:var(--purple-pale); color:var(--purple-text); }
+      .tl-group-head .season.archive small{ color:var(--purple-text); }
+      @media (prefers-reduced-motion:reduce){ .term-switch-btn,.tl-archive-btn,.tl-archive-btn .ui-ic{ transition:none; } }
