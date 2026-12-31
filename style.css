@@ -1775,3 +1775,12 @@ body .cl-lb-close:active,body .sl-close:active,body .s-close:active{
       .tl-group-head .season.archive{ background:var(--purple-pale); color:var(--purple-text); }
       .tl-group-head .season.archive small{ color:var(--purple-text); }
       @media (prefers-reduced-motion:reduce){ .term-switch-btn,.tl-archive-btn,.tl-archive-btn .ui-ic{ transition:none; } }
+
+/* Archive expand motion (2027-01-01) */
+.archive-expand{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .55s var(--spring-acc),visibility 0s .55s}
+.archive-expand.open{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows .55s var(--spring-acc)}
+.archive-expand-inner{overflow:hidden;min-height:0}
+.archive-expand.open .term-item,.archive-expand.open .tl-item{animation:archiveRise .5s var(--spring-acc) both;animation-delay:var(--d,0ms)}
+@keyframes archiveRise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.term-archive-wrap{margin-top:18px}
+@media (prefers-reduced-motion:reduce){.archive-expand{transition:none}.archive-expand.open .term-item,.archive-expand.open .tl-item{animation:none}}
