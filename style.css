@@ -526,14 +526,65 @@
         margin:0 0 16px; font-size:13.5px; background:var(--surface-section); border-radius:var(--radius-sm); padding:8px 16px; color:var(--ink-soft);
       }
       .cal-topic b{ color:var(--ink); }
-      .cal-legend{ display:flex; flex-wrap:wrap; gap:5px 14px; padding:2px 2px 12px; margin-bottom:10px; border-bottom:1px solid var(--line); }
-      .cal-legend:empty{ display:none; }
+      /* Legend: C2 popover anchored to its button (2026-12-31 combination).
+         Absolute positioning means opening it never moves the calendar grid. */
+      .cal-legend-wrap{ position:relative; margin-bottom:12px; }
+      .cal-legend-btn{
+        display:inline-flex; align-items:center; gap:7px; border:1.5px solid var(--purple-soft);
+        background:var(--white); color:var(--purple-ink); border-radius:var(--radius-pill);
+        font:inherit; font-weight:700; font-size:12.5px; padding:6px 14px; cursor:pointer; min-height:2.5rem;
+        transition:transform .15s var(--spring-chev), background-color .2s, border-color .2s;
+      }
+      .cal-legend-btn:hover{ background:var(--purple-pale); }
+      .cal-legend-btn:active{ transform:scale(.95); }
+      .cal-legend-btn .dots-preview{ display:inline-flex; gap:3px; }
+      .cal-legend-btn .dots-preview i{ width:7px; height:7px; border-radius:50%; display:block; }
+      .cal-legend-btn .chev{ width:14px; height:14px; transition:transform .4s var(--spring-chev); }
+      .cal-legend-btn[aria-expanded="true"] .chev{ transform:rotate(180deg); }
+      .cal-legend{
+        position:absolute; z-index:40; left:0; top:calc(100% + 8px); width:min(440px,100%);
+        display:flex; flex-wrap:wrap; gap:6px 14px; padding:14px 16px; margin:0;
+        background:rgba(255,255,255,.88); -webkit-backdrop-filter:blur(14px) saturate(1.4); backdrop-filter:blur(14px) saturate(1.4);
+        border:1px solid var(--line); border-radius:var(--radius-lg); box-shadow:0 18px 44px rgba(70,45,90,.22);
+        opacity:0; transform:translateY(-8px) scale(.96); transform-origin:44px 0; pointer-events:none;
+        transition:opacity .25s ease, transform .45s var(--spring-seg);
+      }
+      .cal-legend[hidden]{ display:none; }
+      .cal-legend.open{ opacity:1; transform:none; pointer-events:auto; }
       .cal-legend .leg{ display:inline-flex; align-items:center; gap:5px; font-size:11.5px; font-weight:700; color:var(--ink-soft); white-space:nowrap; }
       .cal-legend .ld{ width:8px; height:8px; border-radius:50%; flex:none; }
+      @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+        .cal-legend{ background:var(--white); }
+      }
       .cal-detail .g-tag{ display:inline-block; border:1.5px solid; background:var(--white); font-size:11px; font-weight:700; line-height:1.5; border-radius:var(--radius-xs); padding:0 7px; margin-right:6px; letter-spacing:.04em; white-space:nowrap; vertical-align:1px; }
       .cal-detail .g-tag.dl{ color:var(--red); border-color:var(--red); }
       @media (max-width:640px){ .cal-legend{ gap:4px 10px; } .cal-legend .leg{ font-size:10.5px; } }
-      .cal-grid{ display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:4px; }
+      /* Month switch (C3): the wrap clips the directional slide and its height
+         is transitioned in JS when the week-row count changes, so the detail /
+         deadline blocks below glide instead of jumping. The negative margin
+         gives the selection ring's shadow room inside the clip. */
+      .cal-grid-wrap{ overflow:hidden; margin:-10px; padding:10px; transition:height .42s var(--spring-acc); }
+      .cal-grid{ position:relative; display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:4px; }
+      @keyframes cal-month-next{ from{ opacity:0; transform:translateX(26px); } to{ opacity:1; transform:none; } }
+      @keyframes cal-month-prev{ from{ opacity:0; transform:translateX(-26px); } to{ opacity:1; transform:none; } }
+      .cal-grid.slide-next{ animation:cal-month-next .42s var(--spring-acc); }
+      .cal-grid.slide-prev{ animation:cal-month-prev .42s var(--spring-acc); }
+      @keyframes cal-cell-in{ from{ opacity:0; transform:translateY(8px) scale(.97); } to{ opacity:1; transform:none; } }
+      .cal-grid.stagger .cal-day{ animation:cal-cell-in .4s var(--spring-acc) both; }
+      /* Selection ring (C1): one element that glides between days. It lives
+         inside the grid, so the month slide carries it with the cells and it
+         can never end up offset from the selected day. */
+      .cal-sel-ring{
+        position:absolute; z-index:3; pointer-events:none; border:2px solid var(--purple);
+        border-radius:var(--radius-sm); background:rgba(152,116,160,.10);
+        box-shadow:0 6px 18px rgba(111,85,125,.18); opacity:0;
+        transition:left .45s var(--spring-seg), top .45s var(--spring-seg),
+                   width .45s var(--spring-seg), height .45s var(--spring-seg), opacity .2s ease;
+      }
+      .cal-sel-ring.no-anim{ transition:none; }
+      .cal-title .ym{ display:inline-block; }
+      @keyframes cal-title-in{ from{ opacity:0; transform:translateY(8px); } to{ opacity:1; transform:none; } }
+      .cal-title.anim .ym{ animation:cal-title-in .4s var(--spring-acc); }
       .cal-dow{ text-align:center; font-size:11.5px; font-weight:700; color:var(--ink-soft); padding:4px 0; letter-spacing:.1em; }
       .cal-dow.sun{ color:var(--red); } .cal-dow.sat{ color:var(--sat); }
       .cal-day{
@@ -565,9 +616,21 @@
          4.83:1 (AA) where white on the base purple is 3.93:1 */
       .cal-day.today .n{
         background:var(--purple-800); color:var(--white); border-radius:var(--radius-pill);
-        min-width:26px; padding:0 6px; text-align:center; box-sizing:border-box;
+        min-width:26px; padding:0 6px; text-align:center; box-sizing:border-box; display:inline-block;
+        animation:cal-today-pop .55s var(--spring-seg) .15s both;
       }
-      .cal-day.sel{ border-color:var(--purple); background:var(--purple-pale); box-shadow:var(--shadow-pop); }
+      @keyframes cal-today-pop{ 0%{ transform:scale(.6); } 60%{ transform:scale(1.18); } 100%{ transform:scale(1); } }
+      /* Selected state is drawn by .cal-sel-ring; the cell itself stays flat */
+      .cal-day.sel{ border-color:transparent; background:transparent; box-shadow:none; }
+      .cal-grid .cal-day{ transition:transform .16s var(--spring-chev), border-color .2s, background-color .2s; }
+      .cal-grid .cal-day:active{ transform:scale(.96); }
+      /* Detail entrance: slide from the calendar side on PC, rise on phones,
+         with each entry staggered (C1/C2 combination) */
+      @keyframes cal-detail-in{ from{ opacity:0; transform:translateX(14px); } to{ opacity:1; transform:none; } }
+      @keyframes cal-detail-up{ from{ opacity:0; transform:translateY(12px); } to{ opacity:1; transform:none; } }
+      .cal-detail.anim{ animation:cal-detail-in .38s var(--spring-acc); }
+      .cal-detail.anim li{ animation:cal-detail-up .4s var(--spring-acc) both; }
+      @media (max-width:860px){ .cal-detail.anim{ animation-name:cal-detail-up; } }
       @media (max-width:640px){ .cal-day{ min-height:58px; } .cal-day .lbl{ display:none; } }
       .cal-detail{ background:var(--surface-raised); border:1px solid var(--line); border-radius:var(--radius-md); padding:20px; }
       .cal-detail h3{ margin:0 0 4px; font-size:18px; font-weight:700; white-space:nowrap; }

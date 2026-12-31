@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600;700&family=Kaisei+Decol:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261231a">
+<link rel="stylesheet" href="style.css?v=20261231b">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"長谷川育美情報局（非公式）","url":"https://hasemiinfouo-cloud.github.io/hasemi-info-hp/","inLanguage":"ja"}</script>
 </head>
 <body>
@@ -526,10 +526,13 @@ PV公開記念として、公式Xをフォロー＆対象ポストをリポス�
           <div class="cal-layout">
             <div>
               <div class="cal">
-                <div class="cal-title"><span class="ym" id="calYm">2026年 12月</span><span class="en" id="calEn">DECEMBER 2026</span></div>
+                <div class="cal-title" id="calTitle"><span class="ym" id="calYm">2026年 12月</span><span class="en" id="calEn">DECEMBER 2026</span></div>
                 <p class="cal-topic" id="calTopic" hidden></p>
-                <div class="cal-legend" id="calLegend" aria-label="ジャンルの凡例"></div>
-                <div class="cal-grid" id="calGrid" role="group" aria-label="カレンダー"></div>
+                <div class="cal-legend-wrap">
+                  <button type="button" class="cal-legend-btn" id="calLegendBtn" aria-expanded="false" aria-controls="calLegend"><span class="dots-preview" aria-hidden="true"><i style="background:#4f7ec2"></i><i style="background:#2e8f86"></i><i style="background:#cf4f7e"></i><i style="background:#d98a00"></i></span>ジャンルの凡例<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></button>
+                  <div class="cal-legend" id="calLegend" role="region" aria-label="ジャンルの凡例" hidden></div>
+                </div>
+                <div class="cal-grid-wrap" id="calGridWrap"><div class="cal-grid" id="calGrid" role="group" aria-label="カレンダー"></div></div>
               </div>
               <div class="deadline-box">
                 <h3><span id="dlTitle">12月の〆切・当落</span><span class="en">DEADLINES</span></h3>
@@ -802,7 +805,7 @@ PV公開記念として、公式Xをフォロー＆対象ポストをリポス�
         <div class="wrap">
           <div class="sec-head"><h2>更新履歴</h2><span class="en">CHANGELOG</span></div>
           <p class="sec-sub">このサイトの最近の更新です。項目を押すと更新履歴ページで詳細が開きます。</p>
-          <div class="cl-top-list"><div class="cl-top-item"><span class="cl-top-date">12/31</span><a class="cl-row cl-row-top" data-cat="design" href="changelog.html#c20261231-372d07"><span class="cl-badge" style="--c:#5e35b1"><svg class="cl-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.2 2.2M16.2 16.2l2.2 2.2M18.4 5.6l-2.2 2.2M7.8 16.2l-2.2 2.2"/><circle cx="12" cy="12" r="3"/></svg>デザイン・機能</span><span class="cl-body"><span class="cl-title">月間スケジュールにジャンル凡例を追加</span><span class="cl-note">色の意味が分かるよう、その月に登場するジャンルの凡例を表示。予定は左バー、詳細にはジャンル名タグを付けました。</span></span><svg class="cl-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></div><div class="cl-top-item"><span class="cl-top-date">12/31</span><a class="cl-row cl-row-top" data-cat="feature" href="changelog.html#c20261231-80a571"><span class="cl-badge" style="--c:#8a6d00"><svg class="cl-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5z"/></svg>特集ページ</span><span class="cl-body"><span class="cl-title">「2026年の長谷川育美 主な出来事」を公開</span><span class="cl-note">1月から12月までの106件を月ごとにまとめました。</span></span><svg class="cl-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></div><div class="cl-top-item"><span class="cl-top-date">12/30</span><a class="cl-row cl-row-top" data-cat="feature" href="changelog.html#c20261230-aac419"><span class="cl-badge" style="--c:#8a6d00"><svg class="cl-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5z"/></svg>特集ページ</span><span class="cl-body"><span class="cl-title">「数字で見る2026」のラジオ内訳を修正</span><span class="cl-note">ラジオ出演152回の総数はそのままに、番組別の内訳を実数に合わせました。</span></span><svg class="cl-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></div><div class="cl-top-item"><span class="cl-top-date">12/30</span><a class="cl-row cl-row-top" data-cat="news" href="changelog.html#c20261230-830b8b"><span class="cl-badge" style="--c:#c0272d"><svg class="cl-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z"/><path d="M17 8h3v9a2 2 0 0 1-2 2"/><path d="M7 9h7M7 13h7"/></svg>ニュース</span><span class="cl-body"><span class="cl-title">とちてれ☆アニメフェスタ！2027「新まろに法被」BOOTH販売開始を追加</span><span class="cl-note">作品関連グッズとして掲載。長谷川育美さんの出演は未発表です。</span></span><svg class="cl-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></div><div class="cl-top-item"><span class="cl-top-date">12/30</span><a class="cl-row cl-row-top" data-cat="news" href="changelog.html#c20261230-464121"><span class="cl-badge" style="--c:#c0272d"><svg class="cl-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z"/><path d="M17 8h3v9a2 2 0 0 1-2 2"/><path d="M7 9h7M7 13h7"/></svg>ニュース</span><span class="cl-body"><span class="cl-title">『百花ランブル』「星彩 · ミシェル」登場を追加</span><span class="cl-note">特別召喚イベントはまもなく開催（開始日は公式投稿に未掲載）。</span></span><svg class="cl-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></div></div>
+          <div class="cl-top-list"><div class="cl-top-item"><span class="cl-top-date">12/31</span><a class="cl-row cl-row-top" data-cat="design" href="changelog.html#c20261231-372d07"><span class="cl-badge" style="--c:#5e35b1"><svg class="cl-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.2 2.2M16.2 16.2l2.2 2.2M18.4 5.6l-2.2 2.2M7.8 16.2l-2.2 2.2"/><circle cx="12" cy="12" r="3"/></svg>デザイン・機能</span><span class="cl-body"><span class="cl-title">月間スケジュールにジャンル凡例を追加</span><span class="cl-note">色の意味が分かるよう、その月に登場するジャンルの凡例をボタンで開くポップオーバーにしました。予定は左バー、詳細にはジャンル名タグを付けています。</span></span><svg class="cl-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></div><div class="cl-top-item"><span class="cl-top-date">12/31</span><a class="cl-row cl-row-top" data-cat="feature" href="changelog.html#c20261231-80a571"><span class="cl-badge" style="--c:#8a6d00"><svg class="cl-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5z"/></svg>特集ページ</span><span class="cl-body"><span class="cl-title">「2026年の長谷川育美 主な出来事」を公開</span><span class="cl-note">1月から12月までの106件を月ごとにまとめました。</span></span><svg class="cl-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></div><div class="cl-top-item"><span class="cl-top-date">12/30</span><a class="cl-row cl-row-top" data-cat="feature" href="changelog.html#c20261230-aac419"><span class="cl-badge" style="--c:#8a6d00"><svg class="cl-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5z"/></svg>特集ページ</span><span class="cl-body"><span class="cl-title">「数字で見る2026」のラジオ内訳を修正</span><span class="cl-note">ラジオ出演152回の総数はそのままに、番組別の内訳を実数に合わせました。</span></span><svg class="cl-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></div><div class="cl-top-item"><span class="cl-top-date">12/30</span><a class="cl-row cl-row-top" data-cat="news" href="changelog.html#c20261230-830b8b"><span class="cl-badge" style="--c:#c0272d"><svg class="cl-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z"/><path d="M17 8h3v9a2 2 0 0 1-2 2"/><path d="M7 9h7M7 13h7"/></svg>ニュース</span><span class="cl-body"><span class="cl-title">とちてれ☆アニメフェスタ！2027「新まろに法被」BOOTH販売開始を追加</span><span class="cl-note">作品関連グッズとして掲載。長谷川育美さんの出演は未発表です。</span></span><svg class="cl-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></div><div class="cl-top-item"><span class="cl-top-date">12/30</span><a class="cl-row cl-row-top" data-cat="news" href="changelog.html#c20261230-464121"><span class="cl-badge" style="--c:#c0272d"><svg class="cl-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z"/><path d="M17 8h3v9a2 2 0 0 1-2 2"/><path d="M7 9h7M7 13h7"/></svg>ニュース</span><span class="cl-body"><span class="cl-title">『百花ランブル』「星彩 · ミシェル」登場を追加</span><span class="cl-note">特別召喚イベントはまもなく開催（開始日は公式投稿に未掲載）。</span></span><svg class="cl-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></div></div>
           <p class="cl-top-more"><a href="changelog.html">更新履歴を見る<svg class="ui-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
         </div>
       </section>
@@ -925,6 +928,7 @@ PV公開記念として、公式Xをフォロー＆対象ポストをリポス�
           ev:{2: [{t:"\u9577\u8c37\u5ddd\u80b2\u7f8e\u516c\u5f0f\u30e9\u30b8\u30aa\uff08\u6c7a\uff09", tm:"19:00", d:"\u30dd\u30c3\u30c9\u30ad\u30e3\u30b9\u30c8\u30e1\u30f3\u30d0\u30fc\u30b7\u30c3\u30d7\uff08\u6700\u521d5\u5206\u7a0b\u7121\u6599\uff09\u3002\u6bce\u9031\u706b\u66dc\u3002", g:"radio"}], 3: [{t:"\u300e\u3044\u305b\u308c\u3079\u300f2nd Season", tm:"0:30", d:"\u30a4\u30ea\u30b9\u30fb\u30ce\u30a6\u30d6\u30ec\u30fc\u30c9\u5f79\u3002TOKYO MX\u30fbBS11\u30fb\u30b5\u30f3\u30c6\u30ec\u30d3\u30fbKBS\u4eac\u90fd \u6bce\u9031\u706b\u66dc24:30\u3002", g:"anime", dd:"\u30a4\u30ea\u30b9\u30fb\u30ce\u30a6\u30d6\u30ec\u30fc\u30c9\u5f79\u3067\u51fa\u6f14\u3002\\nTOKYO MX\u30fbBS11\u30fb\u30b5\u30f3\u30c6\u30ec\u30d3\u30fbKBS\u4eac\u90fd\uff1a\u6bce\u9031\u706b\u66dc24:30\uff082027\u5e741\u670812\u65e5\u3088\u308a\uff09\\nAT-X\uff1a\u6bce\u9031\u91d1\u66dc22:00\uff082027\u5e741\u670815\u65e5\u3088\u308a\uff09\\nFOD\uff1a\u6bce\u9031\u6708\u66dc24:30\uff08\u5358\u72ec\u6700\u901f\u30012027\u5e741\u670811\u65e5\u3088\u308a\uff09\\nd\u30a2\u30cb\u30e1\u30b9\u30c8\u30a2\u7b49\uff1a\u6bce\u9031\u706b\u66dc25:00\uff082027\u5e741\u670812\u65e5\u3088\u308a\uff09", links:[["\u516c\u5f0f\u30b5\u30a4\u30c8", "https://www.iseleve.com/onair/2nd/"], ["PV\u7b2c2\u5f3e", "https://www.youtube.com/watch?v=Ym-Wgdx_hvk"]]}], 4: [{t:"\u7d9a\u30dd\u30fc\u30c8\u30d4\u30a2\u9023\u7d9a\u6bba\u4eba\u4e8b\u4ef6\uff1a\u5fd8\u5374\u306e\u57cb\u846c \u767a\u58f2", tm:"\u7d42\u65e5", d:"\u4e09\u5b85\u6dbc\u5b50\u5f79\u3002Switch\uff0fSwitch 2\uff0fSteam\u3002", g:"game", dd:"三宅涼子役：長谷川育美／媒体：Nintendo Switch・Nintendo Switch 2・PC（Steam）／ジー・モード"}], 7: [{t:"\u671b\u307e\u306c\u4e0d\u6b7b\u306e\u5192\u967a\u8005\uff08\u7b2c1\u671f\u518d\u653e\u9001\uff09", tm:"0:00", d:"\u30b7\u30a7\u30a4\u30e9\u30fb\u30a4\u30d0\u30eb\u30b9\u5f79\u3002BS\u65e5\u30c6\u30ec\u6bce\u9031\u571f\u66dc24:00\uff08TOKYO MX\u306f\u6bce\u9031\u6708\u66dc24:00\uff09\u3002", g:"anime"}, {ev:"tanpri-kanshasai-2027", t:"『名探偵プリキュア！感謝祭』配信チケット販売終了", tm:"20:00", d:"特典Cオーディオドラマ視聴は同日23:59まで。", g:"ticket", u:"https://x.com/precure_kansha/status/2134442405705171087"}], 9: [{t:"\u9577\u8c37\u5ddd\u80b2\u7f8e\u516c\u5f0f\u30e9\u30b8\u30aa\uff08\u6c7a\uff09", tm:"19:00", d:"\u30dd\u30c3\u30c9\u30ad\u30e3\u30b9\u30c8\u30e1\u30f3\u30d0\u30fc\u30b7\u30c3\u30d7\u3002\u6bce\u9031\u706b\u66dc\u3002", g:"radio"}], 10: [{t:"\u300e\u3044\u305b\u308c\u3079\u300f2nd Season", tm:"0:30", d:"\u30a4\u30ea\u30b9\u30fb\u30ce\u30a6\u30d6\u30ec\u30fc\u30c9\u5f79\u3002TOKYO MX\u30fbBS11\u30fb\u30b5\u30f3\u30c6\u30ec\u30d3\u30fbKBS\u4eac\u90fd \u6bce\u9031\u706b\u66dc24:30\u3002", g:"anime", dd:"\u30a4\u30ea\u30b9\u30fb\u30ce\u30a6\u30d6\u30ec\u30fc\u30c9\u5f79\u3067\u51fa\u6f14\u3002\\nTOKYO MX\u30fbBS11\u30fb\u30b5\u30f3\u30c6\u30ec\u30d3\u30fbKBS\u4eac\u90fd\uff1a\u6bce\u9031\u706b\u66dc24:30\uff082027\u5e741\u670812\u65e5\u3088\u308a\uff09\\nAT-X\uff1a\u6bce\u9031\u91d1\u66dc22:00\uff082027\u5e741\u670815\u65e5\u3088\u308a\uff09\\nFOD\uff1a\u6bce\u9031\u6708\u66dc24:30\uff08\u5358\u72ec\u6700\u901f\u30012027\u5e741\u670811\u65e5\u3088\u308a\uff09\\nd\u30a2\u30cb\u30e1\u30b9\u30c8\u30a2\u7b49\uff1a\u6bce\u9031\u706b\u66dc25:00\uff082027\u5e741\u670812\u65e5\u3088\u308a\uff09", links:[["\u516c\u5f0f\u30b5\u30a4\u30c8", "https://www.iseleve.com/onair/2nd/"], ["PV\u7b2c2\u5f3e", "https://www.youtube.com/watch?v=Ym-Wgdx_hvk"]]}], 13: [{ev:"kessoku-osaka-2027", t:"\u7d50\u675f\u30d0\u30f3\u30c9 ASIA TOUR 2027\u300cTo Asia.\u300d\u5927\u962a\u516c\u6f14 DAY1", tm:"18:00", d:"\u30a4\u30f3\u30c6\u30c3\u30af\u30b9\u5927\u962a\u3002\u7d50\u675f\u30d0\u30f3\u30c9\uff08\u559c\u591a\u90c1\u4ee3 \u6b4c\u5531\uff09\u51fa\u6f14\u3002", g:"live", loc:"インテックス大阪 5号館", dd:"◆開催概要\nツアータイトル：結束バンド ASIA TOUR 2027 “To Asia.”\n出演：青山吉能、鈴代紗弓、水野朔、長谷川育美\nバンドメンバー：三井律郎(Gt.)、比田井修(Dr.)、高間有一(Ba.)、akkin(Gt.)\n※出演者は予告なく変更になる場合がございますので、予めご了承ください。\n◆開催日程\n＜大阪2days公演＞\nDAY1：2027年3月13日(土) 開場16:30/開演18:00\nDAY2：2027年3月14日(日) 開場11:30/開演13:00\n会場：大阪　インテックス大阪5号館"}], 14: [{t:"\u671b\u307e\u306c\u4e0d\u6b7b\u306e\u5192\u967a\u8005\uff08\u7b2c1\u671f\u518d\u653e\u9001\uff09", tm:"0:00", d:"\u30b7\u30a7\u30a4\u30e9\u30fb\u30a4\u30d0\u30eb\u30b9\u5f79\u3002BS\u65e5\u30c6\u30ec\u6bce\u9031\u571f\u66dc24:00\uff08TOKYO MX\u306f\u6bce\u9031\u6708\u66dc24:00\uff09\u3002", g:"anime"}, {ev:"kessoku-osaka-2027", t:"\u7d50\u675f\u30d0\u30f3\u30c9 ASIA TOUR 2027\u300cTo Asia.\u300d\u5927\u962a\u516c\u6f14 DAY2", tm:"13:00", d:"\u30a4\u30f3\u30c6\u30c3\u30af\u30b9\u5927\u962a\u3002\u7d50\u675f\u30d0\u30f3\u30c9\uff08\u559c\u591a\u90c1\u4ee3 \u6b4c\u5531\uff09\u51fa\u6f14\u3002", g:"live", loc:"インテックス大阪 5号館", dd:"◆開催概要\nツアータイトル：結束バンド ASIA TOUR 2027 “To Asia.”\n出演：青山吉能、鈴代紗弓、水野朔、長谷川育美\nバンドメンバー：三井律郎(Gt.)、比田井修(Dr.)、高間有一(Ba.)、akkin(Gt.)\n※出演者は予告なく変更になる場合がございますので、予めご了承ください。\n◆開催日程\n＜大阪2days公演＞\nDAY1：2027年3月13日(土) 開場16:30/開演18:00\nDAY2：2027年3月14日(日) 開場11:30/開演13:00\n会場：大阪　インテックス大阪5号館"}], 16: [{t:"\u9577\u8c37\u5ddd\u80b2\u7f8e\u516c\u5f0f\u30e9\u30b8\u30aa\uff08\u6c7a\uff09", tm:"19:00", d:"\u30dd\u30c3\u30c9\u30ad\u30e3\u30b9\u30c8\u30e1\u30f3\u30d0\u30fc\u30b7\u30c3\u30d7\u3002\u6bce\u9031\u706b\u66dc\u3002", g:"radio"}], 17: [{t:"\u300e\u3044\u305b\u308c\u3079\u300f2nd Season", tm:"0:30", d:"\u30a4\u30ea\u30b9\u30fb\u30ce\u30a6\u30d6\u30ec\u30fc\u30c9\u5f79\u3002TOKYO MX\u30fbBS11\u30fb\u30b5\u30f3\u30c6\u30ec\u30d3\u30fbKBS\u4eac\u90fd \u6bce\u9031\u706b\u66dc24:30\u3002", g:"anime", dd:"\u30a4\u30ea\u30b9\u30fb\u30ce\u30a6\u30d6\u30ec\u30fc\u30c9\u5f79\u3067\u51fa\u6f14\u3002\\nTOKYO MX\u30fbBS11\u30fb\u30b5\u30f3\u30c6\u30ec\u30d3\u30fbKBS\u4eac\u90fd\uff1a\u6bce\u9031\u706b\u66dc24:30\uff082027\u5e741\u670812\u65e5\u3088\u308a\uff09\\nAT-X\uff1a\u6bce\u9031\u91d1\u66dc22:00\uff082027\u5e741\u670815\u65e5\u3088\u308a\uff09\\nFOD\uff1a\u6bce\u9031\u6708\u66dc24:30\uff08\u5358\u72ec\u6700\u901f\u30012027\u5e741\u670811\u65e5\u3088\u308a\uff09\\nd\u30a2\u30cb\u30e1\u30b9\u30c8\u30a2\u7b49\uff1a\u6bce\u9031\u706b\u66dc25:00\uff082027\u5e741\u670812\u65e5\u3088\u308a\uff09", links:[["\u516c\u5f0f\u30b5\u30a4\u30c8", "https://www.iseleve.com/onair/2nd/"], ["PV\u7b2c2\u5f3e", "https://www.youtube.com/watch?v=Ym-Wgdx_hvk"]]}, {t:"\u7d50\u675f\u30d0\u30f3\u30c9 \u65b0\u30b7\u30f3\u30b0\u30eb\u767a\u58f2", tm:"\u7d42\u65e5", d:"\u559c\u591a\u90c1\u4ee3\u5f79\uff08Vo.\uff09\u3002EP\u300cWe will\u300d\u4ee5\u6765\u7d042\u5e74\u534a\u3076\u308a\u306e\u65b0\u66f2\u30ea\u30ea\u30fc\u30b9\u3002", g:"release", u:"https://bocchi.rocks/kessokuband/discography/?article_id=single_20270317"}], 18: [{t:"\u30a8\u30ea \u8a95\u751f\u65e5", tm:"\u7d42\u65e5", d:"\u300e2.5\u6b21\u5143\u306e\u8a98\u60d1\u300f\u30a8\u30ea\u306e\u8a95\u751f\u65e5\u3002", g:"birthday"}], 21: [{t:"\u671b\u307e\u306c\u4e0d\u6b7b\u306e\u5192\u967a\u8005\uff08\u7b2c1\u671f\u518d\u653e\u9001\uff09\uff08\u7d42\uff09", tm:"0:00", d:"\u30b7\u30a7\u30a4\u30e9\u30fb\u30a4\u30d0\u30eb\u30b9\u5f79\u3002BS\u65e5\u30c6\u30ec\u6bce\u9031\u571f\u66dc24:00\uff08TOKYO MX\u306f\u6bce\u9031\u6708\u66dc24:00\uff09\u3002", g:"anime"}], 23: [{t:"\u9577\u8c37\u5ddd\u80b2\u7f8e\u516c\u5f0f\u30e9\u30b8\u30aa\uff08\u6c7a\uff09", tm:"19:00", d:"\u30dd\u30c3\u30c9\u30ad\u30e3\u30b9\u30c8\u30e1\u30f3\u30d0\u30fc\u30b7\u30c3\u30d7\u3002\u6bce\u9031\u706b\u66dc\u3002", g:"radio"}], 24: [{t:"\u300e\u3044\u305b\u308c\u3079\u300f2nd Season", tm:"0:30", d:"\u30a4\u30ea\u30b9\u30fb\u30ce\u30a6\u30d6\u30ec\u30fc\u30c9\u5f79\u3002TOKYO MX\u30fbBS11\u30fb\u30b5\u30f3\u30c6\u30ec\u30d3\u30fbKBS\u4eac\u90fd \u6bce\u9031\u706b\u66dc24:30\u3002", g:"anime", dd:"\u30a4\u30ea\u30b9\u30fb\u30ce\u30a6\u30d6\u30ec\u30fc\u30c9\u5f79\u3067\u51fa\u6f14\u3002\\nTOKYO MX\u30fbBS11\u30fb\u30b5\u30f3\u30c6\u30ec\u30d3\u30fbKBS\u4eac\u90fd\uff1a\u6bce\u9031\u706b\u66dc24:30\uff082027\u5e741\u670812\u65e5\u3088\u308a\uff09\\nAT-X\uff1a\u6bce\u9031\u91d1\u66dc22:00\uff082027\u5e741\u670815\u65e5\u3088\u308a\uff09\\nFOD\uff1a\u6bce\u9031\u6708\u66dc24:30\uff08\u5358\u72ec\u6700\u901f\u30012027\u5e741\u670811\u65e5\u3088\u308a\uff09\\nd\u30a2\u30cb\u30e1\u30b9\u30c8\u30a2\u7b49\uff1a\u6bce\u9031\u706b\u66dc25:00\uff082027\u5e741\u670812\u65e5\u3088\u308a\uff09", links:[["\u516c\u5f0f\u30b5\u30a4\u30c8", "https://www.iseleve.com/onair/2nd/"], ["PV\u7b2c2\u5f3e", "https://www.youtube.com/watch?v=Ym-Wgdx_hvk"]]}, {t:"\u4e00\u4e4b\u702c\u30a2\u30b9\u30ca \u8a95\u751f\u65e5", tm:"\u7d42\u65e5", d:"\u300e\u30d6\u30eb\u30fc\u30a2\u30fc\u30ab\u30a4\u30d6 -Blue Archive-\u300f\u4e00\u4e4b\u702c\u30a2\u30b9\u30ca\u306e\u8a95\u751f\u65e5\u3002", g:"birthday"}], 30: [{t:"\u9577\u8c37\u5ddd\u80b2\u7f8e\u516c\u5f0f\u30e9\u30b8\u30aa\uff08\u6c7a\uff09", tm:"19:00", d:"\u30dd\u30c3\u30c9\u30ad\u30e3\u30b9\u30c8\u30e1\u30f3\u30d0\u30fc\u30b7\u30c3\u30d7\u3002\u6bce\u9031\u706b\u66dc\u3002", g:"radio"}], 31: [{t:"\u300e\u3044\u305b\u308c\u3079\u300f2nd Season\uff08\u7d42\uff09", tm:"0:30", d:"\u30a4\u30ea\u30b9\u30fb\u30ce\u30a6\u30d6\u30ec\u30fc\u30c9\u5f79\u3002TOKYO MX\u30fbBS11\u30fb\u30b5\u30f3\u30c6\u30ec\u30d3\u30fbKBS\u4eac\u90fd \u6bce\u9031\u706b\u66dc24:30\u3002", g:"anime", dd:"\u30a4\u30ea\u30b9\u30fb\u30ce\u30a6\u30d6\u30ec\u30fc\u30c9\u5f79\u3067\u51fa\u6f14\u3002\\nTOKYO MX\u30fbBS11\u30fb\u30b5\u30f3\u30c6\u30ec\u30d3\u30fbKBS\u4eac\u90fd\uff1a\u6bce\u9031\u706b\u66dc24:30\uff082027\u5e741\u670812\u65e5\u3088\u308a\uff09\\nAT-X\uff1a\u6bce\u9031\u91d1\u66dc22:00\uff082027\u5e741\u670815\u65e5\u3088\u308a\uff09\\nFOD\uff1a\u6bce\u9031\u6708\u66dc24:30\uff08\u5358\u72ec\u6700\u901f\u30012027\u5e741\u670811\u65e5\u3088\u308a\uff09\\nd\u30a2\u30cb\u30e1\u30b9\u30c8\u30a2\u7b49\uff1a\u6bce\u9031\u706b\u66dc25:00\uff082027\u5e741\u670812\u65e5\u3088\u308a\uff09", links:[["\u516c\u5f0f\u30b5\u30a4\u30c8", "https://www.iseleve.com/onair/2nd/"], ["PV\u7b2c2\u5f3e", "https://www.youtube.com/watch?v=Ym-Wgdx_hvk"]]}]} }
       ];
       var grid = document.getElementById("calGrid");
+      var gridWrap = document.getElementById("calGridWrap");
       var detail = document.getElementById("calDetail");
       var curMi = 0;
       /* "Today" is read from the viewer's clock at open time (not the build/update date),
@@ -1041,7 +1045,56 @@ PV公開記念として、公式Xをフォロー＆対象ポストをリポス�
                  ["種別", label], ["日時", x[0]]],
           url: null, links: x[2] ? [[linkLabel(x[2]), x[2]]] : null, ev: x[4] || null });
       }
+      /* Legend popover (C2): anchored to the button, so the grid never moves.
+         Closes on outside tap / Esc; focus returns to the button on Esc. */
+      var legendBtn = document.getElementById("calLegendBtn");
+      var legendEl = document.getElementById("calLegend");
+      var legendCloseTimer = null;
+      function setLegend(open){
+        clearTimeout(legendCloseTimer);
+        legendBtn.setAttribute("aria-expanded", open ? "true" : "false");
+        if (open){
+          legendEl.hidden = false;
+          void legendEl.offsetWidth;
+          legendEl.classList.add("open");
+        } else {
+          legendEl.classList.remove("open");
+          legendCloseTimer = setTimeout(function(){ legendEl.hidden = true; }, 280);
+        }
+      }
+      legendBtn.addEventListener("click", function(){ setLegend(!legendEl.classList.contains("open")); });
+      document.addEventListener("click", function(e){
+        if (legendEl.classList.contains("open") && !legendEl.contains(e.target) && !legendBtn.contains(e.target)) setLegend(false);
+      });
+      document.addEventListener("keydown", function(e){
+        if (e.key === "Escape" && legendEl.classList.contains("open")){ setLegend(false); legendBtn.focus(); }
+      });
+      /* Selection ring (C1): glides between days using cell offsets inside the
+         grid, so it stays glued to the selected cell even while the grid
+         itself is sliding during a month switch. */
+      var ringPos = null;
+      function moveRing(instant){
+        var ring = grid.querySelector(".cal-sel-ring");
+        var sel = grid.querySelector(".cal-day.sel");
+        if (!ring || !sel) return;
+        if (!ringPos) instant = true;
+        if (instant) ring.classList.add("no-anim");
+        ring.style.left = sel.offsetLeft + "px";
+        ring.style.top = sel.offsetTop + "px";
+        ring.style.width = sel.offsetWidth + "px";
+        ring.style.height = sel.offsetHeight + "px";
+        ring.style.opacity = "1";
+        ringPos = { left: sel.offsetLeft, top: sel.offsetTop, width: sel.offsetWidth, height: sel.offsetHeight };
+        if (instant){ void ring.offsetWidth; ring.classList.remove("no-anim"); }
+      }
+      var ringResizeTimer = null;
+      window.addEventListener("resize", function(){
+        clearTimeout(ringResizeTimer);
+        ringResizeTimer = setTimeout(function(){ moveRing(true); }, 60);
+      });
+      window.addEventListener("load", function(){ moveRing(true); });
       function isCalToday(cur, day){ return cur.y === CAL_TY && cur.m === CAL_TM && day === CAL_TD; }
+      function isCalThisMonth(cur){ return cur.y === CAL_TY && cur.m === CAL_TM; }
       function showDay(day){
         var cur = MONTHS[curMi];
         var dow = (cur.firstDow + day - 1) % 7;
@@ -1060,14 +1113,18 @@ PV公開記念として、公式Xをフォロー＆対象ポストをリポス�
         }
         detail._cur = cur; detail._day = day; detail._evs = evs;
         detail.innerHTML = out;
+        detail.classList.remove("anim"); void detail.offsetWidth; detail.classList.add("anim");
+        detail.querySelectorAll("li").forEach(function(li, i){ li.style.animationDelay = (i * 45) + "ms"; });
         var btns = grid.querySelectorAll(".cal-day[data-day]");
         btns.forEach(function(b){
           var sel = Number(b.getAttribute("data-day")) === day;
           b.classList.toggle("sel", sel);
           b.setAttribute("aria-pressed", sel ? "true" : "false");
         });
+        moveRing(false);
       }
-      function renderMonth(mi, dayOverride){
+      function renderMonth(mi, dayOverride, dir){
+        var oldWrapH = dir ? gridWrap.offsetHeight : 0;
         curMi = mi;
         var cur = MONTHS[mi];
         document.getElementById("calYm").textContent = cur.y + "\u5e74 " + cur.m + "\u6708";
@@ -1117,7 +1174,39 @@ PV公開記念として、公式Xをフォロー＆対象ポストをリポス�
             + (lines ? '<span class="lbls">' + lines + '</span>' : '')
             + '</button>';
         }
-        grid.innerHTML = html;
+        /* Selection rule: another month opens on the 1st; the current month
+           always returns to today. */
+        var selDay = (dayOverride && dayOverride >= 1 && dayOverride <= cur.days)
+          ? dayOverride
+          : (isCalThisMonth(cur) ? Math.min(CAL_TD, cur.days) : 1);
+        grid.innerHTML = html + '<span class="cal-sel-ring" aria-hidden="true"></span>';
+        if (dir){
+          grid.classList.remove("slide-next", "slide-prev", "stagger"); void grid.offsetWidth;
+          grid.classList.add(dir > 0 ? "slide-next" : "slide-prev", "stagger");
+          grid.querySelectorAll(".cal-day").forEach(function(el, i){
+            /* The selected cell is exempt from the stagger so the ring stays
+               glued to it for the whole slide */
+            if (Number(el.getAttribute("data-day")) === selDay) el.style.animation = "none";
+            else el.style.animationDelay = Math.min(i * 9, 260) + "ms";
+          });
+          var calTitle = document.getElementById("calTitle");
+          calTitle.classList.remove("anim"); void calTitle.offsetWidth; calTitle.classList.add("anim");
+          /* Week-row count differs by month: glide the wrap height so the
+             blocks below do not jump, then release it back to auto. */
+          var newWrapH = grid.offsetHeight + 20;
+          if (oldWrapH && Math.abs(newWrapH - oldWrapH) > 1){
+            gridWrap.style.height = oldWrapH + "px";
+            void gridWrap.offsetWidth;
+            gridWrap.style.height = newWrapH + "px";
+            var release = function(e){
+              if (e && e.propertyName !== "height") return;
+              gridWrap.style.height = "";
+              gridWrap.removeEventListener("transitionend", release);
+            };
+            gridWrap.addEventListener("transitionend", release);
+            setTimeout(release, 600);
+          }
+        }
         document.querySelectorAll(".cal-tab").forEach(function(t){
           var on = Number(t.getAttribute("data-mi")) === mi;
           t.classList.toggle("on", on);
@@ -1125,7 +1214,15 @@ PV公開記念として、公式Xをフォロー＆対象ポストをリポス�
         });
         document.getElementById("calPrev").disabled = (mi === 0);
         document.getElementById("calNext").disabled = (mi === MONTHS.length - 1);
-        showDay(dayOverride && dayOverride >= 1 && dayOverride <= cur.days ? dayOverride : cur.def);
+        /* On a month switch the ring starts already on the new day (the grid
+           slide carries both together); it only glides for day taps within
+           the same month. */
+        if (dir) ringPos = null;
+        showDay(selDay);
+      }
+      function goMonth(mi){
+        if (mi < 0 || mi >= MONTHS.length) return;
+        renderMonth(mi, null, mi === curMi ? 0 : (mi > curMi ? 1 : -1));
       }
       grid.addEventListener("click", function(e){
         var b = e.target.closest(".cal-day[data-day]");
@@ -1136,10 +1233,10 @@ PV公開記念として、公式Xをフォロー＆対象ポストをリポス�
         if (li && detail._evs) openEventSheet(detail._cur, detail._day, detail._evs[Number(li.getAttribute("data-idx"))]);
       });
       document.querySelectorAll(".cal-tab").forEach(function(t){
-        t.addEventListener("click", function(){ renderMonth(Number(t.getAttribute("data-mi"))); });
+        t.addEventListener("click", function(){ goMonth(Number(t.getAttribute("data-mi"))); });
       });
-      document.getElementById("calPrev").addEventListener("click", function(){ if (curMi > 0) renderMonth(curMi - 1); });
-      document.getElementById("calNext").addEventListener("click", function(){ if (curMi < MONTHS.length - 1) renderMonth(curMi + 1); });
+      document.getElementById("calPrev").addEventListener("click", function(){ goMonth(curMi - 1); });
+      document.getElementById("calNext").addEventListener("click", function(){ goMonth(curMi + 1); });
       document.getElementById("dlList").addEventListener("click", function(e){
         var li = e.target.closest("li[data-di]");
         if (li) openDeadlineSheet(MONTHS[curMi].y, MONTHS[curMi].deadlines[Number(li.getAttribute("data-di"))]);
