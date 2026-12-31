@@ -1640,3 +1640,110 @@ a.share-ic-btn{text-decoration:none}
 @media (prefers-reduced-motion:reduce){.share-ic-btn,.share-ic-btn svg{transition:none;animation:none}.share-ic-btn:hover,.share-ic-btn:active{transform:none}}
 .sheet .news-share-row{flex:none}
 @media (prefers-reduced-motion:reduce){.share-ic-btn{transition:none}.share-ic-btn:active{transform:none}}
+
+/* ---------- Motion P1 + UI parts proposal A (2026-12-31) ----------
+   Unify controls: segment thumb slide (scope), chip check+pop,
+   button hierarchy (Primary/Secondary/Ghost, radius 14px; pill is
+   selection-only), 44px round close, sheet radius 22px / grabber 44px,
+   bottom-nav + header indicator slide, filter-result stagger.
+   Enhancement JS lives in site-anim.js; no-JS keeps the old look. */
+:root{ --radius-btn:14px; --radius-sheet:22px; }
+
+/* segment thumb (injected by site-anim.js into .news-scope-seg) */
+.news-scope-seg{ position:relative; }
+.seg-thumb-u{ position:absolute; top:4px; bottom:4px; left:4px; width:0;
+  border-radius:999px; background:#6f557d;
+  box-shadow:0 4px 12px rgba(111,85,125,.35);
+  transition:left .55s var(--spring-seg), width .55s var(--spring-seg);
+  pointer-events:none; }
+.news-scope-seg.has-thumb button{ position:relative; z-index:1; }
+.news-scope-seg.has-thumb button.on{ background:transparent; box-shadow:none; }
+.news-scope-seg button{ transition:color .25s ease; }
+
+/* chips: 1px border, check opens on select, pop on click (JS class) */
+.chip,.nf-chip,.cl-chip,.mu-chip,.sl-chip,.f-chip,.ev-q-chip,.sort-btn,.rank-btn{
+  border-width:1px; display:inline-flex; align-items:center; justify-content:center;
+  transition:background-color .25s ease,border-color .25s ease,color .25s ease,transform .1s ease-out; }
+.chip::before,.nf-chip::before,.cl-chip::before,.mu-chip::before,.sl-chip::before,.f-chip::before{
+  content:""; flex:none; width:0; height:13px; margin-right:0; opacity:0;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12.5l5 5L20 6.5'/%3E%3C/svg%3E") center/contain no-repeat;
+  transform:scale(.4);
+  transition:width .4s var(--spring-seg),margin-right .4s var(--spring-seg),opacity .2s ease,transform .4s var(--spring-seg); }
+.chip.on::before,.nf-chip.on::before,.cl-chip.on::before,.mu-chip.on::before,.sl-chip.on::before,.f-chip.on::before,
+.chip[aria-pressed="true"]::before,.f-chip[aria-pressed="true"]::before{
+  width:13px; margin-right:6px; opacity:1; transform:scale(1); }
+@keyframes chip-pop{ 0%{transform:scale(.94)} 55%{transform:scale(1.05)} 100%{transform:scale(1)} }
+.chip-pop{ animation:chip-pop .45s var(--spring-seg); }
+
+/* button hierarchy: Primary = deep purple / radius 14 / soft shadow;
+   Secondary = white / 1px border / radius 14; Ghost = text only.
+   Pill shape is reserved for selection controls (seg/chip). */
+.more-btn,.ncb-more{ background:var(--purple-900); border-radius:var(--radius-btn);
+  box-shadow:0 6px 16px -6px rgba(74,53,85,.55); }
+.more-btn:hover,.ncb-more:hover{ background:var(--purple-800); }
+.contact-btn{ border-radius:var(--radius-btn); box-shadow:0 6px 16px -6px rgba(74,53,85,.5); }
+.sheet .btn-main,.music-cta{ border-radius:var(--radius-btn);
+  box-shadow:0 6px 16px -6px rgba(74,53,85,.5); }
+.links-row a{ border-width:1px; border-radius:var(--radius-btn); }
+.sheet .btn-sub{ border-radius:var(--radius-btn); }
+.works-filter-btn,.mu-filter-btn{ border-width:1px; border-radius:var(--radius-btn); }
+.works-panel-close,.mu-panel-close{ border-radius:var(--radius-btn);
+  box-shadow:0 6px 16px -6px rgba(74,53,85,.5); }
+.nf-apply{ border-radius:var(--radius-btn); background:var(--purple-900);
+  box-shadow:0 6px 16px -6px rgba(74,53,85,.5); }
+.nf-filter-btn{ border-radius:var(--radius-btn); }
+
+/* close buttons: 44px circle, pale purple ground, shrink+rotate press */
+body .sheet-close,body .nf-sheet-close,body .ev-lb-close,body .cl-lb-close,
+body .sl-close,body .s-close{
+  width:44px; height:44px; min-height:44px; flex:none;
+  display:inline-flex; align-items:center; justify-content:center;
+  border:0; border-radius:50%; background:var(--purple-pale); color:var(--purple-900); margin:0;
+  cursor:pointer; transition:transform .35s var(--spring-chev),background-color .2s ease; }
+body .sheet-close:hover,body .nf-sheet-close:hover,body .ev-lb-close:hover,
+body .cl-lb-close:hover,body .sl-close:hover,body .s-close:hover{ background:#ddcbe8; }
+body .sheet-close:active,body .nf-sheet-close:active,body .ev-lb-close:active,
+body .cl-lb-close:active,body .sl-close:active,body .s-close:active{
+  transform:scale(.9) rotate(90deg); }
+
+/* sheets: radius 22px, grabber 44px, frosted surface */
+.sheet{ border-radius:var(--radius-sheet) var(--radius-sheet) 0 0;
+  background:rgba(255,255,255,.94);
+  -webkit-backdrop-filter:blur(20px) saturate(1.4); backdrop-filter:blur(20px) saturate(1.4); }
+@media(min-width:641px){ .sheet{ border-radius:var(--radius-sheet); } }
+.nf-sheet{ border-radius:var(--radius-sheet) var(--radius-sheet) 0 0;
+  background:rgba(255,255,255,.94);
+  -webkit-backdrop-filter:blur(20px) saturate(1.4); backdrop-filter:blur(20px) saturate(1.4); }
+.works-panel,.mu-panel{ border-radius:var(--radius-sheet);
+  background:rgba(255,255,255,.94);
+  -webkit-backdrop-filter:blur(20px) saturate(1.4); backdrop-filter:blur(20px) saturate(1.4); }
+.sheet::before,.works-panel::before,.mu-panel::before,.nf-sheet::before{ width:44px; }
+.bottom-sheet{ border-radius:var(--radius-sheet); }
+
+/* header / bottom-nav sliding indicator (injected by site-anim.js) */
+.nav-links{ position:relative; }
+.nav-ind{ position:absolute; top:6px; bottom:6px; left:0; width:0; border-radius:10px;
+  background:rgba(255,255,255,.18); pointer-events:none; opacity:0;
+  transition:left .55s var(--spring-seg),width .55s var(--spring-seg),opacity .25s ease; }
+.nav-ind::after{ content:""; position:absolute; left:22%; right:22%; bottom:2px;
+  height:3px; border-radius:2px; background:var(--white); }
+.nav-links.has-ind a.nl{ position:relative; z-index:1; }
+.nav-links.has-ind a.nl.on{ background:transparent; }
+.nav-links.has-ind a.nl.on::after{ display:none; }
+.bn-ind{ position:absolute; top:6px; bottom:6px; left:6px; width:0; border-radius:16px;
+  background:rgba(152,116,160,.2); pointer-events:none; opacity:0;
+  transition:left .55s var(--spring-seg),width .55s var(--spring-seg),opacity .25s ease; }
+.bottom-nav.has-ind a,.bottom-nav.has-ind button{ position:relative; z-index:1; }
+.bottom-nav.has-ind a.on{ background:transparent; }
+
+/* filter-result stagger (class added by site-anim.js, first 12 items) */
+@keyframes stg-in{ from{ opacity:0; transform:translateY(8px); } }
+.stg-in{ animation:stg-in .5s var(--spring-acc) both; }
+
+@media (prefers-reduced-motion: reduce){
+  .seg-thumb-u,.nav-ind,.bn-ind{ transition:none; }
+  .chip-pop,.stg-in{ animation:none; }
+  body .sheet-close:active,body .nf-sheet-close:active,body .ev-lb-close:active,
+  body .cl-lb-close:active,body .sl-close:active,body .s-close:active{ transform:none; }
+  .chip::before,.nf-chip::before,.cl-chip::before,.mu-chip::before,.sl-chip::before,.f-chip::before{ transition:none; }
+}
