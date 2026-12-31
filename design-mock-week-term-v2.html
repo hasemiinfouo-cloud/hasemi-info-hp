@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="robots" content="noindex, nofollow">
+<title>今期・今週 現行ブラッシュアップ案モック（運営確認用）</title>
+<meta name="description" content="運営確認用のデザインモックページです。">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600;700&family=Kaisei+Decol:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=20261231b">
+<style>
+:root{--spring:cubic-bezier(.34,1.35,.4,1);--spring-acc:cubic-bezier(.32,.72,.24,1)}
+body{background:#f4f1f6}
+.mock-wrap{max-width:1080px;margin:0 auto;padding:28px 20px 90px}
+.mock-head h1{font-family:'Kaisei Decol',serif;font-size:29px;margin:0 0 6px;color:var(--purple-900);line-height:1.4}
+.mock-head p{margin:0;color:var(--ink-soft);font-size:13.5px;line-height:1.8}
+.warn{display:inline-block;margin-top:10px;background:#fff;border:1px dashed var(--purple);color:var(--purple-900);border-radius:999px;padding:3px 14px;font-size:12px;font-weight:700}
+.switcher{position:sticky;top:0;z-index:60;background:rgba(244,241,246,.9);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);padding:12px 20px 10px;margin:18px -20px 6px;border-bottom:1px solid var(--line)}
+.sw-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.sw-row:last-child{margin-bottom:0}
+.sw-label{font-size:12px;font-weight:900;letter-spacing:.08em;color:var(--purple-900);min-width:44px}
+.seg{display:inline-flex;background:#e9e2ef;border-radius:999px;padding:3px;gap:2px;max-width:100%;overflow-x:auto;scrollbar-width:none}
+.seg::-webkit-scrollbar{display:none}
+.seg button{border:0;background:transparent;border-radius:999px;padding:6px 14px;font-size:13px;font-weight:700;color:var(--ink-meta);transition:background .18s,color .18s,transform .12s;white-space:nowrap;min-height:2.2rem}
+.seg button:active{transform:scale(.96)}
+.seg button[aria-pressed="true"]{background:#fff;color:var(--purple-900);box-shadow:0 1px 6px rgba(60,40,80,.18)}
+.dense-btn{border:1.5px solid var(--purple);background:#fff;color:var(--purple-900);border-radius:999px;padding:5px 14px;font-size:12.5px;font-weight:700;min-height:2.2rem;transition:transform .12s,background .18s,color .18s}
+.dense-btn:active{transform:scale(.96)}
+.dense-btn[aria-pressed="true"]{background:var(--purple-900);color:#fff}
+.variant{margin-top:26px}
+.variant[hidden]{display:none}
+.variant>h2{font-family:'Kaisei Decol',serif;font-size:22px;margin:0 0 4px;color:var(--purple-900)}
+.variant>.desc{color:var(--ink-soft);font-size:13.5px;margin:0 0 14px;line-height:1.8;max-width:820px}
+.variant>.desc b{color:var(--purple-900)}
+.frame{border-radius:16px;overflow:hidden;box-shadow:0 2px 16px rgba(60,40,80,.12);background:#fff}
+.frame section{padding:44px 0}
+.frame .wrap{max-width:1040px}
+.height-note{font-size:12px;color:var(--ink-meta);margin:8px 2px 0;font-variant-numeric:tabular-nums}
+/* ev-pill / term-cat-link (index inline styles, replicated for mock) */
+.ev-pill{display:inline-flex;align-items:center;gap:4px;margin-left:10px;padding:2px 12px;min-height:1.75rem;border:1px solid #c9a8d4;border-radius:999px;background:#f7effa;color:#6d4c78;font-size:12px;font-weight:700;vertical-align:2px;white-space:nowrap;text-decoration:none;transition:background .18s,transform .15s var(--spring)}
+.ev-pill:active{transform:scale(.96)}
+.term-cat-link{font-size:12px;font-weight:700;color:var(--purple-text);text-decoration:none;white-space:nowrap;display:inline-flex;align-items:center;gap:4px}
+.term-label-wrap{margin:0 0 6px}
+.term-cat-h>*{flex:none}.term-cat-h .line{flex:1}
+@media(max-width:560px){.term-cat-h:has(.term-cat-link){gap:8px}.term-cat-h:has(.term-cat-link) .line{display:none}.term-cat-link{font-size:12px}}
+/* ============ 今期 TA: 行末シェブロン ============ */
+.v-ta .term-item{position:relative;transition:background .2s}
+.v-ta .term-body{padding-right:52px}
+.v-ta .ta-btn{position:absolute;right:2px;top:14px;display:flex;flex-direction:column;align-items:center;gap:1px;border:0;background:none;padding:4px;min-height:0;color:var(--purple-text)}
+.v-ta .ta-circ{width:34px;height:34px;border-radius:50%;border:1.5px solid var(--line-strong);background:#fff;display:flex;align-items:center;justify-content:center;transition:transform .45s var(--spring),background .2s,border-color .2s}
+.v-ta .ta-circ svg{width:16px;height:16px;transition:transform .45s var(--spring)}
+.v-ta .ta-btn:active .ta-circ{transform:scale(.9)}
+.v-ta .ta-cnt{font-size:10px;font-weight:700;color:var(--ink-meta);letter-spacing:.04em}
+.v-ta .term-item.detail-open .ta-circ{background:var(--purple-900);border-color:var(--purple-900);color:#fff}
+.v-ta .term-item.detail-open .ta-circ svg{transform:rotate(180deg)}
+.v-ta .term-detail .term-lines{background:none;border-radius:0;border-left:3px solid var(--purple);padding:2px 0 2px 16px;margin-top:12px}
+.v-ta .term-detail li{opacity:0;transform:translateY(6px);transition:opacity .35s ease,transform .45s var(--spring-acc)}
+.v-ta .term-item.detail-open .term-detail li{opacity:1;transform:none}
+/* ============ 今期 TB: 全幅展開バー ============ */
+.v-tb .term-item{padding-bottom:0}
+.v-tb .tb-bar{display:flex;align-items:center;gap:8px;width:100%;margin:12px 0 0;padding:9px 14px;border:0;border-top:1px solid var(--line);background:transparent;font:inherit;font-size:12.5px;font-weight:700;color:var(--purple-text);text-align:left;min-height:2.6rem;transition:background .18s;border-radius:0 0 8px 8px}
+.v-tb .tb-bar:hover{background:var(--lav)}
+.v-tb .tb-bar:active{background:#efe7f5}
+.v-tb .tb-bar .cnt{margin-left:auto;font-size:11px;color:var(--ink-meta);font-weight:700}
+.v-tb .tb-bar .chev{display:inline-flex;transition:transform .45s var(--spring)}
+.v-tb .tb-bar .chev svg{width:15px;height:15px}
+.v-tb .term-item.detail-open .tb-bar{background:var(--lav)}
+.v-tb .term-item.detail-open .tb-bar .chev{transform:rotate(180deg)}
+.v-tb .term-detail .term-lines{margin:0;background:var(--lav);border-radius:0 0 10px 10px;padding:12px 16px 14px}
+.v-tb .term-detail li{opacity:0;transform:translateY(5px);transition:opacity .3s ease,transform .4s var(--spring-acc)}
+.v-tb .term-item.detail-open .term-detail li{opacity:1;transform:none}
+/* ============ 今期 TC: シート ============ */
+.v-tc .tc-btn{display:inline-flex;align-items:center;gap:5px;margin-top:10px;border:0;background:none;padding:4px 2px;min-height:2.2rem;font:inherit;font-size:12.5px;font-weight:700;color:var(--purple-text)}
+.v-tc .tc-btn svg{width:14px;height:14px;transition:transform .2s var(--spring)}
+.v-tc .tc-btn:hover svg{transform:translateX(3px)}
+.v-tc .tc-btn:active{transform:scale(.97)}
+.v-tc .tc-btn .cnt{color:var(--ink-meta);font-weight:500}
+.sheet-back{position:fixed;inset:0;background:rgba(43,33,53,.45);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:opacity .3s;z-index:90}
+.sheet-back.open{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:50%;bottom:0;transform:translate(-50%,105%);width:min(640px,100%);max-height:86dvh;overflow:auto;background:rgba(255,255,255,.96);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-radius:22px 22px 0 0;padding:14px 26px 34px;z-index:91;transition:transform .55s var(--spring-acc);box-shadow:0 -12px 44px rgba(43,33,53,.3)}
+.sheet.open{transform:translate(-50%,0)}
+.sheet .grab{width:44px;height:5px;border-radius:99px;background:#d8cde2;margin:0 auto 16px}
+.sheet .s-date{font-size:12.5px;font-weight:700;color:var(--purple-text);letter-spacing:.06em}
+.sheet h3{font-size:19px;line-height:1.55;margin:4px 0 2px}
+.sheet .s-role{color:var(--ink-soft);font-size:13.5px;margin:0 0 12px}
+.sheet .term-main{margin-bottom:14px}
+.sheet ul{list-style:none;margin:0;padding:14px 16px;background:var(--lav);border-radius:12px;font-size:13.5px;line-height:1.85;color:var(--ink-soft)}
+.sheet ul b{color:var(--ink)}
+.sheet .s-links{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.sheet .s-links a{display:inline-flex;align-items:center;gap:5px;border:1.5px solid var(--purple);color:var(--purple-900);border-radius:999px;padding:7px 16px;font-size:13px;font-weight:700;text-decoration:none;min-height:2.5rem}
+.sheet .s-close{position:absolute;top:16px;right:16px;width:36px;height:36px;border-radius:50%;border:0;background:#efe9f4;color:var(--purple-900);font-size:16px;line-height:1}
+@media(min-width:641px){.sheet{bottom:50%;transform:translate(-50%,calc(50% + 40px)) scale(.97);opacity:0;pointer-events:none;border-radius:22px;transition:transform .5s var(--spring-acc),opacity .3s}
+.sheet.open{transform:translate(-50%,50%) scale(1);opacity:1;pointer-events:auto}}
+/* ============ 今週 共通追加 ============ */
+.day-row.is-today .day-badge{background:var(--red);color:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.85),0 4px 14px rgba(0,0,0,.25)}
+.day-row.is-today .day-badge .dow,.day-row.is-today .day-badge .djp,.day-row.is-today .day-badge .dnum{color:#fff}
+.today-tag{display:inline-block;background:#fff;color:var(--red);font-size:10.5px;font-weight:900;border-radius:999px;padding:0 8px;margin-top:3px;letter-spacing:.1em}
+.day-row.is-past .day-events{opacity:.55}
+/* WA spine */
+.v-wa .week-days,.v-wd .week-days{position:relative}
+.v-wa .week-days::before,.v-wd .week-days::before{content:"";position:absolute;left:36px;top:26px;bottom:26px;width:2px;background:rgba(255,255,255,.32);border-radius:2px}
+.v-wa .week-days::after,.v-wd .week-days::after{content:"";position:absolute;left:36px;top:26px;width:2px;height:var(--spine,0px);background:#fff;border-radius:2px;transition:height .8s var(--spring-acc)}
+.v-wa .week-days::before,.v-wa .week-days::after,.v-wd .week-days::before,.v-wd .week-days::after{z-index:0}
+.v-wa .day-row,.v-wd .day-row{position:relative;z-index:1}
+@media(max-width:640px){.v-wa .week-days::before,.v-wa .week-days::after,.v-wd .week-days::before,.v-wd .week-days::after{left:29px}}
+/* WB rail */
+.rail{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:14px 0 6px}
+.rail button{border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.1);color:#fff;border-radius:12px;padding:7px 2px 6px;font:inherit;min-height:0;transition:background .2s,transform .15s var(--spring)}
+.rail button:active{transform:scale(.94)}
+.rail .r-dow{display:block;font-size:9.5px;font-weight:700;letter-spacing:.18em;opacity:.85}
+.rail .r-num{display:block;font-family:'Kaisei Decol',serif;font-size:19px;font-weight:700;line-height:1.25}
+.rail .r-dots{display:flex;justify-content:center;gap:3px;height:5px;margin-top:2px}
+.rail .r-dots i{width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,.75)}
+.rail .r-dots i.hot{background:#ffb3b8}
+.rail button.is-today{background:#fff;color:var(--purple-900);border-color:#fff}
+.rail button.is-today .r-dots i{background:var(--purple)}
+.rail button.is-past{opacity:.5}
+.day-row.flash{animation:dayflash 1.1s ease}
+@keyframes dayflash{0%{background:rgba(255,255,255,.22)}100%{background:transparent}}
+/* WC time axis */
+.v-wc .ev{position:relative;padding-left:118px}
+.v-wc .ev .time{position:absolute;left:0;top:8px;min-width:64px;text-align:right}
+.v-wc .ev::before{content:"";position:absolute;left:92px;top:0;bottom:-8px;width:2px;background:rgba(255,255,255,.3)}
+.v-wc .ev:last-child::before{bottom:auto;height:26px}
+.v-wc .ev .pill .g-ic{position:absolute;left:81px;top:6px;margin:0;width:24px;height:24px;box-shadow:0 0 0 3px var(--purple-800)}
+.v-wc .ev .note{padding-left:0}
+@media(max-width:640px){
+.mock-wrap{padding:22px 12px 70px}
+.switcher{margin-left:-12px;margin-right:-12px;padding-left:12px;padding-right:12px}
+.frame section{padding:34px 0}
+.v-wc .ev{padding-left:86px}
+.v-wc .ev .time{position:absolute;min-width:44px;font-size:12px;top:9px}
+.v-wc .ev::before{left:62px}
+.v-wc .ev .pill .g-ic{left:51px}
+.rail .r-num{font-size:16px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <symbol id="gi-news" viewBox="0 0 24 24"><path d="M4 5h13v14H6a2 2 0 0 1-2-2Z"/><path d="M17 9h2.5v8a2 2 0 0 1-2 2"/><path d="M7 9h7M7 13h7M7 17h4"/></symbol><symbol id="gi-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol><symbol id="gi-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol><symbol id="gi-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol><symbol id="gi-tv" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8.5 3.5 12 7l3.5-3.5"/></symbol>
+        <symbol id="gi-radio" viewBox="0 0 24 24"><path d="M6.5 9.5 17.5 3.5"/><rect x="3" y="9.5" width="18" height="10" rx="2"/><circle cx="8.2" cy="14.5" r="2.1"/><path d="M13.5 12.3h5M13.5 15.8h5"/></symbol>
+        <symbol id="gi-ticket" viewBox="0 0 24 24"><path d="M2.5 9a3 3 0 0 1 0 6v1.5a2 2 0 0 0 2 2h15a2 2 0 0 0 2-2V15a3 3 0 0 1 0-6V7.5a2 2 0 0 0-2-2h-15a2 2 0 0 0-2 2Z"/><path d="M13.5 6.5v1.6M13.5 11.2v1.6M13.5 15.9v1.6"/></symbol>
+        <symbol id="gi-game" viewBox="0 0 24 24"><path d="M6.8 7.5h10.4a4.8 4.8 0 0 1 4.7 5.9l-.8 2.9a2.9 2.9 0 0 1-4.9 1.4L14.6 16h-5.2l-1.6 1.7a2.9 2.9 0 0 1-4.9-1.4l-.8-2.9A4.8 4.8 0 0 1 6.8 7.5Z"/><path d="M7.6 10.9v3.4M5.9 12.6h3.4"/><circle cx="16.3" cy="10.9" r="1" fill="currentColor" stroke="none"/><circle cx="18.2" cy="13.3" r="1" fill="currentColor" stroke="none"/></symbol>
+        <symbol id="gi-book" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="1.5"/><path d="M9 3v18M12 8h4M12 12h4"/></symbol><symbol id="gi-bag" viewBox="0 0 24 24"><path d="M5 8h14l-1.2 12H6.2Z"/><path d="M8.5 10V6.5a3.5 3.5 0 0 1 7 0V10"/></symbol><symbol id="gi-box" viewBox="0 0 24 24"><path d="M4 8.5 12 4l8 4.5v7L12 20l-8-4.5Z"/><path d="M4 8.5 12 13l8-4.5M12 13v7"/></symbol>
+        <symbol id="gi-stage" viewBox="0 0 24 24"><path d="M5 5.2c2.2-.6 4.6-.9 7-.9s4.8.3 7 .9c0 4.9-.9 8.7-2.9 11.3a5.6 5.6 0 0 1-8.2 0C5.9 13.9 5 10.1 5 5.2Z"/><circle cx="9" cy="10" r="1.05" fill="currentColor" stroke="none"/><circle cx="15" cy="10" r="1.05" fill="currentColor" stroke="none"/><path d="M9.2 14.2a3.6 3.6 0 0 0 5.6 0"/></symbol>
+        <symbol id="gi-disc" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.2"/><circle cx="12" cy="12" r="2.6"/><path d="M12 3.8a8.2 8.2 0 0 1 5.8 2.4"/></symbol>
+        <symbol id="gi-star" viewBox="0 0 24 24"><path d="M12 3.8l2.5 5.1 5.6.8-4 4 1 5.6-5.1-2.7-5.1 2.7 1-5.6-4-4 5.6-.8Z"/></symbol><symbol id="gi-tent" viewBox="0 0 24 24"><path d="M12 2.8v2.4"/><path d="M12 2.8l3.8 1.2-3.8 1.2"/><path d="M12 5.2 21 14.2H3Z"/><path d="M3 14.2c1.5 1.7 3 1.7 4.5 0 1.5 1.7 3 1.7 4.5 0 1.5 1.7 3 1.7 4.5 0 1.5 1.7 3 1.7 4.5 0"/><path d="M5.4 15.6V20h13.2v-4.4"/><path d="M12 20v-4.4L9.9 20M12 15.6l2.1 4.4"/></symbol><symbol id="gi-gift" viewBox="0 0 24 24"><path d="M4 10h16v10H4z"/><path d="M3 6.5h18V10H3z"/><path d="M12 6.5V20"/><path d="M12 6.5c-4.6 0-5-3.2-2.9-3.6C11 2.5 12 4 12 6.5Zm0 0c4.6 0 5-3.2 2.9-3.6C13 2.5 12 4 12 6.5Z"/></symbol>
+        <symbol id="gi-play" viewBox="0 0 24 24"><rect x="3" y="5.8" width="18" height="12.4" rx="3"/><path d="M10.3 9.6v4.8l4.2-2.4Z" fill="currentColor" stroke="none"/></symbol><symbol id="gi-music" viewBox="0 0 24 24"><path d="M9 18V6l10-2v14"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></symbol>
+        <symbol id="gi-cake" viewBox="0 0 24 24"><path d="M8 3.6v2.8M12 3.6v2.8M16 3.6v2.8"/><path d="M5 20.2v-5.2c0-1 .8-1.8 1.8-1.8h10.4c1 0 1.8.8 1.8 1.8v5.2"/><path d="M5 13.4c1.6 1.5 3.1.8 4.7-.4 1.6 1.2 3.1 1.9 4.6.4 1.6 1.3 3.1 1.9 4.7.4"/><path d="M3.8 20.2h16.4"/></symbol>
+        <symbol id="gi-film" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M8 4.5v15M16 4.5v15M3.5 9h4.5M3.5 15h4.5M16 9h4.5M16 15h4.5"/></symbol>
+        <symbol id="gi-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></symbol>
+        <symbol id="gi-headphones" viewBox="0 0 24 24"><path d="M4 15v-2.5a8 8 0 0 1 16 0V15"/><rect x="3" y="14.5" width="4.5" height="6" rx="1.8"/><rect x="16.5" y="14.5" width="4.5" height="6" rx="1.8"/></symbol>
+      </svg>
+<div class="mock-wrap">
+<header class="mock-head">
+<h1>今期・今週 現行ブラッシュアップ案モック</h1>
+<p>前回案は破棄し、<b>現行デザインそのまま</b>を土台にした案です。今期＝2027年 冬 18件、今週＝#132（12/28〜1/3）19件・7日の実データ。ジャンルアイコン・ピル・日付バッジは現行のまま残しています。「詳細」は実際に開きます。</p>
+<span class="warn">運営確認用・未リンク・noindex</span>
+</header>
+<nav class="switcher" aria-label="案の切り替え">
+<div class="sw-row"><span class="sw-label">今期</span>
+<span class="seg" id="segTerm" role="group" aria-label="今期の案">
+<button type="button" data-v="T0" aria-pressed="false">現行</button>
+<button type="button" data-v="TA" aria-pressed="true">TA 行末シェブロン</button>
+<button type="button" data-v="TB" aria-pressed="false">TB 展開バー</button>
+<button type="button" data-v="TC" aria-pressed="false">TC シート</button>
+<button type="button" data-v="all" aria-pressed="false">全案</button>
+</span></div>
+<div class="sw-row"><span class="sw-label">今週</span>
+<span class="seg" id="segWeek" role="group" aria-label="今週の案">
+<button type="button" data-v="W0" aria-pressed="false">現行</button>
+<button type="button" data-v="WA" aria-pressed="false">WA 縦ライン</button>
+<button type="button" data-v="WB" aria-pressed="false">WB 曜日レール</button>
+<button type="button" data-v="WC" aria-pressed="false">WC 時間軸</button>
+<button type="button" data-v="WD" aria-pressed="true">WD 推奨（WA+WB）</button>
+<button type="button" data-v="all" aria-pressed="false">全案</button>
+</span>
+<button type="button" class="dense-btn" id="denseBtn" aria-pressed="false">密度テスト：件数2倍</button>
+</div>
+</nav>
+<main id="main"></main>
+</div>
+<div class="sheet-back" id="sheetBack"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-hidden="true"></div>
+<script>
+var TERM = {"key": "2027-winter", "start": [2027, 1], "label": "2027年 冬（1〜3月）", "cats": [{"name": "Anime", "jp": "アニメ", "items": [{"date": "継続中", "title": "名探偵プリキュア！", "url": "https://www.toei-anim.co.jp/tv/star-detective_precure/", "role": "帆羽くれあ／キュアエクレール役", "main": [["放送", "毎週日曜8:30〜 ABCテレビ・テレビ朝日系列"], ["最速配信", "毎週日曜9:00〜 TVer（無料）・U-NEXT・アニメ放題"]], "lines": ["ABCテレビ・テレビ朝日系列全国24局ネット：毎週日曜8:30〜", "BSS山陰放送：毎週日曜6:15〜", "最速見逃し配信：TVer（無料）／U-NEXT／アニメ放題 毎週日曜9:00〜", "見放題：毎週水曜0:00〜順次（ABEMA、Prime Video、dアニメストア、DMM TV、Hulu、J:COMオンデマンド、milplus、Pontaパス、TELASA、東映アニメチャンネル）", "レンタル配信：毎週水曜0:00〜順次（バンダイチャンネル、HAPPY!動画、Lemino、ビデックス、ニコニコ）", "無料配信：放送翌週の日曜9:00〜順次（ABEMA、ニコニコ動画）", "最終回日は公式未発表（2027年1月末見込み）"]}, {"date": "1/2（土）開始", "title": "望まぬ不死の冒険者（第1期再放送）", "url": "https://nozomanufushi-anime.jp/", "role": "シェイラ・イバルス役", "main": [["放送", "毎週土曜24:00〜 BS日テレ"]], "lines": ["BS日テレ：2027年1月2日より毎週土曜24:00〜", "TOKYO MX：2027年1月4日より毎週月曜24:00〜", "第2期『望まぬ不死の冒険者Ⅱ』は2027年4月放送開始（春クール）"]}, {"date": "1/12（火）開始", "title": "異世界でチート能力を手にした俺は、現実世界をも無双する ～レベルアップは人生を変えた～ 2nd Season", "url": "https://www.iseleve.com/", "role": "イリス・ノウブレード役", "main": [["放送", "毎週火曜24:30〜 TOKYO MX・BS11・サンテレビ・KBS京都"], ["最速配信", "毎週月曜24:30〜 FOD（放送前日・単独最速）"]], "lines": ["TOKYO MX・BS11・サンテレビ・KBS京都：2027年1月12日より毎週火曜24:30〜", "AT-X：2027年1月15日より毎週金曜22:00〜（リピート：火曜10:00〜・木曜16:00〜）", "FOD：2027年1月11日より毎週月曜24:30〜単独最速配信", "FODチャンネル for Prime Video：2027年1月12日8:30〜", "dアニメストア／dアニメストア ニコニコ支店／dアニメストア for Prime Video／dアニメストア for LINEマンガ：2027年1月12日25:00〜", "その他配信：2027年1月14日25:00以降順次配信"]}]}, {"name": "Movie", "jp": "映画", "items": [{"date": "1/22（金）〜2/4（木）", "title": "名探偵プリキュア！LIVE2026 キュアッと熱唱！はなまるShowtime☆（劇場上映）", "role": "キュアエクレール／帆羽くれあ役", "main": [["上映", "2027年1月22日〜2月4日 全18館"]], "lines": ["ミステリーNight公演の劇場上映", "上映劇場：全18館（新宿バルト9、T・ジョイ梅田／京都、あべのアポロシネマ、109シネマズHAT神戸ほか）", "鑑賞料金：一般¥3,500／高校生以下¥1,500", "約137分・応援上映あり", "入場者プレゼント：ビジュアルミニカード全6種からランダム1枚", "Blu-rayは2027年2月19日発売予定"]}]}, {"name": "Game", "jp": "ゲーム", "items": [{"date": "1/7（木）", "title": "Fenestra: my focus, her future", "url": "https://store.steampowered.com/app/4555310/", "role": "フェネストラ役", "main": [["対応", "PC（Steam）"]], "lines": ["集中支援×育成ADV", "対応機種：PC（Steam）"]}, {"date": "1/26（火）12:00", "title": "ワールドダイスター 夢のステラリウム（オフライン版）", "url": "https://www.world-dai-star.com/news/4219", "role": "静香役", "main": [["配信", "2027年1月26日12:00〜 App Store・Google Play"]], "lines": ["サービス終了済み作品のオフライン版配信", "できること：アクターカード／ポスターの閲覧、各シナリオの閲覧（いずれもコラボ除く）", "ダウンロード可能期間：2027年1月26日12:00〜2月9日12:00（期間終了後はダウンロード不可）", "配信先：App Store・Google Play ストア", "必要な空き容量：約3GB", "強制アップデートは行われないため、期間中に自身でアップデートが必要。オフライン版はサポート対象外"]}, {"date": "1/28（木）", "title": "Fate/EXTRA Record", "url": "https://fate-extra-record.typemoon.com/", "role": "？？？役", "main": [["対応", "PS5・PS4・Switch 2・Switch・Steam"]], "lines": ["アニプレックス／TYPE-MOON", "対応機種：PS5・PS4・Nintendo Switch 2・Nintendo Switch・PC（Steam）", "価格：通常版 ¥8,910（税込）"]}, {"date": "2/4（木）", "title": "ロマンシング サガ3 デスティニーユナイテッド", "url": "https://www.jp.square-enix.com/rs3r/", "role": "エレン・カーソン役", "main": [["対応", "Switch 2・Switch・PS5・Xbox Series X|S・Xbox on PC（Steam版は2/5）"]], "lines": ["スクウェア・エニックス。主人公8人の1人・エレン役", "対応機種：Nintendo Switch 2・Nintendo Switch・PS5・Xbox Series X|S・Xbox on PC・Steam（Steam版は2月5日発売）", "価格：通常版 ¥7,480（税込）"]}, {"date": "3/4（木）", "title": "続ポートピア連続殺人事件：忘却の埋葬", "url": "https://gmodecorp.com/cs/portpia", "role": "三宅涼子役", "main": [["対応", "Switch・Switch 2・Steam"]], "lines": ["対応機種：Nintendo Switch・Nintendo Switch 2・Steam", "価格：DL版／Steam版 ¥4,800、パッケージ通常版 ¥7,678、限定版 ¥9,878（いずれも税込）"]}]}, {"name": "Event", "jp": "イベント", "items": [{"date": "1/17（日）", "title": "長谷川育美 公式ラジオ（イベント'27）", "ev": "radio-2027", "main": [["開演", "第1部13:30／第2部18:00 有楽町朝日ホール"]], "lines": ["場所：有楽町朝日ホール", "第1部：開場12:30／開演13:30（長谷川育美）", "第2部：開場17:00／開演18:00（長谷川育美／藤原夏海）", "各部公演時間は90分予定"]}, {"date": "1/23（土）", "title": "『名探偵プリキュア！』Blu-ray vol.1購入者限定イベント", "ev": "tanpri-bd1-2027", "main": [["場所", "セシオン杉並ホール"]], "lines": ["場所：セシオン杉並ホール", "出演：千賀光莉、本渡楓、長谷川育美、東山奈央"]}, {"date": "1/30（土）", "title": "『映画名探偵プリキュア！不思議な庭と2人の秘密』Blu-ray＆DVD発売記念イベント", "ev": "tanpri-sofmap-2027", "main": [["開演", "13:00／ソフマップAKIBAアミューズメント館8F"]], "lines": ["開場12:30／開演13:00", "場所：ソフマップAKIBAアミューズメント館8Fイベントスペース", "出演：千賀光莉、本渡楓、長谷川育美、東山奈央", "対象商品をLivePocketで予約した人の抽選制"]}, {"date": "2/20（土）・21（日）", "title": "名探偵プリキュア！感謝祭 プレミアム公演", "ev": "tanpri-kanshasai-2027", "main": [["開演", "20日18:00／21日16:00 パシフィコ横浜 国立大ホール"]], "lines": ["場所：パシフィコ横浜 国立大ホール", "DAY1プレミアム公演：2月20日18:00開演／DAY2プレミアム公演：2月21日16:00開演（開場は開演1時間前）", "長谷川育美はプレミアム公演に出演"]}]}, {"name": "Live", "jp": "ライブ", "items": [{"date": "3/13（土）・14（日）", "title": "結束バンド ASIA TOUR 2027 \"To Asia.\" 大阪公演", "ev": "kessoku-osaka-2027", "main": [["開演", "DAY1 18:00／DAY2 13:00 インテックス大阪5号館"]], "lines": ["場所：インテックス大阪5号館", "DAY1：3月13日 開場16:30／開演18:00", "DAY2：3月14日 開場11:30／開演13:00", "出演：青山吉能、鈴代紗弓、水野朔、長谷川育美"]}]}, {"name": "Music", "jp": "音楽", "items": [{"date": "3/17（水）", "title": "結束バンド 新シングル発売", "role": "喜多郁代役（Vo.）", "main": [["発売", "EP「We will」以来約2年半ぶりの新曲リリース"]], "lines": ["結束バンドの新シングル", "価格：¥1,320（税込）", "仕様：CD1枚・初回仕様限定盤", "タイトル・収録曲は未発表"]}]}, {"name": "Radio", "jp": "ラジオ", "items": [{"date": "毎週火曜 19:00", "title": "長谷川育美 公式ラジオ（決）", "url": "https://audee-membership.jp/hasegawa-ikumi/", "main": [["配信", "ポッドキャストメンバーシップ（冒頭5分程度無料）"]], "lines": ["長谷川育美のノンタイアップソロラジオ。ポッドキャストメンバーシップ（旧AuDeeメンバーシップ）", "冒頭5分程度無料・以降有料（通常プラン550円/月、スペシャルプラン1,650円/月・税込）", "会員は過去回アーカイブ聴き放題", "配信は動画方式（映像なし・静止画表示）"]}, {"date": "月2回・月曜 21:30〜22:30", "title": "長谷川育美・川井田夏海のなんにもしたくありません", "main": [["配信", "mellow-fan（メイン）・YouTube・ニコニコチャンネル"]], "lines": ["ベルガモ制作のノンタイアップラジオ（音声のみ生配信）。パーソナリティ：長谷川育美・川井田夏海", "メイン配信は mellow-fan で継続", "ベルガモ YouTube チャンネル（無料パートのみ）・ニコニコチャンネルでも配信"]}, {"date": "隔週水曜 18:00", "title": "ぼっち・ざ・らじお！", "main": [["配信", "音泉・アニプレックス YouTube チャンネル"]], "lines": ["ぼっち・ざ・ろっく！のタイアップラジオ。青山吉能がパーソナリティ、交代制パーソナリティを長谷川育美が務める", "音泉（最新回無料、それ以前と「おまけ」は音泉PREMIUM限定）・アニプレックス YouTube チャンネル"]}]}]};
+var WEEK_HTML = "<section id=\"week\" class=\"band-purple\">\n        <div class=\"wrap\">\n          <div class=\"sec-head\"><h2>今週の長谷川育美</h2><span class=\"en\">THIS WEEK'S HASEMI</span></div>\n          <p class=\"week-range\">2026年12月28日（月）〜2027年1月3日（日）<span class=\"no\" id=\"weekNo\">#132</span></p>\n\n          <div class=\"day-row\">\n            <div class=\"day-badge\"><div class=\"dow\">MON</div><div class=\"dnum\">28</div><div class=\"djp\">月</div></div>\n            <div class=\"day-events\">\n              <div class=\"ev\"><span class=\"time\">終日</span><span class=\"pill hot\"><span class=\"g-ic\" role=\"img\" aria-label=\"グッズ\"><svg aria-hidden=\"true\" focusable=\"false\"><use href=\"#gi-bag\"></use></svg></span><span class=\"mini\">発売</span>『名探偵プリキュア！』プリティ袋発売</span>\n                <span class=\"note\">正月シリーズ「プリティ袋」／ 帆羽くれあ＆森亜るるかのプリプリおてだまセット等 ／ プリティストア常設店（東京・大阪・横浜・越谷・名古屋）・オンライン（13:00〜）</span></div>\n            </div>\n          </div>\n\n          <div class=\"day-row\">\n            <div class=\"day-badge\"><div class=\"dow\">TUE</div><div class=\"dnum\">29</div><div class=\"djp\">火</div></div>\n            <div class=\"day-events\">\n              <div class=\"ev\"><span class=\"time\">終日</span><span class=\"pill hot\"><span class=\"g-ic\" role=\"img\" aria-label=\"グッズ\"><svg aria-hidden=\"true\" focusable=\"false\"><use href=\"#gi-bag\"></use></svg></span><span class=\"mini\">配布開始</span>C109『ソアラと魔物の家』特製ビジュアルビッグカード配布</span>\n                <span class=\"note\">東京ビッグサイト 西展示棟3・4ホール KADOKAWAブース（No.1141）／ ソアラ役 ／ 〜12月31日</span></div>\n              <div class=\"ev\"><span class=\"time\">10:30〜</span><span class=\"pill hot\"><span class=\"g-ic\" role=\"img\" aria-label=\"グッズ\"><svg aria-hidden=\"true\" focusable=\"false\"><use href=\"#gi-bag\"></use></svg></span><span class=\"mini\">配布開始</span>C109 MAG EDGEブース『名探偵プリキュア！』表紙絵ポストカード配布</span>\n                <span class=\"note\">東京ビッグサイト 東1ホール入口付近 ／ 「MAG EDGE Vol.3」購入・電子書籍購入・持参で1枚（枚数限定）／ 〜12月31日16:00</span></div>\n              <div class=\"ev\"><span class=\"time\">19:00〜</span><span class=\"pill\"><span class=\"g-ic\" role=\"img\" aria-label=\"ラジオ\"><svg aria-hidden=\"true\" focusable=\"false\"><use href=\"#gi-radio\"></use></svg></span>長谷川育美公式ラジオ（決）</span>\n                <span class=\"note\">ポッドキャストメンバーシップ（最初5分程無料）</span></div>\n            </div>\n          </div>\n\n          <div class=\"day-row\">\n            <div class=\"day-badge\"><div class=\"dow\">WED</div><div class=\"dnum\">30</div><div class=\"djp\">水</div></div>\n            <div class=\"day-events\">\n              <div class=\"ev\"><span class=\"time\">終日</span><span class=\"pill hot\"><span class=\"g-ic\" role=\"img\" aria-label=\"グッズ\"><svg aria-hidden=\"true\" focusable=\"false\"><use href=\"#gi-bag\"></use></svg></span><span class=\"mini\">発売開始</span>『千歳くんはラムネ瓶のなか』「チラムネ福井グラフィティ」グッズ発売（秋葉原）</span>\n                <span class=\"note\">アキバCOギャラリー（〜1月18日）／ 京都・福井は1月8日〜</span></div>\n              <div class=\"ev\"><span class=\"time\">終日</span><span class=\"pill hot\"><span class=\"g-ic\" role=\"img\" aria-label=\"音声作品\"><svg aria-hidden=\"true\" focusable=\"false\"><use href=\"#gi-headphones\"></use></svg></span><span class=\"mini\">発売</span>ASMR『アネリーシュ！～隣のちょいウザお姉さんに愛で倒されるASMR～』発売</span>\n                <span class=\"note\">稲浪円楓役 ／ C109頒布（東7 H-20b）</span></div>\n            </div>\n          </div>\n\n          <div class=\"day-row\">\n            <div class=\"day-badge\"><div class=\"dow\">THU</div><div class=\"dnum\">31</div><div class=\"djp\">木</div></div>\n            <div class=\"day-events\">\n              <div class=\"ev\"><span class=\"time\">0:00〜</span><span class=\"pill hot\"><span class=\"g-ic\" role=\"img\" aria-label=\"キャンペーン\"><svg aria-hidden=\"true\" focusable=\"false\"><use href=\"#gi-gift\"></use></svg></span><span class=\"mini\">全話無料</span>『くくルプ』コミカライズ ドリコミ＋大みそか限定 全話無料</span>\n                <span class=\"note\">12月31日0:00〜23:59、ドリコミ＋で全話無料 ／ アルフィーナ役（TVアニメ2027年放送予定）</span></div>\n              <div class=\"ev\"><span class=\"time\">〜4:59</span><span class=\"pill hot\"><span class=\"g-ic\" role=\"img\" aria-label=\"ゲーム\"><svg aria-hidden=\"true\" focusable=\"false\"><use href=\"#gi-game\"></use></svg></span><span class=\"mini\">終了</span>勝利の女神：NIKKE ロザンナ特別コスチュームガチャ終了</span>\n                <span class=\"note\">「ヴェイルド・ピオニー」ガチャ最終日</span></div>\n              <div class=\"ev\"><span class=\"time\">終日</span><span class=\"pill hot\"><span class=\"g-ic\" role=\"img\" aria-label=\"音楽\"><svg aria-hidden=\"true\" focusable=\"false\"><use href=\"#gi-music\"></use></svg></span><span class=\"mini\">配信開始</span>『白銀の城』キャラクターソング「Behind The Lie」配信開始</span>\n                <span class=\"note\">歌：探偵（CV：長谷川育美）／ MV先行公開中</span></div>\n              <div class=\"ev\"><span class=\"time\">終日</span><span class=\"pill hot\"><span class=\"g-ic\" role=\"img\" aria-label=\"誕生日\"><svg aria-hidden=\"true\" focusable=\"false\"><use href=\"#gi-cake\"></use></svg></span><span class=\"mini\">誕生日</span>エンテレケイア 誕生日</span>\n                <span class=\"note\">『アークナイツ』エンテレケイア</span></div>\n              <div class=\"ev\"><span class=\"time\">〜16:00</span><span class=\"pill hot\"><span class=\"g-ic\" role=\"img\" aria-label=\"グッズ\"><svg aria-hidden=\"true\" focusable=\"false\"><use href=\"#gi-bag\"></use></svg></span><span class=\"mini\">配布終了</span>C109 MAG EDGEブース『名探偵プリキュア！』表紙絵ポストカード配布終了</span>\n                <span class=\"note\">東京ビッグサイト 東1ホール入口付近 ／ C109最終日（枚数限定）</span></div>\n              <div class=\"ev\"><span class=\"time\">終日</span><span class=\"pill hot\"><span class=\"g-ic\" role=\"img\" aria-label=\"イベント\"><svg aria-hidden=\"true\" focusable=\"false\"><use href=\"#gi-tent\"></use></svg></span><span class=\"mini\">終了</span>名探偵プリキュア！×ビアードパパ コラボ終了</span>\n                <span class=\"note\">第1弾・第2弾とも最終日</span></div>\n              <div class=\"ev\"><span class=\"time\">終日</span><span class=\"pill hot\"><span class=\"g-ic\" role=\"img\" aria-label=\"イベント\"><svg aria-hidden=\"true\" focusable=\"false\"><use href=\"#gi-tent\"></use></svg></span><span class=\"mini\">掲出終了</span>『ソアラと魔物の家』大型ポスター掲出終了</span>\n                <span class=\"note\">りんかい線・国際展示場駅（エスカレーター面・駅構内）／ ソアラ役</span></div>\n            </div>\n          </div>\n\n          <div class=\"day-row\">\n            <div class=\"day-badge\"><div class=\"dow\">FRI</div><div class=\"dnum\">1</div><div class=\"djp\">金</div></div>\n            <div class=\"day-events\">\n              <div class=\"ev\"><span class=\"time\">8:00〜</span><span class=\"pill hot\"><span class=\"g-ic\" role=\"img\" aria-label=\"キャンペーン\"><svg aria-hidden=\"true\" focusable=\"false\"><use href=\"#gi-gift\"></use></svg></span><span class=\"mini\">開始</span>公式ラジオ デジタル年賀状カード プレゼント開始</span>\n                <span class=\"note\">Podcasts Membership「冬の大感謝キャンペーン」／ 期間中メンバーシップ会員全員対象、1月31日23:59まで</span></div>\n              <div class=\"ev\"><span class=\"time\">〜15:44</span><span class=\"pill hot\"><span class=\"g-ic\" role=\"img\" aria-label=\"配信\"><svg aria-hidden=\"true\" focusable=\"false\"><use href=\"#gi-play\"></use></svg></span><span class=\"mini\">終了</span>ウマ娘 プリティーダービー Season 2 全話無料プレミア配信終了</span>\n                <span class=\"note\">ミホノブルボン役 ／ 12月19日15:45開始の全話無料プレミア配信</span></div>\n              <div class=\"ev\"><span class=\"time\">〜23:59</span><span class=\"pill hot\"><span class=\"g-ic\" role=\"img\" aria-label=\"グッズ\"><svg aria-hidden=\"true\" focusable=\"false\"><use href=\"#gi-bag\"></use></svg></span><span class=\"mini\">受付終了</span>『名探偵プリキュア！』アクリルアートボード『Flash of Inspiration』二次受付終了</span>\n                <span class=\"note\">プリキュア プリティストアオンライン ／ お届け2027年8月予定</span></div>\n            </div>\n          </div>\n\n          <div class=\"day-row\">\n            <div class=\"day-badge sat\"><div class=\"dow\">SAT</div><div class=\"dnum\">2</div><div class=\"djp\">土</div></div>\n            <div class=\"day-events\">\n              <div class=\"ev\"><span class=\"time\">11:30〜</span><span class=\"pill hot\"><span class=\"g-ic\" role=\"img\" aria-label=\"アニメ\"><svg aria-hidden=\"true\" focusable=\"false\"><use href=\"#gi-tv\"></use></svg></span><span class=\"mini\">特別放送</span>『カードファイト!! ヴァンガード DivineZ 運命星戦編』お正月特別放送</span>\n                <span class=\"note\">石川クルミ役 ／ TOKYO MXにて全3話連続再放送（11:30〜13:00）</span></div>\n              <div class=\"ev\"><span class=\"time\">〜15:44</span><span class=\"pill hot\"><span class=\"g-ic\" role=\"img\" aria-label=\"配信\"><svg aria-hidden=\"true\" focusable=\"false\"><use href=\"#gi-play\"></use></svg></span><span class=\"mini\">終了</span>ウマ娘 プリティーダービー Season 3 全話無料プレミア配信終了</span>\n                <span class=\"note\">ミホノブルボン役 ／ 12月20日15:45開始の全話無料プレミア配信</span></div>\n            </div>\n          </div>\n\n          <div class=\"day-row\">\n            <div class=\"day-badge sun\"><div class=\"dow\">SUN</div><div class=\"dnum\">3</div><div class=\"djp\">日</div></div>\n            <div class=\"day-events\">\n              <div class=\"ev\"><span class=\"time\">0:00〜</span><span class=\"pill hot\"><span class=\"g-ic\" role=\"img\" aria-label=\"アニメ\"><svg aria-hidden=\"true\" focusable=\"false\"><use href=\"#gi-tv\"></use></svg></span><span class=\"mini\">再放送開始</span>望まぬ不死の冒険者 第1期再放送開始</span>\n                <span class=\"note\">シェイラ・イバルス役 ／ BS日テレ毎週土曜24:00（TOKYO MXは毎週月曜24:00）／ 第2期は2027年4月放送開始</span></div>\n            </div>\n          </div>\n\n        </div>\n      </section>";
+var DAY_ISOS = ["2026-12-28", "2026-12-29", "2026-12-30", "2026-12-31", "2027-01-01", "2027-01-02", "2027-01-03"];
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+var CHEV='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+var ARROW='<svg class="ui-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>';
+var EXT='<svg class="ui-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>';
+var TERM_ICONS={Anime:["gi-tv","アニメ"],Movie:["gi-film","映画"],Game:["gi-game","ゲーム"],Event:["gi-tent","イベント"],Live:["gi-mic","ライブ"],Music:["gi-disc","音楽"],Radio:["gi-radio","ラジオ"],BroadCast:["gi-play","配信"],ASMR:["gi-headphones","ASMR"]};
+var dense=false;
+
+/* ---------- 今期（現行マークアップ再現＋案別ボタン） ---------- */
+function termItem(it,variant,catJp){
+  var title=it.url?'<a class="term-title" href="'+esc(it.url)+'" target="_blank" rel="noopener">'+esc(it.title)+' <span class="ext">'+EXT+'</span></a>':'<span class="term-title">'+esc(it.title)+'</span>';
+  var role=it.role?' <span class="term-role">― '+esc(it.role)+'</span>':'';
+  var evPill=it.ev?'<a class="ev-pill" href="event-'+esc(it.ev)+'.html">イベント詳細 '+ARROW+'</a>':'';
+  var main=(it.main||[]).map(function(r,ri){return '<div class="term-main-row"><span class="term-tag'+(ri>0?' sub':'')+'">'+esc(r[0])+'</span><span>'+esc(r[1])+'</span></div>';}).join('');
+  var lines=(it.lines||[]).map(function(ln,i){var idx=ln.indexOf("：");var inner=idx>0?'<b>'+esc(ln.slice(0,idx))+'</b>：'+esc(ln.slice(idx+1)):esc(ln);return '<li style="transition-delay:'+(i*35)+'ms">'+inner+'</li>';}).join('');
+  var detail='';
+  if(lines){
+    if(variant==="T0") detail='<button type="button" class="term-more" aria-expanded="false">詳細を見る<span class="term-chev" aria-hidden="true">'+CHEV+'</span></button><div class="term-detail"><div class="term-detail-inner"><ul class="term-lines">'+lines+'</ul></div></div>';
+    else if(variant==="TA") detail='<div class="term-detail"><div class="term-detail-inner"><ul class="term-lines">'+lines+'</ul></div></div>';
+    else if(variant==="TB") detail='<div class="term-detail"><div class="term-detail-inner"><ul class="term-lines">'+lines+'</ul></div></div>';
+    else if(variant==="TC") detail='<button type="button" class="tc-btn" data-sheet="'+esc(catJp)+'">全情報を見る <span class="cnt">（'+it.lines.length+'件）</span>'+ARROW+'</button>';
+  }
+  var taBtn=(variant==="TA"&&lines)?'<button type="button" class="ta-btn" aria-expanded="false" aria-label="詳細を開く"><span class="ta-circ">'+CHEV+'</span><span class="ta-cnt">詳細'+it.lines.length+'</span></button>':'';
+  var tbBar=(variant==="TB"&&lines)?'<button type="button" class="tb-bar" aria-expanded="false"><span>全情報</span><span class="cnt">'+it.lines.length+'件</span><span class="chev">'+CHEV+'</span></button>':'';
+  return '<div class="term-item" data-item=\''+esc(JSON.stringify(it))+'\'><div class="term-date">'+esc(it.date)+'</div><div class="term-body"><div>'+title+role+evPill+'</div>'
+    +(main?'<div class="term-main">'+main+'</div>':'')+detail+tbBar+'</div>'+taBtn+'</div>';
+}
+function termBody(variant){
+  return TERM.cats.map(function(cat){
+    var ic=TERM_ICONS[cat.name];
+    var chip=ic?'<span class="g-ic" role="img" aria-label="'+ic[1]+'"><svg aria-hidden="true" focusable="false"><use href="#'+ic[0]+'"></use></svg></span>':'';
+    var catLink=(cat.name==="Event"||cat.name==="Live")?'<a class="term-cat-link" href="events.html">イベント・ライブ一覧 '+ARROW+'</a>':'';
+    var items=dense?cat.items.concat(cat.items):cat.items;
+    return '<div class="term-cat"><h3 class="term-cat-h">'+chip+'<span class="term-cat-name">'+esc(cat.name)+'</span><span class="jp">'+esc(cat.jp)+'</span><span class="line"></span>'+catLink+'</h3>'
+      +items.map(function(it){return termItem(it,variant,cat.jp);}).join('')+'</div>';
+  }).join('');
+}
+function termSection(variant,title,desc){
+  return '<section class="variant v-'+variant.toLowerCase()+'" data-group="term" data-variant="'+variant+'"><h2>'+title+'</h2><p class="desc">'+desc+'</p>'
+    +'<div class="frame"><section><div class="wrap"><div class="sec-head"><h2>今期の長谷川育美</h2><span class="en">THIS TERM</span></div>'
+    +'<p class="term-label-wrap"><span class="term-label">'+esc(TERM.label)+'</span></p>'
+    +'<div class="term-body-wrap">'+termBody(variant)+'</div></div></section></div><p class="height-note"></p></section>';
+}
+
+/* ---------- 今週（現行HTMLそのまま＋案別追加） ---------- */
+function weekSection(variant,title,desc){
+  return '<section class="variant v-'+variant.toLowerCase()+'" data-group="week" data-variant="'+variant+'"><h2>'+title+'</h2><p class="desc">'+desc+'</p>'
+    +'<div class="frame">'+WEEK_HTML+'</div><p class="height-note"></p></section>';
+}
+function render(){
+  document.getElementById("main").innerHTML=
+    termSection("T0","今期 現行（比較用）","現行そのまま。「詳細を見る」ピルボタンが本文の下に浮いて見えるのが取ってつけた感の正体です。")
+  + termSection("TA","今期 TA：行末シェブロン（推奨）","ピルボタンを廃止し、<b>行の右端に丸シェブロン＋「詳細N」</b>を常置。Appleの開示行（設定アプリ式）で、項目の一部として読めます。開くと左罫＋行が時間差で浮き上がります。高さは現行より1件あたり約30〜44px短くなります。")
+  + termSection("TB","今期 TB：全幅展開バー","詳細ボタンを<b>項目幅いっぱいの髪の毛罫バー</b>にし、本文と地続きに。押す場所が大きく、開いたパネルとバーが一体になります。密度は現行とほぼ同じ。")
+  + termSection("TC","今期 TC：シートで全情報","一覧は一切伸びず、<b>下からシート（PCはモーダル）</b>で全情報を表示。ニュース詳細シートと操作感が揃います。件数が増えても一覧の密度が崩れないのが最大の利点。公式リンク・イベント詳細もシート内に集約。")
+  + weekSection("W0","今週 現行（比較用）","現行そのまま。日付バッジ＋ピルの密度は強いが、週の流れ・今日の位置は読み取れません。")
+  + weekSection("WA","今週 WA：縦ライン＋今日・過去","バッジ中心を<b>縦ラインで貫き、今日まで白く満ちる</b>進捗表示。今日は赤バッジ＋「今日」タグ、過ぎた日は淡く。行の高さは現行と完全同一（密度そのまま）でスケジュール感だけ足します。")
+  + weekSection("WB","今週 WB：曜日レール","見出し下に<b>7日レール</b>（日付・件数ドット、赤は締切/発売系）を追加。タップでその日へスクロール＋フラッシュ。週全体の俯瞰が1行で済み、追加高さは約64pxだけ。")
+  + weekSection("WC","今週 WC：時間軸ガター","時刻列を<b>時間軸</b>にし、ジャンルアイコンを軸上のノードに移動（アイコンは残ります）。一番「時刻表」らしいが、スマホでは題字幅が狭くなり折り返しが増えます。密度テストで差を確認してください。")
+  + weekSection("WD","今週 WD：推奨＝WA＋WB","縦ライン＋曜日レールの組み合わせ。密度は現行＋レール分だけ、今日の位置と週の流れが両方読めます。");
+  document.querySelectorAll('[data-group="week"]').forEach(enhanceWeek);
+  applyAll(); measure();
+}
+function todayIso(){var t=new Date();return t.getFullYear()+"-"+String(t.getMonth()+1).padStart(2,"0")+"-"+String(t.getDate()).padStart(2,"0");}
+function enhanceWeek(sec){
+  var variant=sec.dataset.variant, iso=todayIso();
+  var rows=sec.querySelectorAll(".day-row");
+  /* 密度テスト: イベント複製 */
+  if(dense){rows.forEach(function(r){var evs=r.querySelector(".day-events");if(evs)evs.innerHTML+=evs.innerHTML;});}
+  /* 日付付与・今日/過去 */
+  var todayRow=null;
+  rows.forEach(function(r,i){
+    r.dataset.iso=DAY_ISOS[i];
+    if(DAY_ISOS[i]===iso){r.classList.add("is-today");todayRow=r;
+      var b=r.querySelector(".day-badge");if(b&&variant!=="W0")b.insertAdjacentHTML("beforeend",'<span class="today-tag">今日</span>');}
+    else if(DAY_ISOS[i]<iso&&variant!=="W0")r.classList.add("is-past");
+  });
+  /* day-row群をラップ（spine用） */
+  if(variant==="WA"||variant==="WD"){
+    var wrap=document.createElement("div");wrap.className="week-days";
+    rows[0].parentNode.insertBefore(wrap,rows[0]);
+    rows.forEach(function(r){wrap.appendChild(r);});
+    requestAnimationFrame(function(){
+      if(todayRow){var wr=wrap.getBoundingClientRect(),tr=todayRow.getBoundingClientRect();
+        wrap.style.setProperty("--spine",Math.max(0,(tr.top-wr.top)+34-26)+"px");}
+      else if(iso>DAY_ISOS[6])wrap.style.setProperty("--spine",(wrap.offsetHeight-52)+"px");
+    });
+  }
+  /* 曜日レール */
+  if(variant==="WB"||variant==="WD"){
+    var rail=document.createElement("div");rail.className="rail";rail.setAttribute("aria-label","曜日へ移動");
+    rows.forEach(function(r,i){
+      var dow=r.querySelector(".dow").textContent,num=r.querySelector(".dnum").textContent;
+      var evs=r.querySelectorAll(".ev"),dots="";
+      evs.forEach(function(e){dots+='<i class="'+(e.querySelector(".pill.hot")?"hot":"")+'"></i>';});
+      var btn=document.createElement("button");btn.type="button";
+      btn.className=(DAY_ISOS[i]===iso?"is-today":DAY_ISOS[i]<iso?"is-past":"");
+      btn.innerHTML='<span class="r-dow">'+dow+'</span><span class="r-num">'+num+'</span><span class="r-dots">'+dots+'</span>';
+      btn.setAttribute("aria-label",num+"日（"+evs.length+"件）へ移動");
+      btn.addEventListener("click",function(){
+        r.scrollIntoView({behavior:"smooth",block:"center"});
+        r.classList.remove("flash");void r.offsetWidth;r.classList.add("flash");
+      });
+      rail.appendChild(btn);
+    });
+    var range=sec.querySelector(".week-range");
+    range.parentNode.insertBefore(rail,range.nextSibling);
+  }
+}
+/* ---------- 切り替え・計測 ---------- */
+var state={term:"TA",week:"WD"};
+function applyAll(){
+  ["term","week"].forEach(function(g){
+    document.querySelectorAll('[data-group="'+g+'"]').forEach(function(s){
+      s.hidden=!(state[g]==="all"||s.dataset.variant===state[g]);});
+    var seg=document.getElementById(g==="term"?"segTerm":"segWeek");
+    seg.querySelectorAll("button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.v===state[g]?"true":"false");});
+  });
+  var q=new URLSearchParams(location.search);q.set("t",state.term);q.set("w",state.week);
+  if(dense)q.set("dense","1");else q.delete("dense");
+  history.replaceState(null,"","?"+q.toString());
+}
+function measure(){
+  document.querySelectorAll(".variant").forEach(function(sec){
+    var frame=sec.querySelector(".frame"),note=sec.querySelector(".height-note");
+    if(sec.hidden||!frame)return;
+    note.textContent="この案の表示高さ: "+Math.round(frame.getBoundingClientRect().height)+"px（画面幅 "+window.innerWidth+"px"+(dense?"・件数2倍":"")+"）";
+  });
+}
+["segTerm","segWeek"].forEach(function(id){
+  document.getElementById(id).addEventListener("click",function(e){
+    var b=e.target.closest("button[data-v]");if(!b)return;
+    state[id==="segTerm"?"term":"week"]=b.dataset.v;applyAll();measure();
+  });
+});
+document.getElementById("denseBtn").addEventListener("click",function(){
+  dense=!dense;this.setAttribute("aria-pressed",dense?"true":"false");
+  this.textContent=dense?"密度テスト：件数2倍（ON）":"密度テスト：件数2倍";
+  render();
+});
+/* ---------- 詳細開閉・シート ---------- */
+var sheet=document.getElementById("sheet"),back=document.getElementById("sheetBack");
+function closeSheet(){sheet.classList.remove("open");back.classList.remove("open");sheet.setAttribute("aria-hidden","true");}
+back.addEventListener("click",closeSheet);
+document.addEventListener("keydown",function(e){if(e.key==="Escape")closeSheet();});
+document.getElementById("main").addEventListener("click",function(e){
+  var btn=e.target.closest(".term-more,.ta-btn,.tb-bar");
+  if(btn){
+    var item=btn.closest(".term-item");
+    var open=item.classList.toggle("detail-open");
+    btn.setAttribute("aria-expanded",open?"true":"false");
+    if(btn.classList.contains("term-more"))btn.firstChild.textContent=open?"閉じる":"詳細を見る";
+    setTimeout(measure,600);
+    return;
+  }
+  var tc=e.target.closest(".tc-btn");
+  if(tc){
+    var it=JSON.parse(tc.closest(".term-item").dataset.item);
+    var main=(it.main||[]).map(function(r,ri){return '<div class="term-main-row"><span class="term-tag'+(ri>0?' sub':'')+'">'+esc(r[0])+'</span><span>'+esc(r[1])+'</span></div>';}).join('');
+    var lines=(it.lines||[]).map(function(ln){var idx=ln.indexOf("：");return '<li>'+(idx>0?'<b>'+esc(ln.slice(0,idx))+'</b>：'+esc(ln.slice(idx+1)):esc(ln))+'</li>';}).join('');
+    var links='';
+    if(it.url)links+='<a href="'+esc(it.url)+'" target="_blank" rel="noopener">公式サイト '+EXT+'</a>';
+    if(it.ev)links+='<a href="event-'+esc(it.ev)+'.html">イベント詳細 '+ARROW+'</a>';
+    sheet.innerHTML='<div class="grab"></div><button type="button" class="s-close" aria-label="閉じる"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>'
+      +'<div class="s-date">'+esc(tc.dataset.sheet)+' ／ '+esc(it.date)+'</div><h3>'+esc(it.title)+'</h3>'
+      +(it.role?'<p class="s-role">― '+esc(it.role)+'</p>':'')
+      +(main?'<div class="term-main">'+main+'</div>':'')
+      +(lines?'<ul>'+lines+'</ul>':'')
+      +(links?'<div class="s-links">'+links+'</div>':'');
+    sheet.querySelector(".s-close").addEventListener("click",closeSheet);
+    sheet.classList.add("open");back.classList.add("open");sheet.setAttribute("aria-hidden","false");
+  }
+});
+var q0=new URLSearchParams(location.search);
+if(["T0","TA","TB","TC","all"].includes(q0.get("t")))state.term=q0.get("t");
+if(["W0","WA","WB","WC","WD","all"].includes(q0.get("w")))state.week=q0.get("w");
+if(q0.get("dense")==="1"){dense=true;var db=document.getElementById("denseBtn");db.setAttribute("aria-pressed","true");db.textContent="密度テスト：件数2倍（ON）";}
+render();
+window.addEventListener("resize",measure);
+</script>
+</body>
+</html>
