@@ -8,27 +8,56 @@
 <title>ページが見つかりません | 長谷川育美情報（非公式）ホームページ</title>
 <link rel="icon" href="/hasemi-info-hp/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/hasemi-info-hp/apple-touch-icon.png">
-<link rel="stylesheet" href="/hasemi-info-hp/style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;700&family=Kaisei+Decol:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-.nf404{max-width:720px;margin:0 auto;padding:72px 20px 96px;text-align:center}
-.nf404 .code{font-family:"Figtree","Zen Kaku Gothic New",sans-serif;font-size:64px;font-weight:700;color:var(--purple,#9874a0);margin:0;line-height:1.1}
-.nf404 h1{font-size:22px;margin:12px 0 8px}
-.nf404 p{color:var(--ink-soft,#555);line-height:1.9}
-.nf404 .links{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:28px}
-.nf404 .links a{display:inline-flex;align-items:center;min-height:44px;padding:10px 20px;border:1.5px solid var(--purple,#9874a0);border-radius:999px;color:var(--purple-text,#6d4c78);font-weight:700;text-decoration:none}
-.nf404 .links a:hover{background:rgba(152,116,160,.12)}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Zen Kaku Gothic New",sans-serif;color:#fff;background:linear-gradient(160deg,#8a6a94,#826892 55%,#6f557d);min-height:100svh;position:relative}
+body::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;background:repeating-linear-gradient(90deg,#d33 0 26px,transparent 26px 40px)}
+.in{max-width:880px;margin:0 auto;padding:36px 20px 80px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:700;color:#fff;text-decoration:none;width:fit-content}
+.brand img{width:44px;height:44px;border-radius:50%;display:block}
+.brand small{display:block;font-family:"Figtree",sans-serif;font-size:10px;letter-spacing:.3em;opacity:.75;font-weight:500}
+.code{font-family:"Kaisei Decol",serif;font-weight:700;font-size:clamp(88px,18vw,150px);line-height:1;margin:28px 0 0}
+h1{font-family:"Kaisei Decol",serif;font-weight:700;font-size:clamp(24px,5vw,34px);margin:8px 0}
+.lead{opacity:.92;line-height:1.9;margin:0}
+.grp{font-size:12px;letter-spacing:.2em;font-weight:700;margin:28px 0 10px;opacity:.85}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+.card{background:#fff;color:#4a3555;border-radius:14px;padding:16px;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.13);transition:transform .25s cubic-bezier(.34,1.4,.64,1),box-shadow .25s}
+.card b{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px}
+.card b svg{flex:none;color:#9874a0}
+.card span{font-size:12.5px;color:#77657f;line-height:1.6}
+.card:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(0,0,0,.18)}
+.card:active{transform:scale(.98)}
+.card:focus-visible,.brand:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.rise{animation:rise .6s cubic-bezier(.22,1,.36,1) both}
+.d1{animation-delay:.06s}.d2{animation-delay:.12s}.d3{animation-delay:.18s}.d4{animation-delay:.24s}
+@media (prefers-reduced-motion:reduce){.rise{animation:none}.card{transition:none}.card:hover,.card:active{transform:none}}
 </style>
 </head>
 <body>
-<main class="nf404">
-  <p class="code">404</p>
-  <h1>ページが見つかりません</h1>
-  <p>お探しのページは移動したか、URLが変わった可能性があります。<br>下のリンクからお探しください。</p>
-  <div class="links">
-    <a href="/hasemi-info-hp/">トップページ</a>
-    <a href="/hasemi-info-hp/news.html">最新ニュース</a>
-    <a href="/hasemi-info-hp/events.html">イベント・ライブ</a>
-    <a href="/hasemi-info-hp/guide.html">使い方ガイド</a>
+<main class="in">
+  <a class="brand rise" href="/hasemi-info-hp/"><img src="/hasemi-info-hp/apple-touch-icon.png" alt="" width="44" height="44"><span>長谷川育美情報局（非公式）<small>HASEMI INFO UNOFFICIAL</small></span></a>
+  <p class="code rise d1">404</p>
+  <h1 class="rise d2">ページが見つかりません</h1>
+  <p class="lead rise d2">お探しのページは移動したか、URLが変わった可能性があります。<br>目的に近い入口からどうぞ。</p>
+
+  <p class="grp rise d3">まずはこちら</p>
+  <div class="cards rise d3">
+    <a class="card" href="/hasemi-info-hp/"><b>トップページ<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></b><span>直近の予定と最新情報</span></a>
+    <a class="card" href="/hasemi-info-hp/news.html"><b>最新ニュース<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></b><span>新着情報を日付順に</span></a>
+    <a class="card" href="/hasemi-info-hp/index.html#week"><b>今週の予定<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></b><span>今週の出演・配信・発売</span></a>
+    <a class="card" href="/hasemi-info-hp/index.html#schedule"><b>月間スケジュール<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></b><span>カレンダーと締切・当落</span></a>
+  </div>
+
+  <p class="grp rise d4">探す・調べる</p>
+  <div class="cards rise d4">
+    <a class="card" href="/hasemi-info-hp/events.html"><b>イベント・ライブ<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></b><span>チケット情報と詳細</span></a>
+    <a class="card" href="/hasemi-info-hp/works.html"><b>出演作アーカイブ<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></b><span>担当キャラを検索</span></a>
+    <a class="card" href="/hasemi-info-hp/music.html"><b>曲一覧<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></b><span>歌唱曲と試聴</span></a>
+    <a class="card" href="/hasemi-info-hp/guide.html"><b>使い方ガイド<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></b><span>このサイトの見方</span></a>
   </div>
 </main>
 </body>
