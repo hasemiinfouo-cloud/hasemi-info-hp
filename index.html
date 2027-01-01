@@ -1178,6 +1178,20 @@
           var dt = new Date(cur.y, Number(dm[1]) - 1, Number(dm[2]), tm ? Number(tm[1]) : 23, tm ? Number(tm[2]) : 59);
           return dt >= now;
         });
+        /* Deadlines are appended in registration order, so always sort by
+           date/time for display (untimed starts open the day, untimed
+           deadlines close it). idx is kept for the detail sheet. */
+        dlVisible.sort(function(a, b){
+          function key(o){
+            var dm = o.x[0].match(/^(\d{1,2})\/(\d{1,2})/);
+            if (!dm) return [9999, 0, o.idx];
+            var tm = o.x[0].match(/(\d{1,2}):(\d{2})/);
+            var mins = tm ? Number(tm[1]) * 60 + Number(tm[2]) : (o.x[3] === "start" ? 0 : 1439);
+            return [Number(dm[1]) * 100 + Number(dm[2]), mins, o.idx];
+          }
+          var ka = key(a), kb = key(b);
+          return ka[0] - kb[0] || ka[1] - kb[1] || ka[2] - kb[2];
+        });
         document.getElementById("dlList").innerHTML = dlVisible.length ? dlVisible.map(function(o){
           var x = o.x, idx = o.idx;
           var dm = x[0].match(/^(\d{1,2})\/(\d{1,2})/);
